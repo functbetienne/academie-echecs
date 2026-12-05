@@ -57,3 +57,23 @@ Coup spécial du roi et d'une tour : le roi se déplace de deux cases vers la to
 ## Fourchette
 
 Attaque simultanée de deux pièces adverses (ou plus) par une même pièce. L'adversaire ne peut en sauver qu'une. Le cavalier est le spécialiste des fourchettes.
+
+## Échec
+
+Attaque contre le roi. Le camp en échec doit le parer immédiatement : fuir avec le roi, prendre la pièce qui attaque, ou interposer une pièce.
+
+## Échec et mat
+
+Échec qu'on ne peut parer d'aucune façon. La partie est gagnée par le camp qui mate ; le roi n'est jamais pris.
+
+## Pat
+
+Situation où le camp qui doit jouer n'est pas en échec mais n'a aucun coup légal. La partie est nulle.
+
+## Nulle
+
+Partie sans vainqueur : pat, accord des joueurs, triple répétition de la position, règle des 50 coups, ou matériel insuffisant pour mater.
+
+## Valeur des pièces
+
+Barème pour juger un échange : pion 1, cavalier 3, fou 3, tour 5, dame 9. Le roi est hors de prix. C'est un guide, pas une loi : la position compte aussi.

@@ -106,6 +106,12 @@ describe('analyserModule', () => {
     ).toThrow(ErreurContenu);
   });
 
+  it('refuse une position où le camp qui n\'a pas le trait est en échec', () => {
+    expect(() =>
+      analyserModule(module(`# Théorie\n::: position fen="k7/8/1K6/8/8/8/8/7Q w - - 0 1"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(/roi qui n'a pas le trait/);
+  });
+
   it('refuse un module sans évaluation', () => {
     expect(() => analyserModule(module(`# Théorie\nRègles.\n`), 0, GLOSSAIRE)).toThrow(ErreurContenu);
   });

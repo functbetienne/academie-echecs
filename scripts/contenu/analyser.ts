@@ -116,11 +116,19 @@ function lireAttributs(ligne: string): Record<string, string> {
 }
 
 function verifierFen(fen: string, ctx: Contexte): Chess {
+  let jeu: Chess;
   try {
-    return new Chess(fen);
+    jeu = new Chess(fen);
   } catch (e) {
     throw new ErreurContenu(`${ctx.source} : FEN invalide « ${fen} » (${(e as Error).message})`);
   }
+  // chess.js accepte une position où le roi qui n'a pas le trait est en échec ; elle est impossible (et Stockfish la refuse).
+  const trait = jeu.turn();
+  const autre = trait === 'w' ? 'b' : 'w';
+  const roi = jeu.findPiece({ type: 'k', color: autre })[0];
+  if (roi && jeu.isAttacked(roi, trait))
+    throw new ErreurContenu(`${ctx.source} : FEN impossible « ${fen} » (le roi qui n'a pas le trait est en échec)`);
+  return jeu;
 }
 
 function lirePosition(attrs: Record<string, string>, ctx: Contexte): Position {

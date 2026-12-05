@@ -1,0 +1,308 @@
+/**
+ * Analyse du contenu de l'Académie (Markdown enrichi → objets typés).
+ *
+ * SYNTAXE D'UN MODULE (contenu/niveau-N/XX-nom.md)
+ *
+ *   ---
+ *   id: n0-echiquier          identifiant stable (sert de clé de progression)
+ *   titre: L'échiquier
+ *   ordre: 1                  position dans le niveau
+ *   application:              facultatif : partie d'application
+ *     fen: "…"
+ *     objectif: Gagner
+ *     adversaire: classique
+ *     niveau: 3
+ *   ---
+ *   # Histoire                ouvre une étape. Titres reconnus, dans cet ordre :
+ *                             Histoire, Théorie, Démonstration, Exercices, Pièges,
+ *                             Limites, Évaluation (obligatoire, dernière), puis
+ *                             « Bonus » (exercices supplémentaires, facultatif).
+ *   Texte Markdown libre.     → bloc texte
+ *
+ *   ::: position fen="…" fleches="e2e4,g1f3" cases="e4,d5"
+ *   Texte associé : l'échiquier affiche cette position pendant sa lecture.
+ *   :::
+ *
+ *   ::: coup fen="…" solution="e2e4 e7e5 g1f3|e2e4 c7c5 g1f3"
+ *   Consigne. Les coups impairs sont ceux de l'élève, les pairs ceux de l'app ;
+ *   « | » sépare les lignes acceptées.
+ *   > Indice : texte de l'indice
+ *   :::
+ *
+ *   ::: qcm reponse="b" fen="…"      (fen facultatif)
+ *   Question ?
+ *   - [a] premier choix
+ *   - [b] second choix
+ *   > Explication affichée après la réponse.
+ *   :::
+ *
+ *   [[terme]] ou [[terme|texte affiché]] : mot cliquable vers le glossaire.
+ *
+ * SYNTAXE D'UN EXAMEN (contenu/niveau-N/examen.md) : frontmatter « titre », puis
+ * des blocs comme ci-dessus, sans titres d'étapes.
+ *
+ * SYNTAXE DU GLOSSAIRE (contenu/glossaire.md) : « ## Terme » puis sa définition.
+ * La clé d'un terme est son titre sans accents, en minuscules, espaces → tirets.
+ */
+import { Chess } from 'chess.js';
+import MarkdownIt from 'markdown-it';
+import { parse as parseYaml } from 'yaml';
+import {
+  ORDRE_ETAPES,
+  TITRES_ETAPES,
+  type Application,
+  type Bloc,
+  type BlocExercice,
+  type Catalogue,
+  type Etape,
+  type Examen,
+  type IdEtape,
+  type Module,
+  type Position,
+  estExercice,
+} from '../../src/contenu/types';
+
+export class ErreurContenu extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ErreurContenu';
+  }
+}
+
+const md = new MarkdownIt({ html: false, linkify: false, typographer: true });
+
+export function slug(texte: string): string {
+  return texte
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function echapper(t: string): string {
+  return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+interface Contexte {
+  glossaire: Set<string>;
+  source: string;
+}
+
+/** Rend du Markdown en HTML en transformant [[terme]] en boutons de glossaire. */
+function rendre(texte: string, ctx: Contexte, enLigne = false): string {
+  const termes: string[] = [];
+  const prepare = texte.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, terme: string, affiche?: string) => {
+    const cle = slug(terme);
+    if (!ctx.glossaire.has(cle)) throw new ErreurContenu(`${ctx.source} : terme inconnu du glossaire « ${terme} »`);
+    termes.push(`<button class="glossaire" data-terme="${cle}">${echapper((affiche ?? terme).trim())}</button>`);
+    return `\uE000${termes.length - 1}\uE000`;
+  });
+  const html = enLigne ? md.renderInline(prepare) : md.render(prepare);
+  return html.replace(/\uE000(\d+)\uE000/g, (_, i: string) => termes[Number(i)]);
+}
+
+function lireAttributs(ligne: string): Record<string, string> {
+  const attrs: Record<string, string> = {};
+  for (const m of ligne.matchAll(/(\w+)="([^"]*)"/g)) attrs[m[1]] = m[2];
+  return attrs;
+}
+
+function verifierFen(fen: string, ctx: Contexte): Chess {
+  try {
+    return new Chess(fen);
+  } catch (e) {
+    throw new ErreurContenu(`${ctx.source} : FEN invalide « ${fen} » (${(e as Error).message})`);
+  }
+}
+
+function lirePosition(attrs: Record<string, string>, ctx: Contexte): Position {
+  verifierFen(attrs.fen, ctx);
+  const position: Position = { fen: attrs.fen };
+  const liste = (v?: string) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean) : undefined);
+  const fleches = liste(attrs.fleches);
+  const cases = liste(attrs.cases);
+  if (fleches) position.fleches = fleches;
+  if (cases) position.cases = cases;
+  return position;
+}
+
+function verifierLigne(fen: string, ligne: string[], ctx: Contexte): void {
+  const jeu = verifierFen(fen, ctx);
+  for (const uci of ligne) {
+    try {
+      jeu.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+    } catch {
+      throw new ErreurContenu(`${ctx.source} : coup illégal « ${uci} » dans la ligne « ${ligne.join(' ')} »`);
+    }
+  }
+}
+
+/** Sépare le corps d'un bloc en lignes ordinaires, choix « - [x] » et citations « > ». */
+function separerCorps(lignes: string[]) {
+  const texte: string[] = [];
+  const choix: { id: string; texte: string }[] = [];
+  const citations: string[] = [];
+  for (const l of lignes) {
+    const c = l.match(/^\s*-\s*\[(\w+)\]\s*(.*)$/);
+    if (c) choix.push({ id: c[1], texte: c[2] });
+    else if (/^\s*>/.test(l)) citations.push(l.replace(/^\s*>\s?/, ''));
+    else texte.push(l);
+  }
+  return { texte: texte.join('\n').trim(), choix, citations: citations.join('\n').trim() };
+}
+
+/** Analyse une suite de lignes en blocs. `prefixeId` sert à numéroter les exercices. */
+function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc[] {
+  const blocs: Bloc[] = [];
+  let tampon: string[] = [];
+  let nbExercices = 0;
+
+  const viderTexte = () => {
+    const t = tampon.join('\n').trim();
+    if (t) blocs.push({ type: 'texte', html: rendre(t, ctx) });
+    tampon = [];
+  };
+
+  for (let i = 0; i < lignes.length; i++) {
+    const ouverture = lignes[i].match(/^:::\s*(\w+)(.*)$/);
+    if (!ouverture) {
+      tampon.push(lignes[i]);
+      continue;
+    }
+    viderTexte();
+    const type = ouverture[1];
+    const attrs = lireAttributs(ouverture[2]);
+    const corps: string[] = [];
+    i++;
+    while (i < lignes.length && lignes[i].trim() !== ':::') corps.push(lignes[i++]);
+    if (i >= lignes.length) throw new ErreurContenu(`${ctx.source} : bloc « ::: ${type} » non fermé`);
+    const { texte, choix, citations } = separerCorps(corps);
+
+    if (type === 'position') {
+      if (!attrs.fen) throw new ErreurContenu(`${ctx.source} : bloc position sans fen`);
+      blocs.push({ type: 'texte', html: rendre(corps.join('\n').trim(), ctx), position: lirePosition(attrs, ctx) });
+    } else if (type === 'coup') {
+      if (!attrs.fen || !attrs.solution) throw new ErreurContenu(`${ctx.source} : bloc coup sans fen ou solution`);
+      const lignesSolution = attrs.solution.split('|').map((l) => l.trim().split(/\s+/));
+      for (const l of lignesSolution) verifierLigne(attrs.fen, l, ctx);
+      const ex: Bloc = {
+        type: 'exercice-coup',
+        id: `${prefixeId}/${nbExercices++}`,
+        fen: attrs.fen,
+        lignes: lignesSolution,
+        consigneHtml: rendre(texte, ctx),
+      };
+      if (citations) ex.indiceHtml = rendre(citations.replace(/^Indice\s*:\s*/i, ''), ctx, true);
+      blocs.push(ex);
+    } else if (type === 'qcm') {
+      if (!attrs.reponse) throw new ErreurContenu(`${ctx.source} : qcm sans reponse`);
+      if (choix.length < 2) throw new ErreurContenu(`${ctx.source} : qcm avec moins de deux choix`);
+      if (!choix.some((c) => c.id === attrs.reponse))
+        throw new ErreurContenu(`${ctx.source} : la réponse « ${attrs.reponse} » n'est pas un choix`);
+      const q: Bloc = {
+        type: 'qcm',
+        id: `${prefixeId}/${nbExercices++}`,
+        questionHtml: rendre(texte, ctx),
+        choix: choix.map((c) => ({ id: c.id, html: rendre(c.texte, ctx, true) })),
+        reponse: attrs.reponse,
+      };
+      if (citations) q.explicationHtml = rendre(citations, ctx);
+      if (attrs.fen) q.position = lirePosition(attrs, ctx);
+      blocs.push(q);
+    } else {
+      throw new ErreurContenu(`${ctx.source} : type de bloc inconnu « ${type} »`);
+    }
+  }
+  viderTexte();
+  return blocs;
+}
+
+function separerFrontmatter(source: string, ctx: Contexte): { entete: Record<string, unknown>; lignes: string[] } {
+  const m = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) throw new ErreurContenu(`${ctx.source} : frontmatter (---) manquant`);
+  const entete = (parseYaml(m[1]) ?? {}) as Record<string, unknown>;
+  return { entete, lignes: m[2].split(/\r?\n/) };
+}
+
+const ETAPE_PAR_TITRE: Record<string, IdEtape | 'bonus'> = { bonus: 'bonus' };
+for (const id of ORDRE_ETAPES) ETAPE_PAR_TITRE[slug(TITRES_ETAPES[id])] = id;
+
+export function analyserModule(source: string, niveau: number, glossaire: Set<string>, nomFichier = 'module'): Module {
+  const ctx: Contexte = { glossaire, source: nomFichier };
+  const { entete, lignes } = separerFrontmatter(source, ctx);
+  const id = entete.id;
+  const titre = entete.titre;
+  const ordre = entete.ordre;
+  if (typeof id !== 'string' || typeof titre !== 'string' || typeof ordre !== 'number')
+    throw new ErreurContenu(`${nomFichier} : frontmatter incomplet (id, titre, ordre requis)`);
+  ctx.source = `${nomFichier} [${id}]`;
+
+  // Découpage par titres « # ».
+  const sections: { id: IdEtape | 'bonus'; lignes: string[] }[] = [];
+  for (const ligne of lignes) {
+    const t = ligne.match(/^#\s+(.+?)\s*$/);
+    if (t) {
+      const idEtape = ETAPE_PAR_TITRE[slug(t[1])];
+      if (!idEtape) throw new ErreurContenu(`${ctx.source} : étape inconnue « ${t[1]} »`);
+      sections.push({ id: idEtape, lignes: [] });
+    } else if (sections.length) {
+      sections[sections.length - 1].lignes.push(ligne);
+    } else if (ligne.trim()) {
+      throw new ErreurContenu(`${ctx.source} : texte avant la première étape`);
+    }
+  }
+
+  const etapes: Etape[] = [];
+  let bonus: BlocExercice[] = [];
+  let rangPrecedent = -1;
+  for (const s of sections) {
+    if (s.id === 'bonus') {
+      if (!etapes.some((e) => e.id === 'evaluation'))
+        throw new ErreurContenu(`${ctx.source} : « Bonus » doit suivre l'évaluation`);
+      bonus = analyserBlocs(s.lignes, `${id}/bonus`, ctx).filter(estExercice);
+      continue;
+    }
+    const rang = ORDRE_ETAPES.indexOf(s.id);
+    if (rang <= rangPrecedent) throw new ErreurContenu(`${ctx.source} : étapes dans le désordre ou en double (${s.id})`);
+    rangPrecedent = rang;
+    etapes.push({ id: s.id, titre: TITRES_ETAPES[s.id], blocs: analyserBlocs(s.lignes, `${id}/${s.id}`, ctx) });
+  }
+  if (etapes[etapes.length - 1]?.id !== 'evaluation')
+    throw new ErreurContenu(`${ctx.source} : le module doit se terminer par une évaluation`);
+  if (!etapes[etapes.length - 1].blocs.some(estExercice))
+    throw new ErreurContenu(`${ctx.source} : l'évaluation ne contient aucun exercice`);
+
+  const module: Module = { id, niveau, ordre, titre, etapes, bonus };
+  if (entete.application) {
+    const a = entete.application as Record<string, unknown>;
+    if (typeof a.fen !== 'string' || typeof a.objectif !== 'string' || typeof a.adversaire !== 'string' || typeof a.niveau !== 'number')
+      throw new ErreurContenu(`${ctx.source} : application incomplète (fen, objectif, adversaire, niveau)`);
+    verifierFen(a.fen, ctx);
+    module.application = { fen: a.fen, objectif: a.objectif, adversaire: a.adversaire, niveau: a.niveau } as Application;
+  }
+  return module;
+}
+
+export function analyserExamen(source: string, niveau: number, glossaire: Set<string>, nomFichier = 'examen'): Examen {
+  const ctx: Contexte = { glossaire, source: nomFichier };
+  const { entete, lignes } = separerFrontmatter(source, ctx);
+  if (typeof entete.titre !== 'string') throw new ErreurContenu(`${nomFichier} : titre manquant`);
+  const blocs = analyserBlocs(lignes, `examen-${niveau}`, ctx);
+  if (!blocs.some(estExercice)) throw new ErreurContenu(`${nomFichier} : l'examen ne contient aucun exercice`);
+  return { niveau, titre: entete.titre, blocs };
+}
+
+export function analyserGlossaire(source: string): Catalogue['glossaire'] {
+  const glossaire: Catalogue['glossaire'] = {};
+  const ctx: Contexte = { glossaire: new Set(), source: 'glossaire' };
+  const morceaux = source.split(/^##\s+/m).slice(1);
+  // Premier passage : connaître toutes les clés, pour autoriser les renvois entre termes.
+  for (const m of morceaux) ctx.glossaire.add(slug(m.split('\n')[0]));
+  for (const m of morceaux) {
+    const [titre, ...reste] = m.split('\n');
+    glossaire[slug(titre)] = { titre: titre.trim(), html: rendre(reste.join('\n').trim(), ctx) };
+  }
+  return glossaire;
+}

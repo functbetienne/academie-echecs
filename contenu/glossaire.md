@@ -1,0 +1,39 @@
+## Chaturanga
+
+Le plus ancien ancêtre connu des échecs, apparu en Inde vers le VIᵉ siècle. Son nom signifie « quatre membres » : les quatre corps de l'armée indienne (infanterie, cavalerie, éléphants, chars), qui deviendront les pions, les cavaliers, les fous et les tours.
+
+## Ashtapada
+
+Plateau indien de 8 × 8 cases, sans couleurs alternées, utilisé pour des jeux de course bien avant le [[chaturanga]], qui l'a emprunté.
+
+## Shatranj
+
+Version perse puis arabe du [[chaturanga]] (VIIᵉ – XVᵉ siècle). Les règles changent peu, mais les maîtres arabes écrivent les premiers traités et les premiers problèmes d'échecs.
+
+## Colonne
+
+Ligne verticale de huit cases, nommée par une lettre de *a* à *h*, de gauche à droite vue du côté des Blancs.
+
+## Rangée
+
+Ligne horizontale de huit cases, numérotée de *1* à *8* en partant du côté des Blancs.
+
+## Diagonale
+
+Suite de cases de même couleur qui se touchent par un coin. La plus longue (a1–h8 ou a8–h1) compte huit cases.
+
+## Notation algébrique
+
+Façon de nommer chaque case par sa [[colonne]] puis sa [[rangee|rangée]] : « e4 » est la case de la colonne *e* sur la rangée *4*. C'est la notation officielle de la FIDE et celle de cette académie.
+
+## Centre
+
+Les quatre cases d4, e4, d5 et e5. Une pièce au centre rayonne dans toutes les directions : c'est pourquoi on se dispute le centre dès le premier coup.
+
+## Aile roi
+
+Les colonnes *e* à *h*, du côté où se trouve le roi au départ.
+
+## Aile dame
+
+Les colonnes *a* à *d*, du côté où se trouve la dame au départ.

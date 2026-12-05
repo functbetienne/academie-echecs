@@ -1,0 +1,106 @@
+// Types partagés du catalogue de contenu (produit par scripts/contenu, lu par l'app).
+
+export type IdEtape =
+  | 'histoire'
+  | 'theorie'
+  | 'demonstration'
+  | 'exercices'
+  | 'pieges'
+  | 'limites'
+  | 'evaluation';
+
+export const ORDRE_ETAPES: IdEtape[] = [
+  'histoire',
+  'theorie',
+  'demonstration',
+  'exercices',
+  'pieges',
+  'limites',
+  'evaluation',
+];
+
+export const TITRES_ETAPES: Record<IdEtape, string> = {
+  histoire: 'Histoire',
+  theorie: 'Théorie',
+  demonstration: 'Démonstration',
+  exercices: 'Exercices',
+  pieges: 'Pièges',
+  limites: 'Limites',
+  evaluation: 'Évaluation',
+};
+
+/** fleches au format "e2e4", cases au format "e4". */
+export interface Position {
+  fen: string;
+  fleches?: string[];
+  cases?: string[];
+}
+
+export type Bloc =
+  | { type: 'texte'; html: string; position?: Position }
+  | {
+      type: 'exercice-coup';
+      id: string;
+      fen: string;
+      lignes: string[][];
+      consigneHtml: string;
+      indiceHtml?: string;
+    }
+  | {
+      type: 'qcm';
+      id: string;
+      questionHtml: string;
+      choix: { id: string; html: string }[];
+      reponse: string;
+      explicationHtml?: string;
+      position?: Position;
+    };
+
+export type BlocExercice = Extract<Bloc, { type: 'exercice-coup' | 'qcm' }>;
+export type ExerciceCoup = Extract<Bloc, { type: 'exercice-coup' }>;
+export type Qcm = Extract<Bloc, { type: 'qcm' }>;
+
+export interface Etape {
+  id: IdEtape;
+  titre: string;
+  blocs: Bloc[];
+}
+
+export interface Application {
+  fen: string;
+  objectif: string;
+  adversaire: string;
+  niveau: number;
+}
+
+export interface Module {
+  id: string;
+  niveau: number;
+  ordre: number;
+  titre: string;
+  etapes: Etape[];
+  bonus: BlocExercice[];
+  application?: Application;
+}
+
+export interface Examen {
+  niveau: number;
+  titre: string;
+  blocs: Bloc[];
+}
+
+export interface Niveau {
+  numero: number;
+  titre: string;
+  modules: Module[];
+  examen: Examen;
+}
+
+export interface Catalogue {
+  niveaux: Niveau[];
+  glossaire: Record<string, { titre: string; html: string }>;
+}
+
+export function estExercice(b: Bloc): b is BlocExercice {
+  return b.type === 'exercice-coup' || b.type === 'qcm';
+}

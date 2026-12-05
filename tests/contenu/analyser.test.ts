@@ -1,0 +1,151 @@
+import { describe, expect, it } from 'vitest';
+import {
+  analyserExamen,
+  analyserGlossaire,
+  analyserModule,
+  ErreurContenu,
+} from '../../scripts/contenu/analyser';
+
+const DEPART = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const GLOSSAIRE = new Set(['chaturanga']);
+
+function module(corps: string, entete = 'id: m\ntitre: Test\nordre: 1') {
+  return `---\n${entete}\n---\n${corps}`;
+}
+
+const EVAL = `# Évaluation\n::: qcm reponse="a"\nQuestion ?\n- [a] Oui\n- [b] Non\n:::\n`;
+
+describe('analyserModule', () => {
+  it('analyse les étapes dans l\'ordre et leurs titres', () => {
+    const m = analyserModule(module(`# Histoire\nIl était une fois.\n# Théorie\nRègles.\n${EVAL}`), 0, GLOSSAIRE);
+    expect(m.etapes.map((e) => e.id)).toEqual(['histoire', 'theorie', 'evaluation']);
+    expect(m.etapes[1].titre).toBe('Théorie');
+    expect(m).toMatchObject({ id: 'm', titre: 'Test', ordre: 1, niveau: 0 });
+  });
+
+  it('rattache la position au bloc texte', () => {
+    const m = analyserModule(
+      module(`# Théorie\n::: position fen="${DEPART}" fleches="e2e4" cases="e4"\nLe pion avance.\n:::\n${EVAL}`),
+      0,
+      GLOSSAIRE,
+    );
+    const bloc = m.etapes[0].blocs[0];
+    expect(bloc.type).toBe('texte');
+    if (bloc.type !== 'texte') throw new Error();
+    expect(bloc.position).toEqual({ fen: DEPART, fleches: ['e2e4'], cases: ['e4'] });
+    expect(bloc.html).toContain('Le pion avance.');
+  });
+
+  it('analyse un exercice à deux lignes', () => {
+    const m = analyserModule(
+      module(
+        `# Exercices\n::: coup fen="${DEPART}" solution="e2e4 e7e5 g1f3|e2e4 c7c5 g1f3"\nJoue au centre.\n> Indice : le pion du roi.\n:::\n${EVAL}`,
+      ),
+      0,
+      GLOSSAIRE,
+    );
+    const ex = m.etapes[0].blocs[0];
+    if (ex.type !== 'exercice-coup') throw new Error('type ' + ex.type);
+    expect(ex.lignes).toEqual([
+      ['e2e4', 'e7e5', 'g1f3'],
+      ['e2e4', 'c7c5', 'g1f3'],
+    ]);
+    expect(ex.id).toBe('m/exercices/0');
+    expect(ex.consigneHtml).toContain('Joue au centre.');
+    expect(ex.indiceHtml).toContain('le pion du roi');
+  });
+
+  it('analyse un qcm', () => {
+    const m = analyserModule(
+      module(`# Évaluation\n::: qcm reponse="b"\nCombien de cases ?\n- [a] 32\n- [b] 64\n- [c] 81\n> Huit fois huit.\n:::\n`),
+      0,
+      GLOSSAIRE,
+    );
+    const q = m.etapes[0].blocs[0];
+    if (q.type !== 'qcm') throw new Error();
+    expect(q.choix.map((c) => c.id)).toEqual(['a', 'b', 'c']);
+    expect(q.reponse).toBe('b');
+    expect(q.questionHtml).toContain('Combien de cases ?');
+    expect(q.explicationHtml).toContain('Huit fois huit.');
+    expect(q.id).toBe('m/evaluation/0');
+  });
+
+  it('rend un terme du glossaire cliquable', () => {
+    const m = analyserModule(module(`# Histoire\nLe [[chaturanga]] puis [[chaturanga|le jeu indien]].\n${EVAL}`), 0, GLOSSAIRE);
+    const b = m.etapes[0].blocs[0];
+    if (b.type !== 'texte') throw new Error();
+    expect(b.html).toContain('<button class="glossaire" data-terme="chaturanga">chaturanga</button>');
+    expect(b.html).toContain('data-terme="chaturanga">le jeu indien</button>');
+  });
+
+  it('refuse un terme inconnu', () => {
+    expect(() => analyserModule(module(`# Histoire\n[[inconnu]]\n${EVAL}`), 0, GLOSSAIRE)).toThrow(ErreurContenu);
+  });
+
+  it('refuse un coup illégal', () => {
+    expect(() =>
+      analyserModule(module(`# Exercices\n::: coup fen="${DEPART}" solution="e2e5"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(ErreurContenu);
+  });
+
+  it('refuse une FEN invalide', () => {
+    expect(() =>
+      analyserModule(module(`# Théorie\n::: position fen="nimporte quoi"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(ErreurContenu);
+  });
+
+  it('refuse un module sans évaluation', () => {
+    expect(() => analyserModule(module(`# Théorie\nRègles.\n`), 0, GLOSSAIRE)).toThrow(ErreurContenu);
+  });
+
+  it('refuse des étapes dans le désordre', () => {
+    expect(() => analyserModule(module(`# Théorie\nA\n# Histoire\nB\n${EVAL}`), 0, GLOSSAIRE)).toThrow(ErreurContenu);
+  });
+
+  it('range les exercices Bonus à part', () => {
+    const m = analyserModule(
+      module(`${EVAL}# Bonus\n::: qcm reponse="a"\nQ1\n- [a] x\n- [b] y\n:::\n::: qcm reponse="b"\nQ2\n- [a] x\n- [b] y\n:::\n`),
+      0,
+      GLOSSAIRE,
+    );
+    expect(m.bonus.length).toBe(2);
+    expect(m.bonus[1].id).toBe('m/bonus/1');
+    expect(m.etapes.map((e) => e.id)).toEqual(['evaluation']);
+  });
+
+  it('lit la partie d\'application du frontmatter', () => {
+    const m = analyserModule(
+      module(
+        EVAL,
+        `id: m\ntitre: Test\nordre: 1\napplication:\n  fen: "${DEPART}"\n  objectif: Installer le cavalier en d5\n  adversaire: classique\n  niveau: 3`,
+      ),
+      0,
+      GLOSSAIRE,
+    );
+    expect(m.application).toEqual({
+      fen: DEPART,
+      objectif: 'Installer le cavalier en d5',
+      adversaire: 'classique',
+      niveau: 3,
+    });
+  });
+});
+
+describe('analyserExamen', () => {
+  it('numérote les exercices de l\'examen', () => {
+    const e = analyserExamen(`---\ntitre: Examen\n---\n::: qcm reponse="a"\nQ\n- [a] x\n- [b] y\n:::\n`, 0, GLOSSAIRE);
+    expect(e.titre).toBe('Examen');
+    const q = e.blocs[0];
+    if (q.type !== 'qcm') throw new Error();
+    expect(q.id).toBe('examen-0/0');
+  });
+});
+
+describe('analyserGlossaire', () => {
+  it('découpe les termes par titre', () => {
+    const g = analyserGlossaire(`## Chaturanga\nAncêtre indien.\n\n## Notation algébrique\nNomme les cases.\n`);
+    expect(Object.keys(g)).toEqual(['chaturanga', 'notation-algebrique']);
+    expect(g['notation-algebrique'].titre).toBe('Notation algébrique');
+    expect(g.chaturanga.html).toContain('Ancêtre indien.');
+  });
+});

@@ -1,0 +1,250 @@
+---
+id: n1-tour
+titre: La tour
+ordre: 4
+---
+# Histoire
+
+La tour descend du **char** de guerre indien. Dans le [[shatranj]], elle s'appelait *rukh* et se déplaçait déjà exactement comme aujourd'hui, en ligne droite et aussi loin qu'elle voulait : c'était de loin la pièce la plus forte du jeu.
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1,a8,h8"
+En vieux français, on l'appelait le **roc**, du persan *rukh*. Le mot est resté dans « [[roque]] », le coup qui la fait sauter par-dessus le roi. Sa forme de tour de château est venue plus tard, en Europe.
+:::
+
+::: qcm reponse="a"
+D'où vient le mot « roque » ?
+- [a] De « roc », l'ancien nom de la tour, venu du persan *rukh*
+- [b] Du roi, qui « roque » en se cachant
+- [c] D'un joueur italien nommé Rocco
+> La tour s'appelait le roc ; le roque est le coup du roc.
+:::
+
+# Théorie
+
+La tour vaut **5**. Elle est puissante mais lente à entrer en jeu : au début de la partie, elle est enfermée dans son coin. Il faut lui ouvrir des lignes.
+
+::: position fen="r5k1/pp3ppp/2p5/8/8/2P5/PP3PPP/3R2K1 w - - 0 1" cases="d1,d2,d3,d4,d5,d6,d7,d8"
+**Les [[colonne-ouverte|colonnes ouvertes]].** Une colonne sans aucun pion est une autoroute pour la tour. La tour d1 contrôle toute la colonne *d* et menace d'entrer dans le camp noir. Une colonne avec seulement des pions adverses est **semi-ouverte**.
+:::
+
+::: position fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" cases="b7,c7,d7,e7,f7,g7,h7"
+**La 7ᵉ rangée.** Une tour qui entre sur la 7ᵉ rangée attaque les pions adverses encore sur leur case de départ et enferme le roi sur la dernière rangée. Deux tours sur la 7ᵉ sont souvent décisives.
+:::
+
+::: position fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" cases="g8,f7,g7,h7" fleches="a1a8"
+**Le [[mat-du-couloir|mat du couloir]].** Quand le roi est enfermé derrière ses propres pions, une tour sur la dernière rangée le mate. **Ta8** est mat.
+:::
+
+::: position fen="6k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1" cases="d1,e1"
+**Les tours liées.** Deux tours qui se protègent sur la même rangée ou colonne sont deux fois plus fortes. On les **relie** en développant les autres pièces et en roquant ; on les **double** sur une colonne ouverte.
+:::
+
+::: qcm reponse="b"
+Qu'est-ce qu'une colonne ouverte ?
+- [a] Une colonne sans tour
+- [b] Une colonne sans aucun pion
+- [c] Une colonne au bord de l'échiquier
+> Sans pions, la tour peut y circuler librement.
+:::
+
+# Démonstration
+
+::: position fen="4q3/8/8/4k3/8/8/5PPP/R5K1 w - - 0 1" fleches="a1e1" eval="+-"
+La tour sait aussi faire l'**[[enfilade]]** : **Te1+** attaque le roi, qui doit quitter la colonne, et la dame e8 tombe.
+:::
+
+::: position fen="6k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1" cases="b1,b5" eval="+-"
+**La tour derrière le pion passé.** Placée derrière son pion, la tour le pousse : plus le pion avance, plus la tour contrôle de cases. Devant lui, elle le gênerait. C'est une règle des finales attribuée à Tarrasch.
+:::
+
+::: position fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" fleches="b1b8"
+Deux tours : l'une tient la 7ᵉ rangée, l'autre mate sur la 8ᵉ. **Tb8** et **Ta8** matent toutes les deux.
+:::
+
+::: coup fen="4q3/8/8/4k3/8/8/5PPP/R5K1 w - - 0 1" solution="a1e1"
+Gagne la dame noire.
+:::
+
+# Exercices
+
+::: coup fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" solution="a1a8"
+Mat en 1.
+:::
+
+::: coup fen="r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1" solution="a8a1"
+Tu as les Noirs. Mat en 1.
+:::
+
+::: coup fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" solution="b1b8|a7a8"
+Mat en 1.
+:::
+
+::: coup fen="r5k1/5ppp/8/8/4K3/8/8/4Q3 b - - 0 1" solution="a8e8"
+Tu as les Noirs. Gagne la dame.
+:::
+
+::: coup fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" solution="e1e8"
+Mat en 1.
+:::
+
+::: coup fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" solution="b7b8"
+Mat en 1.
+:::
+
+# Pièges
+
+::: position fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" cases="g8,f7,g7,h7"
+Le piège du couloir menace **les deux camps**. Ici, la tour noire vient de prendre un pion en b2… mais son roi est enfermé : **Te8** est mat. Avant d'aller manger, vérifie ta dernière rangée.
+:::
+
+::: position fen="6k1/5pp1/7p/8/8/8/5PPP/R5K1 w - - 0 1" cases="h7"
+Le remède : une **[[luft]]**, une case de fuite pour le roi. Ici, le pion h6 donne la case h7 : la dernière rangée n'est plus un piège.
+:::
+
+::: coup fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" solution="e1e8"
+La tour noire est allée trop loin. Punis-la.
+:::
+
+# Limites
+
+::: position fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1" eval="="
+Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin. Avoir « la qualité » de plus ne suffit pas toujours.
+:::
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1"
+Et au début de la partie, la tour ne sert à rien : elle est enfermée dans son coin. Il faut d'abord sortir les pièces mineures et roquer pour qu'elle entre en jeu.
+:::
+
+::: qcm reponse="b" fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1"
+Que vaut cette finale tour contre fou ?
+- [a] Gagnante pour les Blancs, qui ont une tour
+- [b] Généralement nulle
+> Sans pions, tour contre fou est le plus souvent une nulle.
+:::
+
+# Évaluation
+
+::: qcm reponse="c"
+Combien vaut une tour ?
+- [a] 3
+- [b] 9
+- [c] 5
+> Plus qu'un fou ou un cavalier (3), moins qu'une dame (9).
+:::
+
+::: qcm reponse="a"
+Où placer une tour pour soutenir un pion passé ?
+- [a] Derrière le pion
+- [b] Devant le pion
+- [c] À côté du pion
+> Derrière lui, elle le pousse et contrôle de plus en plus de cases.
+:::
+
+::: qcm reponse="b"
+Qu'est-ce qu'une luft ?
+- [a] Une tour sur la 7ᵉ rangée
+- [b] Une case de fuite créée pour le roi en avançant un pion
+- [c] Une colonne ouverte
+> Elle évite le mat du couloir.
+:::
+
+::: qcm reponse="c"
+Pourquoi la 7ᵉ rangée est-elle si forte pour une tour ?
+- [a] Parce qu'on y fait une dame
+- [b] Parce qu'elle y est protégée
+- [c] Parce qu'elle attaque les pions de départ et enferme le roi
+> Les pions de la 7ᵉ ne se protègent pas entre eux de côté.
+:::
+
+::: qcm reponse="a"
+Comment se déplaçait la tour dans le shatranj ?
+- [a] Comme aujourd'hui
+- [b] De deux cases seulement
+- [c] En diagonale
+> Le rukh avait déjà le déplacement moderne ; c'était la pièce la plus forte.
+:::
+
+::: coup fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" solution="a1a8"
+Mat en 1.
+:::
+
+::: coup fen="4q3/8/8/4k3/8/8/5PPP/R5K1 w - - 0 1" solution="a1e1"
+Gagne la dame.
+:::
+
+::: coup fen="r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1" solution="a8a1"
+Les Noirs matent en 1.
+:::
+
+# Bonus
+
+::: coup fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" solution="b1b8|a7a8"
+Mat en 1.
+:::
+
+::: coup fen="r5k1/5ppp/8/8/4K3/8/8/4Q3 b - - 0 1" solution="a8e8"
+Les Noirs gagnent la dame.
+:::
+
+::: coup fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" solution="e1e8"
+Mat en 1.
+:::
+
+::: coup fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" solution="b7b8"
+Mat en 1.
+:::
+
+::: coup fen="6k1/1R3ppp/8/8/8/8/1r3PPP/6K1 w - - 0 1" solution="b7b2"
+Gagne une tour.
+:::
+
+::: coup fen="4q3/8/8/4k3/8/8/5PPP/R5K1 w - - 0 1" solution="a1e1"
+Enfilade.
+:::
+
+::: qcm reponse="b"
+Que veut dire « doubler les tours » ?
+- [a] Avoir deux tours de plus
+- [b] Placer ses deux tours l'une derrière l'autre sur une même colonne
+- [c] Échanger les deux tours
+> Doublées sur une colonne ouverte, elles exercent une pression énorme.
+:::
+
+::: qcm reponse="a"
+Qu'est-ce qu'une colonne semi-ouverte ?
+- [a] Une colonne où il ne reste que des pions adverses
+- [b] Une colonne à moitié vide
+- [c] Une colonne au centre
+> On y attaque le pion adverse avec sa tour.
+:::
+
+::: qcm reponse="c"
+Comment « relie »-t-on ses tours ?
+- [a] En les échangeant
+- [b] En les mettant sur la 7ᵉ rangée
+- [c] En développant les autres pièces et en roquant, pour libérer la première rangée
+> Une fois reliées, elles se protègent mutuellement.
+:::
+
+::: qcm reponse="b" fen="6k1/5pp1/7p/8/8/8/5PPP/R5K1 w - - 0 1"
+Ta8+ est-il mat ici ?
+- [a] Oui
+- [b] Non, le roi fuit en h7
+> Le pion h6 a créé une luft.
+:::
+
+::: qcm reponse="a"
+Qu'appelle-t-on « gagner la qualité » ?
+- [a] Gagner une tour contre un fou ou un cavalier
+- [b] Gagner un pion
+- [c] Promouvoir un pion
+> Tour (5) contre pièce mineure (3) : un gain de 2.
+:::
+
+::: qcm reponse="c"
+Quelle règle de finale est attribuée à Tarrasch ?
+- [a] Le roi doit rester au bord
+- [b] Il faut toujours échanger les tours
+- [c] Les tours se placent derrière les pions passés
+> Derrière le pion, qu'il soit à soi ou à l'adversaire.
+:::

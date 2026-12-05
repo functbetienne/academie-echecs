@@ -149,3 +149,15 @@ Fou gêné par ses propres pions placés sur des cases de sa couleur. Un bon fou
 ## Fous de couleurs opposées
 
 Situation où il reste à chaque camp un seul fou, l'un sur les cases claires, l'autre sur les foncées. Les finales de ce type sont souvent nulles.
+
+## Colonne ouverte
+
+Colonne sans aucun pion. Les tours y circulent librement. Une colonne semi-ouverte n'a plus de pions que d'un seul camp.
+
+## Mat du couloir
+
+Mat sur la dernière rangée, contre un roi enfermé derrière ses propres pions. On le prévient avec une luft.
+
+## Luft
+
+Case de fuite créée pour le roi en avançant un des pions qui l'abritent (souvent h3 ou h6). Le mot vient de l'allemand et signifie « air ».

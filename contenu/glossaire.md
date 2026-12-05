@@ -77,3 +77,11 @@ Partie sans vainqueur : pat, accord des joueurs, triple répétition de la posit
 ## Valeur des pièces
 
 Barème pour juger un échange : pion 1, cavalier 3, fou 3, tour 5, dame 9. Le roi est hors de prix. C'est un guide, pas une loi : la position compte aussi.
+
+## Escalier
+
+Technique de mat avec deux tours (ou dame et tour) : une tour coupe une rangée pendant que l'autre donne échec sur la suivante, et elles avancent ainsi tour à tour jusqu'au bord.
+
+## Opposition
+
+Position de deux rois face à face sur une même colonne ou rangée, avec une case vide entre eux. Le camp qui n'a pas le trait « a l'opposition » : l'autre roi doit céder le passage. Clé des mats et des finales de pions.

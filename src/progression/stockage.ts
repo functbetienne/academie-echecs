@@ -1,0 +1,110 @@
+import type { Progression } from './types';
+import { progressionVide } from './verrou';
+
+export type EtatSauvegarde = 'synchronise' | 'en-attente' | 'hors-ligne';
+
+const CLE_CACHE = 'academie.progression';
+const URL_API = '/api/progression';
+const DELAI_NOUVEL_ESSAI_MS = 10_000;
+
+export interface Stockage {
+  charger(): Promise<Progression>;
+  enregistrer(p: Progression): void;
+  etat(): EtatSauvegarde;
+  surChangementEtat(f: (e: EtatSauvegarde) => void): void;
+}
+
+function lireCache(cache: Pick<Storage, 'getItem'>): Progression | null {
+  try {
+    const brut = cache.getItem(CLE_CACHE);
+    const p = brut ? (JSON.parse(brut) as Progression) : null;
+    return p && p.version === 1 ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Le fichier du serveur est la source de vérité ; le cache du navigateur garantit
+ * qu'aucune progression n'est perdue si le serveur est arrêté. La plus récente (majLe) gagne.
+ */
+export function creerStockage(deps: {
+  fetch: typeof fetch;
+  cache: Pick<Storage, 'getItem' | 'setItem'>;
+  delaiMs?: number;
+}): Stockage {
+  const delai = deps.delaiMs ?? 1000;
+  let etat: EtatSauvegarde = 'synchronise';
+  const abonnes: ((e: EtatSauvegarde) => void)[] = [];
+  let enAttente: Progression | null = null;
+  let minuteur: ReturnType<typeof setTimeout> | null = null;
+
+  const changer = (e: EtatSauvegarde) => {
+    if (e === etat) return;
+    etat = e;
+    for (const f of abonnes) f(e);
+  };
+
+  const planifier = (ms: number) => {
+    if (minuteur) clearTimeout(minuteur);
+    minuteur = setTimeout(envoyer, ms);
+  };
+
+  async function envoyer() {
+    minuteur = null;
+    const p = enAttente;
+    if (!p) return;
+    try {
+      const r = await deps.fetch(URL_API, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(p),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (enAttente === p) {
+        enAttente = null;
+        changer('synchronise');
+      }
+    } catch {
+      changer('hors-ligne');
+      if (!minuteur) planifier(DELAI_NOUVEL_ESSAI_MS);
+    }
+  }
+
+  function enregistrer(p: Progression) {
+    try {
+      deps.cache.setItem(CLE_CACHE, JSON.stringify(p));
+    } catch {
+      /* cache indisponible : le serveur reste la référence */
+    }
+    enAttente = p;
+    if (etat !== 'hors-ligne') changer('en-attente');
+    planifier(delai);
+  }
+
+  async function charger(): Promise<Progression> {
+    const local = lireCache(deps.cache);
+    let distant: Progression | null = null;
+    try {
+      const r = await deps.fetch(URL_API);
+      if (r.status === 404) distant = null;
+      else if (r.ok) distant = (await r.json()) as Progression;
+      else throw new Error(`HTTP ${r.status}`);
+    } catch {
+      changer('hors-ligne');
+      return local ?? progressionVide();
+    }
+    if (local && (!distant || local.majLe > distant.majLe)) {
+      enregistrer(local); // le navigateur a plus récent : on le recopie sur disque
+      return local;
+    }
+    return distant ?? progressionVide();
+  }
+
+  return {
+    charger,
+    enregistrer,
+    etat: () => etat,
+    surChangementEtat: (f) => void abonnes.push(f),
+  };
+}

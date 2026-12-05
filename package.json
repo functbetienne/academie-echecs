@@ -4,6 +4,7 @@
   "description": "Académie d échecs hors ligne",
   "scripts": {
     "contenu": "tsx scripts/contenu/construire.ts",
+    "contenu:rapide": "tsx scripts/contenu/construire.ts --sans-moteur",
     "dev": "npm run contenu && vite",
     "build": "npm run contenu && vite build",
     "test": "vitest run"

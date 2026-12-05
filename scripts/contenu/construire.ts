@@ -4,6 +4,8 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import type { Catalogue, Niveau } from '../../src/contenu/types';
+import { creerMoteur, type Moteur } from '../moteur/stockfish';
+import { verifierCatalogue, type Analyseur, type Cache } from '../moteur/verifier';
 import { analyserExamen, analyserGlossaire, analyserModule, ErreurContenu } from './analyser';
 
 export function construire(dossierContenu: string): Catalogue {
@@ -38,18 +40,57 @@ export function construire(dossierContenu: string): Catalogue {
   return { niveaux, glossaire };
 }
 
+/** Cache JSON lisible : clés triées, une entrée par ligne (diffs git propres). */
+function ecrireCache(fichier: string, cache: Cache) {
+  const lignes = Object.keys(cache)
+    .sort()
+    .map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(cache[k])}`);
+  writeFileSync(fichier, lignes.length ? `{\n${lignes.join(',\n')}\n}\n` : '{}\n');
+}
+
+async function principal(racine: string, sansMoteur: boolean): Promise<number> {
+  const catalogue = construire(join(racine, 'contenu'));
+
+  if (sansMoteur) {
+    console.log('Vérification moteur ignorée (--sans-moteur).');
+  } else {
+    const fichierCache = join(racine, 'contenu', 'verifications.json');
+    const cache: Cache = existsSync(fichierCache) ? JSON.parse(readFileSync(fichierCache, 'utf8')) : {};
+    // Le moteur ne démarre qu'à la première position absente du cache.
+    let moteur = null as Promise<Moteur> | null;
+    const analyser: Analyseur = async (fen, o) => (await (moteur ??= creerMoteur())).analyser(fen, o);
+    let resultat;
+    try {
+      resultat = await verifierCatalogue(catalogue, analyser, cache);
+    } finally {
+      if (moteur) (await moteur).terminer();
+    }
+    const { problemes, analyses } = resultat;
+    ecrireCache(fichierCache, resultat.cache);
+    console.log(`Vérification moteur : ${analyses} analyse(s), ${problemes.length} problème(s).`);
+    if (problemes.length) {
+      for (const p of problemes) console.error(`✗ ${p.ou}${p.id ? ` [${p.id}]` : ''} ${p.fen}\n  ${p.raison}`);
+      console.error('Catalogue non écrit : corrige le contenu puis relance.');
+      return 1;
+    }
+  }
+
+  const sortie = join(racine, 'public', 'contenu');
+  mkdirSync(sortie, { recursive: true });
+  writeFileSync(join(sortie, 'catalogue.json'), JSON.stringify(catalogue));
+  const nbModules = catalogue.niveaux.reduce((n, niv) => n + niv.modules.length, 0);
+  console.log(`Catalogue construit : ${catalogue.niveaux.length} niveau(x), ${nbModules} module(s).`);
+  return 0;
+}
+
 const estPrincipal = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (estPrincipal) {
   const racine = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-  try {
-    const catalogue = construire(join(racine, 'contenu'));
-    const sortie = join(racine, 'public', 'contenu');
-    mkdirSync(sortie, { recursive: true });
-    writeFileSync(join(sortie, 'catalogue.json'), JSON.stringify(catalogue));
-    const nbModules = catalogue.niveaux.reduce((n, niv) => n + niv.modules.length, 0);
-    console.log(`Catalogue construit : ${catalogue.niveaux.length} niveau(x), ${nbModules} module(s).`);
-  } catch (e) {
-    console.error(e instanceof ErreurContenu ? `Erreur de contenu : ${e.message}` : e);
-    process.exit(1);
-  }
+  principal(racine, process.argv.includes('--sans-moteur')).then(
+    (code) => process.exit(code),
+    (e) => {
+      console.error(e instanceof ErreurContenu ? `Erreur de contenu : ${e.message}` : e);
+      process.exit(1);
+    },
+  );
 }

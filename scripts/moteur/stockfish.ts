@@ -42,7 +42,6 @@ export async function creerMoteur(o: { delaiMs?: number; saveur?: string } = {})
   /** Rejette l'attente en cours si le thread plante (fichier .wasm absent, etc.). */
   let echec: ((e: Error) => void) | null = null;
   thread.on('error', (e: Error) => echec?.(new Error(`Stockfish s'est arrêté : ${e.message}`)));
-  thread.unref();
   const brut = { processCommand: (c: string) => thread.postMessage(c) };
   let termine = false;
 

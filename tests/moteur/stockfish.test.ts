@@ -1,3 +1,7 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { creerMoteur, type Moteur } from '../../scripts/moteur/stockfish';
 
@@ -31,5 +35,18 @@ describe('pilote Stockfish', () => {
   it('délai dépassé', async () => {
     const lent = await creerMoteur({ delaiMs: 1 });
     await expect(lent.analyser(BERGER, { profondeur: 30, multipv: 5 })).rejects.toThrow("n'a pas répondu");
+  }, 60000);
+
+  it('le processus attend la fin de l\'analyse (hors Vitest)', () => {
+    const fichier = join(mkdtempSync(join(tmpdir(), 'pilote-')), 'essai.mts');
+    writeFileSync(fichier, `import { creerMoteur } from '${resolve('scripts/moteur/stockfish.ts')}';
+const m = await creerMoteur();
+const l = await m.analyser('${BERGER}', { profondeur: 8, multipv: 1 });
+m.terminer();
+console.log(JSON.stringify(l));`);
+    const r = spawnSync('npx', ['tsx', fichier], { encoding: 'utf8', timeout: 60000 });
+    expect(r.stderr).toBe('');
+    expect(r.status).toBe(0);
+    expect(JSON.parse(r.stdout.trim())).toEqual([{ coup: 'h5f7', score: { mat: 1 } }]);
   }, 60000);
 });

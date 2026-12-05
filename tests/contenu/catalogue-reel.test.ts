@@ -7,7 +7,7 @@ import { construire } from '../../scripts/contenu/construire';
 import { estExercice, ORDRE_ETAPES, type Bloc } from '../../src/contenu/types';
 
 const ATTENDUS: Record<number, string[]> = {
-  0: ['n0-echiquier'],
+  0: ['n0-echiquier', 'n0-deplacements'],
   1: [],
 };
 const NB_MODULES: Record<number, number> = { 0: 5, 1: 6 };

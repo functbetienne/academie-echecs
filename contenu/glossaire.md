@@ -37,3 +37,7 @@ Les colonnes *e* à *h*, du côté où se trouve le roi au départ.
 ## Aile dame
 
 Les colonnes *a* à *d*, du côté où se trouve la dame au départ.
+
+## Prise
+
+Coup qui retire une pièce adverse de l'échiquier : la pièce qui prend vient sur sa case. En notation, la prise se marque d'un « x » (Fxc6, exd5). On ne prend jamais ses propres pièces, et on ne prend jamais le roi.

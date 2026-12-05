@@ -49,4 +49,16 @@ console.log(JSON.stringify(l));`);
     expect(r.status).toBe(0);
     expect(JSON.parse(r.stdout.trim())).toEqual([{ coup: 'h5f7', score: { mat: 1 } }]);
   }, 60000);
+
+  it('moteur qui quitte au démarrage : rejet', async () => {
+    const f = join(mkdtempSync(join(tmpdir(), 'pilote-')), 'quitte.cjs');
+    writeFileSync(f, 'module.exports = () => { process.exit(0); };');
+    await expect(creerMoteur({ saveur: f })).rejects.toThrow('Stockfish');
+  }, 10000);
+
+  it('moteur muet au démarrage : délai dépassé', async () => {
+    const f = join(mkdtempSync(join(tmpdir(), 'pilote-')), 'muet.cjs');
+    writeFileSync(f, 'module.exports = () => ({ processCommand() {} });');
+    await expect(creerMoteur({ saveur: f, delaiDemarrageMs: 300 })).rejects.toThrow("n'a pas répondu");
+  }, 10000);
 });

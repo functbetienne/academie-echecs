@@ -145,4 +145,26 @@ describe('verifierCatalogue', () => {
     const r = await verifierCatalogue(catalogue([coup('x', [['e2e4']])]), f.analyser, entree);
     expect(Object.keys(r.cache)).toEqual([`${DEPART}|p18|m5|*`]);
   });
+
+  it('analyse vide pour un exercice : problème signalé, rien en cache', async () => {
+    const f = faux({});
+    const r = await verifierCatalogue(catalogue([coup('x', [['e2e4']])]), f.analyser, {});
+    expect(r.problemes.length).toBeGreaterThan(0);
+    expect(r.problemes[0]).toMatchObject({ id: 'x', fen: DEPART });
+    expect(r.cache).toEqual({});
+  });
+
+  it('coup attendu sans score : problème signalé', async () => {
+    const f = faux({ [DEPART]: [L('e2e4', 30)] });
+    const analyser: Analyseur = (fen, o) => (o.coups ? Promise.resolve([]) : f.analyser(fen, o));
+    const r = await verifierCatalogue(catalogue([coup('x', [['e2e4'], ['a2a3']])]), analyser, {});
+    expect(r.problemes.some((p) => p.raison.includes('a2a3'))).toBe(true);
+  });
+
+  it('exercice côté Noirs : scores comparés du point de vue du trait', async () => {
+    const NOIRS = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+    const f = faux({ [NOIRS]: [L('c7c5', 30), L('a7a6', -200)] });
+    const r = await verifierCatalogue(catalogue([coup('x', [['c7c5']], NOIRS)]), f.analyser, {});
+    expect(r.problemes).toEqual([]);
+  });
 });

@@ -31,8 +31,9 @@ export interface Moteur {
   terminer(): void;
 }
 
-export async function creerMoteur(o: { delaiMs?: number; saveur?: string } = {}): Promise<Moteur> {
+export async function creerMoteur(o: { delaiMs?: number; delaiDemarrageMs?: number; saveur?: string } = {}): Promise<Moteur> {
   const delai = o.delaiMs ?? 60_000;
+  const delaiDemarrage = o.delaiDemarrageMs ?? 60_000;
   let ecouteur: ((ligne: string) => void) | null = null;
   const thread = new Worker(CODE_THREAD, {
     eval: true,
@@ -42,6 +43,7 @@ export async function creerMoteur(o: { delaiMs?: number; saveur?: string } = {})
   /** Rejette l'attente en cours si le thread plante (fichier .wasm absent, etc.). */
   let echec: ((e: Error) => void) | null = null;
   thread.on('error', (e: Error) => echec?.(new Error(`Stockfish s'est arrêté : ${e.message}`)));
+  thread.on('exit', (code) => echec?.(new Error(`Stockfish s'est arrêté (code ${code}).`)));
   const brut = { processCommand: (c: string) => thread.postMessage(c) };
   let termine = false;
 
@@ -57,8 +59,19 @@ export async function creerMoteur(o: { delaiMs?: number; saveur?: string } = {})
     });
 
   const pret = attendre((l) => l === 'uciok');
+  const minuteurDemarrage = setTimeout(
+    () => echec?.(new Error(`Stockfish n'a pas répondu en ${delaiDemarrage / 1000} s au démarrage`)),
+    delaiDemarrage,
+  );
   brut.processCommand('uci');
-  await pret;
+  try {
+    await pret;
+  } catch (e) {
+    void thread.terminate();
+    throw e;
+  } finally {
+    clearTimeout(minuteurDemarrage);
+  }
 
   function executer(fen: string, opts: OptionsAnalyse): Promise<Ligne[]> {
     if (termine) return Promise.reject(new Error('Stockfish a été arrêté.'));

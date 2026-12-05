@@ -61,6 +61,11 @@ export async function verifierCatalogue(
       for (const u of prefixe) jeu.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
       const fen = jeu.fen();
       const meilleures = await analyse(fen, MULTIPV);
+      if (!meilleures.length) {
+        // La position a forcément des coups légaux : une analyse vide est une panne du moteur.
+        problemes.push({ ou, id: ex.id, fen, raison: "Stockfish n'a renvoyé aucune analyse pour cette position." });
+        continue;
+      }
       const attendus = new Map<string, Score>();
       const dediees: Ligne[] = [];
       for (const coup of acceptes) {
@@ -70,10 +75,10 @@ export async function verifierCatalogue(
           if (l) dediees.push(l);
         }
         if (l) attendus.set(coup, l.score);
+        else problemes.push({ ou, id: ex.id, fen, raison: `Stockfish n'a donné aucun score pour le coup attendu ${coup}.` });
       }
       // Une recherche restreinte peut, à profondeur égale, trouver mieux que le MultiPV : on trie l'ensemble.
       const toutes = [...meilleures, ...dediees].sort((a, b) => enCentipions(b.score) - enCentipions(a.score));
-      if (!toutes.length) continue;
       for (const raison of verifierCoupsAttendus(toutes, attendus)) problemes.push({ ou, id: ex.id, fen, raison });
     }
   };
@@ -102,5 +107,7 @@ export async function verifierCatalogue(
     await verifierBlocs(`examen ${n.numero}`, n.examen.blocs);
   }
 
-  return { problemes, cache: utilise, analyses };
+  // Une analyse vide n'est jamais attendue (positions sans coup légal non analysées) : on ne la garde pas.
+  const cacheUtile = Object.fromEntries(Object.entries(utilise).filter(([, v]) => v.length));
+  return { problemes, cache: cacheUtile, analyses };
 }

@@ -1,0 +1,38 @@
+# Guide de rédaction du contenu
+
+Ce guide fixe les règles de tout contenu de l'Académie. La syntaxe des fichiers est décrite en tête de `scripts/contenu/analyser.ts`. Le test `tests/contenu/catalogue-reel.test.ts` vérifie la structure et les volumes ; `npm run contenu` vérifie chaque coup et chaque évaluation avec Stockfish.
+
+## Ton
+
+- Français, tutoiement, phrases courtes. Un paragraphe = une idée = une position sur l'échiquier.
+- On enseigne la **vision moderne**. L'histoire est un fil qui donne du sens, jamais une deuxième vérité.
+
+## Structure d'un module
+
+- Étapes, dans cet ordre : Histoire → Théorie → Démonstration → Exercices → Pièges → Limites → Évaluation, puis Bonus.
+- Niveau 1 et suivants : les sept étapes. Niveau 0 : Pièges et Limites seulement là où elles ont un sens.
+- **Chaque étape se termine par un exercice** (le contrôle qui ouvre l'étape suivante).
+- Volumes minimaux : Évaluation ≥ 6 exercices (niveau 0) ou ≥ 8 dont ≥ 3 coups vérifiés (niveau 1+) ; Bonus ≥ 12 ; examen ≥ 20 (niveau 0) ou ≥ 24 (niveau 1), au moins 2 questions par module.
+- QCM : 3 ou 4 choix, une seule bonne réponse, une explication (`> …`) partout où la réponse compte (Évaluation, Bonus, examen).
+
+## Vérification
+
+- `moteur="libre"` seulement pour un exercice sans enjeu de calcul (notation, mécanique d'un déplacement). Tout exercice tactique ou de mat passe par le moteur.
+- Le coup attendu doit être le meilleur (à 0,30 pion près) **et le seul bon** : tout autre coup à moins de 1,50 pion du meilleur doit figurer dans `solution`. Si une position a deux bonnes réponses, on les accepte toutes les deux ou on change la position — jamais `libre` pour contourner le moteur.
+- Tout texte qui juge une position (« gagnant », « égal », « les Blancs sont mieux ») porte `eval` (`=`, `+=`, `=+`, `+-`, `-+`, `#`, du point de vue des Blancs).
+
+## Vérité historique
+
+- Aucune suite de coups d'une partie réelle écrite de mémoire. Un piège célèbre se présente comme un schéma (« on attribue ce piège à… »).
+- Faits établis seulement. Une date incertaine s'écrit « vers… » ou par siècle. Aucune citation inventée ; une formule célèbre reste courte, attribuée et datée.
+- Aucun texte protégé reproduit : on explique avec ses propres mots.
+
+## Glossaire
+
+- Tout terme technique nouveau a une entrée `## Terme` dans `contenu/glossaire.md` et un lien `[[terme]]` à sa première apparition dans le module.
+
+## Conseils pratiques
+
+1. Exercice de mat : vérifie qu'aucun autre coup ne mate aussi (sinon ajoute-le à `solution`).
+2. Aux niveaux 0 et 1, préfère des positions dépouillées : peu de pièces, une seule idée.
+3. Itère sur le texte avec `npm run contenu:rapide` ; lance `npm run contenu` (avec Stockfish) avant chaque commit.

@@ -10,7 +10,15 @@ Avant les pièces, il y a le terrain. Le plateau de 8 × 8 cases est bien plus a
 Vers le VIᵉ siècle, des joueurs indiens y installent deux petites armées : c'est le [[chaturanga]]. Le jeu passe en Perse, puis dans le monde arabe sous le nom de [[shatranj]], et arrive en Europe vers l'an mil, par l'Espagne et l'Italie.
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="d4,e5,d5,e4"
-Les cases claires et foncées ne viennent qu'ensuite : on les voit apparaître en Europe autour du XIIᵉ – XIIIᵉ siècle. Ce damier n'est pas qu'un décor : il rend visibles les [[diagonale|diagonales]], que les pièces européennes vont bientôt parcourir bien plus loin qu'en Inde.
+Les cases claires et foncées ne viennent qu'ensuite, en Europe, au Moyen Âge. Ce damier n'est pas qu'un décor : il rend visibles les [[diagonale|diagonales]], que les pièces européennes vont bientôt parcourir bien plus loin qu'en Inde.
+:::
+
+::: qcm reponse="b"
+Sur quel plateau le chaturanga s'est-il installé ?
+- [a] Un plateau de 100 cases
+- [b] L'ashtapada, un plateau de 8 × 8 cases d'une seule couleur
+- [c] Un damier noir et blanc venu d'Europe
+> Le plateau de 64 cases existait déjà en Inde ; le damier bicolore est une invention européenne plus tardive.
 :::
 
 # Théorie
@@ -29,6 +37,10 @@ Les lignes verticales s'appellent des [[colonne|colonnes]]. On les nomme avec le
 Les lignes horizontales sont les [[rangee|rangées]], numérotées de **1 à 8** à partir du camp blanc. Ici, la rangée *4*.
 :::
 
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,b2,c3,d4,e5,f6,g7,h8"
+Les lignes obliques sont les [[diagonale|diagonales]]. Une diagonale garde toujours la même couleur de cases. Les deux plus longues, a1–h8 et a8–h1, traversent tout l'échiquier : 8 cases chacune.
+:::
+
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="e4"
 Chaque case a donc un nom unique : sa colonne, puis sa rangée. La case surlignée est **e4**. C'est la [[notation-algebrique|notation algébrique]], la langue officielle des échecs : avec elle, on peut écrire, lire et rejouer n'importe quelle partie de l'histoire.
 :::
@@ -41,6 +53,14 @@ Quatre cases jouent un rôle à part : d4, e4, d5 et e5 forment le [[centre]]. U
 Enfin, on coupe l'échiquier en deux moitiés verticales : l'[[aile-roi|aile roi]] (colonnes e à h), où le roi se trouve au départ, et l'[[aile-dame|aile dame]] (colonnes a à d).
 :::
 
+::: qcm reponse="c" fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="b6"
+Quelle est la case surlignée ?
+- [a] g6
+- [b] b3
+- [c] b6
+> Colonne *b* (deuxième lettre), rangée *6*.
+:::
+
 # Démonstration
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1,a8,h8"
@@ -51,8 +71,24 @@ Voici l'échiquier au début d'une partie. Les tours occupent les quatre coins :
 Les dames sont en d1 et d8, les rois en e1 et e8. Chaque dame est sur une case de sa couleur : dame blanche sur case claire, dame noire sur case foncée.
 :::
 
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a2,b2,c2,d2,e2,f2,g2,h2,a7,b7,c7,d7,e7,f7,g7,h7"
+Les pions forment un mur sur la 2ᵉ rangée pour les Blancs et sur la 7ᵉ pour les Noirs. Les Blancs jouent toujours le premier coup.
+:::
+
 ::: position fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" fleches="e2e4"
-Le coup le plus célèbre de l'histoire s'écrit simplement **1.e4** : le pion part de e2 et arrive en e4, au [[centre]]. Grâce à la notation, ce coup joué par Morphy en 1858 ou par Fischer en 1972 se lit exactement de la même façon.
+Le coup le plus joué de l'histoire s'écrit simplement **1.e4** : le pion part de e2 et arrive en e4, au [[centre]]. Grâce à la notation, ce coup se lit de la même façon chez Morphy au XIXᵉ siècle ou chez Fischer au XXᵉ.
+:::
+
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="e7e5"
+La réponse **1…e5** s'écrit avec trois points : ils signalent un coup des Noirs. Une partie se note ainsi, coup après coup : *1.e4 e5 2.…*
+:::
+
+::: qcm reponse="a" fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+Comment note-t-on le coup noir qui vient d'être joué ?
+- [a] 1…e5
+- [b] 1.e5
+- [c] 1…e7
+> Les trois points indiquent un coup noir, et on écrit la case d'arrivée : e5.
 :::
 
 # Exercices
@@ -86,6 +122,33 @@ Combien de cases compte une diagonale la plus longue ?
 > a1–h8 et a8–h1 traversent tout l'échiquier : 8 cases.
 :::
 
+::: coup fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" solution="g1f3" moteur="libre"
+Joue **2.Cf3** : le cavalier de g1 va en f3.
+> Indice : f3 est sur la colonne *f*, juste devant le fou f1.
+:::
+
+# Pièges
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,h8"
+Première erreur classique : poser l'échiquier à l'envers. Si la case du coin droit est foncée, toute la notation est faussée : la dame n'est plus sur sa couleur et les noms des cases ne correspondent plus.
+:::
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="c5,e3"
+Deuxième erreur : inverser colonne et rangée. On écrit **toujours la lettre d'abord** : c5 n'est pas e3. Le nom « 5c » n'existe pas.
+:::
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 b - - 0 1" cases="h8,a1"
+Troisième erreur : lire les cases depuis le camp noir. Les noms ne changent jamais : a1 reste a1, même quand tu joues les Noirs et que cette case est en haut à droite de ton point de vue.
+:::
+
+::: qcm reponse="b"
+Tu joues les Noirs. Comment s'appelle la case du coin en bas à gauche de ton point de vue ?
+- [a] a1
+- [b] h8
+- [c] a8
+> Vu des Noirs, l'échiquier est retourné : en bas à gauche se trouve h8. Les noms des cases ne dépendent jamais du camp.
+:::
+
 # Évaluation
 
 ::: qcm reponse="b"
@@ -117,7 +180,23 @@ De quel ancêtre indien viennent les échecs ?
 - [a] Le shatranj
 - [b] Le chaturanga
 - [c] Le go
-> Le chaturanga (Inde, VIᵉ siècle) ; le shatranj en est la version perse et arabe.
+> Le chaturanga (Inde, vers le VIᵉ siècle) ; le shatranj en est la version perse et arabe.
+:::
+
+::: qcm reponse="c"
+Sur quelle aile se trouve la case c7 ?
+- [a] L'aile roi
+- [b] Au centre
+- [c] L'aile dame
+> Les colonnes a à d forment l'aile dame ; c7 est sur la colonne *c*.
+:::
+
+::: qcm reponse="a"
+Comment note-t-on un coup des Noirs ?
+- [a] Avec trois points : 1…e5
+- [b] Avec une étoile : 1*e5
+- [c] Comme un coup blanc : 1.e5
+> Les trois points distinguent le coup noir du coup blanc du même numéro.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="d2d4" moteur="libre"
@@ -131,6 +210,7 @@ Quelle est la case surlignée ?
 - [a] c6
 - [b] f6
 - [c] c3
+> Colonne *c*, rangée *6*.
 :::
 
 ::: qcm reponse="c" fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="h3"
@@ -138,6 +218,23 @@ Quelle est la case surlignée ?
 - [a] a3
 - [b] h6
 - [c] h3
+> Colonne *h* (la dernière), rangée *3*.
+:::
+
+::: qcm reponse="b" fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="f7"
+Quelle est la case surlignée ?
+- [a] c7
+- [b] f7
+- [c] f2
+> Colonne *f*, rangée *7* : la case voisine du roi noir, souvent visée en début de partie.
+:::
+
+::: qcm reponse="a" fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a5"
+Quelle est la case surlignée ?
+- [a] a5
+- [b] h5
+- [c] a4
+> Colonne *a*, rangée *5*.
 :::
 
 ::: qcm reponse="b"
@@ -147,6 +244,51 @@ Sur quelle aile se trouve la case b2 ?
 > Les colonnes a à d forment l'aile dame.
 :::
 
+::: qcm reponse="a"
+Sur quelle aile se trouve la case g5 ?
+- [a] L'aile roi
+- [b] L'aile dame
+> Les colonnes e à h forment l'aile roi.
+:::
+
+::: qcm reponse="b"
+De quelle couleur est la case a1 ?
+- [a] Claire
+- [b] Foncée
+> Le coin gauche est foncé, le coin droit (h1) est clair : « blanche à droite ».
+:::
+
+::: qcm reponse="a"
+De quelle couleur est la case e4 ?
+- [a] Claire
+- [b] Foncée
+> e4 est sur la même diagonale claire que h1 (h1, g2, f3, e4…).
+:::
+
+::: qcm reponse="c"
+Quelle case n'appartient pas au centre ?
+- [a] d5
+- [b] e4
+- [c] c4
+> Le centre se limite à d4, e4, d5 et e5.
+:::
+
+::: qcm reponse="b"
+Où se trouve la dame blanche au début de la partie ?
+- [a] e1
+- [b] d1
+- [c] d8
+> La dame blanche est en d1, sur une case claire, comme sa couleur.
+:::
+
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="c2c4" moteur="libre"
 Joue le pion de **c2 en c4** (c'est l'ouverture anglaise).
+:::
+
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="g1f3" moteur="libre"
+Joue le cavalier de **g1 en f3**.
+:::
+
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c5" moteur="libre"
+Tu as les Noirs. Réponds **1…c5** : le pion de c7 va en c5.
 :::

@@ -1,0 +1,391 @@
+import type { Bloc, ExerciceCoup, Position, Qcm } from '../contenu/types';
+import { estExercice } from '../contenu/types';
+import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/echiquier';
+import { evaluerCoup } from '../exercices/coup';
+import { evaluerQcm } from '../exercices/qcm';
+import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
+
+export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus';
+
+export interface OptionsSequence {
+  titre: string;
+  filAriane: string;
+  blocs: Bloc[];
+  mode: ModeSequence;
+  /** Appelé quand l'élève termine ; le score est la part d'exercices réussis du premier coup, sans indice. */
+  surTermine: (score: number) => void;
+  surQuitter: () => void;
+  /** Boutons de l'écran de fin (facultatifs). */
+  surSuivante?: () => void;
+  surRevoir?: () => void;
+  surBonus?: () => void;
+}
+
+interface EtatExercice {
+  resolu: boolean;
+  reussi: boolean;
+  erreurs: number;
+}
+
+const LIGNE_DE_LECTURE = 0.4; // part de la hauteur d'écran
+const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const couleur = (fen: string): Orientation => (fen.split(' ')[1] === 'b' ? 'black' : 'white');
+const FEN_VIDE: Position = { fen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1' };
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, html?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+/** Affiche une séquence de blocs en « livre interactif ». Renvoie la fonction de nettoyage. */
+export function afficherSequence(racine: HTMLElement, opts: OptionsSequence): () => void {
+  let nettoyer = monterSequence(racine, opts, recommencer);
+  function recommencer() {
+    nettoyer();
+    nettoyer = monterSequence(racine, opts, recommencer);
+  }
+  return () => nettoyer();
+}
+
+function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer: () => void): () => void {
+  racine.replaceChildren();
+  window.scrollTo(0, 0);
+
+  // ——— Squelette ———
+  const entete = el('header', 'lecon-entete');
+  const retour = el('button', 'bouton bouton-discret', '← Parcours');
+  retour.type = 'button';
+  retour.addEventListener('click', () => opts.surQuitter());
+  const ariane = el('div', 'lecon-ariane');
+  ariane.textContent = opts.filAriane;
+  const avancement = el('div', 'lecon-avancement', '<div style="width:0%"></div>');
+  avancement.setAttribute('role', 'progressbar');
+  avancement.setAttribute('aria-label', 'Exercices résolus');
+  entete.append(retour, ariane, avancement);
+
+  const corps = el('div', 'lecon-corps');
+  const texte = el('article', 'lecon-texte');
+  const plateau = el('aside', 'lecon-plateau');
+  const collant = el('div', 'lecon-plateau-collant');
+  const zoneEchiquier = el('div');
+  const legende = el('div', 'lecon-legende');
+  legende.setAttribute('aria-live', 'polite');
+  collant.append(zoneEchiquier, legende);
+  plateau.appendChild(collant);
+  corps.append(texte, plateau);
+  racine.append(entete, corps);
+
+  const titre = el('h1');
+  titre.textContent = opts.titre;
+  const sousTitre = el('p', 'lecon-sous-titre');
+  sousTitre.textContent = {
+    etape: 'Leçon',
+    evaluation: `Évaluation — ${Math.round(SEUIL_REUSSITE * 100)} % requis`,
+    examen: `Examen de passage — ${Math.round(SEUIL_REUSSITE * 100)} % requis`,
+    bonus: 'Exercices supplémentaires',
+  }[opts.mode];
+  texte.append(titre, sousTitre);
+
+  const echiquier: Echiquier = creerEchiquier(zoneEchiquier);
+  echiquier.afficher(FEN_VIDE);
+
+  // ——— Blocs ———
+  const etats = new Map<string, EtatExercice>();
+  const elements: HTMLElement[] = [];
+  let jeton = 0; // invalide les interactions d'échiquier devenues obsolètes
+  let actif = -1;
+
+  const exercices = opts.blocs.filter(estExercice);
+  for (const ex of exercices) etats.set(ex.id, { resolu: false, reussi: true, erreurs: 0 });
+
+  const majAvancement = () => {
+    const total = exercices.length;
+    const faits = [...etats.values()].filter((e) => e.resolu).length;
+    (avancement.firstElementChild as HTMLElement).style.width = `${total ? (100 * faits) / total : 100}%`;
+    avancement.setAttribute('aria-valuenow', String(faits));
+    avancement.setAttribute('aria-valuemax', String(total));
+  };
+
+  const majStatut = (i: number) => {
+    const b = opts.blocs[i];
+    if (!estExercice(b)) return;
+    const etat = etats.get(b.id)!;
+    const statut = elements[i].querySelector<HTMLElement>('.statut-exercice')!;
+    statut.className = 'statut-exercice';
+    if (etat.resolu) {
+      statut.classList.add(etat.reussi ? 'reussi' : 'rate');
+      statut.textContent = etat.reussi ? '✓ Réussi' : '○ À retravailler';
+    } else statut.textContent = '';
+  };
+
+  /** Masque tout ce qui suit le premier exercice non résolu. */
+  const majVisibilite = () => {
+    let bloque = false;
+    opts.blocs.forEach((b, i) => {
+      elements[i].classList.toggle('bloc-masque', bloque);
+      if (estExercice(b) && !etats.get(b.id)!.resolu) bloque = true;
+    });
+    fin.classList.toggle('bloc-masque', bloque);
+    majAvancement();
+  };
+
+  const resoudre = (i: number) => {
+    const b = opts.blocs[i] as Qcm | ExerciceCoup;
+    etats.get(b.id)!.resolu = true;
+    majStatut(i);
+    majVisibilite();
+    // Avance la lecture jusqu'au bloc suivant qui porte une position ou un exercice.
+    const suivant = opts.blocs.findIndex((_, j) => j > i && activable(j));
+    const moi = jeton;
+    setTimeout(() => {
+      if (moi !== jeton && opts.blocs[i].type === 'exercice-coup') return;
+      const cible = suivant >= 0 ? elements[suivant] : fin;
+      // Place le haut du bloc juste au-dessus de la ligne de lecture.
+      const haut = cible.getBoundingClientRect().top + window.scrollY - window.innerHeight * (LIGNE_DE_LECTURE - 0.08);
+      window.scrollTo({ top: Math.max(0, haut), behavior: 'smooth' });
+      if (suivant >= 0) activer(suivant);
+    }, 900);
+  };
+
+  const rendreTexte = (b: Extract<Bloc, { type: 'texte' }>) => {
+    const s = el('section', 'bloc bloc-texte', b.html);
+    if (b.position) s.classList.add('bloc-avec-position');
+    return s;
+  };
+
+  const rendreQcm = (b: Qcm, i: number) => {
+    const s = el('section', 'bloc bloc-qcm');
+    s.append(el('div', 'bloc-etiquette', 'Question'), el('span', 'statut-exercice'), el('div', '', b.questionHtml));
+    const choix = el('div', 'qcm-choix');
+    const explication = el('div', 'explication bloc-masque', b.explicationHtml ?? '');
+    for (const c of b.choix) {
+      const bouton = el('button', '', c.html);
+      bouton.type = 'button';
+      bouton.dataset.choix = c.id;
+      bouton.addEventListener('click', () => {
+        const etat = etats.get(b.id)!;
+        if (etat.resolu) return;
+        const juste = evaluerQcm(b, c.id);
+        etat.reussi = juste;
+        for (const autre of choix.querySelectorAll<HTMLButtonElement>('button')) {
+          autre.disabled = true;
+          if (autre.dataset.choix === b.reponse) autre.classList.add('choix-juste');
+        }
+        if (!juste) bouton.classList.add('choix-faux');
+        explication.classList.remove('bloc-masque');
+        legende.textContent = juste ? 'Bonne réponse.' : 'Ce n’est pas ça — la bonne réponse est en vert.';
+        resoudre(i);
+      });
+      choix.appendChild(bouton);
+    }
+    s.append(choix, explication);
+    return s;
+  };
+
+  const rendreCoup = (b: ExerciceCoup, i: number) => {
+    const s = el('section', 'bloc bloc-exercice');
+    s.append(el('div', 'bloc-etiquette', 'À toi de jouer'), el('span', 'statut-exercice'), el('div', '', b.consigneHtml));
+    const retourEx = el('div', 'bloc-retour');
+    retourEx.setAttribute('aria-live', 'polite');
+    const actions = el('div', 'bloc-actions');
+    if (b.indiceHtml) {
+      const indice = el('button', 'bouton', 'Indice');
+      indice.type = 'button';
+      indice.addEventListener('click', () => {
+        const etat = etats.get(b.id)!;
+        if (!etat.resolu) etat.reussi = false;
+        indice.replaceWith(el('div', 'indice', b.indiceHtml));
+      });
+      actions.appendChild(indice);
+    }
+    const solution = el('button', 'bouton bloc-masque', 'Voir la solution');
+    solution.type = 'button';
+    solution.dataset.role = 'solution';
+    solution.addEventListener('click', () => montrerSolution(b, i));
+    actions.appendChild(solution);
+    s.append(actions, retourEx);
+    return s;
+  };
+
+  async function lancerCoup(b: ExerciceCoup, i: number) {
+    const moi = ++jeton;
+    const etat = etats.get(b.id)!;
+    const s = elements[i];
+    const retourEx = s.querySelector<HTMLElement>('.bloc-retour')!;
+    const solution = s.querySelector<HTMLElement>('[data-role="solution"]');
+    echiquier.afficher({ fen: b.fen }, couleur(b.fen));
+    if (etat.resolu) {
+      // Rejoue la ligne pour montrer la position finale.
+      for (const c of b.lignes[0]) echiquier.jouer(c);
+      return;
+    }
+    legende.textContent = couleur(b.fen) === 'white' ? 'Les Blancs jouent.' : 'Les Noirs jouent.';
+    const historique: string[] = [];
+    for (;;) {
+      const uci = await echiquier.attendreCoup();
+      if (moi !== jeton) return;
+      const verdict = evaluerCoup(b, historique, uci);
+      if (verdict.statut === 'faux') {
+        echiquier.signaler('faux');
+        etat.reussi = false;
+        etat.erreurs++;
+        retourEx.className = 'bloc-retour retour-faux';
+        retourEx.textContent = 'Ce n’est pas le coup attendu. Réessaie.';
+        if (etat.erreurs >= 2) solution?.classList.remove('bloc-masque');
+        await attendre(400);
+        if (moi !== jeton) return;
+        continue;
+      }
+      historique.push(uci);
+      echiquier.signaler('juste');
+      retourEx.className = 'bloc-retour retour-juste';
+      retourEx.textContent = verdict.fini ? 'Bravo !' : 'Bien joué. Continue…';
+      if (verdict.reponse) {
+        await attendre(450);
+        if (moi !== jeton) return;
+        echiquier.jouer(verdict.reponse);
+        historique.push(verdict.reponse);
+      }
+      if (verdict.fini) {
+        legende.textContent = '';
+        solution?.classList.add('bloc-masque');
+        resoudre(i);
+        return;
+      }
+    }
+  }
+
+  async function montrerSolution(b: ExerciceCoup, i: number) {
+    const moi = ++jeton;
+    const etat = etats.get(b.id)!;
+    etat.reussi = false;
+    echiquier.afficher({ fen: b.fen }, couleur(b.fen));
+    const retourEx = elements[i].querySelector<HTMLElement>('.bloc-retour')!;
+    retourEx.className = 'bloc-retour';
+    retourEx.textContent = 'Solution : ' + b.lignes[0].join(' ');
+    for (const c of b.lignes[0]) {
+      await attendre(650);
+      if (moi !== jeton) return;
+      echiquier.jouer(c);
+    }
+    elements[i].querySelector('[data-role="solution"]')?.classList.add('bloc-masque');
+    resoudre(i);
+  }
+
+  const activer = (i: number) => {
+    if (i === actif) return;
+    elements[actif]?.classList.remove('bloc-actif');
+    actif = i;
+    elements[i].classList.add('bloc-actif');
+    const b = opts.blocs[i];
+    if (b.type === 'exercice-coup') {
+      void lancerCoup(b, i);
+      return;
+    }
+    jeton++;
+    if (b.type === 'texte' && b.position) {
+      echiquier.afficher(b.position);
+      legende.textContent = '';
+    } else if (b.type === 'qcm') {
+      echiquier.afficher(b.position ?? FEN_VIDE);
+      legende.textContent = '';
+    }
+  };
+
+  opts.blocs.forEach((b, i) => {
+    const e = b.type === 'texte' ? rendreTexte(b) : b.type === 'qcm' ? rendreQcm(b, i) : rendreCoup(b, i);
+    e.dataset.index = String(i);
+    elements.push(e);
+    texte.appendChild(e);
+  });
+
+  // Les blocs sans position ne changent pas l'échiquier : seuls ceux qui en portent un, et les exercices, sont « activables ».
+  const activable = (i: number) => {
+    const b = opts.blocs[i];
+    return b.type !== 'texte' || !!b.position;
+  };
+  for (const [i, e] of elements.entries()) {
+    if (activable(i)) e.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('button')) return;
+      activer(i);
+    });
+  }
+
+  // ——— Fin de séquence ———
+  const fin = el('section', 'lecon-fin');
+  const rendreFinInitiale = () => {
+    fin.replaceChildren();
+    const terminer = el('button', 'bouton bouton-principal', exercices.length ? 'Terminer' : 'J’ai terminé');
+    terminer.type = 'button';
+    terminer.addEventListener('click', terminerSequence);
+    fin.append(
+      el('p', '', exercices.length ? 'Tous les exercices sont faits.' : 'Fin de la leçon.'),
+      terminer,
+    );
+  };
+  rendreFinInitiale();
+  texte.appendChild(fin);
+
+  function terminerSequence() {
+    const score = calculerScore(exercices.map((ex) => etats.get(ex.id)!.reussi));
+    const reussi = estReussi(score);
+    opts.surTermine(score);
+    fin.replaceChildren();
+    const actions = el('div', 'bloc-actions');
+    const bouton = (libelle: string, f: () => void, principal = false) => {
+      const b = el('button', principal ? 'bouton bouton-principal' : 'bouton');
+      b.type = 'button';
+      b.textContent = libelle;
+      b.addEventListener('click', f);
+      actions.appendChild(b);
+    };
+    if (opts.mode === 'bonus') {
+      fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
+      bouton('Nouvelle série', recommencer, true);
+    } else if (reussi) {
+      fin.append(
+        el('h2', '', opts.mode === 'examen' ? 'Examen réussi !' : 'Étape validée'),
+        el('p', 'score reussi', exercices.length ? `${Math.round(score * 100)} %` : '✓'),
+      );
+      if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);
+    } else {
+      fin.append(
+        el('h2', '', 'Pas encore'),
+        el('p', 'score rate', `${Math.round(score * 100)} %`),
+        el('p', '', `Il faut ${Math.round(SEUIL_REUSSITE * 100)} % de réponses justes du premier coup, sans indice.`),
+      );
+      bouton('Recommencer', recommencer, true);
+      if (opts.surRevoir) bouton('Revoir la leçon', opts.surRevoir);
+      if (opts.surBonus) bouton('Exercices supplémentaires', opts.surBonus);
+    }
+    bouton('Retour au parcours', opts.surQuitter);
+    fin.appendChild(actions);
+    fin.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // ——— Ligne de lecture ———
+  const observateur = new IntersectionObserver(
+    (entrees) => {
+      for (const entree of entrees) {
+        if (!entree.isIntersecting) continue;
+        const i = Number((entree.target as HTMLElement).dataset.index);
+        if (activable(i)) activer(i);
+      }
+    },
+    { rootMargin: `-${LIGNE_DE_LECTURE * 100}% 0px -${(1 - LIGNE_DE_LECTURE) * 100 - 1}% 0px` },
+  );
+  for (const e of elements) observateur.observe(e);
+
+  majVisibilite();
+  const premier = opts.blocs.findIndex((_, i) => activable(i));
+  if (premier >= 0) activer(premier);
+
+  return () => {
+    jeton++;
+    observateur.disconnect();
+    echiquier.detruire();
+    racine.replaceChildren();
+  };
+}

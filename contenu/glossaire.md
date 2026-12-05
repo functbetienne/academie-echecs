@@ -85,3 +85,35 @@ Technique de mat avec deux tours (ou dame et tour) : une tour coupe une rangée 
 ## Opposition
 
 Position de deux rois face à face sur une même colonne ou rangée, avec une case vide entre eux. Le camp qui n'a pas le trait « a l'opposition » : l'autre roi doit céder le passage. Clé des mats et des finales de pions.
+
+## Chaîne de pions
+
+Pions d'un même camp alignés en diagonale, chacun protégeant le suivant (par exemple c2-d3-e4). Le pion le plus en arrière, la base, est son point faible : il n'est protégé par aucun pion.
+
+## Pion passé
+
+Pion qu'aucun pion adverse ne peut arrêter : aucun pion ennemi devant lui, ni sur les deux colonnes voisines. C'est une future dame.
+
+## Pion isolé
+
+Pion qui n'a aucun pion de son camp sur les colonnes voisines. Personne ne peut le protéger avec un pion.
+
+## Pions doublés
+
+Deux pions d'un même camp sur la même colonne, après une prise. Ils se gênent et se protègent mal.
+
+## Pion arriéré
+
+Pion resté en arrière de ses voisins, qui ne peut pas avancer sans être pris et qu'aucun pion ne peut plus protéger.
+
+## Règle du carré
+
+Méthode pour savoir si un roi rattrape un pion passé : on trace le carré qui va du pion à sa case de promotion. Si le roi peut entrer dans ce carré à son coup, il rattrape le pion.
+
+## Percée
+
+Sacrifice de pions qui ouvre un chemin vers la promotion à travers les pions adverses.
+
+## Double pas
+
+Au premier coup de chaque pion, droit d'avancer de deux cases au lieu d'une. Il peut être puni par la prise en passant.

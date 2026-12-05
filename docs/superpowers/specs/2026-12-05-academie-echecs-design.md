@@ -151,6 +151,25 @@ Les niveaux 2 à 6 et la section Époques complète arrivent ensuite, un niveau 
 - **Textes du domaine public** : Greco, Philidor, Steinitz (*Modern Chess Instructor*), Tarrasch, Capablanca (*Chess Fundamentals*), Lasker (*Manuel*), Murray (*A History of Chess*, 1913). Traduits / résumés en français.
 - **Leçons** : rédigées pour l'app par Claude, en s'inspirant des meilleures méthodes (Méthode par étapes, Yusupov, Silman…) sans reproduire de texte protégé.
 
+## 8 bis. Contenu rédigé par Claude, vérifié par Stockfish (ajout du 2026-12-05)
+
+**Décision de l'utilisateur** : les connaissances des livres protégés sont remplacées par un contenu rédigé par Claude (idées, principes, pédagogie, histoire), à condition que **rien n'entre dans l'app sans vérification automatique** : Claude ne calcule pas comme un moteur et peut se tromper sur une variante. Les livres de la liste de lecture deviennent un complément facultatif.
+
+**Ce qui est vérifié à chaque construction du contenu** (la construction échoue en cas d'erreur, avec la position et la raison) :
+1. **Légalité** des positions et des coups (déjà en place).
+2. **Exercices de coups** : à chaque coup de l'élève dans chaque ligne, Stockfish analyse la position. Le coup attendu doit être le meilleur ou à moins de **30 centipions** du meilleur (un mat reste un mat, éventuellement plus long d'un ou deux coups). Il doit aussi être **le seul bon coup** : tout autre coup à moins de **150 centipions** du meilleur doit figurer dans les lignes acceptées, sinon l'élève serait sanctionné pour un coup juste.
+3. **Évaluations annoncées** : un bloc de position peut porter `eval="…"` (`=`, `+=`, `=+`, `+-`, `-+`, `#`). Si le texte affirme qu'une position est gagnante, égale, etc., la balise est obligatoire et le moteur doit confirmer la fourchette correspondante.
+4. **Exercices sans enjeu de calcul** (ex. « joue e2-e4 » pour apprendre la notation) : marqués `moteur="libre"` ; seuls la légalité et le coup demandé sont vérifiés.
+5. **Parties historiques** : coups repris de bases de parties publiques (PGN), jamais de mémoire.
+
+**Choix de Claude** :
+- Stockfish 19 en WebAssembly (paquet npm `stockfish`), le même qui servira aux adversaires dans l'app.
+- Analyse à profondeur fixe (18) en mode multi-lignes, pour que les résultats soient reproductibles.
+- Les résultats sont mis en cache dans un fichier versionné (`contenu/verifications.json`), indexé par position et ligne : seules les positions nouvelles ou modifiées sont réanalysées.
+- **Volume d'exercices** : la base de puzzles Lichess (CC0, déjà vérifiée par moteur) est intégrée au plan suivant pour fournir les exercices supplémentaires illimités.
+
+**Conséquence sur l'ordre des plans** : Stockfish arrive au plan 2 (avant le contenu), et non plus au plan 3.
+
 ## 9. Laissé au constructeur
 
 - Seuil exact de réussite des évaluations (proposition : 80 %) et format des questions.

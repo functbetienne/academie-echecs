@@ -1,0 +1,7 @@
+node_modules/
+dist/
+sauvegarde/
+public/contenu/
+.superpowers/
+__pycache__/
+.DS_Store

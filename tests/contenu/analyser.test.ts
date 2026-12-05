@@ -143,6 +143,39 @@ describe('analyserModule', () => {
   });
 });
 
+describe('attributs moteur et eval', () => {
+  it('lit l\'évaluation annoncée d\'une position', () => {
+    const m = analyserModule(module(`# Théorie\n::: position fen="${DEPART}" eval="+-"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE);
+    const b = m.etapes[0].blocs[0];
+    if (b.type !== 'texte') throw new Error();
+    expect(b.position?.eval).toBe('+-');
+  });
+
+  it('refuse une évaluation inconnue', () => {
+    expect(() => analyserModule(module(`# Théorie\n::: position fen="${DEPART}" eval="++"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE)).toThrow(
+      ErreurContenu,
+    );
+  });
+
+  it('lit moteur="libre" sur un exercice', () => {
+    const m = analyserModule(
+      module(`# Exercices\n::: coup fen="${DEPART}" solution="e2e4" moteur="libre"\nX\n:::\n::: coup fen="${DEPART}" solution="d2d4"\nY\n:::\n${EVAL}`),
+      0,
+      GLOSSAIRE,
+    );
+    const [a, b] = m.etapes[0].blocs;
+    if (a.type !== 'exercice-coup' || b.type !== 'exercice-coup') throw new Error();
+    expect(a.moteur).toBe('libre');
+    expect(b.moteur).toBeUndefined();
+  });
+
+  it('refuse une valeur de moteur inconnue', () => {
+    expect(() =>
+      analyserModule(module(`# Exercices\n::: coup fen="${DEPART}" solution="e2e4" moteur="off"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(ErreurContenu);
+  });
+});
+
 describe('analyserExamen', () => {
   it('numérote les exercices de l\'examen', () => {
     const e = analyserExamen(`---\ntitre: Examen\n---\n::: qcm reponse="a"\nQ\n- [a] x\n- [b] y\n:::\n`, 0, GLOSSAIRE);

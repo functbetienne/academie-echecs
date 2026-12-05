@@ -31,6 +31,6 @@ Où sont les rois au début de la partie ?
 - [c] e1 et d8
 :::
 
-::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4"
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4" moteur="libre"
 Joue le premier coup le plus célèbre de l'histoire : **1.e4**.
 :::

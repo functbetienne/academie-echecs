@@ -29,11 +29,16 @@ export const TITRES_ETAPES: Record<IdEtape, string> = {
   evaluation: 'Évaluation',
 };
 
+/** Évaluation annoncée, du point de vue des Blancs (vérifiée par Stockfish). */
+export type Eval = '=' | '+=' | '=+' | '+-' | '-+' | '#';
+export const EVALS: Eval[] = ['=', '+=', '=+', '+-', '-+', '#'];
+
 /** fleches au format "e2e4", cases au format "e4". */
 export interface Position {
   fen: string;
   fleches?: string[];
   cases?: string[];
+  eval?: Eval;
 }
 
 export type Bloc =
@@ -45,6 +50,8 @@ export type Bloc =
       lignes: string[][];
       consigneHtml: string;
       indiceHtml?: string;
+      /** « libre » : pas d'analyse moteur (exercice de notation, sans enjeu de calcul). */
+      moteur?: 'libre';
     }
   | {
       type: 'qcm';

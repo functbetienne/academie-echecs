@@ -19,13 +19,17 @@
  *                             « Bonus » (exercices supplémentaires, facultatif).
  *   Texte Markdown libre.     → bloc texte
  *
- *   ::: position fen="…" fleches="e2e4,g1f3" cases="e4,d5"
+ *   ::: position fen="…" fleches="e2e4,g1f3" cases="e4,d5" eval="+-"
  *   Texte associé : l'échiquier affiche cette position pendant sa lecture.
+ *   eval (facultatif, obligatoire si le texte évalue la position) : = += =+ +- -+ #,
+ *   du point de vue des Blancs, vérifié par Stockfish.
  *   :::
  *
  *   ::: coup fen="…" solution="e2e4 e7e5 g1f3|e2e4 c7c5 g1f3"
  *   Consigne. Les coups impairs sont ceux de l'élève, les pairs ceux de l'app ;
- *   « | » sépare les lignes acceptées.
+ *   « | » sépare les lignes acceptées. Chaque coup de l'élève est vérifié par
+ *   Stockfish (meilleur coup et seul bon coup), sauf avec moteur="libre"
+ *   (exercice de notation, sans enjeu de calcul).
  *   > Indice : texte de l'indice
  *   :::
  *
@@ -55,6 +59,8 @@ import {
   type BlocExercice,
   type Catalogue,
   type Etape,
+  type Eval,
+  EVALS,
   type Examen,
   type IdEtape,
   type Module,
@@ -125,6 +131,11 @@ function lirePosition(attrs: Record<string, string>, ctx: Contexte): Position {
   const cases = liste(attrs.cases);
   if (fleches) position.fleches = fleches;
   if (cases) position.cases = cases;
+  if (attrs.eval !== undefined) {
+    if (!(EVALS as string[]).includes(attrs.eval))
+      throw new ErreurContenu(`${ctx.source} : évaluation inconnue « ${attrs.eval} » (attendu : ${EVALS.join(' ')})`);
+    position.eval = attrs.eval as Eval;
+  }
   return position;
 }
 
@@ -199,6 +210,10 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
         consigneHtml: rendre(texte, ctx),
       };
       if (citations) ex.indiceHtml = rendre(citations.replace(/^Indice\s*:\s*/i, ''), ctx, true);
+      if (attrs.moteur !== undefined) {
+        if (attrs.moteur !== 'libre') throw new ErreurContenu(`${ctx.source} : moteur="${attrs.moteur}" inconnu (seule valeur : libre)`);
+        ex.moteur = 'libre';
+      }
       blocs.push(ex);
     } else if (type === 'qcm') {
       if (!attrs.reponse) throw new ErreurContenu(`${ctx.source} : qcm sans reponse`);

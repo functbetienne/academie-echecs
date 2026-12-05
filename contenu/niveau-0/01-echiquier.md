@@ -57,7 +57,7 @@ Le coup le plus célèbre de l'histoire s'écrit simplement **1.e4** : le pion p
 
 # Exercices
 
-::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4"
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4" moteur="libre"
 À toi de jouer **1.e4** : déplace le pion de e2 jusqu'à e4.
 > Indice : la colonne *e* est la cinquième en partant de la gauche.
 :::
@@ -120,7 +120,7 @@ De quel ancêtre indien viennent les échecs ?
 > Le chaturanga (Inde, VIᵉ siècle) ; le shatranj en est la version perse et arabe.
 :::
 
-::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="d2d4"
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="d2d4" moteur="libre"
 Joue le pion de **d2 en d4**.
 :::
 
@@ -147,6 +147,6 @@ Sur quelle aile se trouve la case b2 ?
 > Les colonnes a à d forment l'aile dame.
 :::
 
-::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="c2c4"
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="c2c4" moteur="libre"
 Joue le pion de **c2 en c4** (c'est l'ouverture anglaise).
 :::

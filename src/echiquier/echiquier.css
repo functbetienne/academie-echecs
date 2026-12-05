@@ -1,0 +1,105 @@
+.echiquier {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  transition: box-shadow 0.3s ease;
+}
+
+.echiquier-plateau {
+  width: 100%;
+  height: 100%;
+}
+
+.echiquier-plateau cg-container {
+  border-radius: 4px;
+}
+
+.echiquier square.surligne {
+  background: rgba(82, 176, 106, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(40, 120, 60, 0.6);
+}
+
+.echiquier-juste {
+  animation: echiquier-juste 0.6s ease;
+}
+
+.echiquier-faux {
+  animation: echiquier-faux 0.45s ease;
+}
+
+@keyframes echiquier-juste {
+  30% {
+    box-shadow: 0 0 0 6px rgba(82, 176, 106, 0.7);
+  }
+}
+
+@keyframes echiquier-faux {
+  20%,
+  60% {
+    transform: translateX(-5px);
+    box-shadow: 0 0 0 6px rgba(214, 69, 65, 0.6);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echiquier-juste,
+  .echiquier-faux {
+    animation-duration: 0.01s;
+  }
+}
+
+.echiquier-promotion {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 20, 20, 0.45);
+  border-radius: 6px;
+}
+
+.echiquier-promotion-choix {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: var(--surface, #fff);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.echiquier-promotion-piece {
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-2, #eee);
+  cursor: pointer;
+  position: relative;
+}
+
+.echiquier-promotion-piece:hover,
+.echiquier-promotion-piece:focus-visible {
+  background: var(--accent-doux, #cfe8d6);
+  outline: 2px solid var(--accent, #3f8f5a);
+}
+
+.echiquier-promotion-choix .echiquier-promotion-piece piece {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  background-size: cover;
+}
+
+.echiquier-promotion-choix .echiquier-promotion-piece.cg-wrap {
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 auto;
+}

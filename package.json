@@ -1,0 +1,28 @@
+{
+  "name": "academie-echecs",
+  "version": "1.0.0",
+  "description": "Académie d échecs hors ligne",
+  "scripts": {
+    "contenu": "tsx scripts/contenu/construire.ts",
+    "dev": "npm run contenu && vite",
+    "build": "npm run contenu && vite build",
+    "test": "vitest run"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "chessground": "9.2.1",
+    "markdown-it": "15.0.3"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  },
+  "private": true
+}

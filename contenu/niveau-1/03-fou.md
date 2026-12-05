@@ -1,0 +1,266 @@
+---
+id: n1-fou
+titre: Le fou
+ordre: 3
+---
+# Histoire
+
+Le fou descend de l'éléphant du [[chaturanga]]. Dans le [[shatranj]], cette pièce, l'*alfil*, sautait d'exactement **deux cases en diagonale**, par-dessus la case du milieu. Elle ne pouvait atteindre que 8 cases de tout l'échiquier : c'était l'une des pièces les plus faibles.
+
+::: position fen="k7/8/8/8/3B4/8/8/7K w - - 0 1" cases="a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
+À la fin du XVᵉ siècle, en Europe du Sud, une réforme transforme le jeu : la dame et le fou deviennent des pièces **à longue portée**. Le plus ancien texte connu avec ces nouvelles règles vient de Valence, en Espagne, vers 1475. Le fou moderne était né : il traverse l'échiquier d'un seul coup.
+:::
+
+::: qcm reponse="c"
+Comment se déplaçait l'ancêtre du fou dans le shatranj ?
+- [a] Comme le fou moderne
+- [b] D'une case en diagonale
+- [c] En sautant de deux cases en diagonale
+> L'alfil sautait exactement deux cases ; la longue portée date de la réforme de la fin du XVᵉ siècle.
+:::
+
+# Théorie
+
+Le fou vaut **3**, comme le cavalier. Il va vite et loin, mais reste prisonnier de sa couleur : un fou de cases claires ne touchera jamais une case foncée.
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPPBP/RNBQK1NR w KQkq - 0 1" cases="g2,f3,e4,d5,c6,b7"
+**La grande diagonale.** Le fou aime les longues diagonales ouvertes. Placé en g2 après g3, il vise tout l'échiquier jusqu'à a8 : c'est le **[[fianchetto]]**.
+:::
+
+::: position fen="6k1/6pp/8/3r4/2B5/8/5PPP/6K1 b - - 0 1" fleches="c4d5,d5g8"
+**Le [[clouage]].** Le fou attaque la tour d5, et derrière elle se trouve le roi. La tour ne peut pas bouger : elle est **clouée**. Quand la pièce derrière est le roi, le clouage est *absolu* : bouger la pièce clouée serait illégal.
+:::
+
+::: position fen="r7/8/8/3k4/8/5B2/5PPP/6K1 b - - 0 1" fleches="f3d5,d5a8"
+**L'[[enfilade]].** C'est le clouage à l'envers : le fou attaque d'abord la pièce la plus précieuse, le roi. Le roi doit s'écarter, et le fou prend la tour qui était derrière.
+:::
+
+::: position fen="r1bqkbnr/pppppppp/2n5/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="c1,f1"
+**La [[paire-de-fous|paire de fous]].** Ensemble, tes deux fous couvrent les deux couleurs. Dans une position ouverte, la paire de fous vaut souvent un peu plus que fou et cavalier.
+:::
+
+::: qcm reponse="b"
+Qu'est-ce qu'un clouage absolu ?
+- [a] Une pièce qui ne peut pas bouger parce qu'elle est bloquée par un pion
+- [b] Une pièce qui ne peut pas bouger parce que son roi est derrière elle
+- [c] Une pièce attaquée deux fois
+> Bouger une pièce clouée sur son roi exposerait le roi : c'est illégal.
+:::
+
+# Démonstration
+
+::: position fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" fleches="e2c4" eval="+-"
+**Fc4!** cloue la tour sur le roi g8. Elle est attaquée et ne peut pas fuir : les Blancs gagnent une tour entière.
+:::
+
+::: position fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" fleches="h5f3" eval="+-"
+**Ff3+!** est une enfilade : le roi d5 doit sortir de la diagonale, puis **Fxa8**.
+:::
+
+::: position fen="6k1/5p1p/6pQ/8/8/8/1B3PPP/6K1 w - - 0 1" fleches="b2g7,h6g7"
+La grande diagonale au service de l'attaque : le fou b2 protège la case g7, et **Dg7** est mat.
+:::
+
+::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
+Gagne la tour avec un clouage.
+:::
+
+# Exercices
+
+::: coup fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" solution="h5f3"
+Gagne la tour noire.
+> Indice : attaque d'abord le roi.
+:::
+
+::: coup fen="6k1/5p1p/6pQ/8/8/8/1B3PPP/6K1 w - - 0 1" solution="h6g7"
+Mat en 1.
+:::
+
+::: coup fen="6k1/5ppp/8/8/3K3b/8/8/R7 b - - 0 1" solution="h4f6"
+Tu as les Noirs. Gagne la tour blanche.
+:::
+
+::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
+Gagne du matériel.
+:::
+
+::: qcm reponse="a" fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1"
+Les deux fous peuvent-ils un jour se prendre ?
+- [a] Non : l'un est sur les cases claires, l'autre sur les foncées
+- [b] Oui, s'ils se rapprochent
+> Des fous de couleurs opposées ne se rencontrent jamais.
+:::
+
+::: coup fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" solution="h5f3"
+Une enfilade gagne la partie. Trouve-la.
+:::
+
+# Pièges
+
+::: position fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1" fleches="b7b6" eval="-+"
+Le piège classique : le **fou gourmand**. Le fou blanc vient de prendre un pion en a7. Mais après **…b6**, il est enfermé : b8 est contrôlé par le cavalier, b6 par le pion. Le roi noir viendra le chercher.
+:::
+
+::: position fen="4k3/pp3ppp/2p1p3/3p4/3P4/2P1PN2/PP3PPP/2B1K3 w - - 0 1" cases="c1,c3,d4,e3"
+Second piège, plus lent : le **[[mauvais-fou|mauvais fou]]**. Le fou c1 est enfermé derrière ses propres pions, placés sur des cases de sa couleur (c3, e3). Il ne voit presque rien. Règle d'or : place tes pions sur les cases de la couleur **opposée** à celle de ton fou.
+:::
+
+::: qcm reponse="b" fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1"
+Les Noirs ont le trait. Que doivent-ils jouer ?
+- [a] …Cb8, pour attaquer le fou
+- [b] …b6, pour enfermer le fou
+- [c] …Rf8, pour défendre le cavalier
+> Après …b6, le fou n'a plus de case de sortie.
+:::
+
+# Limites
+
+::: position fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1" eval="="
+Le fou ne voit que la moitié de l'échiquier. Avec des **[[fous-de-couleurs-opposees|fous de couleurs opposées]]**, chaque fou contrôle des cases que l'autre ne pourra jamais attaquer : ces finales sont très souvent nulles, même avec un ou deux pions de plus.
+:::
+
+::: position fen="8/8/4k3/8/8/8/8/4KB2 w - - 0 1" eval="="
+Et un fou seul ne peut pas mater.
+:::
+
+::: qcm reponse="c"
+Pourquoi les finales de fous de couleurs opposées sont-elles souvent nulles ?
+- [a] Parce que les fous sont faibles
+- [b] Parce qu'il n'y a plus de pions
+- [c] Parce que chaque fou bloque les cases de sa couleur, que l'autre ne peut jamais attaquer
+> Le défenseur bloque les pions sur la couleur de son fou, et l'attaquant ne peut rien y faire.
+:::
+
+# Évaluation
+
+::: qcm reponse="b"
+Qu'est-ce qu'une enfilade ?
+- [a] Deux pièces attaquées par un cavalier
+- [b] Une attaque sur une pièce de valeur, qui doit s'écarter et découvre une pièce derrière elle
+- [c] Une pièce clouée sur sa dame
+> C'est le clouage inversé : la pièce la plus précieuse est devant.
+:::
+
+::: qcm reponse="a"
+Qu'est-ce que le fianchetto ?
+- [a] Placer le fou sur la grande diagonale, en b2 ou g2 (b7 ou g7)
+- [b] Échanger son fou contre un cavalier
+- [c] Un clouage sur la dame
+> Après g3 (ou b3), le fou se place en g2 (ou b2) et vise la grande diagonale.
+:::
+
+::: qcm reponse="c"
+Qu'est-ce qu'un mauvais fou ?
+- [a] Un fou qui a été pris
+- [b] Un fou de cases claires
+- [c] Un fou gêné par ses propres pions placés sur sa couleur
+> Ses pions lui bouchent les diagonales.
+:::
+
+::: qcm reponse="b"
+Comment se déplaçait l'alfil du shatranj ?
+- [a] En ligne droite
+- [b] En sautant de deux cases en diagonale
+- [c] Comme le fou moderne
+> Il a gagné sa longue portée à la fin du XVᵉ siècle.
+:::
+
+::: qcm reponse="a"
+Que vaut souvent une finale de fous de couleurs opposées ?
+- [a] Nulle
+- [b] Gagnante pour celui qui a le trait
+> Même avec un pion de plus, le défenseur tient souvent.
+:::
+
+::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
+Gagne la tour.
+:::
+
+::: coup fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" solution="h5f3"
+Gagne la tour.
+:::
+
+::: coup fen="6k1/5ppp/8/8/3K3b/8/8/R7 b - - 0 1" solution="h4f6"
+Les Noirs jouent et gagnent.
+:::
+
+# Bonus
+
+::: coup fen="6k1/5p1p/6pQ/8/8/8/1B3PPP/6K1 w - - 0 1" solution="h6g7"
+Mat en 1.
+:::
+
+::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
+Cloue et gagne.
+:::
+
+::: coup fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" solution="h5f3"
+Enfilade.
+:::
+
+::: coup fen="6k1/5ppp/8/8/3K3b/8/8/R7 b - - 0 1" solution="h4f6"
+Les Noirs : enfilade.
+:::
+
+::: qcm reponse="b" fen="6k1/6pp/8/3r4/2B5/8/5PPP/6K1 b - - 0 1"
+La tour d5 peut-elle aller en d1 ?
+- [a] Oui
+- [b] Non, elle est clouée sur son roi
+> Si elle quittait la diagonale, le roi g8 serait en échec : c'est illégal.
+:::
+
+::: qcm reponse="c"
+Combien de cases un fou peut-il atteindre, au maximum, sur un échiquier vide ?
+- [a] 7
+- [b] 27
+- [c] 13
+> Au centre, ses deux diagonales lui donnent 13 cases.
+:::
+
+::: qcm reponse="a"
+Sur quelles cases placer tes pions si ton fou est de cases claires ?
+- [a] Sur des cases foncées
+- [b] Sur des cases claires
+- [c] Peu importe
+> Les pions sur la couleur opposée laissent les diagonales libres au fou.
+:::
+
+::: qcm reponse="b"
+Que vaut la paire de fous dans une position ouverte ?
+- [a] Moins qu'un fou et un cavalier
+- [b] Souvent un peu plus qu'un fou et un cavalier
+- [c] Autant qu'une dame
+> Les deux fous couvrent les deux couleurs et dominent quand les diagonales sont ouvertes.
+:::
+
+::: qcm reponse="c"
+Où joue-t-on le fou en fianchetto côté roi, pour les Blancs ?
+- [a] e2
+- [b] f1
+- [c] g2
+> Après g3, le fou va en g2 sur la grande diagonale h1-a8.
+:::
+
+::: qcm reponse="a"
+D'où vient le plus ancien texte connu avec la dame et le fou modernes ?
+- [a] D'Espagne (Valence), vers 1475
+- [b] De Perse, vers l'an 800
+- [c] D'Angleterre, vers 1700
+> La réforme est née en Europe du Sud à la fin du XVᵉ siècle.
+:::
+
+::: qcm reponse="b" fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1"
+Pourquoi le fou a7 est-il perdu après …b6 ?
+- [a] Il est cloué
+- [b] Ses deux cases de sortie, b8 et b6, sont contrôlées
+- [c] Il est en prise d'un pion
+> Un fou enfermé dans un coin n'a plus de diagonale pour s'échapper.
+:::
+
+::: qcm reponse="c" fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1"
+Quelle pièce noire tombe après Ff3+ ?
+- [a] Le roi
+- [b] Aucune
+- [c] La tour a8
+> Le roi s'écarte, la tour derrière lui est prise.
+:::

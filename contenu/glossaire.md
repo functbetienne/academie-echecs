@@ -125,3 +125,27 @@ Case avancée, protégée par un pion de son camp, qu'aucun pion adverse ne peut
 ## Mat étouffé
 
 Mat donné par un cavalier à un roi entouré de ses propres pièces, qui l'empêchent de fuir.
+
+## Fianchetto
+
+Développement d'un fou sur la grande diagonale : après g3 (ou b3), le fou se place en g2 (ou b2). Côté noir : g7 ou b7.
+
+## Clouage
+
+Attaque d'une pièce qui ne peut pas bouger sans exposer une pièce plus précieuse placée derrière elle. Si c'est le roi qui est derrière, le clouage est absolu : bouger la pièce clouée est illégal.
+
+## Enfilade
+
+Attaque d'une pièce précieuse (souvent le roi) qui doit s'écarter, ce qui découvre une autre pièce derrière elle. C'est un clouage inversé.
+
+## Paire de fous
+
+Les deux fous d'un même camp, un de chaque couleur. Dans les positions ouvertes, ils valent souvent un peu plus que fou et cavalier.
+
+## Mauvais fou
+
+Fou gêné par ses propres pions placés sur des cases de sa couleur. Un bon fou, au contraire, a ses pions sur l'autre couleur.
+
+## Fous de couleurs opposées
+
+Situation où il reste à chaque camp un seul fou, l'un sur les cases claires, l'autre sur les foncées. Les finales de ce type sont souvent nulles.

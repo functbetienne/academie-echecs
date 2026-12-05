@@ -1,0 +1,258 @@
+---
+id: n1-cavalier
+titre: Le cavalier
+ordre: 2
+---
+# Histoire
+
+Le cavalier est la seule pièce qui n'a **jamais changé**. Le cheval du [[chaturanga]] indien sautait déjà en « L », le cavalier du [[shatranj]] aussi, et le nôtre fait exactement la même chose. Pendant que la dame, le fou et le pion gagnaient de nouveaux pouvoirs, lui est resté identique depuis plus de mille ans.
+
+::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
+Son saut a fasciné les mathématiciens : le « problème du cavalier », parcourir les 64 cases sans repasser deux fois sur la même, a été étudié par Euler au XVIIIᵉ siècle.
+:::
+
+::: qcm reponse="a"
+Comment le déplacement du cavalier a-t-il changé depuis le chaturanga ?
+- [a] Il n'a pas changé
+- [b] Il sautait de deux cases en diagonale
+- [c] Il ne pouvait pas sauter
+> C'est la seule pièce restée identique depuis l'Inde ancienne.
+:::
+
+# Théorie
+
+Le cavalier vaut **3**, comme le fou. Il est lent (une case à la fois en « L ») mais imprévisible : il **saute** par-dessus les pièces et attaque dans huit directions que l'adversaire voit mal.
+
+::: position fen="k7/8/8/8/8/8/8/N6K w - - 0 1" cases="b3,c2"
+**Il aime le centre.** Au centre, il contrôle 8 cases ; au bord, 4 ; dans un coin, 2. Le proverbe le dit : *cavalier au bord, cavalier sans espoir*.
+:::
+
+::: position fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1" cases="e5"
+**Il aime les [[avant-poste|avant-postes]].** Une case avancée, protégée par un pion, d'où aucun pion adverse ne peut le chasser. Ici, le cavalier e5 est installé pour longtemps : aucun pion noir ne peut plus attaquer cette case.
+:::
+
+::: position fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" cases="g8,c8" fleches="d5e7"
+**C'est le roi de la [[fourchette]].** Il attaque deux pièces à la fois, et comme il saute, aucune pièce ne peut s'interposer. Ici, **Ce7+** attaque le roi et la tour.
+:::
+
+::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
+Une particularité : le cavalier **change de couleur de case à chaque saut**. Un cavalier sur case claire attaque toujours des cases foncées.
+:::
+
+::: qcm reponse="b"
+Combien de cases contrôle un cavalier au bord de l'échiquier (pas dans le coin) ?
+- [a] 2
+- [b] 4 au maximum
+- [c] 8
+> Au bord, la moitié de ses sauts sortent de l'échiquier.
+:::
+
+# Démonstration
+
+::: position fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" fleches="d5e7" eval="+-"
+**Ce7+!** Le roi doit bouger, puis **Cxc8** gagne la tour. La tour (5) contre rien : les Blancs gagnent.
+:::
+
+::: position fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" fleches="e4f6" eval="+-"
+La fourchette **royale** est encore plus forte : **Cf6+** attaque le roi et la dame. Le roi bouge, et le cavalier prend la dame.
+:::
+
+::: position fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" fleches="g5f7"
+Le cavalier mate aussi là où les autres pièces échouent : le **[[mat-etouffe|mat étouffé]]**. Le roi noir est enfermé par ses propres pièces, **Cf7** est mat.
+:::
+
+::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"
+Gagne la tour noire.
+:::
+
+# Exercices
+
+::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
+Gagne la dame noire.
+> Indice : cherche une case d'où le cavalier attaque le roi et la dame.
+:::
+
+::: coup fen="6k1/5ppp/8/8/3n4/8/5PPP/2R3K1 b - - 0 1" solution="d4e2"
+Tu as les Noirs. Gagne la tour blanche.
+:::
+
+::: coup fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" solution="g5f7"
+Mat en 1.
+:::
+
+::: coup fen="4k3/5ppp/8/4n3/8/8/3Q4/4K3 b - - 0 1" solution="e5f3"
+Tu as les Noirs. Gagne la dame blanche.
+:::
+
+::: qcm reponse="c" fen="k7/8/8/8/3N4/8/8/7K w - - 0 1"
+Le cavalier est sur d4, une case foncée. Sur quelle couleur sont toutes les cases qu'il attaque ?
+- [a] Foncées
+- [b] Moitié claires, moitié foncées
+- [c] Claires
+> À chaque saut, le cavalier change de couleur.
+:::
+
+::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"
+Une fourchette gagne du matériel. Trouve-la.
+:::
+
+# Pièges
+
+::: position fen="r3k3/5ppp/8/1N6/8/8/5PPP/4K3 w - - 0 1" fleches="b5c7,c7a8" eval="="
+Piège : la fourchette qui **piège son propre cavalier**. Ici, **Cc7+** puis **Cxa8** gagne bien la tour… mais le cavalier reste enfermé dans le coin, et le roi noir viendra le prendre. Résultat : égalité. Regarde toujours **où atterrit** ton cavalier après la prise.
+:::
+
+::: position fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" cases="e8,d7,f6"
+Côté défense : ne place jamais ton roi et ta dame (ou ta tour) à **un saut de cavalier** l'un de l'autre quand un cavalier adverse rôde. Ici, roi e8 et dame d7 sont tous deux attaquables depuis f6.
+:::
+
+::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
+Les Noirs ont mal placé leur roi et leur dame. Punis-les.
+:::
+
+# Limites
+
+::: position fen="7K/8/8/4k3/8/p7/8/7N w - - 0 1" eval="-+"
+Le cavalier est **lent sur les longues distances**. Ce cavalier en h1 doit arrêter un pion en a3, à l'autre bout de l'échiquier : il lui faut trop de sauts. Le pion noir ira à dame.
+:::
+
+::: position fen="8/8/4k3/8/8/8/8/N3K3 w - - 0 1" eval="="
+Et seul, il ne peut pas mater : roi et cavalier contre roi, c'est nulle. Le cavalier brille dans les positions fermées et compliquées, beaucoup moins quand l'échiquier se vide.
+:::
+
+::: qcm reponse="b" fen="7K/8/8/4k3/8/p7/8/7N w - - 0 1"
+Le cavalier h1 peut-il arrêter le pion a3 ?
+- [a] Oui, en deux sauts
+- [b] Non, il est trop lent pour traverser l'échiquier
+> Il lui faudrait trois sauts pour contrôler a1 ou a2 : le pion va plus vite.
+:::
+
+# Évaluation
+
+::: qcm reponse="a"
+Que dit le proverbe sur le cavalier ?
+- [a] Cavalier au bord, cavalier sans espoir
+- [b] Cavalier au centre, partie perdue
+- [c] Un cavalier vaut une tour
+> Au bord, le cavalier perd la moitié de ses cases.
+:::
+
+::: qcm reponse="c"
+Qu'est-ce qu'un avant-poste ?
+- [a] La case de départ d'un cavalier
+- [b] Une case du bord
+- [c] Une case avancée, protégée par un pion, d'où aucun pion adverse ne peut chasser la pièce
+> C'est la case idéale d'un cavalier.
+:::
+
+::: qcm reponse="b"
+Combien vaut un cavalier ?
+- [a] 1
+- [b] 3
+- [c] 5
+> Autant qu'un fou : environ 3 pions.
+:::
+
+::: qcm reponse="a"
+Pourquoi ne peut-on pas interposer une pièce contre une attaque de cavalier ?
+- [a] Parce que le cavalier saute
+- [b] Parce que le cavalier est trop rapide
+- [c] On peut, si la case est libre
+> Le cavalier passe par-dessus tout.
+:::
+
+::: qcm reponse="c"
+Quel mat est la spécialité du cavalier ?
+- [a] Le mat du couloir
+- [b] Le mat de l'escalier
+- [c] Le mat étouffé
+> Le roi est enfermé par ses propres pièces et le cavalier saute pour lui donner échec.
+:::
+
+::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
+Gagne la dame.
+:::
+
+::: coup fen="6k1/5ppp/8/8/3n4/8/5PPP/2R3K1 b - - 0 1" solution="d4e2"
+Les Noirs jouent et gagnent la tour.
+:::
+
+::: coup fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" solution="g5f7"
+Mat en 1.
+:::
+
+# Bonus
+
+::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"
+Gagne la tour.
+:::
+
+::: coup fen="4k3/5ppp/8/4n3/8/8/3Q4/4K3 b - - 0 1" solution="e5f3"
+Les Noirs gagnent la dame.
+:::
+
+::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
+Fourchette royale.
+:::
+
+::: coup fen="6k1/5ppp/8/8/3n4/8/5PPP/2R3K1 b - - 0 1" solution="d4e2"
+Les Noirs jouent : fourchette.
+:::
+
+::: coup fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" solution="g5f7"
+Mat étouffé en 1.
+:::
+
+::: qcm reponse="a" fen="k7/8/8/8/8/8/8/N6K w - - 0 1"
+Combien de cases contrôle ce cavalier ?
+- [a] 2
+- [b] 3
+- [c] 4
+> Dans le coin, seulement b3 et c2.
+:::
+
+::: qcm reponse="b" fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1"
+Pourquoi le cavalier e5 est-il si bien placé ?
+- [a] Il donne échec
+- [b] Il est protégé par d4 et aucun pion noir ne peut le chasser
+- [c] Il est au bord
+> C'est la définition d'un avant-poste.
+:::
+
+::: qcm reponse="c"
+Quelle pièce est restée identique depuis le chaturanga ?
+- [a] La dame
+- [b] Le fou
+- [c] Le cavalier
+> La dame et le fou ont changé à la fin du XVᵉ siècle ; le cavalier jamais.
+:::
+
+::: qcm reponse="b" fen="r3k3/5ppp/8/1N6/8/8/5PPP/4K3 w - - 0 1"
+Après Cc7+ et Cxa8, quel est le problème ?
+- [a] Aucun, les Blancs gagnent facilement
+- [b] Le cavalier est enfermé en a8 et sera perdu
+> Avant de prendre, regarde comment ton cavalier ressortira.
+:::
+
+::: qcm reponse="a"
+Un cavalier peut-il revenir sur sa case de départ en trois coups ?
+- [a] Non : il change de couleur à chaque saut, il lui faut toujours un nombre pair de coups
+- [b] Oui, comme toutes les pièces
+> Après un nombre impair de sauts, il est forcément sur l'autre couleur. On dit que le cavalier ne peut pas « perdre un temps ».
+:::
+
+::: qcm reponse="c"
+Contre quoi le cavalier est-il le plus faible ?
+- [a] Contre un roi au centre
+- [b] Dans les positions fermées
+- [c] Contre un pion passé loin de lui
+> Sa lenteur l'empêche de rattraper un pion à l'autre bout de l'échiquier.
+:::
+
+::: qcm reponse="b"
+Où ne faut-il pas placer son roi et sa dame face à un cavalier adverse ?
+- [a] Sur la même colonne
+- [b] À un saut de cavalier d'une même case libre
+- [c] Sur des cases de couleurs différentes
+> Une case d'où le cavalier attaque les deux, c'est une fourchette offerte.
+:::

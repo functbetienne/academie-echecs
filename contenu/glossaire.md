@@ -117,3 +117,11 @@ Sacrifice de pions qui ouvre un chemin vers la promotion à travers les pions ad
 ## Double pas
 
 Au premier coup de chaque pion, droit d'avancer de deux cases au lieu d'une. Il peut être puni par la prise en passant.
+
+## Avant-poste
+
+Case avancée, protégée par un pion de son camp, qu'aucun pion adverse ne peut plus attaquer. Une pièce, surtout un cavalier, s'y installe pour longtemps.
+
+## Mat étouffé
+
+Mat donné par un cavalier à un roi entouré de ses propres pièces, qui l'empêchent de fuir.

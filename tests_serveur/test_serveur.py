@@ -109,6 +109,60 @@ class TestServeur(unittest.TestCase):
         self.assertEqual(statut, 200)
         self.assertIn(b"academie", corps)
 
+    def test_put_ancien_ne_perd_pas_une_etape_validee(self):
+        recent = {"version": 1, "majLe": "2026-12-06T10:00:00Z",
+                  "etapes": {"a/evaluation": {"validee": True, "meilleurScore": 1, "tentatives": 2, "derniere": "2026-12-06T10:00:00Z"}},
+                  "examens": {}, "tempsParJour": {"2026-12-06": 600}}
+        ancien = {"version": 1, "majLe": "2026-12-05T10:00:00Z",
+                  "etapes": {"a/evaluation": {"validee": False, "meilleurScore": 0.4, "tentatives": 1, "derniere": "2026-12-05T10:00:00Z"}},
+                  "examens": {}, "tempsParJour": {"2026-12-05": 300, "2026-12-06": 30}}
+        self.requete("PUT", "/api/progression", json.dumps(recent))
+        self.requete("PUT", "/api/progression", json.dumps(ancien))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["etapes"]["a/evaluation"],
+                         {"validee": True, "meilleurScore": 1, "tentatives": 2, "derniere": "2026-12-06T10:00:00Z"})
+        self.assertEqual(doc["tempsParJour"], {"2026-12-05": 300, "2026-12-06": 600})
+        self.assertEqual(doc["majLe"], "2026-12-06T10:00:00Z")
+
+    def test_put_vide_ne_perd_pas_la_progression(self):
+        plein = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {},
+                 "examens": {"0": {"validee": True, "meilleurScore": 1, "tentatives": 1, "derniere": "2026-12-06T10:00:00Z"}},
+                 "tempsParJour": {}}
+        vide = {"version": 1, "majLe": "1970-01-01T00:00:00.000Z", "etapes": {}, "examens": {}, "tempsParJour": {"2026-12-07": 15}}
+        self.requete("PUT", "/api/progression", json.dumps(plein))
+        self.requete("PUT", "/api/progression", json.dumps(vide))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertTrue(doc["examens"]["0"]["validee"])
+        self.assertEqual(doc["tempsParJour"], {"2026-12-07": 15})
+
+    def test_ecritures_concurrentes_sans_erreur(self):
+        erreurs = []
+
+        def ecrire(n):
+            for i in range(30):
+                doc = {"version": 1, "majLe": "2026-12-06T10:00:%02dZ" % i, "etapes": {}, "examens": {},
+                       "tempsParJour": {"2026-12-0%d" % n: i}}
+                statut = self.requete("PUT", "/api/progression", json.dumps(doc))[0]
+                if statut != 204:
+                    erreurs.append(statut)
+
+        fils = [threading.Thread(target=ecrire, args=(n,)) for n in (1, 2, 3)]
+        for f in fils:
+            f.start()
+        for f in fils:
+            f.join()
+        self.assertEqual(erreurs, [])
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["tempsParJour"], {"2026-12-01": 29, "2026-12-02": 29, "2026-12-03": 29})
+
+    def test_put_sur_fichier_corrompu_le_renomme(self):
+        os.makedirs(self.sauvegarde, exist_ok=True)
+        with open(self.fichier(), "w") as f:
+            f.write('{"vers')
+        self.assertEqual(self.requete("PUT", "/api/progression", json.dumps({"version": 1, "n": 1}))[0], 204)
+        corrompus = [n for n in os.listdir(self.sauvegarde) if n.startswith("progression.corrompu-")]
+        self.assertEqual(len(corrompus), 1)
+
     def test_port_occupe_detecte_un_serveur_actif(self):
         self.assertTrue(serveur.port_occupe(self.port))
         self.srv.shutdown()

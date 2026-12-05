@@ -12,6 +12,8 @@ import json
 import os
 import socket
 import sys
+import tempfile
+import threading
 import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -30,23 +32,69 @@ def _lire_json(chemin):
         return None
 
 
+def _fusionner_resultat(a, b):
+    if not isinstance(a, dict):
+        return b
+    if not isinstance(b, dict):
+        return a
+    return {
+        "validee": bool(a.get("validee")) or bool(b.get("validee")),
+        "meilleurScore": max(a.get("meilleurScore", 0), b.get("meilleurScore", 0)),
+        "tentatives": max(a.get("tentatives", 0), b.get("tentatives", 0)),
+        "derniere": max(str(a.get("derniere", "")), str(b.get("derniere", ""))),
+    }
+
+
+def fusionner(ancien, nouveau):
+    """Fusionne deux progressions sans jamais rien perdre : une étape validée le reste,
+    on garde les meilleurs scores, le plus grand nombre de tentatives et, pour chaque jour,
+    le plus grand temps d'étude. Les autres champs viennent du nouveau document."""
+    if not isinstance(ancien, dict):
+        return nouveau
+    resultat = dict(nouveau)
+    for cle in ("etapes", "examens"):
+        a = ancien.get(cle) if isinstance(ancien.get(cle), dict) else {}
+        n = nouveau.get(cle) if isinstance(nouveau.get(cle), dict) else {}
+        if a or n:
+            resultat[cle] = {k: _fusionner_resultat(a.get(k), n.get(k)) for k in set(a) | set(n)}
+    a = ancien.get("tempsParJour") if isinstance(ancien.get("tempsParJour"), dict) else {}
+    n = nouveau.get("tempsParJour") if isinstance(nouveau.get("tempsParJour"), dict) else {}
+    if a or n:
+        resultat["tempsParJour"] = {k: max(a.get(k, 0), n.get(k, 0)) for k in set(a) | set(n)}
+    if "majLe" in ancien or "majLe" in nouveau:
+        resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
+    return resultat
+
+
 class Sauvegarde:
     def __init__(self, dossier):
         self.dossier = dossier
         self.fichier = os.path.join(dossier, "progression.json")
         self.copies = os.path.join(dossier, "copies")
+        self.verrou = threading.Lock()
 
-    def lire(self):
-        """Renvoie le texte JSON de la progression, ou None s'il n'y en a pas."""
-        if os.path.exists(self.fichier):
-            if _lire_json(self.fichier) is not None:
-                with open(self.fichier, "r", encoding="utf-8") as f:
-                    return f.read()
-            horodatage = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    def _ecarter_si_corrompu(self):
+        """Renomme un progression.json illisible au lieu de l'écraser. Renvoie le document lu."""
+        if not os.path.exists(self.fichier):
+            return None
+        doc = _lire_json(self.fichier)
+        if doc is None:
+            horodatage = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
             os.replace(
                 self.fichier,
                 os.path.join(self.dossier, "progression.corrompu-%s.json" % horodatage),
             )
+        return doc
+
+    def lire(self):
+        with self.verrou:
+            return self._lire()
+
+    def _lire(self):
+        """Renvoie le texte JSON de la progression, ou None s'il n'y en a pas."""
+        if self._ecarter_si_corrompu() is not None:
+            with open(self.fichier, "r", encoding="utf-8") as f:
+                return f.read()
         for nom in reversed(self._copies_triees()):
             chemin = os.path.join(self.copies, nom)
             if _lire_json(chemin) is not None:
@@ -54,21 +102,30 @@ class Sauvegarde:
                     return f.read()
         return None
 
-    def ecrire(self, texte):
-        os.makedirs(self.copies, exist_ok=True)
-        if os.path.exists(self.fichier) and _lire_json(self.fichier) is not None:
-            jour = datetime.date.today().isoformat()
-            copie = os.path.join(self.copies, "progression-%s.json" % jour)
-            if not os.path.exists(copie):
-                with open(self.fichier, "rb") as src, open(copie, "wb") as dst:
-                    dst.write(src.read())
-        temporaire = self.fichier + ".tmp"
-        with open(temporaire, "w", encoding="utf-8") as f:
-            f.write(texte)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(temporaire, self.fichier)
-        self._tourner()
+    def ecrire(self, doc):
+        """Fusionne `doc` avec la progression sur disque et écrit le résultat atomiquement."""
+        with self.verrou:
+            os.makedirs(self.copies, exist_ok=True)
+            existant = self._ecarter_si_corrompu()
+            if existant is not None:
+                jour = datetime.date.today().isoformat()
+                copie = os.path.join(self.copies, "progression-%s.json" % jour)
+                if not os.path.exists(copie):
+                    with open(self.fichier, "rb") as src, open(copie, "wb") as dst:
+                        dst.write(src.read())
+            texte = json.dumps(fusionner(existant, doc), ensure_ascii=False)
+            fd, temporaire = tempfile.mkstemp(prefix="progression.", suffix=".tmp", dir=self.dossier)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.write(texte)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(temporaire, self.fichier)
+            except BaseException:
+                if os.path.exists(temporaire):
+                    os.remove(temporaire)
+                raise
+            self._tourner()
 
     def _copies_triees(self):
         if not os.path.isdir(self.copies):
@@ -117,7 +174,13 @@ class Gestionnaire(SimpleHTTPRequestHandler):
         if self.path.split("?")[0] != "/api/progression":
             self._repondre(404)
             return
-        longueur = int(self.headers.get("Content-Length") or 0)
+        try:
+            longueur = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            longueur = -1
+        if longueur < 0:
+            self._repondre(400)
+            return
         if longueur > TAILLE_MAX:
             restant = longueur  # vider le corps pour que le client reçoive la réponse
             while restant > 0:
@@ -137,7 +200,7 @@ class Gestionnaire(SimpleHTTPRequestHandler):
         if not isinstance(doc, dict) or "version" not in doc:
             self._repondre(400)
             return
-        self.sauvegarde.ecrire(brut.decode("utf-8"))
+        self.sauvegarde.ecrire(doc)
         self._repondre(204)
 
 

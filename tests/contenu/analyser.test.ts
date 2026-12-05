@@ -88,6 +88,18 @@ describe('analyserModule', () => {
     ).toThrow(ErreurContenu);
   });
 
+  it('refuse une lettre de promotion sur un coup ordinaire', () => {
+    expect(() =>
+      analyserModule(module(`# Exercices\n::: coup fen="${DEPART}" solution="e2e4q"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(ErreurContenu);
+  });
+
+  it('refuse une promotion sans pièce', () => {
+    expect(() =>
+      analyserModule(module(`# Exercices\n::: coup fen="8/4P3/8/8/8/8/8/k6K w - - 0 1" solution="e7e8"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(ErreurContenu);
+  });
+
   it('refuse une FEN invalide', () => {
     expect(() =>
       analyserModule(module(`# Théorie\n::: position fen="nimporte quoi"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),

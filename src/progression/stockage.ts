@@ -1,4 +1,5 @@
 import type { Progression } from './types';
+import { fusionner } from './fusion';
 import { progressionVide } from './verrou';
 
 export type EtatSauvegarde = 'synchronise' | 'en-attente' | 'hors-ligne';
@@ -38,6 +39,7 @@ export function creerStockage(deps: {
   const abonnes: ((e: EtatSauvegarde) => void)[] = [];
   let enAttente: Progression | null = null;
   let minuteur: ReturnType<typeof setTimeout> | null = null;
+  let enVol = false; // un seul PUT à la fois, pour que les écritures arrivent dans l'ordre
 
   const changer = (e: EtatSauvegarde) => {
     if (e === etat) return;
@@ -53,7 +55,8 @@ export function creerStockage(deps: {
   async function envoyer() {
     minuteur = null;
     const p = enAttente;
-    if (!p) return;
+    if (!p || enVol) return;
+    enVol = true;
     try {
       const r = await deps.fetch(URL_API, {
         method: 'PUT',
@@ -68,7 +71,10 @@ export function creerStockage(deps: {
     } catch {
       changer('hors-ligne');
       if (!minuteur) planifier(DELAI_NOUVEL_ESSAI_MS);
+    } finally {
+      enVol = false;
     }
+    if (enAttente && enAttente !== p && !minuteur) planifier(delai);
   }
 
   function enregistrer(p: Progression) {
@@ -92,13 +98,17 @@ export function creerStockage(deps: {
       else throw new Error(`HTTP ${r.status}`);
     } catch {
       changer('hors-ligne');
+      if (local) {
+        enAttente = local; // sera recopiée sur disque dès le retour du serveur
+        planifier(DELAI_NOUVEL_ESSAI_MS);
+      }
       return local ?? progressionVide();
     }
-    if (local && (!distant || local.majLe > distant.majLe)) {
-      enregistrer(local); // le navigateur a plus récent : on le recopie sur disque
-      return local;
-    }
-    return distant ?? progressionVide();
+    if (!local) return distant ?? progressionVide();
+    const reunie = distant ? fusionner(distant, local) : local;
+    // Le navigateur sait quelque chose que le disque ignore : on le recopie.
+    if (JSON.stringify(reunie) !== JSON.stringify(distant)) enregistrer(reunie);
+    return reunie;
   }
 
   return {

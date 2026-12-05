@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { fusionner } from '../../src/progression/fusion';
+import { progressionVide } from '../../src/progression/verrou';
+
+const r = (validee: boolean, meilleurScore: number, tentatives: number, derniere: string) => ({ validee, meilleurScore, tentatives, derniere });
+
+describe('fusionner', () => {
+  it('ne perd jamais une validation ni un meilleur score', () => {
+    const a = { ...progressionVide(), majLe: '2026-12-06', etapes: { 'a/evaluation': r(true, 1, 2, '2026-12-06') } };
+    const b = { ...progressionVide(), majLe: '2026-12-05', etapes: { 'a/evaluation': r(false, 0.4, 1, '2026-12-05'), 'b/theorie': r(true, 1, 1, '2026-12-05') } };
+    const f = fusionner(b, a);
+    expect(f.etapes).toEqual({ 'a/evaluation': r(true, 1, 2, '2026-12-06'), 'b/theorie': r(true, 1, 1, '2026-12-05') });
+    expect(f.majLe).toBe('2026-12-06');
+  });
+
+  it('garde le plus grand temps de chaque jour', () => {
+    const a = { ...progressionVide(), tempsParJour: { '2026-12-05': 300, '2026-12-06': 30 } };
+    const b = { ...progressionVide(), tempsParJour: { '2026-12-06': 600 } };
+    expect(fusionner(a, b).tempsParJour).toEqual({ '2026-12-05': 300, '2026-12-06': 600 });
+  });
+
+  it('fusionne aussi les examens', () => {
+    const a = { ...progressionVide(), examens: { '0': r(true, 1, 1, 'x') } };
+    expect(fusionner(a, progressionVide()).examens).toEqual({ '0': r(true, 1, 1, 'x') });
+  });
+});

@@ -131,11 +131,15 @@ function lirePosition(attrs: Record<string, string>, ctx: Contexte): Position {
 function verifierLigne(fen: string, ligne: string[], ctx: Contexte): void {
   const jeu = verifierFen(fen, ctx);
   for (const uci of ligne) {
+    let joue: { from: string; to: string; promotion?: string } | null = null;
     try {
-      jeu.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      joue = jeu.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
     } catch {
-      throw new ErreurContenu(`${ctx.source} : coup illégal « ${uci} » dans la ligne « ${ligne.join(' ')} »`);
+      joue = null;
     }
+    // chess.js ignore une lettre de promotion superflue : on compare le coup normalisé.
+    if (!joue || joue.from + joue.to + (joue.promotion ?? '') !== uci)
+      throw new ErreurContenu(`${ctx.source} : coup illégal « ${uci} » dans la ligne « ${ligne.join(' ')} »`);
   }
 }
 

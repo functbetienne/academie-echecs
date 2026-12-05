@@ -43,6 +43,15 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
   let jeu = new Chess();
   let fenAvantCoup: string | null = null;
   let annulerAttente: (() => void) | null = null;
+  // Génération : toute interaction (promotion en attente, retour en arrière différé)
+  // lancée avant un nouvel afficher/attendreCoup/detruire est ignorée.
+  let generation = 0;
+  const fermerPromotion = () => conteneur.querySelector('.echiquier-promotion')?.remove();
+  const nouvelleGeneration = () => {
+    generation++;
+    fermerPromotion();
+    annulerAttente?.();
+  };
 
   const cg: Api = Chessground(plateau, {
     fen: jeu.fen(),
@@ -95,7 +104,7 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
 
   return {
     afficher(pos, orientation) {
-      annulerAttente?.();
+      nouvelleGeneration();
       jeu = new Chess(pos.fen);
       fenAvantCoup = null;
       cg.set({
@@ -113,7 +122,8 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
     },
 
     attendreCoup() {
-      annulerAttente?.();
+      nouvelleGeneration();
+      const moi = generation;
       return new Promise<string>((resoudre) => {
         const fen = jeu.fen();
         const couleur = couleurAuTrait(fen);
@@ -129,6 +139,7 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
                 annulerAttente = null;
                 let uci = de + vers;
                 if (estPromotion(fen, de, vers)) uci += await choisirPromotion(vers, couleur);
+                if (moi !== generation) return; // la position a changé pendant le choix
                 fenAvantCoup = fen;
                 jeu.move({ from: de, to: vers, promotion: uci[4] });
                 synchroniser([de, vers]);
@@ -159,7 +170,9 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
       conteneur.classList.add(type === 'juste' ? 'echiquier-juste' : 'echiquier-faux');
       if (type === 'faux' && fenAvantCoup) {
         const fen = fenAvantCoup;
+        const moi = generation;
         setTimeout(() => {
+          if (moi !== generation) return;
           jeu = new Chess(fen);
           synchroniser();
         }, 350);
@@ -170,7 +183,7 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
     fen: () => jeu.fen(),
 
     detruire() {
-      annulerAttente?.();
+      nouvelleGeneration();
       cg.destroy();
       conteneur.replaceChildren();
       conteneur.classList.remove('echiquier');

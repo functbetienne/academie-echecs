@@ -102,6 +102,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const etats = new Map<string, EtatExercice>();
   const elements: HTMLElement[] = [];
   let jeton = 0; // invalide les interactions d'échiquier devenues obsolètes
+  let detruite = false;
   let actif = -1;
 
   const exercices = opts.blocs.filter(estExercice);
@@ -147,7 +148,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const suivant = opts.blocs.findIndex((_, j) => j > i && activable(j));
     const moi = jeton;
     setTimeout(() => {
-      if (moi !== jeton && opts.blocs[i].type === 'exercice-coup') return;
+      if (detruite || (moi !== jeton && opts.blocs[i].type === 'exercice-coup')) return;
       const cible = suivant >= 0 ? elements[suivant] : fin;
       // Place le haut du bloc juste au-dessus de la ligne de lecture.
       const haut = cible.getBoundingClientRect().top + window.scrollY - window.innerHeight * (LIGNE_DE_LECTURE - 0.08);
@@ -390,6 +391,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   if (premier >= 0) activer(premier);
 
   return () => {
+    detruite = true;
     jeton++;
     observateur.disconnect();
     echiquier.detruire();

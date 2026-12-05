@@ -36,13 +36,44 @@ describe('stockage', () => {
     expect(s.etat()).toBe('synchronise');
   });
 
-  it('charger choisit la version la plus récente entre serveur et cache', async () => {
+  it('charger réunit serveur et cache (rien n\'est perdu, majLe le plus récent)', async () => {
     const serveur = prog('2026-12-05T10:00:00.000Z', 'serveur');
     const cache = prog('2026-12-05T11:00:00.000Z', 'cache');
+    const attendu = { ...cache, tempsParJour: { serveur: 1, cache: 1 } };
     const { f } = fauxFetch([{ status: 200, corps: serveur }]);
-    expect(await creerStockage({ fetch: f, cache: fauxCache(cache) }).charger()).toEqual(cache);
+    expect(await creerStockage({ fetch: f, cache: fauxCache(cache) }).charger()).toEqual(attendu);
     const { f: f2 } = fauxFetch([{ status: 200, corps: cache }]);
-    expect(await creerStockage({ fetch: f2, cache: fauxCache(serveur) }).charger()).toEqual(cache);
+    expect(await creerStockage({ fetch: f2, cache: fauxCache(serveur) }).charger()).toEqual(attendu);
+  });
+
+  it('un seul PUT à la fois : le suivant attend la fin du précédent', async () => {
+    let liberer!: () => void;
+    const appels: string[] = [];
+    const f = vi.fn(async (_u: string, init?: RequestInit) => {
+      appels.push(JSON.parse(init!.body as string).majLe);
+      if (appels.length === 1) await new Promise<void>((r) => (liberer = r));
+      return new Response(null, { status: 204 });
+    }) as unknown as typeof fetch;
+    const s = creerStockage({ fetch: f, cache: fauxCache() });
+    s.enregistrer(prog('a'));
+    await vi.advanceTimersByTimeAsync(1000);
+    s.enregistrer(prog('b'));
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(appels).toEqual(['a']);
+    liberer();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(appels).toEqual(['a', 'b']);
+    expect(s.etat()).toBe('synchronise');
+  });
+
+  it('charger fusionne cache et serveur : le temps étudié hors ligne n\'est pas perdu', async () => {
+    const serveur = { ...prog('2026-12-05T10:00:00.000Z', 'serveur'), tempsParJour: { '2026-12-05': 600 } };
+    const cache = { ...prog('2026-12-05T10:00:00.000Z', 'cache'), tempsParJour: { '2026-12-05': 900 } };
+    const { f, appels } = fauxFetch([{ status: 200, corps: serveur }]);
+    const p = await creerStockage({ fetch: f, cache: fauxCache(cache) }).charger();
+    expect(p.tempsParJour).toEqual({ '2026-12-05': 900 });
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(appels.filter((a) => a.methode === 'PUT').length).toBe(1);
   });
 
   it('serveur injoignable : renvoie le cache et état hors-ligne', async () => {

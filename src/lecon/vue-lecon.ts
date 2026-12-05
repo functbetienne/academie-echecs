@@ -27,7 +27,7 @@ interface EtatExercice {
   erreurs: number;
 }
 
-const LIGNE_DE_LECTURE = 0.4; // part de la hauteur d'écran
+const LIGNE_DE_LECTURE_LARGE = 0.4; // part de la hauteur d'écran (écran large)
 const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const couleur = (fen: string): Orientation => (fen.split(' ')[1] === 'b' ? 'black' : 'white');
 const FEN_VIDE: Position = { fen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1' };
@@ -89,6 +89,13 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   texte.append(titre, sousTitre);
 
   const echiquier: Echiquier = creerEchiquier(zoneEchiquier);
+  // Sur écran étroit, l'échiquier est collé en haut : la ligne de lecture passe juste en dessous.
+  racine.style.setProperty('--hauteur-entete', `${entete.offsetHeight}px`);
+  const etroit = window.matchMedia('(max-width: 800px)').matches;
+  const LIGNE_DE_LECTURE = etroit
+    ? Math.min(0.85, (plateau.getBoundingClientRect().bottom + 90) / window.innerHeight)
+    : LIGNE_DE_LECTURE_LARGE;
+
   echiquier.afficher(FEN_VIDE);
 
   // ——— Blocs ———

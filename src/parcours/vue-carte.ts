@@ -1,0 +1,176 @@
+import type { Route } from '../app/routeur';
+import type { Catalogue } from '../contenu/types';
+import type { EtatSauvegarde } from '../progression/stockage';
+import { serieDeJours, tempsDuJour } from '../progression/temps';
+import type { Etat, Progression } from '../progression/types';
+import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
+
+export interface OptionsCarte {
+  catalogue: Catalogue;
+  progression: Progression;
+  etatSauvegarde: EtatSauvegarde;
+  message?: string;
+  surOuvrir: (r: Route) => void;
+}
+
+const ICONES: Record<Etat, string> = { verrouille: '🔒', ouvert: '●', valide: '✓' };
+const LIBELLES_SAUVEGARDE: Record<EtatSauvegarde, string> = {
+  synchronise: 'Progression sauvegardée',
+  'en-attente': 'Sauvegarde…',
+  'hors-ligne': 'Sauvegarde hors ligne — conservée dans le navigateur',
+};
+
+/** Libellé lisible de la prochaine étape du parcours. */
+export function libelleProchaine(c: Catalogue, p: Progression): { titre: string; route: Route } | null {
+  const suivante = prochaineEtape(c, p);
+  if (!suivante) return null;
+  if ('examen' in suivante) {
+    const n = c.niveaux.find((x) => x.numero === suivante.examen)!;
+    return { titre: `Examen de passage — ${n.titre}`, route: { vue: 'examen', niveau: suivante.examen } };
+  }
+  for (const n of c.niveaux) {
+    const m = n.modules.find((x) => x.id === suivante.moduleId);
+    if (m) {
+      const e = m.etapes.find((x) => x.id === suivante.etape)!;
+      return {
+        titre: `${m.titre} — ${e.titre}`,
+        route: { vue: 'etape', moduleId: m.id, etape: e.id },
+      };
+    }
+  }
+  return null;
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, texte?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+
+function formaterDuree(secondes: number): string {
+  const min = Math.floor(secondes / 60);
+  if (min < 60) return `${min} min`;
+  return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
+}
+
+export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
+  const { catalogue: c, progression: p } = o;
+  racine.replaceChildren();
+  const carte = el('main', 'carte');
+
+  // ——— En-tête ———
+  const entete = el('header', 'carte-entete');
+  const titres = el('div');
+  titres.append(el('h1', '', 'Académie d’échecs'), el('p', 'devise', 'Comprendre la logique du jeu, une étape après l’autre.'));
+  const sauvegarde = el('span', `sauvegarde ${o.etatSauvegarde}`, LIBELLES_SAUVEGARDE[o.etatSauvegarde]);
+  sauvegarde.id = 'indicateur-sauvegarde';
+  sauvegarde.setAttribute('role', 'status');
+  entete.append(titres, sauvegarde);
+  carte.appendChild(entete);
+
+  if (o.message) carte.appendChild(el('p', 'message-flash', o.message));
+
+  // ——— Statistiques ———
+  let total = 0;
+  let validees = 0;
+  for (const n of c.niveaux)
+    for (const m of n.modules)
+      for (const e of m.etapes) {
+        total++;
+        if (etatEtape(c, p, m.id, e.id) === 'valide') validees++;
+      }
+  const maintenant = new Date();
+  const stats = el('section', 'carte-stats');
+  stats.setAttribute('aria-label', 'Progression');
+  const stat = (valeur: string, libelle: string) => {
+    const s = el('div', 'stat');
+    s.append(el('div', 'stat-valeur', valeur), el('div', 'stat-libelle', libelle));
+    stats.appendChild(s);
+  };
+  stat(formaterDuree(tempsDuJour(p, maintenant)), 'étudiées aujourd’hui');
+  const serie = serieDeJours(p, maintenant);
+  stat(`${serie} ${serie > 1 ? 'jours' : 'jour'}`, 'de suite');
+  stat(`${validees} / ${total}`, 'étapes validées');
+  carte.appendChild(stats);
+
+  // ——— Continuer ———
+  const prochaine = libelleProchaine(c, p);
+  const continuer = el('button', 'continuer');
+  continuer.type = 'button';
+  const texteContinuer = el('div');
+  texteContinuer.append(
+    el('div', 'continuer-libelle', prochaine ? 'Continuer' : 'Parcours disponible terminé'),
+    el('div', 'continuer-titre', prochaine ? prochaine.titre : 'De nouveaux niveaux arrivent bientôt.'),
+  );
+  continuer.append(texteContinuer, el('span', 'continuer-fleche', prochaine ? '→' : '✓'));
+  if (prochaine) continuer.addEventListener('click', () => o.surOuvrir(prochaine.route));
+  else continuer.disabled = true;
+  carte.appendChild(continuer);
+
+  // ——— Niveaux ———
+  for (const n of c.niveaux) {
+    const en = etatNiveau(c, p, n.numero);
+    const section = el('section', `niveau ${en}`);
+    const h = el('h2', 'niveau-titre');
+    h.append(el('span', 'niveau-numero', `Niveau ${n.numero}`), document.createTextNode(n.titre), el('span', 'etat-icone', en === 'valide' ? '✓' : en === 'verrouille' ? '🔒' : ''));
+    section.appendChild(h);
+
+    for (const m of n.modules) {
+      const em = etatModule(c, p, m.id);
+      const bloc = el('div', `module ${em}`);
+      const titre = el('h3', 'module-titre');
+      titre.append(el('span', 'etat-icone', ICONES[em]), document.createTextNode(m.titre));
+      if (em !== 'verrouille' && m.bonus.length) {
+        const actions = el('span', 'module-actions');
+        const bonus = el('button', 'bouton bouton-discret', 'Exercices +');
+        bonus.type = 'button';
+        bonus.title = 'Exercices supplémentaires';
+        bonus.addEventListener('click', () => o.surOuvrir({ vue: 'bonus', moduleId: m.id }));
+        actions.appendChild(bonus);
+        titre.appendChild(actions);
+      }
+      bloc.appendChild(titre);
+      const etapes = el('ul', 'etapes');
+      for (const e of m.etapes) {
+        const ee = etatEtape(c, p, m.id, e.id);
+        const li = el('li');
+        const bouton = el('button', `etape ${ee}`);
+        bouton.type = 'button';
+        bouton.append(el('span', 'etat-icone', ICONES[ee]), document.createTextNode(e.titre));
+        bouton.setAttribute('aria-label', `${m.titre} — ${e.titre} (${{ verrouille: 'verrouillée', ouvert: 'à faire', valide: 'validée' }[ee]})`);
+        if (ee === 'verrouille') bouton.disabled = true;
+        else bouton.addEventListener('click', () => o.surOuvrir({ vue: 'etape', moduleId: m.id, etape: e.id }));
+        li.appendChild(bouton);
+        etapes.appendChild(li);
+      }
+      bloc.appendChild(etapes);
+      section.appendChild(bloc);
+    }
+
+    const ex = etatExamen(c, p, n.numero);
+    const examen = el('button', `examen ${ex}`);
+    examen.type = 'button';
+    examen.append(
+      el('span', 'etat-icone', ICONES[ex]),
+      document.createTextNode(n.examen.titre),
+      el('span', 'examen-aide', ex === 'valide' ? 'Niveau validé' : 'Valide tout le niveau d’un coup'),
+    );
+    if (ex === 'verrouille') examen.disabled = true;
+    else examen.addEventListener('click', () => o.surOuvrir({ vue: 'examen', niveau: n.numero }));
+    section.appendChild(examen);
+    carte.appendChild(section);
+  }
+
+  const pied = el('p', 'pied-carte');
+  pied.innerHTML = 'Appuie sur <kbd>D</kbd> pour ouvrir la bibliothèque à tout moment.';
+  carte.appendChild(pied);
+  racine.appendChild(carte);
+}
+
+export function majIndicateurSauvegarde(etat: EtatSauvegarde): void {
+  const i = document.getElementById('indicateur-sauvegarde');
+  if (!i) return;
+  i.className = `sauvegarde ${etat}`;
+  i.textContent = LIBELLES_SAUVEGARDE[etat];
+}

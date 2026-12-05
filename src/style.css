@@ -405,14 +405,14 @@ button {
   }
   .lecon-plateau {
     position: sticky;
-    top: 45px;
+    top: var(--hauteur-entete, 52px);
     z-index: 3;
     padding: 8px 0;
     background: var(--fond);
   }
   .lecon-plateau-collant {
     position: static;
-    width: min(100%, 42vh);
+    width: min(100%, 38vh);
     margin: 0 auto;
   }
   .lecon-legende {

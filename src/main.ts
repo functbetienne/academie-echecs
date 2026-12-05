@@ -1,3 +1,150 @@
 import './style.css';
+import { analyserRoute, versHash, type Route } from './app/routeur';
+import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/types';
+import { installerGlossaire } from './lecon/glossaire';
+import { afficherSequence } from './lecon/vue-lecon';
+import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
+import { creerStockage } from './progression/stockage';
+import { ajouterTemps, minuteurEtude } from './progression/temps';
+import type { Progression } from './progression/types';
+import { enregistrerTentative, etatEtape, etatExamen, etatModule } from './progression/verrou';
+
 const racine = document.getElementById('app')!;
-racine.textContent = 'Académie';
+
+function melanger<T>(t: T[]): T[] {
+  const r = [...t];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+async function demarrer() {
+  const reponse = await fetch('./contenu/catalogue.json');
+  const catalogue = (await reponse.json()) as Catalogue;
+  const stockage = creerStockage({ fetch: window.fetch.bind(window), cache: window.localStorage });
+  let progression: Progression = await stockage.charger();
+  let nettoyer: (() => void) | null = null;
+  let message: string | undefined;
+
+  installerGlossaire(racine, catalogue.glossaire);
+  stockage.surChangementEtat(majIndicateurSauvegarde);
+
+  const enregistrer = (p: Progression) => {
+    progression = p;
+    stockage.enregistrer(p);
+  };
+
+  minuteurEtude((s) => enregistrer(ajouterTemps(progression, s, new Date())));
+
+  const aller = (r: Route) => {
+    const h = versHash(r);
+    if (location.hash === h) afficher();
+    else location.hash = h;
+  };
+
+  const refuser = () => {
+    const p = libelleProchaine(catalogue, progression);
+    message = p ? `Cette étape est encore verrouillée. Termine d’abord : ${p.titre}.` : 'Cette étape est verrouillée.';
+    aller({ vue: 'carte' });
+  };
+
+  const trouverModule = (id: string) => {
+    for (const n of catalogue.niveaux) {
+      const m = n.modules.find((x) => x.id === id);
+      if (m) return { niveau: n, module: m };
+    }
+    return null;
+  };
+
+  const allerSuivante = () => {
+    const p = libelleProchaine(catalogue, progression);
+    aller(p ? p.route : { vue: 'carte' });
+  };
+
+  function afficher() {
+    nettoyer?.();
+    nettoyer = null;
+    const route = analyserRoute(location.hash);
+    document.title = 'Académie d’échecs';
+
+    if (route.vue === 'carte') {
+      afficherCarte(racine, {
+        catalogue,
+        progression,
+        etatSauvegarde: stockage.etat(),
+        message,
+        surOuvrir: aller,
+      });
+      message = undefined;
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (route.vue === 'etape') {
+      const t = trouverModule(route.moduleId);
+      const etape = t?.module.etapes.find((e) => e.id === route.etape);
+      if (!t || !etape) return aller({ vue: 'carte' });
+      if (etatEtape(catalogue, progression, route.moduleId, route.etape) === 'verrouille') return refuser();
+      const { niveau, module } = t;
+      const rang = module.etapes.indexOf(etape);
+      const precedente: IdEtape | undefined = module.etapes[rang - 1]?.id;
+      document.title = `${etape.titre} — ${module.titre}`;
+      nettoyer = afficherSequence(racine, {
+        titre: etape.titre === 'Évaluation' ? `Évaluation — ${module.titre}` : etape.titre,
+        filAriane: `Niveau ${niveau.numero} · ${niveau.titre} › ${module.titre} › ${etape.titre}`,
+        blocs: etape.blocs,
+        mode: etape.id === 'evaluation' ? 'evaluation' : 'etape',
+        surTermine: (score) =>
+          enregistrer(enregistrerTentative(progression, { moduleId: module.id, etape: etape.id }, score, new Date())),
+        surQuitter: () => aller({ vue: 'carte' }),
+        surSuivante: allerSuivante,
+        surRevoir: precedente ? () => aller({ vue: 'etape', moduleId: module.id, etape: precedente }) : undefined,
+        surBonus: module.bonus.length ? () => aller({ vue: 'bonus', moduleId: module.id }) : undefined,
+      });
+      return;
+    }
+
+    if (route.vue === 'examen') {
+      const niveau = catalogue.niveaux.find((n) => n.numero === route.niveau);
+      if (!niveau) return aller({ vue: 'carte' });
+      if (etatExamen(catalogue, progression, niveau.numero) === 'verrouille') return refuser();
+      document.title = niveau.examen.titre;
+      nettoyer = afficherSequence(racine, {
+        titre: niveau.examen.titre,
+        filAriane: `Niveau ${niveau.numero} · ${niveau.titre} › Examen de passage`,
+        blocs: niveau.examen.blocs,
+        mode: 'examen',
+        surTermine: (score) => enregistrer(enregistrerTentative(progression, { niveau: niveau.numero }, score, new Date())),
+        surQuitter: () => aller({ vue: 'carte' }),
+        surSuivante: allerSuivante,
+      });
+      return;
+    }
+
+    if (route.vue === 'bonus') {
+      const t = trouverModule(route.moduleId);
+      if (!t || !t.module.bonus.length) return aller({ vue: 'carte' });
+      if (etatModule(catalogue, progression, route.moduleId) === 'verrouille') return refuser();
+      const blocs: Bloc[] = melanger(t.module.bonus).filter(estExercice);
+      nettoyer = afficherSequence(racine, {
+        titre: `Exercices supplémentaires — ${t.module.titre}`,
+        filAriane: `Niveau ${t.niveau.numero} · ${t.niveau.titre} › ${t.module.titre} › Exercices supplémentaires`,
+        blocs,
+        mode: 'bonus',
+        surTermine: () => {},
+        surQuitter: () => aller({ vue: 'carte' }),
+      });
+    }
+  }
+
+  window.addEventListener('hashchange', afficher);
+  afficher();
+}
+
+demarrer().catch((e) => {
+  console.error(e);
+  racine.innerHTML =
+    '<main class="carte"><h1>Impossible de charger l’Académie</h1><p>Relance l’app avec « Académie.command ». Si le problème persiste, reconstruis-la avec <code>npm run build</code>.</p></main>';
+});

@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest';
+import type { Catalogue, IdEtape, Module } from '../../src/contenu/types';
+import {
+  enregistrerTentative,
+  etatEtape,
+  etatExamen,
+  etatModule,
+  etatNiveau,
+  prochaineEtape,
+  progressionVide,
+} from '../../src/progression/verrou';
+
+const T = new Date('2026-12-05T10:00:00Z');
+const qcm = { type: 'qcm' as const, id: 'x', questionHtml: '', choix: [], reponse: 'a' };
+
+function mod(id: string, niveau: number, ordre: number, etapes: IdEtape[] = ['theorie', 'exercices', 'evaluation']): Module {
+  return { id, niveau, ordre, titre: id, bonus: [], etapes: etapes.map((e) => ({ id: e, titre: e, blocs: [qcm] })) };
+}
+
+function catalogue(modA = mod('A', 0, 1)): Catalogue {
+  return {
+    glossaire: {},
+    niveaux: [
+      { numero: 0, titre: 'N0', modules: [modA, mod('B', 0, 2)], examen: { niveau: 0, titre: 'E0', blocs: [qcm] } },
+      { numero: 1, titre: 'N1', modules: [mod('C', 1, 1)], examen: { niveau: 1, titre: 'E1', blocs: [qcm] } },
+    ],
+  };
+}
+
+const valider = (p: ReturnType<typeof progressionVide>, moduleId: string, etape: IdEtape) =>
+  enregistrerTentative(p, { moduleId, etape }, 1, T);
+
+describe('verrou', () => {
+  it('au départ seul A/theorie est ouvert', () => {
+    const c = catalogue();
+    const p = progressionVide();
+    expect(etatEtape(c, p, 'A', 'theorie')).toBe('ouvert');
+    expect(etatEtape(c, p, 'A', 'exercices')).toBe('verrouille');
+    expect(etatModule(c, p, 'B')).toBe('verrouille');
+    expect(etatNiveau(c, p, 0)).toBe('ouvert');
+    expect(etatNiveau(c, p, 1)).toBe('verrouille');
+    expect(etatModule(c, p, 'C')).toBe('verrouille');
+    expect(etatExamen(c, p, 0)).toBe('ouvert');
+    expect(etatExamen(c, p, 1)).toBe('verrouille');
+  });
+
+  it('valider A/theorie ouvre A/exercices', () => {
+    const p = valider(progressionVide(), 'A', 'theorie');
+    expect(etatEtape(catalogue(), p, 'A', 'theorie')).toBe('valide');
+    expect(etatEtape(catalogue(), p, 'A', 'exercices')).toBe('ouvert');
+  });
+
+  it('l\'évaluation d\'un module ouvert est accessible directement', () => {
+    expect(etatEtape(catalogue(), progressionVide(), 'A', 'evaluation')).toBe('ouvert');
+    expect(etatEtape(catalogue(), progressionVide(), 'B', 'evaluation')).toBe('verrouille');
+  });
+
+  it('réussir A/evaluation valide A et ouvre B', () => {
+    const p = enregistrerTentative(progressionVide(), { moduleId: 'A', etape: 'evaluation' }, 0.8, T);
+    expect(etatModule(catalogue(), p, 'A')).toBe('valide');
+    expect(etatModule(catalogue(), p, 'B')).toBe('ouvert');
+    expect(etatEtape(catalogue(), p, 'B', 'theorie')).toBe('ouvert');
+  });
+
+  it('échouer (0.79) ne valide pas, l\'étape reste ouverte', () => {
+    const p = enregistrerTentative(progressionVide(), { moduleId: 'A', etape: 'evaluation' }, 0.79, T);
+    expect(etatEtape(catalogue(), p, 'A', 'evaluation')).toBe('ouvert');
+    expect(etatModule(catalogue(), p, 'A')).toBe('ouvert');
+    expect(p.etapes['A/evaluation']).toEqual({ validee: false, meilleurScore: 0.79, tentatives: 1, derniere: T.toISOString() });
+  });
+
+  it('réussir l\'examen 0 valide A et B et ouvre le niveau 1', () => {
+    const p = enregistrerTentative(progressionVide(), { niveau: 0 }, 1, T);
+    expect(etatModule(catalogue(), p, 'A')).toBe('valide');
+    expect(etatModule(catalogue(), p, 'B')).toBe('valide');
+    expect(etatNiveau(catalogue(), p, 0)).toBe('valide');
+    expect(etatNiveau(catalogue(), p, 1)).toBe('ouvert');
+    expect(etatModule(catalogue(), p, 'C')).toBe('ouvert');
+    expect(etatExamen(catalogue(), p, 1)).toBe('ouvert');
+  });
+
+  it('les étapes d\'un module validé par l\'examen sont toutes accessibles', () => {
+    const p = enregistrerTentative(progressionVide(), { niveau: 0 }, 1, T);
+    expect(etatEtape(catalogue(), p, 'B', 'exercices')).toBe('valide');
+  });
+
+  it('une étape ajoutée au contenu ne dévalide pas un module validé', () => {
+    const p = valider(progressionVide(), 'A', 'evaluation');
+    const c = catalogue(mod('A', 0, 1, ['theorie', 'exercices', 'pieges', 'evaluation']));
+    expect(etatModule(c, p, 'A')).toBe('valide');
+    expect(etatModule(c, p, 'B')).toBe('ouvert');
+  });
+
+  it('une clé inconnue est ignorée', () => {
+    const p = valider(progressionVide(), 'Z', 'theorie');
+    expect(() => prochaineEtape(catalogue(), p)).not.toThrow();
+    expect(etatEtape(catalogue(), p, 'A', 'theorie')).toBe('ouvert');
+  });
+
+  it('un échec après une réussite ne dévalide pas', () => {
+    let p = valider(progressionVide(), 'A', 'theorie');
+    p = enregistrerTentative(p, { moduleId: 'A', etape: 'theorie' }, 0.2, T);
+    expect(p.etapes['A/theorie']).toMatchObject({ validee: true, meilleurScore: 1, tentatives: 2 });
+  });
+
+  it('enregistrerTentative est immuable et met à jour majLe', () => {
+    const p0 = progressionVide();
+    const p1 = valider(p0, 'A', 'theorie');
+    expect(p0.etapes).toEqual({});
+    expect(p1.majLe).toBe(T.toISOString());
+  });
+
+  it('prochaineEtape suit le parcours puis propose l\'examen', () => {
+    const c = catalogue();
+    let p = progressionVide();
+    expect(prochaineEtape(c, p)).toEqual({ moduleId: 'A', etape: 'theorie' });
+    p = valider(p, 'A', 'theorie');
+    expect(prochaineEtape(c, p)).toEqual({ moduleId: 'A', etape: 'exercices' });
+    p = valider(p, 'A', 'evaluation');
+    p = valider(p, 'B', 'evaluation');
+    expect(prochaineEtape(c, p)).toEqual({ examen: 0 });
+    p = enregistrerTentative(p, { niveau: 0 }, 1, T);
+    expect(prochaineEtape(c, p)).toEqual({ moduleId: 'C', etape: 'theorie' });
+    p = valider(p, 'C', 'evaluation');
+    p = enregistrerTentative(p, { niveau: 1 }, 1, T);
+    expect(prochaineEtape(c, p)).toBeNull();
+  });
+});

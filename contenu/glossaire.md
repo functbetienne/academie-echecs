@@ -41,3 +41,19 @@ Les colonnes *a* à *d*, du côté où se trouve la dame au départ.
 ## Prise
 
 Coup qui retire une pièce adverse de l'échiquier : la pièce qui prend vient sur sa case. En notation, la prise se marque d'un « x » (Fxc6, exd5). On ne prend jamais ses propres pièces, et on ne prend jamais le roi.
+
+## Prise en passant
+
+Prise spéciale d'un pion par un pion : quand un pion adverse fait un double pas et s'arrête à côté du tien, tu peux le prendre comme s'il n'avait avancé que d'une case. Elle se joue au coup suivant ou jamais.
+
+## Promotion
+
+Transformation d'un pion arrivé sur la dernière rangée en dame, tour, fou ou cavalier, au choix. Choisir autre chose qu'une dame s'appelle une sous-promotion.
+
+## Roque
+
+Coup spécial du roi et d'une tour : le roi se déplace de deux cases vers la tour, qui saute de l'autre côté du roi. Petit roque (O-O) côté roi, grand roque (O-O-O) côté dame. Interdit si le roi ou la tour a déjà bougé, si le roi est en échec, ou s'il traverse ou atteint une case attaquée.
+
+## Fourchette
+
+Attaque simultanée de deux pièces adverses (ou plus) par une même pièce. L'adversaire ne peut en sauver qu'une. Le cavalier est le spécialiste des fourchettes.

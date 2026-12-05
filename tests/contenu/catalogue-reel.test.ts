@@ -8,7 +8,7 @@ import { estExercice, ORDRE_ETAPES, type Bloc } from '../../src/contenu/types';
 
 const ATTENDUS: Record<number, string[]> = {
   0: ['n0-echiquier', 'n0-deplacements', 'n0-regles-speciales', 'n0-echec-mat', 'n0-mats-elementaires'],
-  1: ['n1-pion', 'n1-cavalier', 'n1-fou', 'n1-tour'],
+  1: ['n1-pion', 'n1-cavalier', 'n1-fou', 'n1-tour', 'n1-dame'],
 };
 const NB_MODULES: Record<number, number> = { 0: 5, 1: 6 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24 };

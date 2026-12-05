@@ -161,3 +161,19 @@ Mat sur la dernière rangée, contre un roi enfermé derrière ses propres pions
 ## Luft
 
 Case de fuite créée pour le roi en avançant un des pions qui l'abritent (souvent h3 ou h6). Le mot vient de l'allemand et signifie « air ».
+
+## Attaque double
+
+Coup qui crée deux menaces à la fois. L'adversaire ne peut en parer qu'une. La fourchette en est la forme la plus connue.
+
+## Développement
+
+Sortie des pièces de leur case de départ vers des cases actives, au début de la partie. Les cavaliers et les fous d'abord, puis le roque, enfin la dame et les tours.
+
+## Mat du berger
+
+Mat en quatre coups où la dame, soutenue par le fou, prend en f7 (ou f2), case défendue seulement par le roi : 1.e4 e5 2.Fc4 Cc6 3.Dh5 Cf6?? 4.Dxf7#.
+
+## Mat du lion
+
+Le mat le plus rapide possible : 1.f3 e5 2.g4?? Dh4#. Les Anglais l'appellent « mat du fou » (fool's mate).

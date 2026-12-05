@@ -1,0 +1,122 @@
+import datetime
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import serveur  # noqa: E402
+
+
+class TestServeur(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.app = os.path.join(self.tmp, "dist")
+        self.sauvegarde = os.path.join(self.tmp, "sauvegarde")
+        os.makedirs(self.app)
+        with open(os.path.join(self.app, "index.html"), "w") as f:
+            f.write("<html>academie</html>")
+        self.srv = serveur.creer_serveur(self.app, self.sauvegarde, 0)
+        self.port = self.srv.server_address[1]
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+        shutil.rmtree(self.tmp)
+
+    def url(self, chemin):
+        return "http://127.0.0.1:%d%s" % (self.port, chemin)
+
+    def requete(self, methode, chemin, corps=None):
+        donnees = corps.encode() if isinstance(corps, str) else corps
+        req = urllib.request.Request(self.url(chemin), data=donnees, method=methode)
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read()
+
+    def fichier(self):
+        return os.path.join(self.sauvegarde, "progression.json")
+
+    def test_get_sans_sauvegarde_renvoie_404(self):
+        self.assertEqual(self.requete("GET", "/api/progression")[0], 404)
+
+    def test_put_puis_get_renvoie_le_meme_json(self):
+        doc = {"version": 1, "etapes": {"a/theorie": {"validee": True}}}
+        self.assertEqual(self.requete("PUT", "/api/progression", json.dumps(doc))[0], 204)
+        statut, corps = self.requete("GET", "/api/progression")
+        self.assertEqual(statut, 200)
+        self.assertEqual(json.loads(corps), doc)
+
+    def test_put_json_invalide_renvoie_400_et_ne_touche_pas_au_fichier(self):
+        self.requete("PUT", "/api/progression", json.dumps({"version": 1, "x": 1}))
+        self.assertEqual(self.requete("PUT", "/api/progression", "{pas du json")[0], 400)
+        with open(self.fichier()) as f:
+            self.assertEqual(json.load(f), {"version": 1, "x": 1})
+
+    def test_put_sans_version_renvoie_400(self):
+        self.assertEqual(self.requete("PUT", "/api/progression", json.dumps({"x": 1}))[0], 400)
+        self.assertFalse(os.path.exists(self.fichier()))
+
+    def test_put_trop_gros_renvoie_413(self):
+        gros = json.dumps({"version": 1, "x": "a" * (5 * 1024 * 1024 + 10)})
+        self.assertEqual(self.requete("PUT", "/api/progression", gros)[0], 413)
+
+    def test_put_cree_une_copie_du_jour(self):
+        self.requete("PUT", "/api/progression", json.dumps({"version": 1, "n": 1}))
+        self.requete("PUT", "/api/progression", json.dumps({"version": 1, "n": 2}))
+        jour = datetime.date.today().isoformat()
+        copie = os.path.join(self.sauvegarde, "copies", "progression-%s.json" % jour)
+        with open(copie) as f:
+            self.assertEqual(json.load(f), {"version": 1, "n": 1})
+
+    def test_rotation_garde_30_copies(self):
+        copies = os.path.join(self.sauvegarde, "copies")
+        os.makedirs(copies)
+        debut = datetime.date(2020, 1, 1)
+        for i in range(35):
+            jour = (debut + datetime.timedelta(days=i)).isoformat()
+            with open(os.path.join(copies, "progression-%s.json" % jour), "w") as f:
+                f.write('{"version": 1}')
+        self.requete("PUT", "/api/progression", json.dumps({"version": 1, "n": 1}))
+        self.requete("PUT", "/api/progression", json.dumps({"version": 1, "n": 2}))
+        restantes = sorted(os.listdir(copies))
+        self.assertEqual(len(restantes), 30)
+        self.assertNotIn("progression-2020-01-01.json", restantes)
+        self.assertIn("progression-%s.json" % datetime.date.today().isoformat(), restantes)
+
+    def test_fichier_corrompu_renomme_et_copie_renvoyee(self):
+        os.makedirs(os.path.join(self.sauvegarde, "copies"))
+        with open(self.fichier(), "w") as f:
+            f.write('{"vers')
+        with open(os.path.join(self.sauvegarde, "copies", "progression-2026-01-01.json"), "w") as f:
+            f.write('{"version": 1, "ancienne": true}')
+        statut, corps = self.requete("GET", "/api/progression")
+        self.assertEqual(statut, 200)
+        self.assertEqual(json.loads(corps), {"version": 1, "ancienne": True})
+        corrompus = [n for n in os.listdir(self.sauvegarde) if n.startswith("progression.corrompu-")]
+        self.assertEqual(len(corrompus), 1)
+
+    def test_sert_index_html_de_dist(self):
+        statut, corps = self.requete("GET", "/")
+        self.assertEqual(statut, 200)
+        self.assertIn(b"academie", corps)
+
+    def test_port_occupe_detecte_un_serveur_actif(self):
+        self.assertTrue(serveur.port_occupe(self.port))
+        self.srv.shutdown()
+        self.srv.server_close()
+        self.assertFalse(serveur.port_occupe(self.port))
+        self.srv = serveur.creer_serveur(self.app, self.sauvegarde, 0)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+
+if __name__ == "__main__":
+    unittest.main()

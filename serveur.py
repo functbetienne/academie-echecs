@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Serveur local de l'Académie d'échecs.
+
+Sert l'application construite (dossier dist/) et enregistre la progression
+dans sauvegarde/progression.json. N'écoute que sur 127.0.0.1.
+Bibliothèque standard uniquement, compatible Python 3.9.
+"""
+import argparse
+import datetime
+import functools
+import json
+import os
+import socket
+import sys
+import webbrowser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+PORT = 8765
+TAILLE_MAX = 5 * 1024 * 1024
+NB_COPIES = 30
+ICI = os.path.dirname(os.path.abspath(__file__))
+
+
+def _lire_json(chemin):
+    """Renvoie le document JSON du fichier, ou None s'il est illisible."""
+    try:
+        with open(chemin, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+class Sauvegarde:
+    def __init__(self, dossier):
+        self.dossier = dossier
+        self.fichier = os.path.join(dossier, "progression.json")
+        self.copies = os.path.join(dossier, "copies")
+
+    def lire(self):
+        """Renvoie le texte JSON de la progression, ou None s'il n'y en a pas."""
+        if os.path.exists(self.fichier):
+            if _lire_json(self.fichier) is not None:
+                with open(self.fichier, "r", encoding="utf-8") as f:
+                    return f.read()
+            horodatage = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+            os.replace(
+                self.fichier,
+                os.path.join(self.dossier, "progression.corrompu-%s.json" % horodatage),
+            )
+        for nom in reversed(self._copies_triees()):
+            chemin = os.path.join(self.copies, nom)
+            if _lire_json(chemin) is not None:
+                with open(chemin, "r", encoding="utf-8") as f:
+                    return f.read()
+        return None
+
+    def ecrire(self, texte):
+        os.makedirs(self.copies, exist_ok=True)
+        if os.path.exists(self.fichier) and _lire_json(self.fichier) is not None:
+            jour = datetime.date.today().isoformat()
+            copie = os.path.join(self.copies, "progression-%s.json" % jour)
+            if not os.path.exists(copie):
+                with open(self.fichier, "rb") as src, open(copie, "wb") as dst:
+                    dst.write(src.read())
+        temporaire = self.fichier + ".tmp"
+        with open(temporaire, "w", encoding="utf-8") as f:
+            f.write(texte)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporaire, self.fichier)
+        self._tourner()
+
+    def _copies_triees(self):
+        if not os.path.isdir(self.copies):
+            return []
+        return sorted(
+            n for n in os.listdir(self.copies)
+            if n.startswith("progression-") and n.endswith(".json")
+        )
+
+    def _tourner(self):
+        noms = self._copies_triees()
+        for nom in noms[:-NB_COPIES]:
+            os.remove(os.path.join(self.copies, nom))
+
+
+class Gestionnaire(SimpleHTTPRequestHandler):
+    sauvegarde = None  # type: Sauvegarde
+
+    def log_message(self, format, *args):  # silencieux
+        pass
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def _repondre(self, code, corps=b"", type_="application/json; charset=utf-8"):
+        self.send_response(code)
+        if corps:
+            self.send_header("Content-Type", type_)
+        self.send_header("Content-Length", str(len(corps)))
+        self.end_headers()
+        if corps:
+            self.wfile.write(corps)
+
+    def do_GET(self):
+        if self.path.split("?")[0] == "/api/progression":
+            texte = self.sauvegarde.lire()
+            if texte is None:
+                self._repondre(404)
+            else:
+                self._repondre(200, texte.encode("utf-8"))
+            return
+        super().do_GET()
+
+    def do_PUT(self):
+        if self.path.split("?")[0] != "/api/progression":
+            self._repondre(404)
+            return
+        longueur = int(self.headers.get("Content-Length") or 0)
+        if longueur > TAILLE_MAX:
+            restant = longueur  # vider le corps pour que le client reçoive la réponse
+            while restant > 0:
+                morceau = self.rfile.read(min(restant, 65536))
+                if not morceau:
+                    break
+                restant -= len(morceau)
+            self._repondre(413)
+            self.close_connection = True
+            return
+        brut = self.rfile.read(longueur)
+        try:
+            doc = json.loads(brut.decode("utf-8"))
+        except ValueError:
+            self._repondre(400)
+            return
+        if not isinstance(doc, dict) or "version" not in doc:
+            self._repondre(400)
+            return
+        self.sauvegarde.ecrire(brut.decode("utf-8"))
+        self._repondre(204)
+
+
+def creer_serveur(racine_app, dossier_sauvegarde, port):
+    os.makedirs(dossier_sauvegarde, exist_ok=True)
+    gestionnaire = functools.partial(Gestionnaire, directory=racine_app)
+    Gestionnaire.sauvegarde = Sauvegarde(dossier_sauvegarde)
+    return ThreadingHTTPServer(("127.0.0.1", port), gestionnaire)
+
+
+def port_occupe(port):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.5)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Académie d'échecs — serveur local")
+    parser.add_argument("--ouvrir", action="store_true", help="ouvre le navigateur")
+    args = parser.parse_args(argv)
+    adresse = "http://127.0.0.1:%d/" % PORT
+    if port_occupe(PORT):
+        print("L'Académie est déjà lancée : %s" % adresse)
+        if args.ouvrir:
+            webbrowser.open(adresse)
+        return 0
+    srv = creer_serveur(os.path.join(ICI, "dist"), os.path.join(ICI, "sauvegarde"), PORT)
+    print("Académie d'échecs : %s  (Ctrl+C pour arrêter)" % adresse)
+    if args.ouvrir:
+        webbrowser.open(adresse)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

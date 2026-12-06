@@ -101,6 +101,10 @@ describe('destinationApresRappel', () => {
   it('étape demandée verrouillée : première étape ouverte', () =>
     expect(destinationApresRappel(c, pB, 'B', 'exercices')).toEqual({ vue: 'etape', moduleId: 'B', etape: 'theorie' }));
   it('sans étape demandée : première étape ouverte', () =>
-    expect(destinationApresRappel(c, valider(pB, 'B'), 'B')).toEqual({ vue: 'etape', moduleId: 'B', etape: 'theorie' }));
+    expect(destinationApresRappel(c, pB, 'B')).toEqual({ vue: 'etape', moduleId: 'B', etape: 'theorie' }));
+  it('module validé, sans étape demandée : la carte (aucune étape ouverte)', () =>
+    expect(destinationApresRappel(c, valider(pB, 'B'), 'B')).toEqual({ vue: 'carte' }));
+  it('module validé, étape demandée : elle', () =>
+    expect(destinationApresRappel(c, valider(pB, 'B'), 'B', 'exercices')).toEqual({ vue: 'etape', moduleId: 'B', etape: 'exercices' }));
   it('module verrouillé : la carte', () => expect(destinationApresRappel(c, progressionVide(), 'B')).toEqual({ vue: 'carte' }));
 });

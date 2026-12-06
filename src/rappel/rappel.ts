@@ -54,7 +54,5 @@ export function destinationApresRappel(c: Catalogue, p: Progression, moduleId: s
   const versEtape = (e: IdEtape): Route => ({ vue: 'etape', moduleId, etape: e });
   if (etape && module.etapes.some((e) => e.id === etape) && etatEtape(c, p, moduleId, etape) !== 'verrouille') return versEtape(etape);
   const ouverte = module.etapes.find((e) => etatEtape(c, p, moduleId, e.id) === 'ouvert');
-  if (ouverte) return versEtape(ouverte.id);
-  const accessible = module.etapes.find((e) => etatEtape(c, p, moduleId, e.id) !== 'verrouille');
-  return accessible ? versEtape(accessible.id) : { vue: 'carte' };
+  return ouverte ? versEtape(ouverte.id) : { vue: 'carte' };
 }

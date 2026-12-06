@@ -23,4 +23,25 @@ describe('fusionner', () => {
     const a = { ...progressionVide(), examens: { '0': r(true, 1, 1, 'x') } };
     expect(fusionner(a, progressionVide()).examens).toEqual({ '0': r(true, 1, 1, 'x') });
   });
+
+  it('réunit les rappels vus', () => {
+    const a = { ...progressionVide(), rappelsVus: ['a'] };
+    const b = { ...progressionVide(), rappelsVus: ['b', 'a'] };
+    expect(fusionner(a, b).rappelsVus).toEqual(['a', 'b']);
+  });
+
+  it("garde le résultat d'exercice le plus récent", () => {
+    const a = { ...progressionVide(), exercices: { x: { reussi: true, derniere: '2026-12-06' }, y: { reussi: true, derniere: '2026-12-01' } } };
+    const b = { ...progressionVide(), exercices: { x: { reussi: false, derniere: '2026-12-05' } } };
+    expect(fusionner(b, a).exercices).toEqual(a.exercices);
+    expect(fusionner(a, b).exercices).toEqual(a.exercices);
+  });
+
+  it('fusionne une progression sans les nouveaux champs', () => {
+    const ancienne = { version: 1 as const, majLe: '2026-12-01', etapes: {}, examens: {}, tempsParJour: {} };
+    const neuve = { ...progressionVide(), rappelsVus: ['m'], exercices: { x: { reussi: true, derniere: '2026-12-06' } } };
+    const f = fusionner(ancienne, neuve);
+    expect(f.rappelsVus).toEqual(['m']);
+    expect(f.exercices).toEqual(neuve.exercices);
+  });
 });

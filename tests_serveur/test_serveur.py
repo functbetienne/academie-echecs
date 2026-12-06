@@ -124,6 +124,26 @@ class TestServeur(unittest.TestCase):
         self.assertEqual(doc["tempsParJour"], {"2026-12-05": 300, "2026-12-06": 600})
         self.assertEqual(doc["majLe"], "2026-12-06T10:00:00Z")
 
+    def test_put_sans_rappels_vus_ne_les_efface_pas(self):
+        avec = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {},
+                "rappelsVus": ["n0-deplacements"]}
+        sans = {"version": 1, "majLe": "2026-12-05T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}
+        self.requete("PUT", "/api/progression", json.dumps(avec))
+        self.requete("PUT", "/api/progression", json.dumps(sans))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["rappelsVus"], ["n0-deplacements"])
+
+    def test_put_garde_le_resultat_exercice_le_plus_recent(self):
+        base = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}
+        recent = dict(base, exercices={"m/evaluation/0": {"reussi": True, "derniere": "2026-12-06T10:00:00Z"}})
+        ancien = dict(base, exercices={"m/evaluation/0": {"reussi": False, "derniere": "2026-12-05T10:00:00Z"},
+                                       "m/evaluation/1": {"reussi": False, "derniere": "2026-12-05T10:00:00Z"}})
+        self.requete("PUT", "/api/progression", json.dumps(recent))
+        self.requete("PUT", "/api/progression", json.dumps(ancien))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["exercices"]["m/evaluation/0"], {"reussi": True, "derniere": "2026-12-06T10:00:00Z"})
+        self.assertEqual(doc["exercices"]["m/evaluation/1"]["reussi"], False)
+
     def test_put_vide_ne_perd_pas_la_progression(self):
         plein = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {},
                  "examens": {"0": {"validee": True, "meilleurScore": 1, "tentatives": 1, "derniere": "2026-12-06T10:00:00Z"}},

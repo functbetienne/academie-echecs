@@ -48,7 +48,8 @@ def _fusionner_resultat(a, b):
 def fusionner(ancien, nouveau):
     """Fusionne deux progressions sans jamais rien perdre : une étape validée le reste,
     on garde les meilleurs scores, le plus grand nombre de tentatives et, pour chaque jour,
-    le plus grand temps d'étude. Les autres champs viennent du nouveau document."""
+    le plus grand temps d'étude, l'union des rappels vus et le résultat d'exercice le plus
+    récent. Les autres champs viennent du nouveau document."""
     if not isinstance(ancien, dict):
         return nouveau
     resultat = dict(nouveau)
@@ -61,6 +62,19 @@ def fusionner(ancien, nouveau):
     n = nouveau.get("tempsParJour") if isinstance(nouveau.get("tempsParJour"), dict) else {}
     if a or n:
         resultat["tempsParJour"] = {k: max(a.get(k, 0), n.get(k, 0)) for k in set(a) | set(n)}
+    a = ancien.get("rappelsVus") if isinstance(ancien.get("rappelsVus"), list) else None
+    n = nouveau.get("rappelsVus") if isinstance(nouveau.get("rappelsVus"), list) else None
+    if a is not None or n is not None:
+        resultat["rappelsVus"] = sorted(set(a or []) | set(n or []))
+    a = ancien.get("exercices") if isinstance(ancien.get("exercices"), dict) else None
+    n = nouveau.get("exercices") if isinstance(nouveau.get("exercices"), dict) else None
+    if a is not None or n is not None:
+        ex = dict(a or {})
+        date = lambda r: str(r.get("derniere", "")) if isinstance(r, dict) else ""
+        for k, v in (n or {}).items():
+            if k not in ex or date(v) > date(ex[k]):
+                ex[k] = v
+        resultat["exercices"] = ex
     if "majLe" in ancien or "majLe" in nouveau:
         resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
     return resultat

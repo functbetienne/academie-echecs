@@ -17,7 +17,7 @@ import type { Etat, Progression, Resultat } from './types';
 export type { Etat, Progression, Resultat } from './types';
 
 export function progressionVide(): Progression {
-  return { version: 1, majLe: new Date(0).toISOString(), etapes: {}, examens: {}, tempsParJour: {} };
+  return { version: 1, majLe: new Date(0).toISOString(), etapes: {}, examens: {}, tempsParJour: {}, exercices: {}, rappelsVus: [] };
 }
 
 const cleEtape = (moduleId: string, etape: IdEtape) => `${moduleId}/${etape}`;
@@ -111,4 +111,16 @@ export function prochaineEtape(
     return { examen: niveau.numero };
   }
   return null;
+}
+
+/** Note le dernier résultat d'un exercice (réussi du premier coup, sans indice). */
+export function enregistrerExercice(p: Progression, idExercice: string, reussi: boolean, maintenant: Date): Progression {
+  const quand = maintenant.toISOString();
+  return { ...p, majLe: quand, exercices: { ...(p.exercices ?? {}), [idExercice]: { reussi, derniere: quand } } };
+}
+
+/** Note que le rappel d'un module a été montré. */
+export function marquerRappelVu(p: Progression, moduleId: string, maintenant: Date): Progression {
+  const vus = p.rappelsVus ?? [];
+  return { ...p, majLe: maintenant.toISOString(), rappelsVus: vus.includes(moduleId) ? vus : [...vus, moduleId] };
 }

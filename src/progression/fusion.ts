@@ -1,4 +1,4 @@
-import type { Progression, Resultat } from './types';
+import type { Progression, Resultat, ResultatExercice } from './types';
 
 function fusionnerResultat(a: Resultat | undefined, b: Resultat | undefined): Resultat {
   if (!a) return b!;
@@ -19,16 +19,24 @@ function fusionnerTable(a: Record<string, Resultat>, b: Record<string, Resultat>
 
 /**
  * Réunit deux progressions sans rien perdre (même règle que serveur.py) : une étape validée
- * le reste, meilleurs scores et tentatives au maximum, temps d'étude maximal par jour.
+ * le reste, meilleurs scores et tentatives au maximum, temps d'étude maximal par jour,
+ * union des rappels vus, résultat d'exercice le plus récent.
  */
 export function fusionner(a: Progression, b: Progression): Progression {
   const temps: Record<string, number> = { ...a.tempsParJour };
   for (const [j, s] of Object.entries(b.tempsParJour)) temps[j] = Math.max(temps[j] ?? 0, s);
-  return {
+  const r: Progression = {
     version: 1,
     majLe: a.majLe > b.majLe ? a.majLe : b.majLe,
     etapes: fusionnerTable(a.etapes, b.etapes),
     examens: fusionnerTable(a.examens, b.examens),
     tempsParJour: temps,
   };
+  if (a.rappelsVus || b.rappelsVus) r.rappelsVus = [...new Set([...(a.rappelsVus ?? []), ...(b.rappelsVus ?? [])])].sort();
+  if (a.exercices || b.exercices) {
+    const ex: Record<string, ResultatExercice> = { ...(a.exercices ?? {}) };
+    for (const [k, v] of Object.entries(b.exercices ?? {})) if (!ex[k] || v.derniere > ex[k].derniere) ex[k] = v;
+    r.exercices = ex;
+  }
+  return r;
 }

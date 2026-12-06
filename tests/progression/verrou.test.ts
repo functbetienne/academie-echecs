@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { Catalogue, IdEtape, Module } from '../../src/contenu/types';
 import {
+  enregistrerExercice,
   enregistrerTentative,
+  marquerRappelVu,
   etatEtape,
   etatExamen,
   etatModule,
@@ -124,5 +126,34 @@ describe('verrou', () => {
     p = valider(p, 'C', 'evaluation');
     p = enregistrerTentative(p, { niveau: 1 }, 1, T);
     expect(prochaineEtape(c, p)).toBeNull();
+  });
+});
+
+describe('résultats par exercice et rappels vus', () => {
+  const T2 = new Date('2026-12-06T10:00:00Z');
+  const ancienne = () => {
+    const p = progressionVide() as Partial<ReturnType<typeof progressionVide>>;
+    delete p.exercices;
+    delete p.rappelsVus;
+    return p as ReturnType<typeof progressionVide>;
+  };
+
+  it('enregistrerExercice remplace le résultat précédent', () => {
+    let p = enregistrerExercice(progressionVide(), 'm/evaluation/0', true, T);
+    p = enregistrerExercice(p, 'm/evaluation/0', false, T2);
+    expect(p.exercices).toEqual({ 'm/evaluation/0': { reussi: false, derniere: T2.toISOString() } });
+    expect(p.majLe).toBe(T2.toISOString());
+  });
+
+  it("marquerRappelVu n'ajoute pas de doublon", () => {
+    let p = marquerRappelVu(progressionVide(), 'n1-pion', T);
+    p = marquerRappelVu(p, 'n1-pion', T2);
+    expect(p.rappelsVus).toEqual(['n1-pion']);
+    expect(p.majLe).toBe(T2.toISOString());
+  });
+
+  it('les deux fonctions acceptent une progression sans ces champs', () => {
+    expect(enregistrerExercice(ancienne(), 'x', true, T).exercices).toEqual({ x: { reussi: true, derniere: T.toISOString() } });
+    expect(marquerRappelVu(ancienne(), 'm', T).rappelsVus).toEqual(['m']);
   });
 });

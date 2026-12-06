@@ -4,6 +4,7 @@ import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/e
 import { evaluerCoup } from '../exercices/coup';
 import { evaluerQcm } from '../exercices/qcm';
 import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
+import type { ContexteBloc } from '../retours/vue-retour';
 
 export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel';
 
@@ -23,6 +24,10 @@ export interface OptionsSequence {
   surExercice?: (idExercice: string, reussi: boolean) => void;
   /** Si fourni, un bouton « Passer » dans l'en-tête (rappel). */
   surPasser?: () => void;
+  /** Si fourni, un petit bouton « Signaler ce passage » sur chaque bloc. */
+  surSignaler?: (ctx: ContexteBloc) => void;
+  /** Donne (puis retire, avec null) l'accès à la position affichée, pour le bouton « Signaler » général. */
+  surEchiquier?: (fen: (() => string) | null) => void;
 }
 
 interface EtatExercice {
@@ -109,6 +114,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     : LIGNE_DE_LECTURE_LARGE;
 
   echiquier.afficher(FEN_VIDE);
+  opts.surEchiquier?.(() => echiquier.fen());
 
   // ——— Blocs ———
   const etats = new Map<string, EtatExercice>();
@@ -169,6 +175,31 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       window.scrollTo({ top: Math.max(0, haut), behavior: 'smooth' });
       if (suivant >= 0) activer(suivant);
     }, 900);
+  };
+
+  const ajouterSignalement = (s: HTMLElement, b: Bloc, i: number) => {
+    const extrait = (s.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    const bouton = el('button', 'bouton-signaler', '⚑');
+    bouton.type = 'button';
+    bouton.title = 'Signaler ce passage';
+    bouton.setAttribute('aria-label', 'Signaler ce passage');
+    bouton.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const fenBloc = b.type === 'exercice-coup' ? b.fen : b.position?.fen;
+      let exercice: string | undefined;
+      if (estExercice(b)) {
+        const etat = etats.get(b.id)!;
+        exercice = !etat.resolu ? 'non résolu' : etat.reussi ? 'réussi' : 'raté';
+      }
+      opts.surSignaler!({
+        bloc: estExercice(b) ? b.id : `passage n° ${i + 1}`,
+        extrait: extrait || undefined,
+        fenBloc,
+        fenEchiquier: echiquier.fen(),
+        exercice,
+      });
+    });
+    s.appendChild(bouton);
   };
 
   const rendreTexte = (b: Extract<Bloc, { type: 'texte' }>) => {
@@ -319,6 +350,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   opts.blocs.forEach((b, i) => {
     const e = b.type === 'texte' ? rendreTexte(b) : b.type === 'qcm' ? rendreQcm(b, i) : rendreCoup(b, i);
     e.dataset.index = String(i);
+    if (opts.surSignaler) ajouterSignalement(e, b, i);
     elements.push(e);
     texte.appendChild(e);
   });
@@ -410,6 +442,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   return () => {
     detruite = true;
     jeton++;
+    opts.surEchiquier?.(null);
     observateur.disconnect();
     echiquier.detruire();
     racine.replaceChildren();

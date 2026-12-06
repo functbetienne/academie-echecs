@@ -1,3 +1,5 @@
+import { creerEnvoiRetours, decrireOu } from './retours/retours';
+import { installerRetours } from './retours/vue-retour';
 import './style.css';
 import { analyserRoute, versHash, type Route } from './app/routeur';
 import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/types';
@@ -61,6 +63,16 @@ async function demarrer() {
 
   const surExercice = (id: string, reussi: boolean) => enregistrer(enregistrerExercice(progression, id, reussi, new Date()));
 
+  const envoiRetours = creerEnvoiRetours({ fetch: window.fetch.bind(window), cache: window.localStorage });
+  void envoiRetours.renvoyerEnAttente();
+  let fenAffichee: (() => string) | null = null;
+  const surEchiquier = (f: (() => string) | null) => (fenAffichee = f);
+  const retours = installerRetours(racine, {
+    envoi: envoiRetours,
+    decrire: () => ({ ou: decrireOu(catalogue, analyserRoute(location.hash)), route: location.hash || '#/' }),
+    echiquier: () => fenAffichee?.(),
+  });
+
   const allerSuivante = () => {
     const p = libelleProchaine(catalogue, progression);
     aller(p ? p.route : { vue: 'carte' });
@@ -108,6 +120,8 @@ async function demarrer() {
         surRevoir: precedente ? () => aller({ vue: 'etape', moduleId: module.id, etape: precedente }) : undefined,
         surBonus: module.bonus.length ? () => aller({ vue: 'bonus', moduleId: module.id }) : undefined,
         surExercice,
+        surSignaler: retours.ouvrir,
+        surEchiquier,
       });
       return;
     }
@@ -126,6 +140,8 @@ async function demarrer() {
         surQuitter: () => aller({ vue: 'carte' }),
         surSuivante: allerSuivante,
         surExercice,
+        surSignaler: retours.ouvrir,
+        surEchiquier,
       });
       return;
     }
@@ -143,6 +159,8 @@ async function demarrer() {
         surTermine: () => {},
         surQuitter: () => aller({ vue: 'carte' }),
         surExercice,
+        surSignaler: retours.ouvrir,
+        surEchiquier,
       });
       return;
     }
@@ -167,6 +185,8 @@ async function demarrer() {
         surSuivante: ensuite,
         surPasser: ensuite,
         surExercice,
+        surSignaler: retours.ouvrir,
+        surEchiquier,
       });
     }
   }

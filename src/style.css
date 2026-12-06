@@ -816,3 +816,118 @@ kbd {
     display: none;
   }
 }
+
+/* ——— Retours de l'élève ——— */
+.bloc {
+  position: relative;
+}
+
+.bouton-signaler {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texte-2);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.bloc:hover .bouton-signaler,
+.bouton-signaler:focus-visible {
+  opacity: 0.75;
+}
+
+.bouton-signaler:hover {
+  opacity: 1;
+  border-color: var(--bord);
+  background: var(--surface-2);
+}
+
+@media (hover: none) {
+  .bouton-signaler {
+    opacity: 0.5;
+  }
+}
+
+.bouton-retour-general {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  padding: 6px 12px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte-2);
+  font: 13px var(--sans);
+  box-shadow: var(--ombre);
+  cursor: pointer;
+}
+
+.bouton-retour-general:hover {
+  color: var(--texte);
+}
+
+.fenetre-retour {
+  width: min(480px, calc(100vw - 32px));
+  padding: 20px 22px;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: var(--ombre);
+}
+
+.fenetre-retour::backdrop {
+  background: rgba(20, 15, 5, 0.35);
+}
+
+.fenetre-retour h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+}
+
+.fenetre-retour-contexte {
+  margin: 0 0 12px;
+  color: var(--texte-2);
+  font: 13px var(--sans);
+}
+
+.fenetre-retour textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--fond);
+  color: var(--texte);
+  font: 15px var(--sans);
+  resize: vertical;
+}
+
+.avis-retour {
+  position: fixed;
+  left: 16px;
+  bottom: 60px;
+  z-index: 40;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--texte);
+  color: var(--fond);
+  font: 13px var(--sans);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.avis-retour.visible {
+  opacity: 1;
+}

@@ -7,6 +7,17 @@ Ce guide fixe les règles de tout contenu de l'Académie. La syntaxe des fichier
 - Français, tutoiement, phrases courtes. Un paragraphe = une idée = une position sur l'échiquier.
 - On enseigne la **vision moderne**. L'histoire est un fil qui donne du sens, jamais une deuxième vérité.
 
+## Profondeur
+
+Sobre ne veut pas dire léger : l'élève doit **comprendre**, pas seulement retenir un nom. Une notion n'est jamais nommée sans être expliquée. Chaque notion de Théorie ou de Démonstration répond, en phrases courtes et sur l'échiquier, à quatre questions :
+
+1. **Quoi** : la définition, montrée sur une position.
+2. **Pourquoi** : le mécanisme qui la rend vraie (pourquoi la base d'une chaîne est faible, pourquoi le roi rattrape le pion).
+3. **Comment** : la méthode pour l'appliquer soi-même, pas à pas, avec une position par étape si besoin.
+4. **Quand ça ne marche pas** : la condition ou l'exception (le double pas pour le carré, le roi trop proche pour la percée).
+
+Une notion importante prend plusieurs positions plutôt qu'un long paragraphe. L'élève doit pouvoir résoudre les exercices **avec ce qui a été expliqué**, sans deviner.
+
 ## Structure d'un module
 
 - Étapes, dans cet ordre : Histoire → Théorie → Démonstration → Exercices → Pièges → Limites → Évaluation, puis Bonus.

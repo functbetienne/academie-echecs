@@ -24,19 +24,25 @@ Comment le déplacement du cavalier a-t-il changé depuis le chaturanga ?
 Le cavalier vaut **3**, comme le fou. Il est lent (une case à la fois en « L ») mais imprévisible : il **saute** par-dessus les pièces et attaque dans huit directions que l'adversaire voit mal.
 
 ::: position fen="k7/8/8/8/8/8/8/N6K w - - 0 1" cases="b3,c2"
-**Il aime le centre.** Au centre, il contrôle 8 cases ; au bord, 4 ; dans un coin, 2. Le proverbe le dit : *cavalier au bord, cavalier mort*.
+**Il aime le centre.** Au centre, il contrôle 8 cases ; au bord, 4 ; dans un coin, 2. Pourquoi : la moitié de ses sauts sortiraient de l'échiquier. Et comme il est lent, un cavalier au bord met plusieurs coups à revenir là où ça se passe. Le proverbe le dit : *cavalier au bord, cavalier mort*.
 :::
 
 ::: position fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1" cases="e5"
-**Il aime les [[avant-poste|avant-postes]].** Une case avancée, protégée par un pion, d'où aucun pion adverse ne peut le chasser. Ici, le cavalier e5 est installé pour longtemps : aucun pion noir ne peut plus attaquer cette case.
+**Il aime les [[avant-poste|avant-postes]].** Un avant-poste est une case avancée, protégée par un de tes pions, qu'**aucun pion adverse ne peut plus attaquer**. Ici, e5 : le pion d4 la protège, et aucun pion noir ne pourra jamais venir en d6 ou en f6 pour l'attaquer.
+
+Pourquoi c'est si fort : les pièces fuient devant un pion, mais là, aucun pion ne viendra le chasser. Pour l'en déloger, l'adversaire doit donner une pièce en échange. Installé là, le cavalier attaque d7, f7, c6 et g6, au cœur du camp noir.
+
+**Comment en trouver un** : cherche une case dans le camp adverse que ses pions ne peuvent plus attaquer (une case « trou »), soutiens-la avec un pion, puis amène ton cavalier dessus.
 :::
 
 ::: position fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" cases="g8,c8" fleches="d5e7"
 **C'est le roi de la [[fourchette]].** Il attaque deux pièces à la fois, et comme il saute, aucune pièce ne peut s'interposer. Ici, **Ce7+** attaque le roi et la tour.
+
+**Comment la trouver** : repère les cibles (le roi, la dame, les tours, les pièces non protégées), puis cherche une case **à un saut de cavalier de deux d'entre elles** que ton cavalier peut atteindre. Une fourchette avec échec est la meilleure : l'adversaire doit parer l'échec et ne peut pas sauver l'autre pièce.
 :::
 
 ::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
-Une particularité : le cavalier **change de couleur de case à chaque saut**. Un cavalier sur case claire attaque toujours des cases foncées.
+Une particularité : le cavalier **change de couleur de case à chaque saut**. Un cavalier sur case claire attaque toujours des cases foncées. Conséquence pratique : pour attaquer une pièce sur une case foncée, ton cavalier doit partir d'une case claire. Et il ne peut pas « perdre un temps » : il lui faut toujours un nombre pair de coups pour revenir sur une case de sa couleur.
 :::
 
 ::: qcm reponse="b"
@@ -58,7 +64,7 @@ La fourchette **royale** est encore plus forte : **Cf6+** attaque le roi et la d
 :::
 
 ::: position fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" fleches="g5f7"
-Le cavalier mate aussi là où les autres pièces échouent : le **[[mat-etouffe|mat étouffé]]**. Le roi noir est enfermé par ses propres pièces, **Cf7** est mat.
+Le cavalier mate aussi là où les autres pièces échouent : le **[[mat-etouffe|mat étouffé]]**. Le roi h8 est entouré par ses propres pièces (g8, g7, h7) : il ne peut pas bouger. **Cf7** donne échec, et un échec de cavalier ne peut pas être paré en s'interposant. Personne ne peut prendre le cavalier : c'est mat.
 :::
 
 ::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"

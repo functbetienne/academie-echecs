@@ -31,6 +31,8 @@ Pourquoi les Européens ont-ils inventé le double pas et le roque ?
 
 ::: position fen="4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" cases="d6" fleches="e5d6"
 **La [[prise-en-passant|prise en passant]].** Le pion noir vient de faire son double pas, de d7 à d5, et s'est arrêté à côté du pion blanc e5. Le pion blanc peut le prendre **comme s'il n'avait avancé que d'une case** : il va en d6 et le pion d5 disparaît. On note **exd6**.
+
+**Pourquoi cette règle.** Sans elle, le double pas permettrait à un pion de passer à côté d'un pion adverse sans risquer d'être pris : en d6, il aurait été pris. La prise en passant rend au pion blanc le droit qu'il aurait eu contre un pas simple.
 :::
 
 ::: position fen="4k3/8/8/3pP3/8/8/8/4K3 w - - 0 3" cases="d5"
@@ -42,7 +44,7 @@ Attention : ce droit ne dure **qu'un seul coup**. Si les Blancs jouent autre cho
 :::
 
 ::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" fleches="e1g1,h1f1"
-**Le [[roque]].** C'est le seul coup où l'on bouge deux pièces. Pour le **petit roque** (côté roi), le roi va de e1 à g1 et la tour h1 saute en f1. On le note **O-O**.
+**Le [[roque]].** C'est le seul coup où l'on bouge deux pièces. Il sert deux buts à la fois : mettre le roi à l'abri derrière ses pions, loin du centre, et sortir la tour de son coin pour la rapprocher du jeu. Pour le **petit roque** (côté roi), le roi va de e1 à g1 et la tour h1 saute en f1. On le note **O-O**.
 :::
 
 ::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" fleches="e1c1,a1d1"

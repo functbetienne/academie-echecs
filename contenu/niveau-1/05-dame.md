@@ -21,7 +21,9 @@ Comment se déplaçait l'ancêtre de la dame dans le shatranj ?
 
 # Théorie
 
-La dame vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
+La dame vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Au centre d'un échiquier vide, elle contrôle 27 cases. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
+
+**Comment trouver une attaque double** : repère les cibles (le roi, les pièces non protégées), puis cherche une case d'où la dame les attaque **en même temps**. Si l'une des menaces est un échec, l'adversaire doit d'abord le parer, et l'autre menace passe.
 
 ::: position fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" fleches="d1d5,d5g8,d5a8"
 Ici, **Dd5+** donne échec au roi et attaque en même temps la tour a8. Le roi doit répondre à l'échec, et la tour tombe.

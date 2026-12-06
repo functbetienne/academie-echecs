@@ -24,15 +24,19 @@ Quel est l'ancêtre du roque ?
 Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il change pourtant de rôle au cours d'une partie.
 
 ::: position fen="r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7" cases="g1,f2,g2,h2"
-**En ouverture et en [[milieu-de-partie|milieu de partie]], il se cache.** Le roque le met à l'abri derrière ses pions, et relie les tours. Un roi resté au centre quand les colonnes s'ouvrent est une cible.
+**En ouverture et en [[milieu-de-partie|milieu de partie]], il se cache.** Tant que les dames et beaucoup de pièces sont là, chaque ligne ouverte vers le roi peut mener au mat. Le roque le met à l'abri derrière trois pions (f2, g2, h2), loin du centre où les colonnes s'ouvrent en premier, et relie les tours. Un roi resté au centre quand les colonnes s'ouvrent est une cible.
 :::
 
-::: position fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" cases="d3,d4,e4,c4" eval="+-"
-**En [[finale]], il attaque.** Quand les dames ont disparu, le danger de mat est faible : le roi devient une pièce forte, qui vaut environ 4 points. Ici, le roi blanc doit passer **devant** son pion pour l'escorter.
+::: position fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" cases="c4,d4,e4" eval="+-"
+**En [[finale]], il attaque.** Quand les dames ont disparu, il n'y a presque plus de danger de mat. Le roi devient alors une pièce forte : il contrôle 8 cases, protège ses pions, attaque ceux de l'adversaire. On l'estime à environ 4 points. Un roi qui reste caché en finale, c'est une pièce en moins.
 :::
 
-::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" cases="e6,e8"
-**L'[[opposition]].** Deux rois ne peuvent jamais être côte à côte. Quand ils se font face avec une case entre eux, celui qui **n'a pas** le trait garde l'opposition : l'autre doit céder le passage. C'est la clé des finales de pions.
+::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" cases="e6,e7,e8,d7,f7"
+**L'[[opposition]] : quoi.** Deux rois ne peuvent jamais être côte à côte, car chacun serait en échec. Quand ils se font face sur une colonne, **une case entre eux**, cette case (ici e7) est interdite aux deux, et les cases d7 et f7 aussi : chacune touche les deux rois.
+
+**Pourquoi c'est décisif.** Celui qui a le trait ne peut pas avancer : toutes les cases vers l'autre roi sont interdites. Aux échecs, on ne peut pas passer son tour : il doit **reculer ou s'écarter**, et l'autre roi passe. Celui qui **n'a pas** le trait garde donc l'opposition. Ici, les Noirs ont le trait : les Blancs ont l'opposition.
+
+**Comment la prendre.** Place ton roi face à l'autre, une case entre eux, **au moment où c'est à l'adversaire de jouer**.
 :::
 
 ::: qcm reponse="b"
@@ -45,20 +49,37 @@ Quel est le rôle du roi en finale ?
 
 # Démonstration
 
-::: position fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" fleches="e6d6" eval="+-"
-Roi et pion contre roi. Les Blancs jouent **Rd6** (ou Rf6) : le roi blanc contrôle d7 et e7, et le pion avancera jusqu'à la promotion. Ici, c'est le roi noir qui a l'opposition, mais peu importe : un roi sur la 6ᵉ rangée, devant son pion, gagne toujours (sauf avec un pion de la colonne *a* ou *h*).
+Roi et pion contre roi : c'est la finale la plus fréquente de toutes, et tout se joue avec l'opposition et les **cases clés**.
+
+::: position fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" cases="c4,d4,e4" eval="+-"
+**Les cases clés.** Pour un pion qui n'a pas encore passé la moitié de l'échiquier, les cases clés sont les **trois cases situées deux rangées devant lui**. Pour le pion d2 : c4, d4 et e4.
+
+**La règle.** Si le roi qui attaque atteint une case clé, il gagne, quel que soit le trait. Ici, les Blancs jouent **Rd4**, **Rc4** ou **Re4** et gagnent. La méthode : le roi passe **devant** son pion, le pion suit derrière lui.
+:::
+
+::: position fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" fleches="e6d6" cases="d6,e6,f6" eval="+-"
+**Quand le pion est sur la 5ᵉ rangée**, les cases clés sont les trois cases de la 6ᵉ rangée devant lui : d6, e6 et f6. Le roi blanc est déjà en e6 : les Blancs gagnent, même si ici c'est le roi noir qui a l'opposition.
+
+Après **Rd6** (ou Rf6), le roi blanc contrôle d7 et e7 : le pion avance en e6, en e7, et le roi le protège jusqu'à e8.
 :::
 
 ::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" eval="+-"
-Si ce sont les Noirs qui ont le trait, ils doivent céder : après …Rd8 ou …Rf8, le roi blanc avance de côté et le pion passe. Les Blancs ont l'opposition.
+Si ce sont les Noirs qui ont le trait, c'est encore plus simple : ils doivent céder. Après …Rd8, le roi blanc va en f7 ; après …Rf8, en d7. Le roi contrôle alors e8, et le pion passe.
 :::
 
-::: position fen="8/8/8/8/4k3/8/4PK2/8 b - - 0 1" fleches="e4f4" eval="="
-En défense, l'opposition sauve la partie. Ici, les Noirs jouent **…Rf4!** et se placent face au roi blanc : le pion ne passera pas.
+::: position fen="8/8/8/8/4k3/8/4PK2/8 b - - 0 1" fleches="e4f4" cases="d4,e4,f4" eval="="
+**En défense.** Le défenseur fait l'inverse : il **empêche le roi adverse d'atteindre une case clé**. Les cases clés du pion e2 sont d4, e4 et f4 : le roi noir en occupe déjà une. Ici, **…Rf4!** se place face au roi blanc et prend l'opposition : le roi blanc ne peut plus avancer.
+
+La méthode du défenseur : rester **devant** le pion ; quand le pion avance, reculer **tout droit** devant lui ; quand le roi adverse s'approche, reprendre l'opposition. Le pion arrive alors en 7ᵉ rangée sans pouvoir passer : c'est nulle (ou pat).
+:::
+
+::: position fen="7k/8/6K1/7P/8/8/8/8 w - - 0 1" cases="h8" eval="="
+**L'exception : le pion de tour.** Avec un pion sur la colonne *a* ou *h*, il n'y a pas de case sur le côté pour que le roi attaquant contourne. Si le roi défenseur atteint le coin devant le pion, c'est nulle, même avec le roi attaquant tout près.
 :::
 
 ::: coup fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" solution="e6d6|e6f6"
 Gagne la partie : quel coup de roi ?
+> Indice : le roi doit contrôler la case devant le pion.
 :::
 
 # Exercices

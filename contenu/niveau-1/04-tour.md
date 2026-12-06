@@ -21,18 +21,20 @@ D'où vient le mot « roque » ?
 
 # Théorie
 
-La tour vaut **5**. Elle est puissante mais lente à entrer en jeu : au début de la partie, elle est enfermée dans son coin. Il faut lui ouvrir des lignes.
+La tour vaut **5**. Elle est puissante mais lente à entrer en jeu : au début de la partie, elle est enfermée dans son coin, derrière ses pions. Une tour n'a de force que sur une **ligne libre** : tout son jeu consiste à en trouver une.
 
 ::: position fen="r5k1/pp3ppp/2p5/8/8/2P5/PP3PPP/3R2K1 w - - 0 1" cases="d1,d2,d3,d4,d5,d6,d7,d8"
-**Les [[colonne-ouverte|colonnes ouvertes]].** Une colonne sans aucun pion est une autoroute pour la tour. La tour d1 contrôle toute la colonne *d* et menace d'entrer dans le camp noir. Une colonne avec seulement des pions adverses est **semi-ouverte**.
+**Les [[colonne-ouverte|colonnes ouvertes]].** Une colonne sans aucun pion est une autoroute pour la tour. Sur une colonne fermée, elle bute sur son propre pion et ne voit rien ; ici, la tour d1 contrôle toute la colonne *d*.
+
+**Comment s'en servir**, en trois temps : **occupe** la colonne ouverte la première, **double** tes tours dessus si l'adversaire la conteste, puis **entre** dans le camp adverse, souvent sur la 7ᵉ rangée. Une colonne avec seulement des pions adverses est **semi-ouverte** : la tour y attaque le pion qui la ferme.
 :::
 
 ::: position fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" cases="b7,c7,d7,e7,f7,g7,h7"
-**La 7ᵉ rangée.** Une tour qui entre sur la 7ᵉ rangée attaque les pions adverses encore sur leur case de départ et enferme le roi sur la dernière rangée. Deux tours sur la 7ᵉ sont souvent décisives.
+**La 7ᵉ rangée.** Une tour qui entre sur la 7ᵉ rangée attaque les pions adverses encore sur leur case de départ. Pourquoi ils sont si faibles : des pions côte à côte ne se protègent pas, un pion ne protège qu'en diagonale vers l'avant. Il faut donc des pièces pour les défendre. En plus, la tour enferme le roi sur la dernière rangée. Deux tours sur la 7ᵉ sont souvent décisives.
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" cases="g8,f7,g7,h7" fleches="a1a8"
-**Le [[mat-du-couloir|mat du couloir]].** Quand le roi est enfermé derrière ses propres pions, une tour sur la dernière rangée le mate. **Ta8** est mat.
+**Le [[mat-du-couloir|mat du couloir]].** Le roi g8 est enfermé par ses propres pions f7, g7 et h7 : il ne peut pas monter. Une tour qui arrive sur la dernière rangée lui donne échec, et il n'a aucune case de fuite. **Ta8** est mat. Le remède, une case de fuite créée à l'avance, est expliqué dans les Pièges.
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1" cases="d1,e1"
@@ -54,7 +56,9 @@ La tour sait aussi faire l'**[[enfilade]]** : **Te1+** attaque le roi, qui doit 
 :::
 
 ::: position fen="6k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1" cases="b1,b5" eval="+-"
-**La tour derrière le pion passé.** Placée derrière son pion, la tour le pousse : plus le pion avance, plus la tour contrôle de cases. Devant lui, elle le gênerait. C'est une règle des finales attribuée à Tarrasch.
+**La tour derrière le pion passé.** Placée derrière son pion, la tour le soutient jusqu'au bout : à chaque pas du pion, la tour contrôle **une case de plus** sur la colonne. Devant lui, ce serait l'inverse : chaque pas du pion lui retire une case, et elle finit par devoir quitter la colonne pour le laisser passer.
+
+La même logique vaut contre un pion passé adverse : la tour se place **derrière lui** pour le freiner. C'est une règle des finales attribuée à Tarrasch.
 :::
 
 ::: position fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" fleches="b1b8"
@@ -108,7 +112,7 @@ La tour noire est allée trop loin. Punis-la.
 # Limites
 
 ::: position fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1" eval="="
-Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin, celui de la couleur opposée à celle du fou. Avoir « la [[qualite|qualité]] » de plus ne suffit pas toujours.
+Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin, celui de la couleur opposée à celle du fou. Là, le fou peut le plus souvent s'interposer contre les échecs, et les tentatives de mat finissent en pat. Dans le coin de la couleur du fou, au contraire, il existe des mats : c'est le mauvais coin. Avoir « la [[qualite|qualité]] » de plus ne suffit pas toujours.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1"

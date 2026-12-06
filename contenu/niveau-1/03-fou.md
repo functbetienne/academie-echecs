@@ -24,11 +24,13 @@ Comment se déplaçait l'ancêtre du fou dans le shatranj ?
 Le fou vaut **3**, comme le cavalier. Il va vite et loin, mais reste prisonnier de sa couleur : un fou de cases claires ne touchera jamais une case foncée.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPPBP/RNBQK1NR w KQkq - 0 1" cases="g2,f3,e4,d5,c6,b7"
-**La grande diagonale.** Le fou aime les longues diagonales ouvertes. Placé en g2 après g3, il vise tout l'échiquier jusqu'à a8 : c'est le **[[fianchetto]]**.
+**La grande diagonale.** Le fou aime les longues diagonales ouvertes : plus la diagonale est longue et libre, plus il contrôle de cases. Placé en g2 après g3, il vise tout l'échiquier jusqu'à a8, en passant par le centre (e4, d5) : c'est le **[[fianchetto]]**. Bonus : après le petit roque, ce fou reste près du roi et protège les cases autour de lui.
 :::
 
 ::: position fen="6k1/6pp/8/3r4/2B5/8/5PPP/6K1 b - - 0 1" fleches="c4d5,d5g8"
-**Le [[clouage]].** Le fou attaque la tour d5, et derrière elle se trouve le roi. La tour ne peut pas bouger : elle est **clouée**. Quand la pièce derrière est le roi, le clouage est *absolu* : bouger la pièce clouée serait illégal.
+**Le [[clouage]].** Le fou attaque la tour d5, et derrière elle se trouve le roi. La tour ne peut pas bouger : elle est **clouée**. Quand la pièce derrière est le roi, le clouage est *absolu* : bouger la pièce clouée serait illégal. Quand c'est une autre pièce (une dame, une tour), il est *relatif* : la pièce clouée a le droit de bouger, mais elle laisse prendre ce qu'il y a derrière.
+
+**Comment en profiter** : une pièce clouée ne peut pas fuir. **Attaque-la encore**, avec un pion de préférence : elle tombera.
 :::
 
 ::: position fen="r7/8/8/3k4/8/5B2/5PPP/6K1 b - - 0 1" fleches="f3d5,d5a8"
@@ -36,7 +38,7 @@ Le fou vaut **3**, comme le cavalier. Il va vite et loin, mais reste prisonnier 
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="c1,f1"
-**La [[paire-de-fous|paire de fous]].** Ensemble, tes deux fous couvrent les deux couleurs. Dans une [[position-ouverte|position ouverte]], la paire de fous vaut souvent un peu plus que fou et cavalier.
+**La [[paire-de-fous|paire de fous]].** Un fou seul ne voit que la moitié des cases. Ensemble, tes deux fous couvrent les deux couleurs : aucune case ne leur échappe. Dans une [[position-ouverte|position ouverte]], où les diagonales sont libres, la paire de fous vaut souvent un peu plus que fou et cavalier. Dans une position fermée, le cavalier, qui saute, peut valoir davantage.
 :::
 
 ::: qcm reponse="b"
@@ -103,7 +105,9 @@ Le piège classique : le **fou gourmand**. Le fou blanc vient de prendre un pion
 :::
 
 ::: position fen="4k3/pp3ppp/2p1p3/3p4/3P4/2P1PN2/PP3PPP/2B1K3 w - - 0 1" cases="c1,c3,d4,e3"
-Second piège, plus lent : le **[[mauvais-fou|mauvais fou]]**. Le fou c1 est enfermé derrière ses propres pions, placés sur des cases de sa couleur (c3, e3). Il ne voit presque rien. Règle d'or : place tes pions sur les cases de la couleur **opposée** à celle de ton fou.
+Second piège, plus lent : le **[[mauvais-fou|mauvais fou]]**. Le fou c1 se déplace sur les cases foncées, et ses propres pions c3, d4 et e3 sont aussi sur des cases foncées : ils lui bouchent toutes ses diagonales. Comme les pions bougent peu, il risque de rester enfermé toute la partie.
+
+Règle d'or : place tes pions sur les cases de la couleur **opposée** à celle de ton fou. Ainsi, les pions tiennent les cases d'une couleur et le fou celles de l'autre.
 :::
 
 ::: qcm reponse="b" fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1"
@@ -117,7 +121,7 @@ Les Noirs ont le trait. Que doivent-ils jouer ?
 # Limites
 
 ::: position fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1" eval="="
-Le fou ne voit que la moitié de l'échiquier. Avec des **[[fous-de-couleurs-opposees|fous de couleurs opposées]]**, chaque fou contrôle des cases que l'autre ne pourra jamais attaquer : ces finales sont très souvent nulles, même avec un ou deux pions de plus.
+Le fou ne voit que la moitié de l'échiquier. Avec des **[[fous-de-couleurs-opposees|fous de couleurs opposées]]**, chaque fou contrôle des cases que l'autre ne pourra jamais attaquer. Le défenseur en profite : il bloque les pions adverses sur des cases de la couleur de **son** fou. Le fou attaquant ne peut jamais chasser le bloqueur. Ces finales sont donc très souvent nulles, même avec un ou deux pions de plus.
 :::
 
 ::: position fen="8/8/4k3/8/8/8/8/4KB2 w - - 0 1" eval="="

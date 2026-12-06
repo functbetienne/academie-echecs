@@ -74,6 +74,10 @@ Roi et fou contre roi : impossible de mater, même en le voulant. C'est nulle. M
 
 Pour savoir si un échange est bon, on utilise la **[[valeur-des-pieces|valeur des pièces]]** : pion **1**, cavalier **3**, fou **3**, tour **5**, dame **9**. Le roi n'a pas de valeur : sans lui, plus de partie.
 
+D'où viennent ces nombres ? De l'expérience des joueurs, et surtout du **nombre de cases** qu'une pièce contrôle : au centre, un cavalier en contrôle 8, un fou 13, une tour 14, une dame 27. Ce sont des repères, pas des lois : une pièce bien placée vaut plus que son chiffre, une pièce enfermée moins.
+
+**Comment juger un échange** : additionne ce que tu prends, retire ce que tu donnes. Donner un fou (3) pour une tour (5), c'est +2.
+
 ::: position fen="6k1/6pp/5p2/4r3/8/2B5/5PPP/6K1 w - - 0 1" fleches="c3e5" eval="="
 Sur le papier, les Noirs ont une tour (5) contre un fou (3). Pourtant la position est **égale** : **Fxe5** échange le fou contre la tour, et après …fxe5, le matériel est le même des deux côtés. Donner 3 pour prendre 5 rapporte 2 points : ici, cela rétablit l'égalité.
 :::

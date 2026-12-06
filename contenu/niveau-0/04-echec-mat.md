@@ -44,11 +44,11 @@ Il y a **trois façons** de parer un échec : **fuir** avec le roi, **prendre** 
 :::
 
 ::: position fen="4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1" cases="g8" eval="#"
-Quand le roi est en échec et qu'**aucune** des trois parades n'existe, il est **[[echec-et-mat|échec et mat]]** : la partie est finie. Le roi n'est jamais pris, on s'arrête au mat. Ici, les pions noirs enferment leur propre roi.
+Quand le roi est en échec et qu'**aucune** des trois parades n'existe, il est **[[echec-et-mat|échec et mat]]** : la partie est finie. Le roi n'est jamais pris, on s'arrête au mat. Ici, les pions noirs, gardes trop zélés, enferment leur propre roi.
 :::
 
 ::: position fen="7k/5Q2/6K1/8/8/8/8/8 b - - 0 1" cases="h8,g8,g7,h7" eval="="
-Le **[[pat]]** est tout autre : le camp au [[trait]] n'est **pas en échec**, mais n'a **aucun coup légal**. Le roi noir n'est pas attaqué, mais chacune de ses cases l'est. C'est **nulle**, même avec une dame de moins.
+Le **[[pat]]** est tout autre : le camp au [[trait]] n'est **pas en échec**, mais n'a **aucun coup légal**. Le roi noir n'est pas attaqué, mais chacune de ses cases l'est. C'est **nulle**, même avec une dame de moins : le vainqueur certain repart avec un demi-point.
 :::
 
 ::: qcm reponse="c"
@@ -69,10 +69,10 @@ Toutes les parties ne finissent pas par un mat. Une partie est **[[nulle]]** dan
 - **matériel insuffisant** : aucun camp ne peut plus mater.
 
 ::: position fen="8/8/4k3/8/8/2B5/8/4K3 w - - 0 1" eval="="
-Roi et fou contre roi : impossible de mater, même en le voulant. C'est nulle. Même chose avec roi et cavalier contre roi.
+Roi et fou contre roi : impossible de mater, même avec la meilleure volonté du monde. C'est nulle. Même chose avec roi et cavalier contre roi.
 :::
 
-Pour savoir si un échange est bon, on utilise la **[[valeur-des-pieces|valeur des pièces]]** : pion **1**, cavalier **3**, fou **3**, tour **5**, dame **9**. Le roi n'a pas de valeur : sans lui, plus de partie.
+Pour savoir si un échange est bon, on utilise la **[[valeur-des-pieces|valeur des pièces]]** : pion **1**, cavalier **3**, fou **3**, tour **5**, dame **9**. Le roi n'a pas de valeur, car il n'a pas de prix : sans lui, plus de partie.
 
 D'où viennent ces nombres ? De l'expérience des joueurs, et surtout du **nombre de cases** qu'une pièce contrôle : au centre, un cavalier en contrôle 8, un fou 13, une tour 14, une dame 27. Ce sont des repères, pas des lois : une pièce bien placée vaut plus que son chiffre, une pièce enfermée moins.
 

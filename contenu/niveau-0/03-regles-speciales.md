@@ -30,7 +30,7 @@ Pourquoi les Européens ont-ils inventé le double pas et le roque ?
 :::
 
 ::: position fen="4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" cases="d6" fleches="e5d6"
-**La [[prise-en-passant|prise en passant]].** Le pion noir vient de faire son double pas, de d7 à d5, et s'est arrêté à côté du pion blanc e5. Le pion blanc peut le prendre **comme s'il n'avait avancé que d'une case** : il va en d6 et le pion d5 disparaît. On note **exd6**.
+**La [[prise-en-passant|prise en passant]].** Le pion noir vient de faire son double pas, de d7 à d5, et croit avoir filé : il s'est arrêté à côté du pion blanc e5. Le pion blanc peut le prendre **comme s'il n'avait avancé que d'une case** : il va en d6 et le pion d5 disparaît. On note **exd6**.
 
 **Pourquoi cette règle.** Sans elle, le double pas permettrait à un pion de passer à côté d'un pion adverse sans risquer d'être pris : en d6, il aurait été pris. La prise en passant rend au pion blanc le droit qu'il aurait eu contre un pas simple.
 :::
@@ -40,7 +40,7 @@ Attention : ce droit ne dure **qu'un seul coup**. Si les Blancs jouent autre cho
 :::
 
 ::: position fen="4k3/4P3/8/8/8/8/8/4K3 w - - 0 1" cases="e8"
-**La [[promotion]].** Un pion qui atteint la dernière rangée se transforme, au choix, en **dame, tour, fou ou cavalier** de sa couleur. Presque toujours on choisit la dame ; on peut ainsi avoir plusieurs dames.
+**La [[promotion]].** Voici la plus belle des métamorphoses : un pion qui atteint la dernière rangée se transforme, au choix, en **dame, tour, fou ou cavalier** de sa couleur. Presque toujours on choisit la dame ; on peut ainsi avoir plusieurs dames.
 :::
 
 ::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" fleches="e1g1,h1f1"
@@ -76,7 +76,7 @@ Ici, les Noirs viennent de jouer d7-d5. Avec **exd6**, le pion blanc file vers d
 :::
 
 ::: position fen="8/2q1P3/5k2/8/7P/7K/8/8 w - - 0 1" cases="e8,c7,f6" eval="+-"
-Pourquoi choisir autre chose qu'une dame ? Ici, **e8=C+** (les [[signes-de-notation|signes de notation]] : « =C » pour la promotion en cavalier, « + » pour l'échec) donne échec au roi f6 **et** attaque la dame c7 : c'est une [[fourchette]]. Le cavalier gagne la dame au coup suivant. Une dame en e8 ne ferait rien de tel.
+Pourquoi choisir autre chose qu'une dame ? Ici, **e8=C+** (les [[signes-de-notation|signes de notation]] : « =C » pour la promotion en cavalier, « + » pour l'échec) donne échec au roi f6 **et** attaque la dame c7 : c'est une [[fourchette]]. Le cavalier gagne la dame au coup suivant. Une dame en e8, malgré tout son prestige, ne ferait rien de tel.
 :::
 
 ::: position fen="1r4k1/8/8/8/8/8/8/R3K2R w KQ - 0 1" cases="b1" fleches="e1c1"

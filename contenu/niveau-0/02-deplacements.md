@@ -28,7 +28,7 @@ Quelle pièce descend de l'éléphant de l'armée indienne ?
 Chaque pièce a sa façon de se déplacer. Une pièce **prend** (on dit aussi *capture*) en venant sur la case d'une pièce adverse, qui quitte l'échiquier : c'est la [[prise]]. On ne prend jamais ses propres pièces, et seul le cavalier peut sauter par-dessus les autres (en dehors du roque).
 
 ::: position fen="7k/8/8/8/3K4/8/8/8 w - - 0 1" cases="c3,d3,e3,c4,e4,c5,d5,e5"
-Le **roi** se déplace d'une seule case, dans toutes les directions. C'est la pièce la plus précieuse : si on ne peut plus le sauver, la partie est perdue.
+Le **roi** se déplace d'une seule case, dans toutes les directions, avec la prudente lenteur des souverains. C'est la pièce la plus précieuse : si on ne peut plus le sauver, la partie est perdue.
 :::
 
 ::: position fen="k7/8/8/8/3R4/8/8/7K w - - 0 1" cases="d1,d2,d3,d5,d6,d7,d8,a4,b4,c4,e4,f4,g4,h4"
@@ -40,15 +40,15 @@ Le **fou** va en [[diagonale]], aussi loin qu'il veut. Il reste donc toujours su
 :::
 
 ::: position fen="k7/8/8/8/3Q4/8/8/7K w - - 0 1" cases="d1,d2,d3,d5,d6,d7,d8,a4,b4,c4,e4,f4,g4,h4,a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
-La **dame** réunit la tour et le fou : lignes droites et diagonales. Au centre, elle contrôle 27 cases : c'est la pièce la plus puissante.
+La **dame** réunit la tour et le fou : lignes droites et diagonales. Au centre, elle contrôle 27 cases : c'est la pièce la plus puissante, et elle le sait.
 :::
 
 ::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
-Le **cavalier** saute en « L » : deux cases tout droit puis une sur le côté. Il passe par-dessus les pièces, amies ou ennemies. Remarque : il atterrit toujours sur une case de l'autre couleur.
+Le **cavalier**, seul acrobate de la troupe, saute en « L » : deux cases tout droit puis une sur le côté. Il passe par-dessus les pièces, amies ou ennemies. Remarque : il atterrit toujours sur une case de l'autre couleur.
 :::
 
 ::: position fen="k7/8/8/3pnp2/4P3/8/8/7K w - - 0 1" cases="d5,f5" fleches="e4d5,e4f5"
-Le **pion** avance tout droit d'une case (de deux à son tout premier coup), mais il **prend en diagonale**, d'une case vers l'avant. Ici, le pion e4 ne peut pas avancer (le cavalier e5 le bloque), mais il peut prendre d5 ou f5. Un pion ne recule jamais.
+Le **pion**, modeste et obstiné, avance tout droit d'une case (de deux à son tout premier coup), mais il **prend en diagonale**, d'une case vers l'avant. Ici, le pion e4 ne peut pas avancer (le cavalier e5 le bloque), mais il peut prendre d5 ou f5. Un pion ne recule jamais.
 :::
 
 ::: qcm reponse="b" fen="k7/8/8/8/3N4/8/8/7K w - - 0 1"
@@ -62,7 +62,7 @@ Combien de cases ce cavalier contrôle-t-il ?
 # Démonstration
 
 ::: position fen="k7/8/8/8/8/8/8/N6K w - - 0 1" cases="b3,c2"
-Une même pièce n'a pas la même force partout. Dans le coin, ce cavalier ne contrôle que **2 cases**, contre 8 au centre. Garde cette idée en tête : **une pièce centralisée est une pièce forte**.
+Une même pièce n'a pas la même force partout. Exilé dans son coin, ce cavalier ne contrôle que **2 cases**, contre 8 au centre. Garde cette idée en tête : **une pièce centralisée est une pièce forte**.
 :::
 
 ::: position fen="k7/8/8/8/8/8/8/B6K w - - 0 1" cases="b2,c3,d4,e5,f6,g7,h8"

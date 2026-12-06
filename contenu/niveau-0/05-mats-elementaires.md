@@ -21,7 +21,7 @@ Dans le shatranj, comment pouvait-on gagner sans mater ?
 
 # Théorie
 
-Une idée unique guide tous les mats élémentaires : **enfermer le roi adverse dans une boîte**, puis **rétrécir la boîte** jusqu'au bord de l'échiquier, où il ne lui reste plus de cases.
+Une idée unique, simple comme toutes les idées redoutables, guide tous les mats élémentaires : **enfermer le roi adverse dans une boîte**, puis **rétrécir la boîte** jusqu'au bord de l'échiquier, où il ne lui reste plus de cases.
 
 ::: position fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" fleches="a2a7,b1b8"
 **Deux tours : l'[[escalier]].** Une tour **coupe** une rangée : le roi ne peut plus la franchir. L'autre tour donne échec sur la rangée suivante : le roi doit reculer. Puis la première tour passe devant et donne échec à son tour, et ainsi de suite, marche après marche. Ici, **Ta7** enferme le roi sur la 8ᵉ rangée, puis **Tb8** est mat. Le roi n'a même pas besoin d'aider.
@@ -36,7 +36,7 @@ Un piège : si le roi adverse s'approche d'une tour, éloigne-la à l'autre bout
 :::
 
 ::: position fen="6k1/8/5Q2/8/8/8/8/4K3 b - - 0 1" cases="g8,h7" eval="+-"
-**Au bord, arrête-toi.** La dame f6, à un saut de cavalier, ne laisse plus au roi noir qu'un aller-retour entre g8 et h7. Ne serre plus : une case de moins, et ce serait [[pat]]. Laisse la dame en place et fais venir ton roi.
+**Au bord, arrête-toi.** La dame f6, à un saut de cavalier, ne laisse plus au roi noir qu'un aller-retour entre g8 et h7. Ne serre plus : une case de moins, et ce serait [[pat]] : la victoire te glisserait entre les doigts au moment de la saisir. Laisse la dame en place et fais venir ton roi.
 :::
 
 ::: position fen="4k3/8/4K3/8/8/8/8/7Q w - - 0 1" fleches="h1h8" eval="+-"
@@ -44,7 +44,7 @@ Quand le roi adverse est au bord, on amène **son propre roi** en face de lui. I
 :::
 
 ::: position fen="3k4/8/4K3/8/8/8/8/7R w - - 0 1" eval="+-"
-**Tour et roi.** Plus difficile : la tour seule ne contrôle pas assez de cases. On l'aide avec le roi, en cherchant l'[[opposition]] : les deux rois face à face, une case entre eux. Les trois cases devant le roi adverse sont alors gardées par ton roi, et la tour donne échec sur la rangée : le roi adverse doit reculer d'une rangée. Au bord, il ne peut plus reculer : c'est mat. La démonstration montre la méthode pas à pas.
+**Tour et roi.** Plus difficile : la tour, si fière sur les lignes ouvertes, ne contrôle pas assez de cases à elle seule. On l'aide avec le roi, en cherchant l'[[opposition]] : les deux rois face à face, une case entre eux. Les trois cases devant le roi adverse sont alors gardées par ton roi, et la tour donne échec sur la rangée : le roi adverse doit reculer d'une rangée. Au bord, il ne peut plus reculer : c'est mat. La démonstration montre la méthode pas à pas.
 :::
 
 ::: qcm reponse="b"
@@ -66,7 +66,7 @@ Quelle est l'idée commune à tous les mats élémentaires ?
 :::
 
 ::: position fen="3k4/8/4K3/8/8/8/8/7R w - - 0 1" fleches="h1c1"
-Les rois ne sont pas encore face à face. Un **coup d'attente** résout le problème : **Tc1** coupe la colonne *c*. Le roi noir n'a plus qu'une case : e8.
+Les rois ne sont pas encore face à face. Un **coup d'attente**, discret mais décisif, résout le problème : **Tc1** coupe la colonne *c*. Le roi noir n'a plus qu'une case : e8.
 :::
 
 ::: position fen="4k3/8/4K3/8/8/8/8/2R5 w - - 0 1" fleches="c1c8"

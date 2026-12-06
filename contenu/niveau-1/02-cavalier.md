@@ -30,7 +30,7 @@ Le cavalier vaut **3**, comme le fou. Il est lent (une case à la fois en « L �
 ::: position fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1" cases="e5"
 **Il aime les [[avant-poste|avant-postes]].** Un avant-poste est une case avancée, protégée par un de tes pions, qu'**aucun pion adverse ne peut plus attaquer**. Ici, e5 : le pion d4 la protège, et aucun pion noir ne pourra jamais venir en d6 ou en f6 pour l'attaquer.
 
-Pourquoi c'est si fort : les pièces fuient devant un pion, mais là, aucun pion ne viendra le chasser. Pour l'en déloger, l'adversaire doit donner une pièce en échange. Installé là, le cavalier attaque d7, f7, c6 et g6, au cœur du camp noir.
+Pourquoi c'est si fort : les pièces fuient devant un pion, mais là, aucun pion ne viendra le chasser. Pour l'en déloger, l'adversaire doit donner une pièce en échange. Installé là, le cavalier attaque d7, f7, c6 et g6, au cœur du camp noir, comme un visiteur qu'on n'a pas invité et qu'aucun pion ne peut plus mettre dehors.
 
 **Comment en trouver un** : cherche une case dans le camp adverse que ses pions ne peuvent plus attaquer (une case « trou »), soutiens-la avec un pion, puis amène ton cavalier dessus.
 :::
@@ -64,7 +64,7 @@ La fourchette **royale** est encore plus forte : **Cf6+** attaque le roi et la d
 :::
 
 ::: position fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" fleches="g5f7"
-Le cavalier mate aussi là où les autres pièces échouent : le **[[mat-etouffe|mat étouffé]]**. Le roi h8 est entouré par ses propres pièces (g8, g7, h7) : il ne peut pas bouger. **Cf7** donne échec, et un échec de cavalier ne peut pas être paré en s'interposant. Personne ne peut prendre le cavalier : c'est mat.
+Le cavalier mate aussi là où les autres pièces échouent : le **[[mat-etouffe|mat étouffé]]**. Le roi h8, trop bien entouré par ses fidèles (g8, g7, h7), ne peut pas bouger. **Cf7** donne échec, et un échec de cavalier ne peut pas être paré en s'interposant. Personne ne peut prendre le cavalier : c'est mat.
 :::
 
 ::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"

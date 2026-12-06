@@ -34,7 +34,7 @@ Le fou vaut **3**, comme le cavalier. Il va vite et loin, mais reste prisonnier 
 :::
 
 ::: position fen="r7/8/8/3k4/8/5B2/5PPP/6K1 b - - 0 1" fleches="f3d5,d5a8"
-**L'[[enfilade]].** C'est le clouage à l'envers : le fou attaque d'abord la pièce la plus précieuse, le roi. Le roi doit s'écarter, et le fou prend la tour qui était derrière.
+**L'[[enfilade]].** C'est le clouage à l'envers : le fou attaque d'abord la pièce la plus précieuse, le roi. Le roi doit s'écarter, en abandonnant la tour qui s'abritait derrière lui, et le fou la prend.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="c1,f1"

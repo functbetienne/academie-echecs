@@ -21,7 +21,7 @@ Quel est l'ancêtre du roque ?
 
 # Théorie
 
-Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il change pourtant de rôle au cours d'une partie.
+Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il mène pourtant deux vies au cours d'une partie : souverain caché tant que l'orage gronde, il se fait soldat quand le calme revient.
 
 ::: position fen="r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7" cases="g1,f2,g2,h2"
 **En ouverture et en [[milieu-de-partie|milieu de partie]], il se cache.** Tant que les dames et beaucoup de pièces sont là, chaque ligne ouverte vers le roi peut mener au mat. Le roque le met à l'abri derrière trois pions (f2, g2, h2), loin du centre où les colonnes s'ouvrent en premier, et relie les tours. Un roi resté au centre quand les colonnes s'ouvrent est une cible.
@@ -34,7 +34,7 @@ Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il chang
 ::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" cases="e6,e7,e8,d7,f7"
 **L'[[opposition]] : quoi.** Deux rois ne peuvent jamais être côte à côte, car chacun serait en échec. Quand ils se font face sur une colonne, **une case entre eux**, cette case (ici e7) est interdite aux deux, et les cases d7 et f7 aussi : chacune touche les deux rois.
 
-**Pourquoi c'est décisif.** Celui qui a le trait ne peut pas avancer : toutes les cases vers l'autre roi sont interdites. Aux échecs, on ne peut pas passer son tour : il doit **reculer ou s'écarter**, et l'autre roi passe. Celui qui **n'a pas** le trait garde donc l'opposition. Ici, les Noirs ont le trait : les Blancs ont l'opposition.
+**Pourquoi c'est décisif.** Celui qui a le trait ne peut pas avancer : toutes les cases vers l'autre roi sont interdites. Aux échecs, on ne peut pas passer son tour : il doit **reculer ou s'écarter**, et l'autre roi passe. Pour une fois, avoir le trait est un fardeau. Celui qui **n'a pas** le trait garde donc l'opposition. Ici, les Noirs ont le trait : les Blancs ont l'opposition.
 
 **Comment la prendre.** Place ton roi face à l'autre, une case entre eux, **au moment où c'est à l'adversaire de jouer**.
 :::
@@ -74,7 +74,7 @@ La méthode du défenseur : rester **devant** le pion ; quand le pion avance, re
 :::
 
 ::: position fen="7k/8/6K1/7P/8/8/8/8 w - - 0 1" cases="h8" eval="="
-**L'exception : le pion de tour.** Avec un pion sur la colonne *a* ou *h*, il n'y a pas de case sur le côté pour que le roi attaquant contourne. Si le roi défenseur atteint le coin devant le pion, c'est nulle, même avec le roi attaquant tout près.
+**L'exception : le pion de tour.** Avec un pion sur la colonne *a* ou *h*, il n'y a pas de case sur le côté pour que le roi attaquant contourne. Si le roi défenseur atteint le coin devant le pion, c'est nulle, même avec le roi attaquant tout près. Le coin, si inhospitalier d'ordinaire, devient ici un refuge.
 :::
 
 ::: coup fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" solution="e6d6|e6f6"

@@ -21,7 +21,7 @@ Qui a dit que les pions sont « l'âme des échecs » ?
 
 # Théorie
 
-Le pion est la pièce la plus faible (valeur **1**), mais il a deux atouts uniques : il peut devenir une dame, et il chasse les pièces adverses, qui ne veulent pas s'échanger contre lui. Surtout, **il ne recule jamais** : chaque pas de pion change la position pour toujours. C'est pourquoi on étudie leur placement de si près.
+Le pion est la plus humble des pièces (valeur **1**), et pourtant il a deux atouts uniques : il peut devenir une dame, et il chasse les pièces adverses, qui ne veulent pas s'échanger contre lui. Surtout, **il ne recule jamais** : chaque pas de pion change la position pour toujours, comme une parole qu'on ne reprend pas. C'est pourquoi on étudie leur placement de si près.
 
 ::: position fen="4k3/8/8/8/4P3/3P4/2P5/4K3 w - - 0 1" cases="c2,d3,e4"
 **La [[chaine-de-pions|chaîne]].** Ces pions se protègent en diagonale : c2 protège d3, qui protège e4. Si une pièce prend e4, d3 reprend ; si elle prend d3, c2 reprend.
@@ -40,7 +40,7 @@ Seules les pièces peuvent encore le faire, et chaque pièce occupée à le surv
 :::
 
 ::: position fen="4k3/pp3pp1/8/8/3P4/8/PP3PP1/4K3 w - - 0 1" cases="d4,d5"
-**Le [[pion-isole|pion isolé]].** Aucun pion blanc sur les colonnes c et e : aucun pion ne pourra jamais protéger d4. Pour le défendre, il faut une pièce, qui ne fait plus rien d'autre.
+**Le [[pion-isole|pion isolé]].** Aucun pion blanc sur les colonnes c et e : d4 est seul au monde, et aucun pion ne pourra jamais le protéger. Pour le défendre, il faut une pièce, qui ne fait plus rien d'autre.
 
 Deuxième faiblesse, souvent la plus grave : la case **devant** lui, d5, ne pourra jamais être attaquée par un pion blanc. Une pièce noire peut s'y installer sans être chassée : c'est un [[avant-poste]] pour l'adversaire. En échange, le pion isolé donne de l'espace et des lignes ouvertes aux pièces : il est surtout faible en finale, quand il reste peu de pièces pour l'aider.
 :::
@@ -52,7 +52,7 @@ Ils ont une petite compensation : ils contrôlent plus de cases à côté d'eux 
 :::
 
 ::: position fen="4k3/8/8/2p1p3/2P1P3/3P4/8/4K3 w - - 0 1" cases="d3,d4"
-**Le [[pion-arriere|pion arriéré]].** Le pion d3 est resté derrière ses voisins c4 et e4. Ceux-ci ne peuvent plus revenir le protéger : un pion ne recule jamais.
+**Le [[pion-arriere|pion arriéré]].** Le pion d3 est resté derrière ses voisins c4 et e4, partis sans l'attendre. Ceux-ci ne peuvent plus revenir le protéger : un pion ne recule jamais.
 
 Il est coincé : s'il avance en d4, les pions c5 et e5 le prennent. Il reste donc en d3, sur une colonne où une tour adverse viendra l'attaquer, et la case devant lui, d4, devient une case idéale pour une pièce noire.
 :::
@@ -102,7 +102,7 @@ Pourquoi ça marche : chaque sacrifice **attire** un pion noir sur une autre col
 :::
 
 ::: position fen="6k1/5ppp/2n1n3/8/3P4/8/5PPP/R5K1 w - - 0 1" fleches="d4d5" eval="+-"
-**Le pion [[fourchette]].** Un pion qui attaque deux pièces à la fois est une arme redoutable : **d5** attaque les deux cavaliers, et aucun ne peut prendre le pion. Un seul cavalier peut fuir : les Blancs gagnent une pièce. Même quand une des pièces peut reprendre le pion, l'échange reste bon : on donne un pion (1) pour une pièce (3).
+**Le pion [[fourchette]].** Un pion qui attaque deux pièces à la fois est une arme redoutable, et vexante pour des pièces qui valent trois fois plus que lui : **d5** attaque les deux cavaliers, et aucun ne peut prendre le pion. Un seul cavalier peut fuir : les Blancs gagnent une pièce. Même quand une des pièces peut reprendre le pion, l'échange reste bon : on donne un pion (1) pour une pièce (3).
 :::
 
 ::: coup fen="8/8/8/6k1/1P6/8/8/7K w - - 0 1" solution="b4b5"

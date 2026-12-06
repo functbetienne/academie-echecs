@@ -21,7 +21,7 @@ Comment se déplaçait l'ancêtre de la dame dans le shatranj ?
 
 # Théorie
 
-La dame vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Au centre d'un échiquier vide, elle contrôle 27 cases. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
+La dame, la plus puissante et la plus convoitée des pièces, vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Au centre d'un échiquier vide, elle contrôle 27 cases. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
 
 **Comment trouver une attaque double** : repère les cibles (le roi, les pièces non protégées), puis cherche une case d'où la dame les attaque **en même temps**. Si l'une des menaces est un échec, l'adversaire doit d'abord le parer, et l'autre menace passe.
 
@@ -30,7 +30,7 @@ Ici, **Dd5+** donne échec au roi et attaque en même temps la tour a8. Le roi d
 :::
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" cases="d1,b1,c1,f1"
-Mais sa valeur est aussi sa faiblesse : la dame ne peut pas s'échanger contre une pièce plus faible. Si elle sort trop tôt, chaque pièce adverse qui l'attaque **gagne un [[temps]]** de [[developpement|développement]]. En [[ouverture]], on sort d'abord les cavaliers et les fous.
+Mais sa valeur est aussi sa faiblesse : trop précieuse pour s'échanger contre une pièce plus faible, elle doit s'enfuir devant le moindre cavalier. Si elle sort trop tôt, chaque pièce adverse qui l'attaque **gagne un [[temps]]** de [[developpement|développement]]. En [[ouverture]], on sort d'abord les cavaliers et les fous.
 :::
 
 ::: qcm reponse="a"
@@ -48,13 +48,13 @@ Pourquoi ne sort-on pas la dame trop tôt ?
 :::
 
 ::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" cases="f7" fleches="h5f7,c4f7"
-Le **[[mat-du-berger|mat du berger]]** : la dame et le fou visent ensemble la case f7, défendue seulement par le roi. **Dxf7** est mat. Ce schéma piège encore des milliers de débutants chaque jour.
+Le **[[mat-du-berger|mat du berger]]** : la dame et le fou visent ensemble la case f7, défendue seulement par le roi. **Dxf7** est mat. Ce schéma, que chacun croit connaître, piège encore des milliers de débutants chaque jour.
 
 Pourquoi « berger » ? Personne ne le sait avec certitude. Les Allemands et les Espagnols parlent aussi d'un berger, les Anglais d'un écolier, les Italiens d'un barbier.
 :::
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3" cases="f7"
-Comment s'en défendre ? Ici, la dame et le fou menacent déjà **Dxf7#**. La meilleure parade est **…g6** : le pion bloque la diagonale et chasse la dame. **…De7** protège aussi f7. Mais **…Cf6??**, le coup naturel, perd tout de suite.
+Comment s'en défendre ? Ici, la dame et le fou menacent déjà **Dxf7#**. La meilleure parade est **…g6** : le pion bloque la diagonale et chasse la dame. **…De7** protège aussi f7. Mais **…Cf6??**, le coup le plus naturel du monde, perd tout de suite.
 :::
 
 ::: qcm reponse="b" fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"

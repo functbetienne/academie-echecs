@@ -21,16 +21,21 @@ D'où vient le mot « roque » ?
 
 # Théorie
 
-La tour vaut **5**. Elle est puissante mais lente à entrer en jeu : au début de la partie, elle est enfermée dans son coin, derrière ses pions. Une tour n'a de force que sur une **ligne libre** : tout son jeu consiste à en trouver une.
+La tour vaut **5**. Au début de la partie, pourtant, enfermée dans son coin, derrière le mur de ses propres pions, elle ne voit rien. Tant que ses lignes restent fermées, la plus lourde des pièces après la dame n'est qu'une pierre. Mais qu'une ligne s'ouvre, et la pierre devient torrent : une tour n'a de force que sur une **ligne libre**, et tout son jeu consiste à en trouver une.
 
 ::: position fen="r5k1/pp3ppp/2p5/8/8/2P5/PP3PPP/3R2K1 w - - 0 1" cases="d1,d2,d3,d4,d5,d6,d7,d8"
-**Les [[colonne-ouverte|colonnes ouvertes]].** Une colonne sans aucun pion est une autoroute pour la tour. Sur une colonne fermée, elle bute sur son propre pion et ne voit rien ; ici, la tour d1 contrôle toute la colonne *d*.
+**Les [[colonne-ouverte|colonnes ouvertes]].** Une colonne sans aucun pion est une autoroute pour la tour. Sur une colonne fermée, elle bute sur son propre pion ; ici, la tour d1 tient toute la colonne *d*, de d2 à d8.
 
-**Comment s'en servir**, en trois temps : **occupe** la colonne ouverte la première, **double** tes tours dessus si l'adversaire la conteste, puis **entre** dans le camp adverse, souvent sur la 7ᵉ rangée. Une colonne avec seulement des pions adverses est **semi-ouverte** : la tour y attaque le pion qui la ferme.
+**Comment s'en servir**, en trois temps :
+1. **occupe** la colonne ouverte la première ;
+2. **double** tes tours dessus si l'adversaire la conteste ;
+3. **entre** dans le camp adverse, le plus souvent par la 7ᵉ rangée.
+
+Une colonne avec seulement des pions adverses est **semi-ouverte** : la tour y attaque le pion qui la ferme.
 :::
 
 ::: position fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" cases="b7,c7,d7,e7,f7,g7,h7"
-**La 7ᵉ rangée.** Une tour qui entre sur la 7ᵉ rangée attaque les pions adverses encore sur leur case de départ. Pourquoi ils sont si faibles : des pions côte à côte ne se protègent pas, un pion ne protège qu'en diagonale vers l'avant. Il faut donc des pièces pour les défendre. En plus, la tour enferme le roi sur la dernière rangée. Deux tours sur la 7ᵉ sont souvent décisives.
+**La 7ᵉ rangée.** Une tour qui entre sur la 7ᵉ rangée prend le camp adverse à revers : elle attaque les pions encore sur leur case de départ. Pourquoi ils sont si faibles : des pions côte à côte ne se protègent pas, un pion ne protège qu'en diagonale vers l'avant. Il faut donc des pièces pour les défendre. En plus, la tour enferme le roi sur la dernière rangée. Deux tours sur la 7ᵉ sont souvent décisives : le camp adverse ressemble alors à une ville dont les remparts sont tombés.
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" cases="g8,f7,g7,h7" fleches="a1a8"

@@ -23,7 +23,7 @@ Sur quel plateau le chaturanga s'est-il installé ?
 
 # Théorie
 
-L'échiquier compte **64 cases**, 32 claires et 32 foncées. On le pose toujours de façon que chaque joueur ait **une case claire dans son coin droit**. Retiens la formule : *« blanche à droite »*.
+L'échiquier est un petit pays carré : **64 cases**, 32 claires et 32 foncées. On le pose toujours de façon que chaque joueur ait **une case claire dans son coin droit**. Retiens la formule : *« blanche à droite »*.
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="h1,a8"
 Vu du côté des Blancs, h1 est la case du coin droit : elle est claire. Côté Noirs, a8 est aussi à droite, et claire elle aussi.
@@ -38,7 +38,7 @@ Les lignes horizontales sont les [[rangee|rangées]], numérotées de **1 à 8**
 :::
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,b2,c3,d4,e5,f6,g7,h8"
-Les lignes obliques sont les [[diagonale|diagonales]]. Une diagonale garde toujours la même couleur de cases. Les deux plus longues, a1–h8 et a8–h1, traversent tout l'échiquier : 8 cases chacune.
+Les lignes obliques sont les [[diagonale|diagonales]], fidèles à leur couleur : une diagonale ne traverse que des cases d'une même couleur. Les deux plus longues, a1–h8 et a8–h1, traversent tout l'échiquier : 8 cases chacune.
 :::
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="e4"
@@ -46,7 +46,7 @@ Chaque case a donc un nom unique : sa colonne, puis sa rangée. La case surlign�
 :::
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="d4,e4,d5,e5"
-Quatre cases jouent un rôle à part : d4, e4, d5 et e5 forment le [[centre]]. Une pièce placée là rayonne dans toutes les directions. Tu verras tout au long de l'académie que la lutte pour le centre commence dès le premier coup.
+Quatre cases jouent un rôle à part : d4, e4, d5 et e5 forment le [[centre]], le cœur du pays, que les deux camps se disputent. Une pièce placée là rayonne dans toutes les directions. Tu verras tout au long de l'académie que la lutte pour le centre commence dès le premier coup.
 :::
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="e1,f1,g1,h1,e8,f8,g8,h8"
@@ -72,7 +72,7 @@ Les dames sont en d1 et d8, les rois en e1 et e8. Chaque dame est sur une case d
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a2,b2,c2,d2,e2,f2,g2,h2,a7,b7,c7,d7,e7,f7,g7,h7"
-Les pions forment un mur sur la 2ᵉ rangée pour les Blancs et sur la 7ᵉ pour les Noirs. Les Blancs jouent toujours le premier coup.
+Les pions, humbles fantassins, forment un mur sur la 2ᵉ rangée pour les Blancs et sur la 7ᵉ pour les Noirs. Les Blancs jouent toujours le premier coup.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" fleches="e2e4"

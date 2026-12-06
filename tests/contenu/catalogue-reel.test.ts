@@ -103,4 +103,17 @@ describe('contenu réel', () => {
     }
     expect(fautifs).toEqual([]);
   });
+
+  it('chaque module a une fiche À retenir de 3 à 5 positions, sans exercice', () => {
+    const FICHES_NIVEAUX = [0];
+    const fautifs: string[] = [];
+    for (const n of catalogue.niveaux.filter((x) => FICHES_NIVEAUX.includes(x.numero))) {
+      for (const m of n.modules) {
+        const positions = m.aRetenir.filter((b) => b.type === 'texte' && b.position).length;
+        if (positions < 3 || positions > 5) fautifs.push(`${m.id} : ${positions} position(s)`);
+        if (exercices(m.aRetenir).length) fautifs.push(`${m.id} : exercice dans la fiche`);
+      }
+    }
+    expect(fautifs).toEqual([]);
+  });
 });

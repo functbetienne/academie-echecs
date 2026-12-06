@@ -203,6 +203,28 @@ Comment note-t-on un coup des Noirs ?
 Joue le pion de **d2 en d4**.
 :::
 
+# À retenir
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="h1,a8"
+**Blanche à droite.** On pose l'échiquier pour que chaque joueur ait une case claire dans son coin droit : h1 pour les Blancs, a8 pour les Noirs. Sinon, la dame et le roi échangent leurs places et toute la partie est faussée.
+:::
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="e4"
+**Chaque case a un nom : sa [[colonne]], puis sa [[rangee|rangée]].** Les colonnes vont de *a* à *h*, les rangées de 1 à 8 depuis le camp blanc. La case surlignée est donc **e4**. C'est la [[notation-algebrique|notation algébrique]] : elle permet d'écrire et de rejouer n'importe quelle partie.
+:::
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,b2,c3,d4,e5,f6,g7,h8"
+**Une [[diagonale]] garde toujours la même couleur.** Ses cases se touchent par un coin, et deux cases qui se touchent par un coin sont de même couleur. Les deux grandes diagonales, a1–h8 et a8–h1, comptent 8 cases.
+:::
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="d4,e4,d5,e5"
+**Le [[centre]] : d4, e4, d5, e5.** Une pièce placée là rayonne dans toutes les directions, alors qu'au bord la moitié de ses routes sort de l'échiquier. C'est pourquoi la lutte pour le centre commence dès le premier coup.
+:::
+
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="e7e5"
+**Noter un coup.** On écrit le numéro du coup, puis la case d'arrivée : **1.e4**. Un coup noir prend trois points : **1…e5**. Les Blancs jouent toujours en premier.
+:::
+
 # Bonus
 
 ::: qcm reponse="a" fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="c6"

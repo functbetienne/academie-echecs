@@ -191,6 +191,28 @@ Gagne une pièce : prends le cavalier.
 Ta dame est attaquée par la tour. Que joues-tu ?
 :::
 
+# À retenir
+
+::: position fen="k7/8/8/8/3B4/8/8/7K w - - 0 1" cases="a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
+**La tour va en ligne droite, le fou en [[diagonale]], aussi loin que la route est libre.** Le fou ne quitte donc jamais sa couleur de cases : chaque camp a un fou des cases claires et un fou des cases foncées.
+:::
+
+::: position fen="k7/8/8/8/3Q4/8/8/7K w - - 0 1" cases="d1,d2,d3,d5,d6,d7,d8,a4,b4,c4,e4,f4,g4,h4,a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
+**La dame réunit la tour et le fou.** Lignes droites et diagonales : au centre, elle contrôle 27 cases. C'est la pièce la plus puissante. Le roi, lui, ne fait qu'un pas, dans toutes les directions.
+:::
+
+::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
+**Le cavalier saute en « L »** : deux cases tout droit, puis une sur le côté. C'est la seule pièce qui passe par-dessus les autres. Il atterrit toujours sur une case de l'autre couleur.
+:::
+
+::: position fen="k7/8/8/3pnp2/4P3/8/8/7K w - - 0 1" cases="d5,f5" fleches="e4d5,e4f5"
+**Le pion avance tout droit mais prend en diagonale.** Ici, le cavalier e5 le bloque : le pion ne peut pas le prendre. En revanche, il peut prendre d5 ou f5. Un pion ne recule jamais.
+:::
+
+::: position fen="k7/8/8/8/3B4/8/1P6/7K w - - 0 1" cases="b2,a1"
+**Aucune pièce ne traverse les autres, sauf le cavalier.** Le fou d4 ne peut pas aller en a1 : son propre pion b2 lui barre la route. Et on ne prend jamais ses propres pièces.
+:::
+
 # Bonus
 
 ::: qcm reponse="b" fen="k7/8/8/8/3R4/8/8/7K w - - 0 1"

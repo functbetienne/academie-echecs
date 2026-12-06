@@ -220,6 +220,28 @@ Mat en 1.
 Mat en 1 — attention au pat.
 :::
 
+# À retenir
+
+::: position fen="6k1/5ppp/8/8/8/8/5PPP/3Rr1K1 w - - 0 1" fleches="d1e1"
+**Trois façons de parer un [[echec]] : fuir, prendre, interposer.** Ici, le roi g1 ne peut pas fuir, mais la tour blanche prend la tour qui attaque : **Txe1**. Contre un cavalier, on ne peut pas interposer : il saute.
+:::
+
+::: position fen="4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1" cases="g8" eval="#"
+**[[echec-et-mat|Échec et mat]] : le roi est en échec et aucune des trois parades n'existe.** La partie s'arrête là, on ne prend jamais le roi. Ici, ses propres pions l'enferment sur sa rangée : c'est le [[mat-du-couloir|mat du couloir]].
+:::
+
+::: position fen="7k/5Q2/6K1/8/8/8/8/8 b - - 0 1" cases="h8,g8,g7,h7" eval="="
+**Le [[pat]] n'est pas un mat.** Le camp au trait n'est **pas** en échec mais n'a aucun coup légal : la partie est [[nulle]], même avec une dame de moins. Avant de serrer le roi adverse, vérifie toujours qu'il lui reste un coup.
+:::
+
+::: position fen="6k1/6pp/5p2/4r3/8/2B5/5PPP/6K1 w - - 0 1" fleches="c3e5" eval="="
+**La [[valeur-des-pieces|valeur des pièces]] : pion 1, cavalier 3, fou 3, tour 5, dame 9.** Pour juger un échange, additionne ce que tu prends et retire ce que tu donnes. Ici, **Fxe5** donne 3 pour prendre 5 : la tour de plus des Noirs ne compte plus, la position est égale.
+:::
+
+::: position fen="8/8/4k3/8/8/2B5/8/4K3 w - - 0 1" eval="="
+**Les autres nulles.** Accord, triple répétition, règle des 50 coups, et matériel insuffisant : roi et fou, ou roi et cavalier, ne peuvent pas mater un roi seul.
+:::
+
 # Bonus
 
 ::: coup fen="6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" solution="d1d8"

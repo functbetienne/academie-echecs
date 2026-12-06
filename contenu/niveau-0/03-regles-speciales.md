@@ -200,6 +200,28 @@ Les Noirs viennent de jouer e7-e5. Gagne la partie.
 À toi : quelle promotion gagne ?
 :::
 
+# À retenir
+
+::: position fen="4k3/8/8/8/8/8/4P3/4K3 w - - 0 1" cases="e3,e4"
+**Le double pas.** À son tout premier coup, un pion peut avancer d'une ou de deux cases. Ensuite, il n'avance plus que d'une case à la fois.
+:::
+
+::: position fen="4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2" cases="d6" fleches="e5d6"
+**La [[prise-en-passant|prise en passant]].** Le pion noir vient de faire son double pas et s'arrête à côté du pion e5. Celui-ci le prend comme s'il n'avait avancé que d'une case : **exd6**. Pourquoi : sans cette règle, le double pas permettrait d'échapper à une prise. Ce droit ne dure qu'un seul coup.
+:::
+
+::: position fen="8/2q1P3/5k2/8/7P/7K/8/8 w - - 0 1" cases="e8,c7,f6" eval="+-"
+**La [[promotion]].** Un pion qui atteint la dernière rangée devient dame, tour, fou ou cavalier, au choix. Presque toujours une dame, mais pas toujours : ici, **e8=C+** attaque à la fois le roi et la dame, et gagne.
+:::
+
+::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" fleches="e1g1,h1f1"
+**Le [[roque]] met le roi à l'abri et sort la tour.** Le roi avance de deux cases vers la tour, puis la tour saute de l'autre côté du roi. Petit roque : roi en g1, tour en f1 (**O-O**) ; grand roque : roi en c1, tour en d1 (**O-O-O**).
+:::
+
+::: position fen="1r4k1/8/8/8/8/8/8/R3K2R w KQ - 0 1" cases="b1" fleches="e1c1"
+**Les conditions du roque.** Ni le roi ni la tour n'ont bougé, les cases entre eux sont vides, et le roi n'est pas en échec, ne traverse pas et n'arrive pas sur une case attaquée. La tour, elle, peut traverser une case attaquée : ici, le grand roque est permis malgré la tour noire sur b1.
+:::
+
 # Bonus
 
 ::: qcm reponse="b"

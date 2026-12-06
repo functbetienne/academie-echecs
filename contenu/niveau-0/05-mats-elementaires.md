@@ -184,6 +184,28 @@ Mat en 1.
 Mat en 1.
 :::
 
+# À retenir
+
+::: position fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" fleches="a2a7,b1b8"
+**Enfermer le roi dans une boîte, puis la rétrécir jusqu'au bord.** Avec deux tours, c'est l'[[escalier]] : une tour coupe une rangée, l'autre donne échec sur la suivante, et elles passent devant à tour de rôle. Ici, **Ta7** puis **Tb8** mat.
+:::
+
+::: position fen="8/8/8/4k3/2Q5/8/8/4K3 b - - 0 1" cases="e5,f5,g5,h5,d6,f6,g6,h6,d7,e7,g7,h7,d8,e8,f8,h8" eval="+-"
+**Dame et roi : suis le roi à un saut de cavalier.** À cette distance, il ne peut pas prendre la dame, elle ne donne pas échec (un échec le laisserait courir), et elle lui retire le plus de cases. La boîte rétrécit à chaque coup.
+:::
+
+::: position fen="6k1/8/5Q2/8/8/8/8/4K3 b - - 0 1" cases="g8,h7" eval="+-"
+**Au bord, arrête de serrer : attention au [[pat]].** Il ne reste au roi noir que g8 et h7 ; une case de moins, et il n'aurait plus aucun coup. Laisse la dame en place et fais venir ton roi.
+:::
+
+::: position fen="4k3/8/4K3/8/8/8/8/7Q w - - 0 1" fleches="h1h8" eval="+-"
+**Le roi finit le travail.** Seule, la dame ne mate pas : il faut que ton roi garde les cases de fuite. Ici, le roi e6 tient d7, e7 et f7 : **Dh8** est mat.
+:::
+
+::: position fen="8/8/4k3/R7/4K3/8/8/8 w - - 0 1" fleches="a5a6" eval="+-"
+**Tour et roi : couper, approcher, pousser.** La tour coupe une rangée, ton roi vient face au roi adverse (l'[[opposition]]), puis la tour donne échec : il doit reculer d'une rangée. Ici, **Ta6+**. Au bord, il ne peut plus reculer : c'est mat.
+:::
+
 # Bonus
 
 ::: coup fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" solution="b1b7 e8d8 a2a8|a2a7 e8f8 b1b8"

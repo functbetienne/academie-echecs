@@ -5,12 +5,12 @@ ordre: 1
 ---
 # Histoire
 
-Avant les pièces, il y a le terrain. Le plateau de 8 × 8 cases est bien plus ancien que les échecs : en Inde, on jouait déjà des jeux de course sur l'[[ashtapada]], un plateau de soixante-quatre cases toutes de la même couleur.
+Tout commence par un terrain. Bien avant la première partie d'échecs, en Inde, on traçait déjà un plateau de soixante-quatre cases, toutes de la même couleur : l'[[ashtapada]], où l'on jouait à des jeux de course.
 
-Vers le VIᵉ siècle, des joueurs indiens y installent deux petites armées : c'est le [[chaturanga]]. Le jeu passe en Perse, puis dans le monde arabe sous le nom de [[shatranj]], et arrive en Europe vers l'an mil, par l'Espagne et l'Italie.
+Vers le VIᵉ siècle, des joueurs indiens y font entrer deux petites armées, face à face : le [[chaturanga]] est né. Commence alors un long voyage. Le jeu traverse la Perse, gagne le monde arabe sous le nom de [[shatranj]], puis atteint l'Europe vers l'an mil, par l'Espagne et l'Italie. Des siècles de route, de joueur en joueur.
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,b2,c3,d4,e5,f6,g7,h8"
-Les cases claires et foncées ne viennent qu'ensuite, en Europe, au Moyen Âge. Ce damier n'est pas qu'un décor : il rend visibles les [[diagonale|diagonales]], que les pièces européennes vont bientôt parcourir bien plus loin qu'en Inde.
+C'est seulement en Europe, au Moyen Âge, que le plateau se couvre de cases claires et foncées. Ce damier n'est pas un ornement : il dessine les [[diagonale|diagonales]], ces routes obliques que les pièces européennes vont bientôt parcourir bien plus loin qu'en Inde. Le champ de bataille que tu as sous les yeux porte plus de mille ans d'histoire.
 :::
 
 ::: qcm reponse="b"

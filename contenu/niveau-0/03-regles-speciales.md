@@ -5,14 +5,14 @@ ordre: 3
 ---
 # Histoire
 
-Au Moyen Âge, une partie d'échecs était lente : les pions n'avançaient que d'une case, la dame et le fou étaient faibles. Les joueurs européens ont alors inventé des règles pour accélérer le jeu.
+Au Moyen Âge, une partie d'échecs s'étirait longuement. Les pions avançaient d'une seule case, la dame et le fou faisaient de petits pas : les deux armées mettaient longtemps à se rencontrer. Alors les joueurs européens ont osé changer les règles, pour donner au jeu de l'élan.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" fleches="e2e4"
-Le **[[double-pas|double pas]]** du pion apparaît en Europe vers le XIIIᵉ siècle. La **prise en passant** naît pour le compenser, plus tard, et met longtemps à être acceptée partout : en Italie, on jouait encore sans elle au XIXᵉ siècle.
+Vers le XIIIᵉ siècle apparaît en Europe le **[[double-pas|double pas]]** : le pion s'élance de deux cases d'un coup. Pour compenser cet élan naît plus tard la **prise en passant**, qui mettra longtemps à convaincre tout le monde : en Italie, on jouait encore sans elle au XIXᵉ siècle.
 :::
 
 ::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" cases="e1,g1,c1"
-Le **roque** descend d'un vieux « saut du roi ». Sa forme actuelle s'impose peu à peu entre le XVIᵉ et le XVIIᵉ siècle, après des siècles de variantes locales (l'Italie garde les siennes jusqu'au XIXᵉ siècle).
+Le **roque** descend d'un vieux « saut du roi ». Il a fallu des siècles de variantes locales avant que sa forme actuelle s'impose, peu à peu, entre le XVIᵉ et le XVIIᵉ siècle ; l'Italie garde les siennes jusqu'au XIXᵉ siècle. Les règles que tu vas apprendre ici sont nées de ces longues hésitations.
 :::
 
 ::: qcm reponse="a"

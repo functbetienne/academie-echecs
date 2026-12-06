@@ -96,7 +96,7 @@ Gagne la tour.
 :::
 
 ::: coup fen="1k4r1/ppp4Q/8/8/8/8/PPP5/1K6 b - - 0 1" solution="g8g1"
-Punis la dame gourmande.
+La dame blanche est partie se servir en h7. Profite de son absence.
 :::
 
 ::: qcm reponse="c"

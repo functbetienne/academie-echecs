@@ -928,3 +928,23 @@ kbd {
 .avis-retour.visible {
   opacity: 1;
 }
+
+/* Réponse acceptée : un bref halo vert, discret. */
+@keyframes accepte {
+  0% {
+    box-shadow: 0 0 0 0 rgba(63, 125, 88, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(63, 125, 88, 0);
+  }
+}
+
+.bloc-accepte {
+  animation: accepte 0.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloc-accepte {
+    animation: none;
+  }
+}

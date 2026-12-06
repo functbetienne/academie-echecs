@@ -5,14 +5,14 @@ ordre: 4
 ---
 # Histoire
 
-L'expression « échec et mat » vient du persan *shāh māt*. *Shāh* veut dire « roi » ; pour *māt*, les spécialistes hésitent entre « le roi est mort » et « le roi est sans ressource, pris au piège ». Dans les deux cas, l'idée est la même : le roi ne peut plus s'échapper.
+Trois mots résonnent à travers les siècles : « échec et mat ». Ils viennent du persan *shāh māt*. *Shāh* veut dire « roi » ; pour *māt*, les spécialistes hésitent entre « le roi est mort » et « le roi est sans ressource, pris au piège ». Dans les deux cas, le verdict est le même : le roi ne peut plus s'échapper.
 
 ::: position fen="4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1" cases="g8" eval="#"
-Le mot *échecs* lui-même vient de là : on a nommé le jeu d'après le cri qui annonce l'attaque du roi.
+Le mot *échec*, le cri qui annonce l'attaque du roi, a donné son nom au jeu tout entier : les *échecs*.
 :::
 
 ::: position fen="7k/5Q2/6K1/8/8/8/8/8 b - - 0 1" cases="h8" eval="="
-Le **pat**, lui, a longtemps changé de sens selon les pays : il a compté comme une victoire, comme une défaite, ou comme une nulle. Il n'est devenu une nulle partout qu'au XIXᵉ siècle.
+Le **pat**, lui, a longtemps été une énigme : selon les pays et les époques, il a compté comme une victoire, comme une défaite ou comme une nulle. Il a fallu attendre le XIXᵉ siècle pour que tous les joueurs s'accordent : le pat est nulle.
 :::
 
 ::: qcm reponse="b"

@@ -5,10 +5,10 @@ ordre: 2
 ---
 # Histoire
 
-Avec la tour et le roi, le cavalier fait partie des pièces dont le déplacement n'a **jamais changé**. Le cheval du [[chaturanga]] indien sautait déjà en « L », le cavalier du [[shatranj]] aussi, et le nôtre fait exactement la même chose. Pendant que la dame, le fou et le pion gagnaient de nouveaux pouvoirs, lui est resté identique depuis plus de mille ans.
+Les empires ont passé, les langues se sont transformées, les règles ont changé ; le cavalier, lui, n'a **jamais changé**. Avec la tour et le roi, il fait partie des pièces dont le déplacement est resté le même depuis l'origine. Le cheval du [[chaturanga]] indien sautait déjà en « L », le cavalier du [[shatranj]] aussi, et le tien fait exactement le même saut. Pendant que la dame, le fou et le pion gagnaient de nouveaux pouvoirs, lui galopait, identique, à travers plus de mille ans.
 
 ::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
-Son saut a fasciné les mathématiciens : le « problème du cavalier », parcourir les 64 cases sans repasser deux fois sur la même, a été étudié par Euler au XVIIIᵉ siècle.
+Ce saut étrange a fasciné jusqu'aux mathématiciens. Le « problème du cavalier », parcourir les 64 cases sans jamais repasser par la même, a été étudié au XVIIIᵉ siècle par Euler, l'un des plus grands mathématiciens de l'histoire.
 :::
 
 ::: qcm reponse="a"
@@ -113,7 +113,7 @@ Côté défense : ne place jamais ton roi et ta dame (ou ta tour) à **un saut d
 :::
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
-Les Noirs ont mal placé leur roi et leur dame. Punis-les.
+Les Noirs ont placé leur roi et leur dame à un saut de cavalier d'une même case. Montre-leur pourquoi c'est une mauvaise idée.
 :::
 
 # Limites

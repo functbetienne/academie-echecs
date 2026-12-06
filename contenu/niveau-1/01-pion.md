@@ -5,10 +5,10 @@ ordre: 1
 ---
 # Histoire
 
-Le pion est le fantassin de l'armée indienne du [[chaturanga]]. Pendant des siècles, il n'avance que d'une case à la fois et, arrivé au bout, ne devient qu'un conseiller, la pièce la plus faible du jeu.
+Le pion est le fantassin de l'armée indienne du [[chaturanga]], le plus humble des soldats. Pendant des siècles, il avance d'une case à la fois et, s'il atteint le bout du champ de bataille, ne devient qu'un conseiller, l'une des pièces les plus faibles du jeu.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a2,b2,c2,d2,e2,f2,g2,h2"
-Tout change en Europe : le [[double-pas|double pas]] accélère son départ, la [[promotion]] en dame en fait une menace mortelle. Au XVIIIᵉ siècle, le Français **Philidor**, meilleur joueur de son temps, écrit en 1749 que les pions sont « l'âme des échecs ». Avant lui, on les voyait comme de simples obstacles ; lui montre que leur placement décide du plan de toute la partie.
+Puis tout change en Europe : le [[double-pas|double pas]] lui donne de l'élan, la [[promotion]] en dame fait de chaque pion une menace redoutable. Au XVIIIᵉ siècle, le Français **Philidor**, meilleur joueur de son temps, écrit en 1749 que les pions sont « l'âme des échecs ». Avant lui, on les voyait comme de simples obstacles ; lui révèle que leur placement décide du plan de toute la partie. Le plus petit soldat devient le stratège discret de l'armée.
 :::
 
 ::: qcm reponse="b"
@@ -152,7 +152,7 @@ Autre piège : avancer un pion sur une case contrôlée par deux pions adverses.
 :::
 
 ::: coup fen="rnbqkbnr/ppppp2p/5p2/6p1/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3" solution="d1h5"
-Les Noirs ont trop poussé leurs pions. Punis-les.
+Les Noirs ont poussé leurs pions avec beaucoup d'enthousiasme. Montre-leur ce que ça coûte.
 > Indice : regarde la diagonale qui mène au roi noir.
 :::
 

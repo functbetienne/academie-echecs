@@ -5,10 +5,10 @@ ordre: 5
 ---
 # Histoire
 
-Dans le [[shatranj]], la dame n'existait pas : son ancêtre, le conseiller, ne bougeait que d'une case en diagonale. Mater était long et difficile. Les joueurs arabes avaient aussi une autre règle : celui qui prenait toutes les pièces adverses et laissait le roi **dépouillé** gagnait la partie.
+Dans le [[shatranj]], la dame n'existait pas encore : son ancêtre, le conseiller, avançait d'une case en diagonale. Avec des pièces si lentes, mater était une longue affaire. Les joueurs arabes connaissaient aussi une autre voie vers la victoire : prendre toutes les pièces adverses et laisser le roi seul, **dépouillé**.
 
 ::: position fen="4k3/8/4K3/8/8/8/8/7Q w - - 0 1" eval="+-"
-Aujourd'hui, prendre tout ne suffit plus : il faut **mater**. Avec une dame ou une tour, c'est toujours possible contre un roi seul, à condition de connaître la méthode. Ces mats sont les premiers que tout joueur apprend, depuis des siècles.
+Aujourd'hui, la règle est plus exigeante : il faut **mater**. Avec une dame ou une tour, c'est toujours possible contre un roi seul, à condition de connaître la méthode. Ces mats sont le premier savoir que les joueurs se transmettent depuis des siècles : à ton tour de le recevoir.
 :::
 
 ::: qcm reponse="a"

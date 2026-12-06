@@ -5,10 +5,10 @@ ordre: 5
 ---
 # Histoire
 
-La pièce la plus puissante du jeu a longtemps été la plus faible. Dans le [[shatranj]], le conseiller du roi, le *firzan* (ou *fers*), ne se déplaçait que d'**une case en diagonale**. En Europe, il devient peu à peu la « reine », mais garde ce pas minuscule.
+Voici l'histoire la plus spectaculaire des échecs : celle d'une pièce minuscule devenue toute-puissante. Dans le [[shatranj]], le conseiller du roi, le *firzan* (ou *fers*), ne faisait qu'**un pas en diagonale**. En Europe, il devient peu à peu la « reine », mais garde, pendant des siècles, ce pas timide.
 
 ::: position fen="k7/8/8/8/3Q4/8/8/7K w - - 0 1" cases="d1,d2,d3,d5,d6,d7,d8,a4,b4,c4,e4,f4,g4,h4,a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
-Puis, à la fin du XVᵉ siècle, en Europe du Sud, la réforme éclate : la dame peut désormais aller aussi loin qu'elle veut, en ligne droite et en diagonale. Les contemporains parlent d'échecs « de la dame enragée ». Le jeu devient soudain beaucoup plus rapide et tactique : c'est la naissance des échecs modernes.
+Puis, à la fin du XVᵉ siècle, en Europe du Sud, la réforme éclate comme un coup de tonnerre : la dame peut désormais traverser l'échiquier d'un bout à l'autre, en ligne droite comme en diagonale. Les contemporains parlent d'échecs « de la dame enragée ». Les parties, autrefois lentes, deviennent soudain rapides, tranchantes, pleines de pièges. Un jeu vieux de près de mille ans renaît : ce sont les échecs modernes, ceux que tu joues aujourd'hui.
 :::
 
 ::: qcm reponse="b"
@@ -49,6 +49,8 @@ Pourquoi ne sort-on pas la dame trop tôt ?
 
 ::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" cases="f7" fleches="h5f7,c4f7"
 Le **[[mat-du-berger|mat du berger]]** : la dame et le fou visent ensemble la case f7, défendue seulement par le roi. **Dxf7** est mat. Ce schéma piège encore des milliers de débutants chaque jour.
+
+Pourquoi « berger » ? Personne ne le sait avec certitude. Les Allemands et les Espagnols parlent aussi d'un berger, les Anglais d'un écolier, les Italiens d'un barbier.
 :::
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3" cases="f7"
@@ -90,7 +92,7 @@ Combien vaut la dame ?
 :::
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
-La dame aussi peut être victime d'une fourchette. Gagne-la.
+La dame non plus n'est pas à l'abri d'une fourchette. Gagne-la.
 :::
 
 # Pièges
@@ -100,11 +102,11 @@ Le **[[mat-du-lion|mat du lion]]**, le plus rapide possible : après 1.f3 e5 2.g
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" cases="a2,b8"
-La **dame gourmande** : la dame noire est allée prendre un pion en a2, loin de son roi. Elle ne défend plus la dernière rangée.
+La **dame en promenade** : la dame noire est partie cueillir un pion en a2, très loin de son roi. Charmante excursion ; pendant ce temps, plus personne ne garde la dernière rangée.
 :::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" solution="b1b8"
-Punis la dame gourmande.
+La dame est loin. Profite de son absence.
 :::
 
 # Limites

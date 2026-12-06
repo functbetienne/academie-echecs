@@ -5,17 +5,17 @@ ordre: 4
 ---
 # Histoire
 
-La tour descend du **char** de guerre indien. Dans le [[shatranj]], elle s'appelait *rukh* et se déplaçait déjà exactement comme aujourd'hui, en ligne droite et aussi loin qu'elle voulait : c'était de loin la pièce la plus forte du jeu.
+La tour descend du **char** de guerre indien. Dans le [[shatranj]], elle s'appelait *rukh* et filait déjà en ligne droite, aussi loin qu'elle voulait, exactement comme aujourd'hui. Pendant des siècles, elle fut de loin la pièce la plus forte du jeu : la reine du champ de bataille, bien avant la dame.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1,a8,h8"
-En vieux français, on l'appelait le **roc**, du persan *rukh*. Le mot est resté dans « [[roque]] », le coup qui la fait sauter par-dessus le roi. Sa forme de tour de château est venue plus tard, en Europe.
+En vieux français, on l'appelait le **roc**, du persan *rukh*. Le mot vit encore dans « [[roque]] », le coup qui la fait sauter par-dessus le roi. Sa silhouette de tour de château n'est venue que plus tard, en Europe : le char s'est fait forteresse.
 :::
 
 ::: qcm reponse="a"
 D'où vient le mot « roque » ?
 - [a] De « roc », l'ancien nom de la tour, venu du persan *rukh*
 - [b] Du roi, qui « roque » en se cachant
-- [c] D'un joueur italien nommé Rocco
+- [c] D'une règle inventée au XXᵉ siècle
 > La tour s'appelait le roc ; le roque est le coup du roc.
 :::
 
@@ -55,10 +55,16 @@ Qu'est-ce qu'une colonne ouverte ?
 La tour sait aussi faire l'**[[enfilade]]** : **Te1+** attaque le roi, qui doit quitter la colonne, et la dame e8 tombe.
 :::
 
-::: position fen="6k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1" cases="b1,b5" eval="+-"
-**La tour derrière le pion passé.** Placée derrière son pion, la tour le soutient jusqu'au bout : à chaque pas du pion, la tour contrôle **une case de plus** sur la colonne. Devant lui, ce serait l'inverse : chaque pas du pion lui retire une case, et elle finit par devoir quitter la colonne pour le laisser passer.
+::: position fen="6k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1" cases="b2,b3,b4,b5" eval="+-"
+**La tour derrière le pion passé.** Suis la colonne *b* : la tour b1 voit b2, b3, b4, et elle protège son pion b5. Quand le pion monte en b6, la tour gagne une case : b5. En b7, encore une. Plus le pion avance, plus la tour tient de terrain derrière lui, et elle l'escorte jusqu'à la promotion.
+:::
 
-La même logique vaut contre un pion passé adverse : la tour se place **derrière lui** pour le freiner. C'est une règle des finales attribuée à Tarrasch.
+::: position fen="1R6/5pkp/6p1/1P6/8/8/5PPP/6K1 w - - 0 1" cases="b6,b7"
+**Et devant le pion ?** Ici, la tour b8 est passée devant. Sur la colonne, il ne lui reste que b7 et b6 (elle protège encore b5). Quand le pion monte en b6, il lui cache cette case ; en b7, il ne lui en reste aucune. Pire : pour que le pion aille à dame, la tour doit **quitter b8**. Devant son pion, la tour encombre ; derrière lui, elle escorte.
+:::
+
+::: position fen="1R6/5pk1/6p1/8/1p6/8/5PPP/6K1 w - - 0 1" cases="b7,b6,b5,b4"
+**La règle de Tarrasch.** Siegbert Tarrasch (1862-1934), médecin allemand, fut l'un des meilleurs joueurs du monde à la fin du XIXᵉ siècle, et surtout un grand professeur : ses livres ont formé des générations de joueurs. On lui attribue cette règle des finales : **les tours se placent derrière les pions passés**. Derrière les tiens, pour les pousser ; derrière ceux de l'adversaire, pour les freiner. Ici, la tour b8 se tient derrière le pion noir b4 : elle l'attaque déjà, et s'il avance, elle le suit en gardant toute la colonne derrière lui.
 :::
 
 ::: position fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" fleches="b1b8"
@@ -106,7 +112,7 @@ Le remède : une **[[luft]]**, une case de fuite pour le roi. Ici, le pion h6 do
 :::
 
 ::: coup fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" solution="e1e8"
-La tour noire est allée trop loin. Punis-la.
+La tour noire est partie visiter b2. Profite de son absence.
 :::
 
 # Limites

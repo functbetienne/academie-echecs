@@ -5,6 +5,7 @@ import { evaluerCoup } from '../exercices/coup';
 import { evaluerQcm } from '../exercices/qcm';
 import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
 import type { ContexteBloc } from '../retours/vue-retour';
+import { blocALire, DELAI_AVANT_SUIVANT } from './lecture';
 
 export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel';
 
@@ -164,6 +165,12 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     etatResolu.resolu = true;
     majStatut(i);
     majVisibilite();
+    // Petit signe que la réponse est acceptée.
+    if (etatResolu.reussi) {
+      elements[i].classList.remove('bloc-accepte');
+      void elements[i].offsetWidth; // relance l'animation
+      elements[i].classList.add('bloc-accepte');
+    }
     // Avance la lecture jusqu'au bloc suivant qui porte une position ou un exercice.
     const suivant = opts.blocs.findIndex((_, j) => j > i && activable(j));
     const moi = jeton;
@@ -174,7 +181,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       const haut = cible.getBoundingClientRect().top + window.scrollY - window.innerHeight * (LIGNE_DE_LECTURE - 0.08);
       window.scrollTo({ top: Math.max(0, haut), behavior: 'smooth' });
       if (suivant >= 0) activer(suivant);
-    }, 900);
+    }, DELAI_AVANT_SUIVANT);
   };
 
   // Texte affiché du bloc, sans étiquette, statut, boutons d'action ni icône de signalement.
@@ -433,12 +440,13 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   }
 
   // ——— Ligne de lecture ———
+  const premier = opts.blocs.findIndex((_, i) => activable(i));
   const observateur = new IntersectionObserver(
     (entrees) => {
       for (const entree of entrees) {
         if (!entree.isIntersecting) continue;
         const i = Number((entree.target as HTMLElement).dataset.index);
-        if (activable(i)) activer(i);
+        if (activable(i)) activer(blocALire(window.scrollY, i, premier));
       }
     },
     { rootMargin: `-${LIGNE_DE_LECTURE * 100}% 0px -${(1 - LIGNE_DE_LECTURE) * 100 - 1}% 0px` },
@@ -446,7 +454,6 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   for (const e of elements) observateur.observe(e);
 
   majVisibilite();
-  const premier = opts.blocs.findIndex((_, i) => activable(i));
   if (premier >= 0) activer(premier);
 
   return () => {

@@ -116,7 +116,7 @@ Sacrifice de pions qui ouvre un chemin vers la promotion à travers les pions ad
 
 ## Double pas
 
-Au premier coup de chaque pion, droit d'avancer de deux cases au lieu d'une. Il peut être puni par la prise en passant.
+Au premier coup de chaque pion, droit d'avancer de deux cases au lieu d'une. La prise en passant en est le revers.
 
 ## Avant-poste
 

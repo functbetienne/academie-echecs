@@ -5,10 +5,10 @@ ordre: 3
 ---
 # Histoire
 
-Le fou descend de l'éléphant du [[chaturanga]]. Dans le [[shatranj]], cette pièce, l'*alfil*, sautait d'exactement **deux cases en diagonale**, par-dessus la case du milieu. Elle ne pouvait atteindre que 8 cases de tout l'échiquier : c'était l'une des pièces les plus faibles.
+Le fou descend de l'éléphant du [[chaturanga]]. Dans le [[shatranj]], cette pièce, l'*alfil*, sautait d'exactement **deux cases en diagonale**, par-dessus la case du milieu. De tout l'échiquier, elle ne pouvait atteindre que 8 cases : un géant pesant, aux pas comptés, l'une des pièces les plus faibles du jeu.
 
 ::: position fen="k7/8/8/8/3B4/8/8/7K w - - 0 1" cases="a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
-À la fin du XVᵉ siècle, en Europe du Sud, une réforme transforme le jeu : la dame et le fou deviennent des pièces **à longue portée**. Le plus ancien texte connu avec ces nouvelles règles vient de Valence, en Espagne, vers 1475. Le fou moderne était né : il traverse l'échiquier d'un seul coup.
+Puis vient la révolution. À la fin du XVᵉ siècle, en Europe du Sud, la dame et le fou deviennent des pièces **à longue portée**. Le plus ancien texte connu avec ces nouvelles règles vient de Valence, en Espagne, vers 1475. L'éléphant pesant devient un trait de lumière : le fou moderne traverse l'échiquier d'un seul coup.
 :::
 
 ::: qcm reponse="c"
@@ -101,7 +101,7 @@ Une enfilade gagne la partie. Trouve-la.
 # Pièges
 
 ::: position fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1" fleches="b7b6" eval="-+"
-Le piège classique : le **fou gourmand**. Le fou blanc vient de prendre un pion en a7. Mais après **…b6**, il est enfermé : b8 est contrôlée par le cavalier, et b6 est tenu par le pion c7. Le roi noir viendra le chercher.
+Le piège classique : le **pion de trop**. Le fou blanc vient de prendre le pion a7, l'air très satisfait. Mais après **…b6**, il est enfermé : b8 est contrôlée par le cavalier, et b6 est tenu par le pion c7. Le roi noir viendra le chercher.
 :::
 
 ::: position fen="4k3/pp3ppp/2p1p3/3p4/3P4/2P1PN2/PP3PPP/2B1K3 w - - 0 1" cases="c1,c3,d4,e3"

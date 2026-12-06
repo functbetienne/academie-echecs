@@ -5,10 +5,10 @@ ordre: 6
 ---
 # Histoire
 
-Le roi, *shah* en persan, est au cœur du jeu depuis le [[chaturanga]] : c'est lui qu'on attaque, et c'est son sort qui décide de la partie. Son déplacement, une case dans toutes les directions, n'a pas changé depuis l'Inde ancienne.
+Le roi, *shah* en persan, règne au cœur du jeu depuis le [[chaturanga]] : c'est lui que toute l'armée adverse vise, et c'est son sort qui décide de la partie. Son pas, une case dans toutes les directions, n'a pas changé depuis l'Inde ancienne. Le roi ne court pas : il se protège, jusqu'à la finale où il entre enfin dans la bataille.
 
 ::: position fen="4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1" cases="e1,g1,c1"
-Au Moyen Âge, en Europe, on lui accorde pourtant un privilège : un **saut** à son premier coup, de deux cases (ou en L, selon les régions). C'est l'ancêtre du [[roque]], qui prend sa forme actuelle entre le XVIᵉ et le XVIIᵉ siècle.
+Au Moyen Âge, en Europe, on lui accorde pourtant un privilège : un **saut** à son premier coup, de deux cases (ou en L, selon les régions). Ce saut royal est l'ancêtre du [[roque]], qui prend sa forme actuelle entre le XVIᵉ et le XVIIᵉ siècle.
 :::
 
 ::: qcm reponse="c"
@@ -100,7 +100,7 @@ Tu as les Noirs. Rattrape le pion blanc.
 :::
 
 ::: coup fen="r3k2r/ppp1bppp/8/8/8/8/PPP1QPPP/4R1K1 w kq - 0 1" solution="e2e7"
-Le roi noir n'a pas roqué. Punis-le.
+Le roi noir a oublié de roquer. Rappelle-lui pourquoi c'était une bonne idée.
 :::
 
 ::: qcm reponse="a"

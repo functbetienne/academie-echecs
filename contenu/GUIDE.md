@@ -6,6 +6,9 @@ Ce guide fixe les règles de tout contenu de l'Académie. La syntaxe des fichier
 
 - Français, tutoiement, phrases courtes. Un paragraphe = une idée = une position sur l'échiquier.
 - On enseigne la **vision moderne**. L'histoire est un fil qui donne du sens, jamais une deuxième vérité.
+- **Histoire** : une narration immersive, au souffle épique (des temps anciens, des révolutions du jeu, un jeu légendaire), qui fait entrer l'élève dans le monde des échecs. L'image reste une image : aucun fait inventé pour faire joli.
+- **Théorie et Démonstration** : la clarté d'abord, dans une belle langue. Une phrase doit se comprendre à la première lecture ; si elle compare deux situations, montre les deux sur l'échiquier.
+- **Public de tout âge** : aucun vocabulaire violent (« punis », « massacre »…) ni tournure ou nom pouvant avoir un double sens. À la place, une pointe d'ironie bienveillante (« La dame est loin. Profite de son absence. »).
 
 ## Profondeur
 

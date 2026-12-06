@@ -5,14 +5,14 @@ ordre: 2
 ---
 # Histoire
 
-Les pièces d'échecs sont une armée. Dans le [[chaturanga]] indien, chaque pièce représente un corps de l'armée de l'époque : le **char**, l'**éléphant**, le **cheval**, le **fantassin**, et autour du roi un **conseiller**.
+Regarde bien les pièces devant toi : c'est une armée, et elle vient de loin. Dans le [[chaturanga]] indien, chacune représentait un corps de l'armée de l'époque : le **char**, l'**éléphant**, le **cheval**, le **fantassin**, et, aux côtés du roi, un **conseiller**.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1,c1,f1,b1,g1"
-Le char est devenu notre **tour**, le cheval notre **cavalier**. L'éléphant, *al-fil* en arabe, a donné l'*alfil* espagnol et l'*aufin* de l'ancien français : en français moderne, il est devenu le **fou**.
+Au fil des siècles et des langues, cette armée change de visage. Le char est devenu notre **tour**, le cheval notre **cavalier**. L'éléphant, *al-fil* en arabe, a donné l'*alfil* espagnol et l'*aufin* de l'ancien français, avant de devenir notre **fou**.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="d1,a2,b2,c2,d2,e2,f2,g2,h2"
-Le fantassin est devenu le **pion**. Le conseiller, lui, ne se déplaçait que d'une case en diagonale : c'était l'une des pièces les plus faibles du jeu. En Europe, il devient la **reine**, mais reste faible ; à la fin du XVᵉ siècle, il devient la **dame**, la pièce la plus forte. Tu verras au niveau 1 comment chaque pièce a gagné ses pouvoirs.
+Le fantassin est devenu le **pion**. Le conseiller, lui, connaît le destin le plus étonnant : il ne faisait qu'un pas en diagonale, l'une des pièces les plus faibles du jeu. En Europe, il devient la **reine**, toujours modeste ; puis, à la fin du XVᵉ siècle, une révolution en fait la **dame**, la pièce la plus puissante de l'échiquier. Au niveau 1, tu verras comment chaque pièce a conquis ses pouvoirs.
 :::
 
 ::: qcm reponse="c"

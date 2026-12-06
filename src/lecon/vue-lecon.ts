@@ -5,7 +5,7 @@ import { evaluerCoup } from '../exercices/coup';
 import { evaluerQcm } from '../exercices/qcm';
 import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
 
-export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus';
+export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel';
 
 export interface OptionsSequence {
   titre: string;
@@ -19,6 +19,10 @@ export interface OptionsSequence {
   surSuivante?: () => void;
   surRevoir?: () => void;
   surBonus?: () => void;
+  /** Appelé une fois par exercice résolu : réussi du premier coup, sans indice ? */
+  surExercice?: (idExercice: string, reussi: boolean) => void;
+  /** Si fourni, un bouton « Passer » dans l'en-tête (rappel). */
+  surPasser?: () => void;
 }
 
 interface EtatExercice {
@@ -63,7 +67,14 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const avancement = el('div', 'lecon-avancement', '<div style="width:0%"></div>');
   avancement.setAttribute('role', 'progressbar');
   avancement.setAttribute('aria-label', 'Exercices résolus');
-  entete.append(retour, ariane, avancement);
+  entete.append(retour, ariane);
+  if (opts.surPasser) {
+    const passer = el('button', 'bouton bouton-discret', 'Passer →');
+    passer.type = 'button';
+    passer.addEventListener('click', () => opts.surPasser!());
+    entete.appendChild(passer);
+  }
+  entete.appendChild(avancement);
 
   const corps = el('div', 'lecon-corps');
   const texte = el('article', 'lecon-texte');
@@ -85,6 +96,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     evaluation: `Évaluation — ${Math.round(SEUIL_REUSSITE * 100)} % requis`,
     examen: `Examen de passage — ${Math.round(SEUIL_REUSSITE * 100)} % requis`,
     bonus: 'Exercices supplémentaires',
+    rappel: 'Rappel du module précédent',
   }[opts.mode];
   texte.append(titre, sousTitre);
 
@@ -141,7 +153,9 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
 
   const resoudre = (i: number) => {
     const b = opts.blocs[i] as Qcm | ExerciceCoup;
-    etats.get(b.id)!.resolu = true;
+    const etatResolu = etats.get(b.id)!;
+    if (!etatResolu.resolu) opts.surExercice?.(b.id, etatResolu.reussi);
+    etatResolu.resolu = true;
     majStatut(i);
     majVisibilite();
     // Avance la lecture jusqu'au bloc suivant qui porte une position ou un exercice.
@@ -352,6 +366,9 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     if (opts.mode === 'bonus') {
       fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
       bouton('Nouvelle série', recommencer, true);
+    } else if (opts.mode === 'rappel') {
+      fin.append(el('h2', '', 'Rappel terminé'), el('p', '', 'Place à la nouvelle leçon.'));
+      if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);
     } else if (reussi) {
       fin.append(
         el('h2', '', opts.mode === 'examen' ? 'Examen réussi !' : 'Étape validée'),

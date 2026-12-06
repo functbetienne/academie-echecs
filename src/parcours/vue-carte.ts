@@ -4,6 +4,7 @@ import type { EtatSauvegarde } from '../progression/stockage';
 import { serieDeJours, tempsDuJour } from '../progression/temps';
 import type { Etat, Progression } from '../progression/types';
 import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
+import { modulePrecedent } from '../rappel/rappel';
 
 export interface OptionsCarte {
   catalogue: Catalogue;
@@ -121,13 +122,24 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
       const bloc = el('div', `module ${em}`);
       const titre = el('h3', 'module-titre');
       titre.append(el('span', 'etat-icone', ICONES[em]), document.createTextNode(m.titre));
-      if (em !== 'verrouille' && m.bonus.length) {
+      const precedent = modulePrecedent(c, m.id);
+      const avecRappel = em !== 'verrouille' && !!precedent?.aRetenir.length;
+      if (em !== 'verrouille' && (m.bonus.length || avecRappel)) {
         const actions = el('span', 'module-actions');
-        const bonus = el('button', 'bouton bouton-discret', 'Exercices +');
-        bonus.type = 'button';
-        bonus.title = 'Exercices supplémentaires';
-        bonus.addEventListener('click', () => o.surOuvrir({ vue: 'bonus', moduleId: m.id }));
-        actions.appendChild(bonus);
+        if (avecRappel) {
+          const rappel = el('button', 'bouton bouton-discret', 'Rappel');
+          rappel.type = 'button';
+          rappel.title = `Revoir le module précédent : ${precedent!.titre}`;
+          rappel.addEventListener('click', () => o.surOuvrir({ vue: 'rappel', moduleId: m.id }));
+          actions.appendChild(rappel);
+        }
+        if (m.bonus.length) {
+          const bonus = el('button', 'bouton bouton-discret', 'Exercices +');
+          bonus.type = 'button';
+          bonus.title = 'Exercices supplémentaires';
+          bonus.addEventListener('click', () => o.surOuvrir({ vue: 'bonus', moduleId: m.id }));
+          actions.appendChild(bonus);
+        }
         titre.appendChild(actions);
       }
       bloc.appendChild(titre);

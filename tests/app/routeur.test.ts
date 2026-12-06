@@ -17,4 +17,13 @@ describe('analyserRoute', () => {
   it('versHash fait l\'aller-retour', () => {
     for (const h of ['#/', '#/module/n0-echiquier/evaluation', '#/examen/2', '#/bonus/m']) expect(versHash(analyserRoute(h))).toBe(h);
   });
+  it('rappel', () => {
+    for (const r of [
+      { vue: 'rappel' as const, moduleId: 'n1-pion' },
+      { vue: 'rappel' as const, moduleId: 'n1-pion', etape: 'theorie' as const },
+    ])
+      expect(analyserRoute(versHash(r))).toEqual(r);
+  });
+  it('rappel avec étape inconnue → rappel sans étape', () =>
+    expect(analyserRoute('#/rappel/x/inconnue')).toEqual({ vue: 'rappel', moduleId: 'x' }));
 });

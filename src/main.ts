@@ -7,7 +7,8 @@ import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parc
 import { creerStockage } from './progression/stockage';
 import { ajouterTemps, minuteurEtude } from './progression/temps';
 import type { Progression } from './progression/types';
-import { enregistrerTentative, etatEtape, etatExamen, etatModule } from './progression/verrou';
+import { enregistrerExercice, enregistrerTentative, etatEtape, etatExamen, etatModule, marquerRappelVu } from './progression/verrou';
+import { choisirExercices, destinationApresRappel, modulePrecedent, rappelAutomatique } from './rappel/rappel';
 
 const racine = document.getElementById('app')!;
 
@@ -58,6 +59,8 @@ async function demarrer() {
     return null;
   };
 
+  const surExercice = (id: string, reussi: boolean) => enregistrer(enregistrerExercice(progression, id, reussi, new Date()));
+
   const allerSuivante = () => {
     const p = libelleProchaine(catalogue, progression);
     aller(p ? p.route : { vue: 'carte' });
@@ -87,6 +90,8 @@ async function demarrer() {
       const etape = t?.module.etapes.find((e) => e.id === route.etape);
       if (!t || !etape) return aller({ vue: 'carte' });
       if (etatEtape(catalogue, progression, route.moduleId, route.etape) === 'verrouille') return refuser();
+      if (rappelAutomatique(catalogue, progression, route.moduleId))
+        return aller({ vue: 'rappel', moduleId: route.moduleId, etape: route.etape });
       const { niveau, module } = t;
       const rang = module.etapes.indexOf(etape);
       const precedente: IdEtape | undefined = module.etapes[rang - 1]?.id;
@@ -102,6 +107,7 @@ async function demarrer() {
         surSuivante: allerSuivante,
         surRevoir: precedente ? () => aller({ vue: 'etape', moduleId: module.id, etape: precedente }) : undefined,
         surBonus: module.bonus.length ? () => aller({ vue: 'bonus', moduleId: module.id }) : undefined,
+        surExercice,
       });
       return;
     }
@@ -119,6 +125,7 @@ async function demarrer() {
         surTermine: (score) => enregistrer(enregistrerTentative(progression, { niveau: niveau.numero }, score, new Date())),
         surQuitter: () => aller({ vue: 'carte' }),
         surSuivante: allerSuivante,
+        surExercice,
       });
       return;
     }
@@ -135,6 +142,31 @@ async function demarrer() {
         mode: 'bonus',
         surTermine: () => {},
         surQuitter: () => aller({ vue: 'carte' }),
+        surExercice,
+      });
+      return;
+    }
+
+    if (route.vue === 'rappel') {
+      const t = trouverModule(route.moduleId);
+      if (!t) return aller({ vue: 'carte' });
+      if (etatModule(catalogue, progression, route.moduleId) === 'verrouille') return refuser();
+      const ensuite = () => aller(destinationApresRappel(catalogue, progression, route.moduleId, route.etape));
+      const precedent = modulePrecedent(catalogue, route.moduleId);
+      if (!precedent || !precedent.aRetenir.length) return ensuite();
+      // Marqué vu dès l'affichage : quelle que soit la sortie, il ne reviendra pas tout seul.
+      enregistrer(marquerRappelVu(progression, route.moduleId, new Date()));
+      document.title = `Rappel — ${precedent.titre}`;
+      nettoyer = afficherSequence(racine, {
+        titre: `Rappel — ${precedent.titre}`,
+        filAriane: `Niveau ${t.niveau.numero} · ${t.niveau.titre} › ${t.module.titre} › Rappel`,
+        blocs: [...precedent.aRetenir, ...choisirExercices(precedent, progression)],
+        mode: 'rappel',
+        surTermine: () => {},
+        surQuitter: () => aller({ vue: 'carte' }),
+        surSuivante: ensuite,
+        surPasser: ensuite,
+        surExercice,
       });
     }
   }

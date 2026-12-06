@@ -33,9 +33,9 @@ class TestServeur(unittest.TestCase):
     def url(self, chemin):
         return "http://127.0.0.1:%d%s" % (self.port, chemin)
 
-    def requete(self, methode, chemin, corps=None):
+    def requete(self, methode, chemin, corps=None, entetes=None):
         donnees = corps.encode() if isinstance(corps, str) else corps
-        req = urllib.request.Request(self.url(chemin), data=donnees, method=methode)
+        req = urllib.request.Request(self.url(chemin), data=donnees, method=methode, headers=entetes or {})
         try:
             with urllib.request.urlopen(req) as r:
                 return r.status, r.read()
@@ -52,9 +52,25 @@ class TestServeur(unittest.TestCase):
         with open(chemin, encoding="utf-8") as f:
             return f.read()
 
-    def poster(self, doc):
+    def poster(self, doc, entetes=None):
         corps = doc if isinstance(doc, (str, bytes)) else json.dumps(doc)
-        return self.requete("POST", "/api/retours", corps)[0]
+        entetes = {"Content-Type": "application/json", **(entetes or {})}
+        return self.requete("POST", "/api/retours", corps, entetes)[0]
+
+    def test_post_retour_refuse_un_type_non_json(self):
+        doc = json.dumps({"id": "R-20261206-153012-ab12", "texte": "x"})
+        self.assertEqual(self.requete("POST", "/api/retours", doc, {"Content-Type": "text/plain"})[0], 415)
+        self.assertIsNone(self.retours())
+
+    def test_post_retour_refuse_une_autre_origine(self):
+        doc = {"id": "R-20261206-153012-ab12", "texte": "x"}
+        self.assertEqual(self.poster(doc, {"Origin": "https://evil.example"}), 403)
+        self.assertIsNone(self.retours())
+
+    def test_post_retour_accepte_sa_propre_origine(self):
+        doc = {"id": "R-20261206-153012-ab12", "texte": "x"}
+        self.assertEqual(self.poster(doc, {"Origin": "http://127.0.0.1:%d" % self.port}), 204)
+        self.assertEqual(self.poster(dict(doc, id="R-20261206-153012-ab13"), {"Origin": "http://localhost:%d" % self.port}), 204)
 
     def test_post_retour_ecrit_une_section(self):
         doc = {"id": "R-20261206-153012-ab12", "texte": "Trop rapide",

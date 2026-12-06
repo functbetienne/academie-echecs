@@ -818,13 +818,10 @@ kbd {
 }
 
 /* ——— Retours de l'élève ——— */
-.bloc {
-  position: relative;
-}
-
+/* En bas à droite du bloc : le statut de l'exercice (« ✓ Réussi ») occupe le coin haut droit. */
 .bouton-signaler {
   position: absolute;
-  top: 6px;
+  bottom: 6px;
   right: 6px;
   width: 26px;
   height: 26px;

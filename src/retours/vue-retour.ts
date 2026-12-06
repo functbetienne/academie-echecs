@@ -15,6 +15,11 @@ export interface ContexteBloc {
 
 const TEXTE_MAX = 5000;
 
+/** Vrai si le point est hors du cadre de la fenêtre (vrai clic sur le fond, pas dans sa marge intérieure). */
+export function clicHorsDuCadre(cadre: { left: number; top: number; right: number; bottom: number }, x: number, y: number): boolean {
+  return x < cadre.left || x > cadre.right || y < cadre.top || y > cadre.bottom;
+}
+
 export function installerRetours(
   racine: HTMLElement,
   o: {
@@ -68,8 +73,8 @@ export function installerRetours(
     const { ou, route } = o.decrire();
     enCours = { ou, route, bloc: ctx, fenEchiquier: ctx?.fenEchiquier ?? o.echiquier() };
     contexte.textContent = ctx ? `${ou} · ${ctx.bloc}` : ou;
-    saisie.value = '';
-    envoyer.disabled = true;
+    // Le brouillon est gardé si la fenêtre a été fermée sans envoyer.
+    envoyer.disabled = !saisie.value.trim();
     fenetre.showModal();
     saisie.focus();
   }
@@ -85,8 +90,15 @@ export function installerRetours(
       fenetre.close();
     }
   });
+  // Fermer seulement sur un vrai clic sur le fond : le clic doit commencer et finir hors du cadre
+  // (une sélection de texte relâchée dans la marge ne ferme rien).
+  let appuiSurLeFond = false;
+  fenetre.addEventListener('mousedown', (e) => {
+    appuiSurLeFond = e.target === fenetre && clicHorsDuCadre(fenetre.getBoundingClientRect(), e.clientX, e.clientY);
+  });
   fenetre.addEventListener('click', (e) => {
-    if (e.target === fenetre) fenetre.close(); // clic sur le fond
+    if (appuiSurLeFond && e.target === fenetre && clicHorsDuCadre(fenetre.getBoundingClientRect(), e.clientX, e.clientY)) fenetre.close();
+    appuiSurLeFond = false;
   });
 
   fenetre.querySelector('form')!.addEventListener('submit', (e) => {
@@ -113,6 +125,7 @@ export function installerRetours(
     }
     if (fenEchiquier) r.fenEchiquier = fenEchiquier;
     fenetre.close();
+    saisie.value = '';
     enCours = null;
     void o.envoi.envoyer(r).then((etat) =>
       montrerAvis(etat === 'envoye' ? 'Merci, c’est noté.' : 'Gardé : il partira dès que le serveur répond.'),

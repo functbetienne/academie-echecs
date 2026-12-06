@@ -297,9 +297,27 @@ class Gestionnaire(SimpleHTTPRequestHandler):
         self.sauvegarde.ecrire(doc)
         self._repondre(204)
 
+    def _origine_autorisee(self):
+        """Pas d'en-tête Origin (outil local) ou l'app elle-même : jamais une autre page web."""
+        origine = self.headers.get("Origin")
+        if origine is None:
+            return True
+        port = self.server.server_address[1]
+        return origine in ("http://127.0.0.1:%d" % port, "http://localhost:%d" % port)
+
     def do_POST(self):
         if self.path.split("?")[0] != "/api/retours":
             self._repondre(404)
+            return
+        # Un site visité pendant que le serveur tourne ne doit pas pouvoir écrire dans le compte rendu :
+        # JSON obligatoire (force la vérification préalable du navigateur) et origine de l'app seulement.
+        if not (self.headers.get("Content-Type") or "").lower().startswith("application/json"):
+            self._repondre(415)
+            self.close_connection = True
+            return
+        if not self._origine_autorisee():
+            self._repondre(403)
+            self.close_connection = True
             return
         doc, erreur = self._lire_json()
         if erreur:

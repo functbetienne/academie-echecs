@@ -45,6 +45,64 @@ class TestServeur(unittest.TestCase):
     def fichier(self):
         return os.path.join(self.sauvegarde, "progression.json")
 
+    def retours(self):
+        chemin = os.path.join(self.sauvegarde, "retours.md")
+        if not os.path.exists(chemin):
+            return None
+        with open(chemin, encoding="utf-8") as f:
+            return f.read()
+
+    def poster(self, doc):
+        corps = doc if isinstance(doc, (str, bytes)) else json.dumps(doc)
+        return self.requete("POST", "/api/retours", corps)[0]
+
+    def test_post_retour_ecrit_une_section(self):
+        doc = {"id": "R-20261206-153012-ab12", "texte": "Trop rapide",
+               "ou": "Niveau 1 › Le cavalier › Théorie", "route": "#/module/n1-cavalier/theorie",
+               "fenetre": "1280×800", "fenBloc": "8/8/8/8/8/8/8/K6k w - - 0 1"}
+        self.assertEqual(self.poster(doc), 204)
+        texte = self.retours()
+        self.assertTrue(texte.startswith("# Compte rendu des retours\n"))
+        self.assertIn("## R-20261206-153012-ab12 — à traiter", texte)
+        self.assertIn("- Où : Niveau 1 › Le cavalier › Théorie", texte)
+        self.assertIn("- Page : #/module/n1-cavalier/theorie", texte)
+        self.assertIn("- Position du bloc : `8/8/8/8/8/8/8/K6k w - - 0 1`", texte)
+        self.assertIn("> Trop rapide", texte)
+
+    def test_post_retour_texte_piege_reste_cite(self):
+        doc = {"id": "R-20261206-153012-ab12", "texte": "## Faux titre\n- faux\n\nfin", "ou": "a\nb"}
+        self.assertEqual(self.poster(doc), 204)
+        texte = self.retours()
+        self.assertIn("> ## Faux titre\n> - faux\n>\n> fin", texte)
+        self.assertIn("- Où : a b", texte)
+        self.assertEqual(len([l for l in texte.splitlines() if l.startswith("## ")]), 1)
+
+    def test_post_retour_doublon_ignore(self):
+        doc = {"id": "R-20261206-153012-ab12", "texte": "x"}
+        self.assertEqual(self.poster(doc), 204)
+        self.assertEqual(self.poster(doc), 204)
+        self.assertEqual(self.retours().count("## R-20261206-153012-ab12"), 1)
+
+    def test_post_retour_invalide(self):
+        bon = {"id": "R-20261206-153012-ab12", "texte": "x"}
+        for corps in ["{pas du json", json.dumps([1]), json.dumps(dict(bon, texte="   ")),
+                      json.dumps(dict(bon, texte="a" * 5001)), json.dumps(dict(bon, id="R-1")),
+                      json.dumps(dict(bon, ou=3)), json.dumps({"texte": "x"})]:
+            self.assertEqual(self.poster(corps), 400, corps[:40])
+        self.assertIsNone(self.retours())
+
+    def test_post_retours_paralleles(self):
+        fils = [threading.Thread(target=self.poster, args=({"id": "R-20261206-153012-a%03d" % i, "texte": str(i)},))
+                for i in range(10)]
+        for f in fils:
+            f.start()
+        for f in fils:
+            f.join()
+        self.assertEqual(len([l for l in self.retours().splitlines() if l.startswith("## ")]), 10)
+
+    def test_post_autre_chemin_404(self):
+        self.assertEqual(self.requete("POST", "/api/autre", "{}")[0], 404)
+
     def test_get_sans_sauvegarde_renvoie_404(self):
         self.assertEqual(self.requete("GET", "/api/progression")[0], 404)
 

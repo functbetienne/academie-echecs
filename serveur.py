@@ -2,7 +2,8 @@
 """Serveur local de l'Académie d'échecs.
 
 Sert l'application construite (dossier dist/) et enregistre la progression
-dans sauvegarde/progression.json. N'écoute que sur 127.0.0.1.
+dans sauvegarde/progression.json, et les retours de l'élève dans
+sauvegarde/retours.md (POST /api/retours). N'écoute que sur 127.0.0.1.
 Bibliothèque standard uniquement, compatible Python 3.9.
 """
 import argparse
@@ -10,6 +11,7 @@ import datetime
 import functools
 import json
 import os
+import re
 import socket
 import sys
 import tempfile
@@ -20,6 +22,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 PORT = 8765
 TAILLE_MAX = 5 * 1024 * 1024
 NB_COPIES = 30
+TEXTE_MAX = 5000
+CHAMP_MAX = 500
+ID_RETOUR = re.compile(r"^R-\d{8}-\d{6}-[a-z0-9]{4}$")
+# Champs de contexte d'un retour, dans l'ordre du compte rendu, avec leur libellé.
+CHAMPS_RETOUR = [
+    ("date", "Date", False), ("ou", "Où", False), ("route", "Page", False),
+    ("bloc", "Bloc", False), ("extrait", "Extrait", False), ("fenBloc", "Position du bloc", True),
+    ("fenEchiquier", "Échiquier", True), ("exercice", "Exercice", False), ("fenetre", "Fenêtre", False),
+]
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -155,8 +166,71 @@ class Sauvegarde:
             os.remove(os.path.join(self.copies, nom))
 
 
+def retour_valide(doc):
+    """Vrai si `doc` est un retour bien formé (identifiant, texte, champs de contexte en chaînes)."""
+    if not isinstance(doc, dict):
+        return False
+    if not isinstance(doc.get("id"), str) or not ID_RETOUR.match(doc["id"]):
+        return False
+    texte = doc.get("texte")
+    if not isinstance(texte, str) or not texte.strip() or len(texte.strip()) > TEXTE_MAX:
+        return False
+    for cle, _, _ in CHAMPS_RETOUR:
+        if cle in doc and not isinstance(doc[cle], str):
+            return False
+    return True
+
+
+def section_retour(doc):
+    """Section Markdown d'un retour ; le texte de l'élève est cité ligne à ligne."""
+    lignes = ["## %s — à traiter" % doc["id"]]
+    for cle, libelle, code in CHAMPS_RETOUR:
+        valeur = " ".join(doc.get(cle, "").split())[:CHAMP_MAX]
+        if valeur:
+            lignes.append("- %s : %s" % (libelle, "`%s`" % valeur if code else valeur))
+    lignes.append("")
+    for ligne in doc["texte"].strip().splitlines():
+        lignes.append(("> " + ligne.rstrip()) if ligne.strip() else ">")
+    return "\n".join(lignes) + "\n"
+
+
+class CompteRendu:
+    """Compte rendu des retours de l'élève (sauvegarde/retours.md), en ajout seulement."""
+
+    ENTETE = "# Compte rendu des retours\n"
+
+    def __init__(self, dossier):
+        self.dossier = dossier
+        self.fichier = os.path.join(dossier, "retours.md")
+        self.verrou = threading.Lock()
+
+    def ajouter(self, doc):
+        """Ajoute la section du retour ; False si son identifiant est déjà dans le fichier."""
+        with self.verrou:
+            existant = self.ENTETE
+            if os.path.exists(self.fichier):
+                with open(self.fichier, "r", encoding="utf-8") as f:
+                    existant = f.read()
+            if re.search(r"^## %s " % re.escape(doc["id"]), existant, re.M):
+                return False
+            texte = existant.rstrip("\n") + "\n\n" + section_retour(doc)
+            fd, temporaire = tempfile.mkstemp(prefix="retours.", suffix=".tmp", dir=self.dossier)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.write(texte)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(temporaire, self.fichier)
+            except BaseException:
+                if os.path.exists(temporaire):
+                    os.remove(temporaire)
+                raise
+            return True
+
+
 class Gestionnaire(SimpleHTTPRequestHandler):
     sauvegarde = None  # type: Sauvegarde
+    compte_rendu = None  # type: CompteRendu
 
     def log_message(self, format, *args):  # silencieux
         pass
@@ -184,17 +258,15 @@ class Gestionnaire(SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
-    def do_PUT(self):
-        if self.path.split("?")[0] != "/api/progression":
-            self._repondre(404)
-            return
+    def _lire_json(self):
+        """Lit le corps JSON borné. Renvoie (document, None) ou (None, code d'erreur déjà envoyé)."""
         try:
             longueur = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             longueur = -1
         if longueur < 0:
             self._repondre(400)
-            return
+            return None, 400
         if longueur > TAILLE_MAX:
             restant = longueur  # vider le corps pour que le client reçoive la réponse
             while restant > 0:
@@ -204,12 +276,20 @@ class Gestionnaire(SimpleHTTPRequestHandler):
                 restant -= len(morceau)
             self._repondre(413)
             self.close_connection = True
-            return
+            return None, 413
         brut = self.rfile.read(longueur)
         try:
-            doc = json.loads(brut.decode("utf-8"))
+            return json.loads(brut.decode("utf-8")), None
         except ValueError:
             self._repondre(400)
+            return None, 400
+
+    def do_PUT(self):
+        if self.path.split("?")[0] != "/api/progression":
+            self._repondre(404)
+            return
+        doc, erreur = self._lire_json()
+        if erreur:
             return
         if not isinstance(doc, dict) or "version" not in doc:
             self._repondre(400)
@@ -217,11 +297,25 @@ class Gestionnaire(SimpleHTTPRequestHandler):
         self.sauvegarde.ecrire(doc)
         self._repondre(204)
 
+    def do_POST(self):
+        if self.path.split("?")[0] != "/api/retours":
+            self._repondre(404)
+            return
+        doc, erreur = self._lire_json()
+        if erreur:
+            return
+        if not retour_valide(doc):
+            self._repondre(400)
+            return
+        self.compte_rendu.ajouter(doc)
+        self._repondre(204)
+
 
 def creer_serveur(racine_app, dossier_sauvegarde, port):
     os.makedirs(dossier_sauvegarde, exist_ok=True)
     gestionnaire = functools.partial(Gestionnaire, directory=racine_app)
     Gestionnaire.sauvegarde = Sauvegarde(dossier_sauvegarde)
+    Gestionnaire.compte_rendu = CompteRendu(dossier_sauvegarde)
     return ThreadingHTTPServer(("127.0.0.1", port), gestionnaire)
 
 

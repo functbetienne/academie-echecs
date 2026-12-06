@@ -105,7 +105,7 @@ describe('contenu réel', () => {
   });
 
   it('chaque module a une fiche À retenir de 3 à 5 positions, sans exercice', () => {
-    const FICHES_NIVEAUX = [0];
+    const FICHES_NIVEAUX = [0, 1];
     const fautifs: string[] = [];
     for (const n of catalogue.niveaux.filter((x) => FICHES_NIVEAUX.includes(x.numero))) {
       for (const m of n.modules) {

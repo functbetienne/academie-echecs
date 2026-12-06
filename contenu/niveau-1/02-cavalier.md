@@ -188,6 +188,28 @@ Les Noirs jouent et gagnent la tour.
 Mat en 1.
 :::
 
+# À retenir
+
+::: position fen="k7/8/8/8/8/8/8/N6K w - - 0 1" cases="b3,c2"
+**Cavalier au bord, cavalier mort.** Au centre il contrôle 8 cases, au bord 4, dans un coin 2 : la moitié de ses sauts sortiraient de l'échiquier. Et comme il est lent, il met plusieurs coups à revenir au jeu.
+:::
+
+::: position fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1" cases="e5"
+**L'[[avant-poste]] : une case avancée qu'aucun pion adverse ne peut plus attaquer.** Le pion d4 protège e5, et aucun pion noir ne viendra jamais en d6 ou f6. Rien ne chasse le cavalier : pour s'en débarrasser, l'adversaire doit donner une pièce.
+:::
+
+::: position fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" fleches="d5e7" eval="+-"
+**Le roi de la [[fourchette]].** Cherche une case à un saut de cavalier de deux cibles : ici **Ce7+** attaque le roi et la tour c8. L'échec oblige le roi à bouger, puis **Cxc8**. Comme le cavalier saute, personne ne peut s'interposer.
+:::
+
+::: position fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" fleches="g5f7"
+**Le [[mat-etouffe|mat étouffé]].** Le roi h8 est muré par ses propres pièces. **Cf7** donne échec : on ne s'interpose pas contre un cavalier, et rien ne peut le prendre. C'est mat.
+:::
+
+::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
+**Il change de couleur à chaque saut.** Posé sur une case foncée, il n'attaque que des cases claires. Pour atteindre une cible sur une case foncée, il doit donc partir d'une case claire.
+:::
+
 # Bonus
 
 ::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"

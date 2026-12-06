@@ -190,6 +190,24 @@ Gagne la tour.
 Les Noirs jouent et gagnent.
 :::
 
+# À retenir
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPPBP/RNBQK1NR w KQkq - 0 1" cases="g2,f3,e4,d5,c6,b7"
+**Le fou aime les longues diagonales.** Plus sa [[diagonale]] est longue et libre, plus il contrôle de cases. Le [[fianchetto]] (g3 puis Fg2) le place sur la grande diagonale, qui traverse le centre jusqu'à a8.
+:::
+
+::: position fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" fleches="e2c4" eval="+-"
+**Le [[clouage]] : la pièce attaquée ne peut pas fuir.** **Fc4!** attaque la tour d5, et derrière elle se trouve le roi g8 : bouger la tour serait illégal (clouage absolu). Elle tombe. Une pièce clouée, on l'attaque encore.
+:::
+
+::: position fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" fleches="h5f3" eval="+-"
+**L'[[enfilade]] : le clouage à l'envers.** On attaque d'abord la pièce la plus précieuse : **Ff3+** vise le roi d5. Le roi doit quitter la diagonale, et le fou prend la tour a8 qui était derrière.
+:::
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="c1,f1"
+**La [[paire-de-fous|paire de fous]].** Un fou ne voit que sa couleur ; à deux, ils couvrent toutes les cases. Dans une [[position-ouverte|position ouverte]], la paire vaut souvent un peu plus que fou et cavalier ; dans une position fermée, le cavalier, qui saute, reprend l'avantage.
+:::
+
 # Bonus
 
 ::: coup fen="6k1/5p1p/6pQ/8/8/8/1B3PPP/6K1 w - - 0 1" solution="h6g7"

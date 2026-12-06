@@ -201,6 +201,28 @@ Gagne.
 Gagne.
 :::
 
+# À retenir
+
+::: position fen="r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7" cases="g1,f2,g2,h2"
+**En ouverture et en [[milieu-de-partie|milieu de partie]], le roi se cache.** Tant que les dames sont là, chaque ligne ouverte vers lui peut mener au mat. Le roque l'abrite derrière trois pions, loin du centre où les colonnes s'ouvrent en premier.
+:::
+
+::: position fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" cases="c4,d4,e4" eval="+-"
+**En [[finale]], il attaque, et vise les cases clés.** Sans les dames, le mat devient rare : le roi est une pièce forte, environ 4 points. Pour un pion qui n'a pas passé la moitié de l'échiquier, les cases clés sont les trois cases deux rangées devant lui : ici c4, d4, e4. Si le roi y arrive, il gagne, quel que soit le trait.
+:::
+
+::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" cases="e6,e7,e8,d7,f7"
+**L'[[opposition]].** Les rois face à face, une case entre eux : celui qui a le trait ne peut pas avancer et doit reculer ou s'écarter, car on ne peut pas passer son tour. Ici, les Noirs ont le trait : les Blancs ont l'opposition, et leur roi va passer.
+:::
+
+::: position fen="8/8/8/8/4k3/8/4PK2/8 b - - 0 1" fleches="e4f4" cases="d4,e4,f4" eval="="
+**En défense : barrer les cases clés.** Le défenseur reste devant le pion, recule tout droit quand il avance, et reprend l'opposition quand le roi adverse s'approche. Ici, **…Rf4!** se met face au roi blanc : nulle.
+:::
+
+::: position fen="7k/8/6K1/7P/8/8/8/8 w - - 0 1" cases="h8" eval="="
+**L'exception : le pion de tour.** Sur la colonne *a* ou *h*, le roi attaquant n'a pas de place sur le côté pour contourner. Si le défenseur atteint le coin devant le pion, c'est nulle.
+:::
+
 # Bonus
 
 ::: coup fen="8/5k2/8/8/P7/8/8/7K b - - 0 1" solution="f7e8|f7e7|f7e6"

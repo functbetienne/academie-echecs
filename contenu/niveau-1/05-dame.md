@@ -179,6 +179,24 @@ Mat en 1.
 Les Noirs gagnent la tour.
 :::
 
+# À retenir
+
+::: position fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" fleches="d1d5,d5g8,d5a8" eval="+-"
+**La force de la dame : l'[[attaque-double|attaque double]].** Repère les cibles, puis la case d'où elle les attaque en même temps. Ici, **Dd5+** donne échec et vise la tour a8 : le roi doit parer l'échec, et la tour tombe.
+:::
+
+::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" cases="d1,b1,c1,f1"
+**Ne la sors pas trop tôt.** Elle vaut 9 : elle ne peut pas s'échanger contre une pièce plus faible et doit fuir chaque attaque. Chaque fuite donne un [[temps]] de [[developpement|développement]] à l'adversaire. On sort d'abord cavaliers et fous.
+:::
+
+::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" cases="f7" fleches="h5f7,c4f7"
+**Le [[mat-du-berger|mat du berger]].** Dame et fou visent ensemble f7, défendue seulement par le roi : **Dxf7** est mat. La faiblesse de f7 (et de f2) vient de là : au départ, seul le roi la protège.
+:::
+
+::: position fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3" cases="f7"
+**La défense.** Contre la menace Dxf7#, **…g6** bloque la diagonale et chasse la dame ; **…De7** protège aussi f7. Le coup naturel **…Cf6??** laisse le mat.
+:::
+
 # Bonus
 
 ::: coup fen="3q2k1/5ppp/8/8/8/8/6PP/R5K1 b - - 0 1" solution="d8d4"

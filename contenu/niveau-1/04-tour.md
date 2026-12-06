@@ -181,6 +181,24 @@ Gagne la dame.
 Les Noirs matent en 1.
 :::
 
+# À retenir
+
+::: position fen="r5k1/pp3ppp/2p5/8/8/2P5/PP3PPP/3R2K1 w - - 0 1" cases="d1,d2,d3,d4,d5,d6,d7,d8"
+**La tour vit sur les [[colonne-ouverte|colonnes ouvertes]].** Sur une colonne fermée, elle bute sur son propre pion. La méthode : **occuper** la colonne ouverte, **doubler** les tours si on la conteste, puis **entrer** dans le camp adverse.
+:::
+
+::: position fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" cases="b7,c7,d7,e7,f7,g7,h7"
+**La 7ᵉ rangée.** Une tour qui y entre attaque les pions encore sur leur case de départ : côte à côte, ils ne se protègent pas, un pion ne protégeant qu'en diagonale vers l'avant. Elle enferme aussi le roi sur la dernière rangée.
+:::
+
+::: position fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" cases="g8,f7,g7,h7" fleches="a1a8"
+**Le [[mat-du-couloir|mat du couloir]].** Le roi g8 est enfermé par ses propres pions : **Ta8** est mat. Le remède : créer à l'avance une case de fuite, en poussant un pion devant le roi.
+:::
+
+::: position fen="6k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1" cases="b1,b5" eval="+-"
+**La tour derrière le pion passé.** Derrière lui, chaque pas du pion lui donne une case de plus sur la colonne ; devant lui, chaque pas lui en retire une. Contre un pion passé adverse, même règle : la tour se place derrière lui pour le freiner.
+:::
+
 # Bonus
 
 ::: coup fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" solution="b1b8|a7a8"

@@ -228,6 +228,28 @@ Gagne une pièce.
 Perce et fais une dame.
 :::
 
+# À retenir
+
+::: position fen="4k3/8/8/8/4P3/3P4/2P5/4K3 w - - 0 1" cases="c2"
+**Une [[chaine-de-pions|chaîne]] se défend en diagonale, sauf sa base.** c2 protège d3, qui protège e4 ; mais personne ne protège c2. Pour attaquer une chaîne, vise sa base : si elle tombe, le pion suivant devient une base sans défense.
+:::
+
+::: position fen="4k3/p7/8/3P4/8/8/P7/4K3 w - - 0 1" cases="d5,d6,d7,d8,c6,c7,e6,e7"
+**Un [[pion-passe|pion passé]] doit avancer.** Aucun pion adverse ne peut plus l'arrêter, ni devant lui ni sur les colonnes voisines : seules des pièces le peuvent, et chacune occupée à le surveiller ne joue plus ailleurs. Pousse-le tôt, avant qu'une pièce se pose devant lui pour le bloquer.
+:::
+
+::: position fen="8/8/8/6k1/1P6/8/8/7K b - - 0 1" cases="b4,b8,f8,f4" eval="="
+**La [[regle-du-carre|règle du carré]].** Trace le carré du chemin du pion jusqu'à la promotion : si le roi adverse, **avec le trait**, peut y entrer, il rattrape le pion. Ici, …Rf5 entre dans le carré b4-f8 : nulle. Exception : un pion sur sa case de départ peut faire un [[double-pas|double pas]], trace alors son carré une case plus loin.
+:::
+
+::: position fen="8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1" fleches="b5b6" eval="+-"
+**La [[percee|percée]] : trois pions contre trois, et un passe.** **b6!** puis, selon la prise, a6 ou c6 : chaque sacrifice attire un pion noir sur une autre colonne, jusqu'à ce qu'un pion blanc n'ait plus d'adversaire. Condition : les pions sur la 5ᵉ rangée et le roi adverse trop loin pour ramasser le pion passé.
+:::
+
+::: position fen="4k3/pp3pp1/8/8/3P4/8/PP3PP1/4K3 w - - 0 1" cases="d4,d5"
+**Les faiblesses : la case devant le pion.** Le [[pion-isole|pion isolé]] d4 n'a aucun voisin pour le protéger, et la case d5 devant lui ne sera jamais attaquée par un pion blanc : un [[avant-poste]] pour l'adversaire. Le [[pion-arriere|pion arriéré]] souffre du même mal : ses voisins sont passés devant et ne reculeront jamais pour le protéger.
+:::
+
 # Bonus
 
 ::: coup fen="8/8/8/1k6/6P1/8/8/K7 w - - 0 1" solution="g4g5"

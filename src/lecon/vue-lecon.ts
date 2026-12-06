@@ -177,8 +177,17 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     }, 900);
   };
 
+  // Texte affiché du bloc, sans étiquette, statut, boutons d'action ni icône de signalement.
+  const extraitDe = (s: HTMLElement) =>
+    [...s.children]
+      .filter((c) => !c.matches('.bloc-etiquette, .statut-exercice, .bloc-actions, .bouton-signaler, .bloc-masque'))
+      .map((c) => (c as HTMLElement).innerText)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 120);
+
   const ajouterSignalement = (s: HTMLElement, b: Bloc, i: number) => {
-    const extrait = (s.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
     const bouton = el('button', 'bouton-signaler', '⚑');
     bouton.type = 'button';
     bouton.title = 'Signaler ce passage';
@@ -191,6 +200,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
         const etat = etats.get(b.id)!;
         exercice = !etat.resolu ? 'non résolu' : etat.reussi ? 'réussi' : 'raté';
       }
+      const extrait = extraitDe(s);
       opts.surSignaler!({
         bloc: estExercice(b) ? b.id : `passage n° ${i + 1}`,
         extrait: extrait || undefined,

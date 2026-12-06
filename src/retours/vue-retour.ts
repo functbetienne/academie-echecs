@@ -94,10 +94,13 @@ export function installerRetours(
     const texte = saisie.value.trim();
     if (!texte || !enCours) return;
     const { ou, route, bloc, fenEchiquier } = enCours;
+    const maintenant = new Date();
+    const deux = (x: number) => String(x).padStart(2, '0');
     const r: Retour = {
-      id: creerIdRetour(new Date()),
+      id: creerIdRetour(maintenant),
       texte,
-      date: new Date().toISOString(),
+      // Heure locale, lisible dans le compte rendu : « 2026-12-06 15:30 ».
+      date: `${maintenant.getFullYear()}-${deux(maintenant.getMonth() + 1)}-${deux(maintenant.getDate())} ${deux(maintenant.getHours())}:${deux(maintenant.getMinutes())}`,
       ou,
       route,
       fenetre: `${window.innerWidth}×${window.innerHeight}`,

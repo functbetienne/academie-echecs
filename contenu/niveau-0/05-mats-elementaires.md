@@ -156,7 +156,7 @@ Roi et deux cavaliers contre roi seul :
 Mat en 1.
 :::
 
-::: coup fen="4k3/8/3K4/8/8/8/8/R7 w - - 0 1" solution="a1f1 e8d8 f1f8"
+::: coup fen="7r/8/8/8/8/4k3/8/3K4 b - - 0 1" solution="h8c8 d1e1 c8c1"
 Mate en deux coups.
 :::
 

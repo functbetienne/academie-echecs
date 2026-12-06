@@ -241,6 +241,7 @@ Quelle est la case surlignée ?
 Sur quelle aile se trouve la case b2 ?
 - [a] L'aile roi
 - [b] L'aile dame
+- [c] Le centre
 > Les colonnes a à d forment l'aile dame.
 :::
 
@@ -248,6 +249,7 @@ Sur quelle aile se trouve la case b2 ?
 Sur quelle aile se trouve la case g5 ?
 - [a] L'aile roi
 - [b] L'aile dame
+- [c] Le centre
 > Les colonnes e à h forment l'aile roi.
 :::
 
@@ -255,6 +257,7 @@ Sur quelle aile se trouve la case g5 ?
 De quelle couleur est la case a1 ?
 - [a] Claire
 - [b] Foncée
+- [c] Cela dépend de la couleur de tes pièces
 > Le coin gauche est foncé, le coin droit (h1) est clair : « blanche à droite ».
 :::
 
@@ -262,6 +265,7 @@ De quelle couleur est la case a1 ?
 De quelle couleur est la case e4 ?
 - [a] Claire
 - [b] Foncée
+- [c] Cela dépend de la couleur de tes pièces
 > e4 est sur la même diagonale claire que h1 (h1, g2, f3, e4…).
 :::
 

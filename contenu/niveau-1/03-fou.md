@@ -88,10 +88,11 @@ Gagne du matériel.
 Les deux fous peuvent-ils un jour se prendre ?
 - [a] Non : l'un est sur les cases claires, l'autre sur les foncées
 - [b] Oui, s'ils se rapprochent
+- [c] Oui, mais seulement en finale
 > Des fous de couleurs opposées ne se rencontrent jamais.
 :::
 
-::: coup fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" solution="h5f3"
+::: coup fen="7r/8/8/B3k3/8/8/PPP5/1K6 w - - 0 1" solution="a5c3"
 Une enfilade gagne la partie. Trouve-la.
 :::
 
@@ -169,18 +170,19 @@ Comment se déplaçait l'alfil du shatranj ?
 Que vaut souvent une finale de fous de couleurs opposées ?
 - [a] Nulle
 - [b] Gagnante pour celui qui a le trait
+- [c] Gagnante pour le camp qui a un pion de plus
 > Même avec un pion de plus, le défenseur tient souvent.
 :::
 
-::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
+::: coup fen="1k6/pp6/8/4r3/8/8/PPPB4/1K6 w - - 0 1" solution="d2f4"
 Gagne la tour.
 :::
 
-::: coup fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" solution="h5f3"
+::: coup fen="6r1/8/8/8/2k5/8/PP6/1K1B4 w - - 0 1" solution="d1b3"
 Gagne la tour.
 :::
 
-::: coup fen="6k1/5ppp/8/8/3K3b/8/8/R7 b - - 0 1" solution="h4f6"
+::: coup fen="1k6/ppp5/8/8/b3K3/8/8/7R b - - 0 1" solution="a4c6"
 Les Noirs jouent et gagnent.
 :::
 
@@ -206,6 +208,7 @@ Les Noirs : enfilade.
 La tour d5 peut-elle aller en d1 ?
 - [a] Oui
 - [b] Non, elle est clouée sur son roi
+- [c] Oui, à condition de donner échec
 > Si elle quittait la diagonale, le roi g8 serait en échec : c'est illégal.
 :::
 

@@ -119,6 +119,7 @@ Et elle a besoin de son roi pour mater : seule, elle peut donner mille échecs s
 Qui est le mieux ici ?
 - [a] Les Blancs : la dame est la pièce la plus forte
 - [b] Les Noirs : tour, fou et cavalier valent plus que la dame
+- [c] Personne : 9 contre 9, c'est égal
 > 5 + 3 + 3 = 11 contre 9, et les pièces se protègent entre elles.
 :::
 
@@ -164,15 +165,15 @@ Que vaut la dame face à tour, fou et cavalier ?
 > 9 contre 11 : les trois pièces l'emportent souvent.
 :::
 
-::: coup fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" solution="d1d5"
+::: coup fen="1k5r/pp6/8/8/8/8/PPP5/1K2Q3 w - - 0 1" solution="e1e5"
 Gagne la tour.
 :::
 
-::: coup fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" solution="b1b8"
+::: coup fen="1k6/ppp5/8/8/8/8/PPP4q/1K4R1 w - - 0 1" solution="g1g8"
 Mat en 1.
 :::
 
-::: coup fen="3q2k1/5ppp/8/8/8/8/6PP/R5K1 b - - 0 1" solution="d8d4"
+::: coup fen="1k2q3/ppp5/8/8/8/8/PP6/1K5R b - - 0 1" solution="e8e4"
 Les Noirs gagnent la tour.
 :::
 

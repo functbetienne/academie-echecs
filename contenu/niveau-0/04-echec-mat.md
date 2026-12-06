@@ -158,6 +158,7 @@ Le mat a ses limites : avec un roi et un seul cavalier, ou un roi et un seul fou
 Que vaut cette position ?
 - [a] Nulle : un cavalier seul ne peut pas mater
 - [b] Gagnante pour les Blancs, qui ont une pièce de plus
+- [c] Pat : les Noirs ne peuvent plus bouger
 > Roi et cavalier contre roi : matériel insuffisant, la partie est nulle.
 :::
 
@@ -203,15 +204,15 @@ Laquelle de ces fins n'est **pas** une nulle ?
 > Le mat termine la partie par une victoire.
 :::
 
-::: coup fen="6k1/5ppp/8/8/8/8/5PPP/3Rr1K1 w - - 0 1" solution="d1e1"
+::: coup fen="1k6/ppp5/8/8/8/8/PPP5/1K1rR3 w - - 0 1" solution="e1d1"
 Pare l'échec.
 :::
 
-::: coup fen="2k5/7R/8/8/8/8/8/R5K1 w - - 0 1" solution="a1a8"
+::: coup fen="5k2/R7/8/8/8/8/8/1K5R w - - 0 1" solution="h1h8"
 Mat en 1.
 :::
 
-::: coup fen="7k/8/6K1/8/8/8/8/5Q2 w - - 0 1" solution="f1f8"
+::: coup fen="k7/8/1K6/8/8/8/8/2Q5 w - - 0 1" solution="c1c8"
 Mat en 1 — attention au pat.
 :::
 

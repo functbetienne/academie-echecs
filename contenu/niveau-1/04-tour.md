@@ -119,6 +119,7 @@ Et au début de la partie, la tour ne sert à rien : elle est enfermée dans son
 Que vaut cette finale tour contre fou ?
 - [a] Gagnante pour les Blancs, qui ont une tour
 - [b] Généralement nulle
+- [c] Gagnante pour les Noirs, dont le fou est actif
 > Sans pions, tour contre fou est le plus souvent une nulle.
 :::
 
@@ -164,15 +165,15 @@ Comment se déplaçait la tour dans le shatranj ?
 > Le rukh avait déjà le déplacement moderne ; c'était la pièce la plus forte.
 :::
 
-::: coup fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" solution="a1a8"
+::: coup fen="1k6/ppp5/8/8/8/8/PPP5/1K5R w - - 0 1" solution="h1h8"
 Mat en 1.
 :::
 
-::: coup fen="4q3/8/8/4k3/8/8/5PPP/R5K1 w - - 0 1" solution="a1e1"
+::: coup fen="3q4/8/8/3k4/8/8/PPP5/1K5R w - - 0 1" solution="h1d1"
 Gagne la dame.
 :::
 
-::: coup fen="r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1" solution="a8a1"
+::: coup fen="1k5r/ppp5/8/8/8/8/PPP5/1K6 b - - 0 1" solution="h8h1"
 Les Noirs matent en 1.
 :::
 
@@ -230,6 +231,7 @@ Comment « relie »-t-on ses tours ?
 Ta8+ est-il mat ici ?
 - [a] Oui
 - [b] Non, le roi fuit en h7
+- [c] Non, le roi fuit en f8
 > Le pion h6 a créé une luft.
 :::
 

@@ -19,11 +19,11 @@ Quel pion est le point faible de cette chaîne ?
 > La base de la chaîne n'est protégée par aucun pion.
 :::
 
-::: coup fen="8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1" solution="b5b6 c7b6 a5a6|b5b6 a7b6 c5c6"
+::: coup fen="k7/8/8/8/5ppp/8/1K3PPP/8 b - - 0 1" solution="g4g3 f2g3 h4h3|g4g3 h2g3 f4f3"
 Perce et fais une dame.
 :::
 
-::: coup fen="8/8/8/6k1/1P6/8/8/7K w - - 0 1" solution="b4b5"
+::: coup fen="k7/8/8/6p1/1K6/8/8/8 b - - 0 1" solution="g5g4"
 Joue le seul coup gagnant.
 :::
 
@@ -35,12 +35,12 @@ Que dit le proverbe sur le cavalier au bord ?
 > Au bord, il perd la moitié de ses cases.
 :::
 
-::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
+::: coup fen="3k4/ppp5/8/3n4/8/8/4Q3/3K4 b - - 0 1" solution="d5c3"
 Gagne la dame.
 :::
 
-::: coup fen="6k1/5ppp/8/8/3n4/8/5PPP/2R3K1 b - - 0 1" solution="d4e2"
-Les Noirs gagnent la tour.
+::: coup fen="1k3r2/ppp5/8/4N3/8/8/PPP5/1K6 w - - 0 1" solution="e5d7"
+Les Blancs gagnent la tour.
 :::
 
 ::: qcm reponse="b"
@@ -51,11 +51,11 @@ Qu'est-ce qu'un clouage absolu ?
 > La bouger exposerait le roi : c'est illégal.
 :::
 
-::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
+::: coup fen="1k6/pppb4/8/8/4R3/8/PP6/1K6 b - - 0 1" solution="d7f5"
 Gagne la tour.
 :::
 
-::: coup fen="r7/8/8/3k3B/8/8/5PPP/6K1 w - - 0 1" solution="h5f3"
+::: coup fen="7R/kpp5/8/8/3K4/8/8/2b5 b - - 0 1" solution="c1b2"
 Gagne la tour.
 :::
 
@@ -75,11 +75,11 @@ Où place-t-on une tour pour soutenir un pion passé ?
 > Derrière, elle le pousse sans le gêner.
 :::
 
-::: coup fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" solution="a1a8"
+::: coup fen="1r5k/6pp/8/8/8/8/5PPP/6K1 b - - 0 1" solution="b8b1"
 Mat en 1.
 :::
 
-::: coup fen="4q3/8/8/4k3/8/8/5PPP/R5K1 w - - 0 1" solution="a1e1"
+::: coup fen="1k5r/ppp5/8/8/3K4/8/8/3Q4 b - - 0 1" solution="h8d8"
 Gagne la dame.
 :::
 
@@ -91,11 +91,11 @@ Qu'est-ce qu'une luft ?
 > Elle protège du mat du couloir.
 :::
 
-::: coup fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" solution="d1d5"
+::: coup fen="6k1/5ppp/3q4/8/8/8/6PP/R5K1 b - - 0 1" solution="d6d4"
 Gagne la tour.
 :::
 
-::: coup fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" solution="b1b8"
+::: coup fen="1k4r1/ppp4Q/8/8/8/8/PPP5/1K6 b - - 0 1" solution="g8g1"
 Punis la dame gourmande.
 :::
 
@@ -115,15 +115,15 @@ Les Noirs ont le trait. Quel coup perd immédiatement ?
 > Après …Cf6??, Dxf7 est mat.
 :::
 
-::: coup fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" solution="e6d6|e6f6"
+::: coup fen="8/8/8/8/3p4/3k4/8/3K4 b - - 0 1" solution="d3e3|d3c3"
 Gagne la partie.
 :::
 
-::: coup fen="8/8/8/8/4k3/8/4PK2/8 b - - 0 1" solution="e4f4"
-Les Noirs annulent.
+::: coup fen="8/2kp4/8/3K4/8/8/8/8 w - - 0 1" solution="d5c5"
+Les Blancs annulent.
 :::
 
-::: coup fen="r3k2r/ppp1bppp/8/8/8/8/PPP1QPPP/4R1K1 w kq - 0 1" solution="e2e7"
+::: coup fen="4r1k1/ppp1qppp/8/8/8/8/PPP1BPPP/R3K2R b KQ - 0 1" solution="e7e2"
 Mat en 1.
 :::
 
@@ -151,6 +151,6 @@ Que vaut la dame face à tour, fou et cavalier ?
 > 9 contre 11, et les trois pièces se protègent entre elles.
 :::
 
-::: coup fen="7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1" solution="b4b3 a2b3 c4c3|b4b3 c2b3 a4a3"
-Les Noirs percent.
+::: coup fen="8/1ppp3k/8/1PPP4/8/8/8/K7 w - - 0 1" solution="c5c6 b7c6 d5d6|c5c6 d7c6 b5b6"
+Les Blancs percent.
 :::

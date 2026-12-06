@@ -18,6 +18,11 @@ const niveau = (n: number) => catalogue.niveaux.find((x) => x.numero === n);
 const modules = () => catalogue.niveaux.flatMap((n) => n.modules);
 const exercices = (blocs: Bloc[]) => blocs.filter(estExercice);
 const coupsMoteur = (blocs: Bloc[]) => blocs.filter((b) => b.type === 'exercice-coup' && !b.moteur);
+const coups = (blocs: Bloc[]) => blocs.filter((b): b is Extract<Bloc, { type: 'exercice-coup' }> => b.type === 'exercice-coup' && !b.moteur);
+/** Une position = placement des pièces + trait. */
+const cle = (fen: string) => fen.split(' ').slice(0, 2).join(' ');
+const fens = (blocs: Bloc[]) =>
+  blocs.flatMap((b) => (b.type === 'exercice-coup' ? [b.fen] : b.type === 'texte' ? (b.position ? [b.position.fen] : []) : b.position ? [b.position.fen] : []));
 const qcmSansExplication = (blocs: Bloc[]) => blocs.filter((b) => b.type === 'qcm' && !b.explicationHtml);
 
 describe('contenu réel', () => {
@@ -55,7 +60,7 @@ describe('contenu réel', () => {
     for (const m of modules()) expect(m.bonus.length, m.id).toBeGreaterThanOrEqual(12);
   });
 
-  it('examen : volume et couverture', () => {
+  it('examen : volume', () => {
     for (const [n, ids] of Object.entries(ATTENDUS)) {
       const num = Number(n);
       if (ids.length < NB_MODULES[num]) continue;
@@ -69,5 +74,33 @@ describe('contenu réel', () => {
       expect(qcmSansExplication(m.bonus).length, `${m.id} › bonus`).toBe(0);
     }
     for (const n of catalogue.niveaux) expect(qcmSansExplication(n.examen.blocs).length, `examen ${n.numero}`).toBe(0);
+  });
+
+  it('chaque QCM propose 3 ou 4 choix', () => {
+    const tous = [...modules().flatMap((m) => [...m.etapes.flatMap((e) => e.blocs), ...m.bonus]), ...catalogue.niveaux.flatMap((n) => n.examen.blocs)];
+    const fautifs = tous.filter((b) => b.type === 'qcm' && (b.choix.length < 3 || b.choix.length > 4)).map((b) => (b as { id: string }).id);
+    expect(fautifs).toEqual([]);
+  });
+
+  it('évaluation et examen : des positions jamais vues', () => {
+    const fautifs: string[] = [];
+    for (const m of modules()) {
+      const vues = new Set<string>();
+      for (const e of m.etapes) {
+        const ici = coups(e.blocs);
+        if (e.id === 'evaluation') for (const b of ici) if (vues.has(cle(b.fen))) fautifs.push(`${m.id} › evaluation : ${b.fen}`);
+        const dansEtape = new Set<string>();
+        for (const b of ici) {
+          if (dansEtape.has(cle(b.fen))) fautifs.push(`${m.id} › ${e.id} : doublon ${b.fen}`);
+          dansEtape.add(cle(b.fen));
+        }
+        for (const f of fens(e.blocs)) vues.add(cle(f));
+      }
+    }
+    for (const n of catalogue.niveaux) {
+      const vues = new Set(n.modules.flatMap((m) => [...m.etapes.flatMap((e) => fens(e.blocs)), ...fens(m.bonus)]).map(cle));
+      for (const b of coups(n.examen.blocs)) if (vues.has(cle(b.fen))) fautifs.push(`examen ${n.numero} : ${b.fen}`);
+    }
+    expect(fautifs).toEqual([]);
   });
 });

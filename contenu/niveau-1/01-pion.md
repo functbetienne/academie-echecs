@@ -93,6 +93,7 @@ Tu as les Noirs. Perce !
 Le pion d5 est-il passé ?
 - [a] Non, il y a un pion noir en a7
 - [b] Oui, aucun pion noir sur les colonnes c, d et e
+- [c] Non, un pion passé doit être sur la 7ᵉ rangée
 > Seuls comptent les pions adverses devant lui, sur sa colonne et les deux colonnes voisines.
 :::
 
@@ -129,6 +130,7 @@ Et un pion **ne recule jamais** : quand les pions sont bloqués face à face, au
 Les Blancs jouent a4. Le roi noir rattrape-t-il le pion ?
 - [a] Oui, il entre dans le carré a4-a8-e8-e4
 - [b] Non, le pion est trop rapide
+- [c] Seulement si les Blancs oublient de pousser leur pion
 > Après a4, le carré va jusqu'à la colonne e : le roi f7 y entre en e7 ou e8.
 :::
 
@@ -174,15 +176,15 @@ Pourquoi faut-il réfléchir avant d'avancer un pion ?
 > Les cases qu'un pion contrôlait, il ne les contrôlera plus jamais une fois avancé.
 :::
 
-::: coup fen="8/8/8/6k1/1P6/8/8/7K w - - 0 1" solution="b4b5"
+::: coup fen="7k/8/8/1p6/6K1/8/8/8 b - - 0 1" solution="b5b4"
 Joue le seul coup gagnant.
 :::
 
-::: coup fen="6k1/5ppp/2n1n3/8/3P4/8/5PPP/R5K1 w - - 0 1" solution="d4d5"
+::: coup fen="1k6/ppp5/3n1n2/8/4P3/8/PPP5/1K5R w - - 0 1" solution="e4e5"
 Gagne une pièce.
 :::
 
-::: coup fen="8/ppp3k1/8/PPP5/8/8/8/7K w - - 0 1" solution="b5b6 c7b6 a5a6|b5b6 a7b6 c5c6"
+::: coup fen="8/1k3ppp/8/5PPP/8/8/8/K7 w - - 0 1" solution="g5g6 f7g6 h5h6|g5g6 h7g6 f5f6"
 Perce et fais une dame.
 :::
 
@@ -232,6 +234,7 @@ Comment appelle-t-on le pion d3 ?
 Que vaut cette position ?
 - [a] Nulle : les pions sont bloqués
 - [b] Gagnante pour les Blancs, qui ont le trait
+- [c] Gagnante pour les Noirs, qui ont les pions avancés
 > Aucun pion ne peut avancer et aucun roi ne peut percer.
 :::
 

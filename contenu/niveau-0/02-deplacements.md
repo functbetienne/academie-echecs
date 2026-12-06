@@ -137,6 +137,7 @@ Piège n° 3 : croire qu'une pièce traverse les autres. Le fou d4 ne peut pas a
 Le pion e4 peut-il prendre le cavalier e5 ?
 - [a] Oui, il est juste devant lui
 - [b] Non, un pion ne prend qu'en diagonale
+- [c] Oui, mais seulement à son premier coup
 > Le pion avance tout droit mais prend en diagonale : ici il est bloqué.
 :::
 
@@ -182,11 +183,11 @@ Un fou est sur une case claire. Où pourra-t-il aller ?
 > Le fou se déplace en diagonale et garde toujours la couleur de sa case.
 :::
 
-::: coup fen="6k1/5ppp/8/3n4/2B5/8/5PPP/6K1 w - - 0 1" solution="c4d5"
+::: coup fen="1k6/ppp5/8/4n3/5B2/8/PPP5/1K6 w - - 0 1" solution="f4e5"
 Gagne une pièce : prends le cavalier.
 :::
 
-::: coup fen="k7/8/8/8/1r6/8/8/1Q5K w - - 0 1" solution="b1b4"
+::: coup fen="7k/8/8/8/6r1/8/8/K5Q1 w - - 0 1" solution="g1g4"
 Ta dame est attaquée par la tour. Que joues-tu ?
 :::
 

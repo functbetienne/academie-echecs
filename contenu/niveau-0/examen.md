@@ -55,17 +55,19 @@ Que signifie « Cxf7 » ?
 Le pion e4 peut-il prendre le cavalier e5 ?
 - [a] Non, un pion prend en diagonale
 - [b] Oui, il est juste devant lui
+- [c] Oui, mais seulement à son premier coup
 > Le pion est bloqué : il ne prend qu'en diagonale, vers l'avant.
 :::
 
-::: coup fen="3q2k1/5p1p/6p1/8/8/8/5PPP/3R2K1 w - - 0 1" solution="d1d8"
-Gagne la dame noire.
+::: coup fen="1k2r3/ppp5/8/8/8/1P6/P1P5/1K2Q3 b - - 0 1" solution="e8e1"
+Gagne la dame blanche.
 :::
 
 ::: qcm reponse="b" fen="4k3/8/8/3pP3/8/8/8/4K3 w - - 0 3"
 Les Noirs ont joué d7-d5 il y a deux coups. Le pion e5 peut-il le prendre en passant ?
 - [a] Oui
 - [b] Non, c'est trop tard
+- [c] Oui, tant que le pion e5 n'a pas bougé
 > La prise en passant se joue juste après le double pas, ou jamais.
 :::
 
@@ -77,11 +79,11 @@ Quel roque est permis aux Blancs ?
 > Le fou c4 contrôle f1 : le roi ne peut pas le traverser.
 :::
 
-::: coup fen="8/7k/8/3pP3/8/8/8/4K3 w - d6 0 1" solution="e5d6"
-Les Noirs viennent de jouer d7-d5. Gagne la partie.
+::: coup fen="3k4/8/8/8/3pP3/8/K7/8 b - e3 0 1" solution="d4e3"
+Les Blancs viennent de jouer e2-e4. Gagne la partie.
 :::
 
-::: coup fen="8/2q1P3/5k2/8/7P/7K/8/8 w - - 0 1" solution="e7e8n"
+::: coup fen="8/8/k7/p7/8/2K5/3p1Q2/8 b - - 0 1" solution="d2d1n"
 Trouve la promotion qui gagne.
 :::
 
@@ -101,16 +103,16 @@ Combien vaut une dame ?
 > Pion 1, cavalier et fou 3, tour 5, dame 9.
 :::
 
-::: coup fen="6k1/5ppp/8/8/8/8/4BPPP/1r4K1 w - - 0 1" solution="e2f1"
+::: coup fen="1k4R1/pppb4/8/8/8/8/PPP5/1K6 b - - 0 1" solution="d7c8"
 Pare l'échec sans perdre de pièce.
 :::
 
-::: coup fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" solution="g5f7"
+::: coup fen="1k6/8/8/8/1n6/8/PP6/KR6 b - - 0 1" solution="b4c2"
 Mat en 1.
 :::
 
-::: coup fen="3r2k1/8/8/8/8/8/5PPP/6K1 b - - 0 1" solution="d8d1"
-Les Noirs matent en 1.
+::: coup fen="1k6/ppp5/8/8/8/8/8/1K2R3 w - - 0 1" solution="e1e8"
+Les Blancs matent en 1.
 :::
 
 ::: qcm reponse="c"
@@ -121,15 +123,15 @@ Avec quelles pièces seules (plus le roi) peut-on toujours mater un roi seul ?
 > Un fou, un cavalier, ou même deux cavaliers ne suffisent pas à forcer le mat.
 :::
 
-::: coup fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" solution="b1b7 e8d8 a2a8|a2a7 e8f8 b1b8"
+::: coup fen="1k4r1/7r/8/8/8/8/8/3K4 b - - 0 1" solution="g8g2 d1e1 h7h1|h7h2 d1c1 g8g1"
 Mate en deux coups avec les tours.
 :::
 
-::: coup fen="3k4/8/4K3/8/8/8/8/7R w - - 0 1" solution="h1c1 d8e8 c1c8"
+::: coup fen="r7/8/8/8/8/3k4/8/4K3 b - - 0 1" solution="a8f8 e1d1 f8f1"
 Mate en deux coups avec la tour.
 :::
 
-::: coup fen="7k/8/5K2/6Q1/8/8/8/8 w - - 0 1" solution="g5g7"
+::: coup fen="8/8/8/8/1q6/2k5/8/K7 b - - 0 1" solution="b4b2"
 Mat en 1 — sans pater.
 :::
 

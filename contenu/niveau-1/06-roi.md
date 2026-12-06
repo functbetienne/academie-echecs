@@ -122,6 +122,7 @@ Et il ne peut pas tout faire seul : ici, le roi noir tient l'opposition devant l
 Le roi blanc peut-il aller en d4 ?
 - [a] Oui
 - [b] Non : d4 touche le roi noir
+- [c] Oui, s'il ne donne pas échec
 > Un roi ne peut jamais se placer à côté de l'autre roi.
 :::
 
@@ -167,15 +168,15 @@ Qu'est-ce qui rend un roi roqué vulnérable au mat du couloir ?
 > Il faut parfois créer une [[luft]] (h3 ou h6).
 :::
 
-::: coup fen="8/8/8/8/4k3/8/4PK2/8 b - - 0 1" solution="e4f4"
+::: coup fen="8/8/8/8/3k4/8/2KP4/8 b - - 0 1" solution="d4c4"
 Les Noirs annulent.
 :::
 
-::: coup fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" solution="d3d4|d3e4|d3c4"
+::: coup fen="8/8/4k3/8/8/4K3/4P3/8 w - - 0 1" solution="e3e4|e3d4|e3f4"
 Gagne.
 :::
 
-::: coup fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" solution="e6d6|e6f6"
+::: coup fen="3k4/8/3K4/3P4/8/8/8/8 w - - 0 1" solution="d6e6|d6c6"
 Gagne.
 :::
 
@@ -209,6 +210,7 @@ Mate en deux coups avec le roi et la tour.
 Les Noirs ont le trait. Qui a l'opposition ?
 - [a] Les Noirs
 - [b] Les Blancs
+- [c] Personne : il faut que les rois soient sur une diagonale
 > Celui qui n'a pas le trait garde l'opposition : ici, les Blancs.
 :::
 
@@ -240,6 +242,7 @@ Que doit avoir un roi pour être en sécurité ?
 Le déplacement du roi a-t-il changé depuis le chaturanga ?
 - [a] Non, toujours une case dans toutes les directions
 - [b] Oui, il allait plus loin
+- [c] Oui, il sautait comme le cavalier
 > Son pas est le même ; seuls le saut médiéval, puis le roque, lui ont ajouté un coup spécial.
 :::
 

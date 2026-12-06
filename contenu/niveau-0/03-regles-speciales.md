@@ -85,6 +85,7 @@ La tour noire attaque b1. Le grand roque est-il interdit ? **Non** : le roi pass
 Les Blancs peuvent-ils faire le grand roque ici ?
 - [a] Oui : le roi ne traverse aucune case attaquée
 - [b] Non : la case b1 est attaquée
+- [c] Non : le roi est en échec
 > Seules les cases du roi comptent (e1, d1, c1). La tour peut traverser b1.
 :::
 
@@ -113,6 +114,7 @@ Fais maintenant le **grand roque**.
 Les Blancs peuvent-ils roquer ?
 - [a] Oui, du côté roi
 - [b] Non : le roi est en échec
+- [c] Oui, du côté dame
 > On ne peut jamais roquer pour sortir d'un échec.
 :::
 
@@ -142,6 +144,7 @@ Piège n° 3 : promouvoir en dame par réflexe. Prends une seconde pour regarder
 Les Noirs ont joué d7-d5 il y a deux coups. Le pion e5 peut-il encore le prendre en passant ?
 - [a] Oui, tant que les pions sont côte à côte
 - [b] Non, la prise en passant doit être jouée immédiatement
+- [c] Oui, mais seulement si les Noirs n'ont pas bougé leur roi
 > Le droit ne vaut que pour le coup qui suit le double pas.
 :::
 
@@ -175,6 +178,7 @@ Laquelle de ces situations interdit le roque ?
 Le grand roque est-il légal ici ?
 - [a] Oui
 - [b] Non, b1 est attaqué
+- [c] Non, le roi est en échec
 > Le roi passe par d1 et arrive en c1, qui ne sont pas attaqués ; la tour a le droit de traverser b1.
 :::
 
@@ -186,11 +190,11 @@ Un pion arrive sur la dernière rangée. Que peut-il devenir ?
 > Le choix est libre parmi ces quatre pièces.
 :::
 
-::: coup fen="8/7k/8/3pP3/8/8/8/4K3 w - d6 0 1" solution="e5d6"
-Les Noirs viennent de jouer d7-d5. Gagne la partie.
+::: coup fen="8/k7/8/3Pp3/8/8/8/3K4 w - e6 0 1" solution="d5e6"
+Les Noirs viennent de jouer e7-e5. Gagne la partie.
 :::
 
-::: coup fen="8/2q1P3/5k2/8/7P/7K/8/8 w - - 0 1" solution="e7e8n"
+::: coup fen="8/3P1q2/2k5/8/P7/K7/8/8 w - - 0 1" solution="d7d8n"
 À toi : quelle promotion gagne ?
 :::
 
@@ -232,6 +236,7 @@ Comment note-t-on la prise en passant d'un pion e5 qui prend en d6 ?
 Peut-on avoir deux dames en même temps ?
 - [a] Non, c'est interdit
 - [b] Oui, grâce à la promotion
+- [c] Seulement après avoir perdu la première
 > Rien n'empêche de promouvoir en dame alors qu'on en a déjà une.
 :::
 
@@ -247,6 +252,7 @@ Le roi est attaqué. Peut-il roquer pour s'échapper ?
 Un pion peut-il faire un double pas après avoir déjà avancé d'une case ?
 - [a] Oui, une fois par partie
 - [b] Non, seulement à son tout premier coup
+- [c] Oui, s'il n'a encore rien pris
 > Le double pas n'est permis qu'au premier coup de chaque pion.
 :::
 

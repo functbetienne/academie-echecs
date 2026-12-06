@@ -99,7 +99,7 @@ Une fourchette gagne du matériel. Trouve-la.
 # Pièges
 
 ::: position fen="r3k3/5ppp/8/1N6/8/8/5PPP/4K3 w - - 0 1" fleches="b5c7,c7a8" eval="="
-Piège : la fourchette qui **piège son propre cavalier**. Ici, **Cc7+** puis **Cxa8** gagne bien la tour… mais le cavalier reste enfermé dans le coin, et le roi noir viendra le prendre. La fourchette ne rapporte rien de durable : résultat, égalité. Regarde toujours **où atterrit** ton cavalier après la prise.
+Attention au **cavalier enfermé**. Ici, **Cc7+** puis **Cxa8** gagne la tour… mais le cavalier reste prisonnier du coin, et le roi noir viendra le prendre. Fais le compte : tu donnes ton cavalier (3) pour la tour (5). Ici c'est le bon coup, car les Blancs étaient en retard d'une qualité : ils reviennent à égalité. Mais n'imagine pas avoir gagné une tour « gratuite » : regarde toujours **où atterrit** ton cavalier après la prise.
 :::
 
 ::: position fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" cases="e8,d7,f6"
@@ -124,6 +124,7 @@ Et seul, il ne peut pas mater : roi et cavalier contre roi, c'est nulle. Le cava
 Le cavalier h1 peut-il arrêter le pion a3 ?
 - [a] Oui, en deux sauts
 - [b] Non, il est trop lent pour traverser l'échiquier
+- [c] Oui, en un seul saut vers b3
 > Il lui faudrait trois sauts pour contrôler a1 ou a2 : le pion va plus vite.
 :::
 
@@ -169,15 +170,15 @@ Quel mat est la spécialité du cavalier ?
 > Le roi est enfermé par ses propres pièces et le cavalier saute pour lui donner échec.
 :::
 
-::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
+::: coup fen="3k4/4q3/8/8/3N4/8/PPP5/3K4 w - - 0 1" solution="d4c6"
 Gagne la dame.
 :::
 
-::: coup fen="6k1/5ppp/8/8/3n4/8/5PPP/2R3K1 b - - 0 1" solution="d4e2"
+::: coup fen="1k6/ppp5/8/8/4n3/8/PPP5/1K3R2 b - - 0 1" solution="e4d2"
 Les Noirs jouent et gagnent la tour.
 :::
 
-::: coup fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" solution="g5f7"
+::: coup fen="kr6/pp6/8/1N6/8/8/8/1K6 w - - 0 1" solution="b5c7"
 Mat en 1.
 :::
 
@@ -228,9 +229,10 @@ Laquelle de ces pièces se déplace encore comme dans le chaturanga ?
 :::
 
 ::: qcm reponse="b" fen="r3k3/5ppp/8/1N6/8/8/5PPP/4K3 w - - 0 1"
-Après Cc7+ et Cxa8, quel est le problème ?
-- [a] Aucun, les Blancs gagnent facilement
-- [b] Le cavalier est enfermé en a8 et sera perdu
+Après Cc7+ et Cxa8, quel est le bilan ?
+- [a] Les Blancs ont gagné une tour entière
+- [b] Le cavalier, enfermé en a8, sera perdu : c'est un échange cavalier contre tour
+- [c] Les Noirs font mat
 > Avant de prendre, regarde comment ton cavalier ressortira.
 :::
 
@@ -238,6 +240,7 @@ Après Cc7+ et Cxa8, quel est le problème ?
 Un cavalier peut-il revenir sur sa case de départ en trois coups ?
 - [a] Non : il change de couleur à chaque saut, il lui faut toujours un nombre pair de coups
 - [b] Oui, comme toutes les pièces
+- [c] Oui, mais seulement depuis le centre
 > Après un nombre impair de sauts, il est forcément sur l'autre couleur. On dit que le cavalier ne peut pas « perdre un temps ».
 :::
 

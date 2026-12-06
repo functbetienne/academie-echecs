@@ -92,7 +92,7 @@ Pions d'un même camp alignés en diagonale, chacun protégeant le suivant (par 
 
 ## Pion passé
 
-Pion qu'aucun pion adverse ne peut arrêter : aucun pion ennemi devant lui, ni sur les deux colonnes voisines. C'est une future dame.
+Pion qu'aucun pion adverse ne peut arrêter : aucun pion ennemi devant lui, ni sur sa colonne ni sur les deux colonnes voisines. C'est une future dame.
 
 ## Pion isolé
 
@@ -176,4 +176,40 @@ Mat en quatre coups où la dame, soutenue par le fou, prend en f7 (ou f2), case 
 
 ## Mat du lion
 
-Le mat le plus rapide possible : 1.f3 e5 2.g4?? Dh4#. Les Anglais l'appellent « mat du fou » (fool's mate).
+Le mat le plus rapide possible : 1.f3 e5 2.g4?? Dh4#. Les Anglais l'appellent *fool's mate*, le « mat de l'imbécile ».
+
+## Trait
+
+Avoir le trait, c'est avoir à jouer. « Les Blancs ont le trait » : c'est aux Blancs de jouer.
+
+## Signes de notation
+
+Signes ajoutés à un coup noté : « + » échec, « # » mat, « x » prise, « =D » promotion en dame (=C en cavalier…), « ! » bon coup, « ?? » gaffe.
+
+## Pièce mineure
+
+Fou ou cavalier, qui valent environ 3 points chacun. La tour et la dame sont les pièces majeures.
+
+## Qualité
+
+Différence entre une tour (5) et une pièce mineure (3). « Gagner la qualité », c'est prendre une tour en donnant un fou ou un cavalier.
+
+## Temps
+
+Un coup, vu comme une unité de rythme. « Gagner un temps », c'est faire avancer son jeu pendant que l'adversaire doit répondre à une menace ou reculer.
+
+## Ouverture
+
+Début de la partie, où l'on développe ses pièces et met son roi à l'abri.
+
+## Milieu de partie
+
+Phase qui suit l'ouverture, quand presque toutes les pièces sont encore là : plans, attaques et tactique.
+
+## Finale
+
+Dernière phase de la partie, quand il reste peu de pièces. Le roi y devient actif et les pions cherchent à aller à dame.
+
+## Position ouverte
+
+Position où le centre est dégagé et où les lignes sont libres. Le contraire est une position fermée, où les pions bloqués ferment les lignes.

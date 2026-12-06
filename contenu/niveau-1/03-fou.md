@@ -35,8 +35,8 @@ Le fou vaut **3**, comme le cavalier. Il va vite et loin, mais reste prisonnier 
 **L'[[enfilade]].** C'est le clouage à l'envers : le fou attaque d'abord la pièce la plus précieuse, le roi. Le roi doit s'écarter, et le fou prend la tour qui était derrière.
 :::
 
-::: position fen="r1bqkbnr/pppppppp/2n5/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="c1,f1"
-**La [[paire-de-fous|paire de fous]].** Ensemble, tes deux fous couvrent les deux couleurs. Dans une position ouverte, la paire de fous vaut souvent un peu plus que fou et cavalier.
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="c1,f1"
+**La [[paire-de-fous|paire de fous]].** Ensemble, tes deux fous couvrent les deux couleurs. Dans une [[position-ouverte|position ouverte]], la paire de fous vaut souvent un peu plus que fou et cavalier.
 :::
 
 ::: qcm reponse="b"
@@ -98,7 +98,7 @@ Une enfilade gagne la partie. Trouve-la.
 # Pièges
 
 ::: position fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1" fleches="b7b6" eval="-+"
-Le piège classique : le **fou gourmand**. Le fou blanc vient de prendre un pion en a7. Mais après **…b6**, il est enfermé : b8 est contrôlé par le cavalier, b6 par le pion. Le roi noir viendra le chercher.
+Le piège classique : le **fou gourmand**. Le fou blanc vient de prendre un pion en a7. Mais après **…b6**, il est enfermé : b8 est contrôlée par le cavalier, et b6 est tenu par le pion c7. Le roi noir viendra le chercher.
 :::
 
 ::: position fen="4k3/pp3ppp/2p1p3/3p4/3P4/2P1PN2/PP3PPP/2B1K3 w - - 0 1" cases="c1,c3,d4,e3"

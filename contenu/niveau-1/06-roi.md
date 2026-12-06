@@ -8,7 +8,7 @@ ordre: 6
 Le roi, *shah* en persan, est au cœur du jeu depuis le [[chaturanga]] : c'est lui qu'on attaque, et c'est son sort qui décide de la partie. Son déplacement, une case dans toutes les directions, n'a pas changé depuis l'Inde ancienne.
 
 ::: position fen="4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1" cases="e1,g1,c1"
-Au Moyen Âge, en Europe, on lui accorde pourtant un privilège : un **saut** à son premier coup, de deux cases ou plus selon les régions. C'est l'ancêtre du [[roque]], qui prend sa forme actuelle entre le XVIᵉ et le XVIIᵉ siècle.
+Au Moyen Âge, en Europe, on lui accorde pourtant un privilège : un **saut** à son premier coup, de deux cases (ou en L, selon les régions). C'est l'ancêtre du [[roque]], qui prend sa forme actuelle entre le XVIᵉ et le XVIIᵉ siècle.
 :::
 
 ::: qcm reponse="c"
@@ -24,14 +24,14 @@ Quel est l'ancêtre du roque ?
 Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il change pourtant de rôle au cours d'une partie.
 
 ::: position fen="r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7" cases="g1,f2,g2,h2"
-**En ouverture et en milieu de partie, il se cache.** Le roque le met à l'abri derrière ses pions, et relie les tours. Un roi resté au centre quand les colonnes s'ouvrent est une cible.
+**En ouverture et en [[milieu-de-partie|milieu de partie]], il se cache.** Le roque le met à l'abri derrière ses pions, et relie les tours. Un roi resté au centre quand les colonnes s'ouvrent est une cible.
 :::
 
 ::: position fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" cases="d3,d4,e4,c4" eval="+-"
-**En finale, il attaque.** Quand les dames ont disparu, le danger de mat est faible : le roi devient une pièce forte, qui vaut environ 4 points. Ici, le roi blanc doit passer **devant** son pion pour l'escorter.
+**En [[finale]], il attaque.** Quand les dames ont disparu, le danger de mat est faible : le roi devient une pièce forte, qui vaut environ 4 points. Ici, le roi blanc doit passer **devant** son pion pour l'escorter.
 :::
 
-::: position fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" cases="e6,e8"
+::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" cases="e6,e8"
 **L'[[opposition]].** Deux rois ne peuvent jamais être côte à côte. Quand ils se font face avec une case entre eux, celui qui **n'a pas** le trait garde l'opposition : l'autre doit céder le passage. C'est la clé des finales de pions.
 :::
 
@@ -46,7 +46,7 @@ Quel est le rôle du roi en finale ?
 # Démonstration
 
 ::: position fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" fleches="e6d6" eval="+-"
-Roi et pion contre roi. Les Blancs jouent **Rd6** (ou Rf6) : le roi blanc contrôle d7 et e7, et le pion avancera jusqu'à la promotion.
+Roi et pion contre roi. Les Blancs jouent **Rd6** (ou Rf6) : le roi blanc contrôle d7 et e7, et le pion avancera jusqu'à la promotion. Ici, c'est le roi noir qui a l'opposition, mais peu importe : un roi sur la 6ᵉ rangée, devant son pion, gagne toujours (sauf avec un pion de la colonne *a* ou *h*).
 :::
 
 ::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" eval="+-"
@@ -91,7 +91,7 @@ Deux rois peuvent-ils se trouver sur des cases voisines ?
 :::
 
 ::: coup fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" solution="e6d6|e6f6"
-Prends l'opposition et gagne.
+Gagne : ton roi est sur la 6ᵉ rangée, devant son pion.
 :::
 
 # Pièges
@@ -164,7 +164,7 @@ Qu'est-ce qui rend un roi roqué vulnérable au mat du couloir ?
 - [a] L'absence de case de fuite
 - [b] Le roque lui-même
 - [c] La présence d'une tour à côté
-> Il faut parfois créer une luft (h3 ou h6).
+> Il faut parfois créer une [[luft]] (h3 ou h6).
 :::
 
 ::: coup fen="8/8/8/8/4k3/8/4PK2/8 b - - 0 1" solution="e4f4"
@@ -198,7 +198,7 @@ Le roi devant le pion.
 :::
 
 ::: coup fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" solution="e6d6|e6f6"
-L'opposition gagne.
+Le roi sur la 6ᵉ rangée gagne.
 :::
 
 ::: coup fen="3k4/8/4K3/8/8/8/8/7R w - - 0 1" solution="h1c1 d8e8 c1c8"
@@ -214,7 +214,7 @@ Les Noirs ont le trait. Qui a l'opposition ?
 
 ::: qcm reponse="a"
 Que pouvait faire le roi au Moyen Âge, à son premier coup ?
-- [a] Sauter de deux cases ou plus
+- [a] Sauter de deux cases
 - [b] Se déplacer comme une dame
 - [c] Rien de spécial
 > Ce saut est l'ancêtre du roque.
@@ -240,11 +240,11 @@ Que doit avoir un roi pour être en sécurité ?
 Le déplacement du roi a-t-il changé depuis le chaturanga ?
 - [a] Non, toujours une case dans toutes les directions
 - [b] Oui, il allait plus loin
-> Seul le roque, ajouté en Europe, lui donne un coup spécial.
+> Son pas est le même ; seuls le saut médiéval, puis le roque, lui ont ajouté un coup spécial.
 :::
 
 ::: qcm reponse="c"
-Quel coup défend le mieux une finale roi et pion contre roi ?
+Où doit se placer le roi qui défend une finale roi et pion contre roi ?
 - [a] S'éloigner du pion
 - [b] Attaquer le pion par derrière
 - [c] Se placer devant le pion, en opposition

@@ -9,7 +9,7 @@ Avant les pièces, il y a le terrain. Le plateau de 8 × 8 cases est bien plus a
 
 Vers le VIᵉ siècle, des joueurs indiens y installent deux petites armées : c'est le [[chaturanga]]. Le jeu passe en Perse, puis dans le monde arabe sous le nom de [[shatranj]], et arrive en Europe vers l'an mil, par l'Espagne et l'Italie.
 
-::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="d4,e5,d5,e4"
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,b2,c3,d4,e5,f6,g7,h8"
 Les cases claires et foncées ne viennent qu'ensuite, en Europe, au Moyen Âge. Ce damier n'est pas qu'un décor : il rend visibles les [[diagonale|diagonales]], que les pièces européennes vont bientôt parcourir bien plus loin qu'en Inde.
 :::
 
@@ -76,7 +76,7 @@ Les pions forment un mur sur la 2ᵉ rangée pour les Blancs et sur la 7ᵉ pour
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" fleches="e2e4"
-Le coup le plus joué de l'histoire s'écrit simplement **1.e4** : le pion part de e2 et arrive en e4, au [[centre]]. Grâce à la notation, ce coup se lit de la même façon chez Morphy au XIXᵉ siècle ou chez Fischer au XXᵉ.
+Le coup le plus joué de l'histoire s'écrit simplement **1.e4** : le pion part de e2 et arrive en e4, au [[centre]]. Transcrites en notation algébrique, les parties de Morphy au XIXᵉ siècle ou de Fischer au XXᵉ se lisent comme les tiennes.
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="e7e5"
@@ -124,7 +124,7 @@ Combien de cases compte une diagonale la plus longue ?
 
 ::: coup fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" solution="g1f3" moteur="libre"
 Joue **2.Cf3** : le cavalier de g1 va en f3.
-> Indice : f3 est sur la colonne *f*, juste devant le fou f1.
+> Indice : f3 est sur la colonne *f*, deux cases devant le fou f1.
 :::
 
 # Pièges

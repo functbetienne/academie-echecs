@@ -8,11 +8,11 @@ ordre: 2
 Les pièces d'échecs sont une armée. Dans le [[chaturanga]] indien, chaque pièce représente un corps de l'armée de l'époque : le **char**, l'**éléphant**, le **cheval**, le **fantassin**, et autour du roi un **conseiller**.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1,c1,f1,b1,g1"
-Le char est devenu notre **tour**, le cheval notre **cavalier**. L'éléphant, *al-fil* en arabe, a donné *alfil* en espagnol : en français, il est devenu le **fou**.
+Le char est devenu notre **tour**, le cheval notre **cavalier**. L'éléphant, *al-fil* en arabe, a donné l'*alfil* espagnol et l'*aufin* de l'ancien français : en français moderne, il est devenu le **fou**.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="d1,a2,b2,c2,d2,e2,f2,g2,h2"
-Le fantassin est devenu le **pion**. Le conseiller, lui, ne se déplaçait que d'une case en diagonale : c'était la pièce la plus faible du jeu. À la fin du Moyen Âge, en Europe, il devient la **dame**, la pièce la plus forte. Tu verras au niveau 1 comment chaque pièce a gagné ses pouvoirs.
+Le fantassin est devenu le **pion**. Le conseiller, lui, ne se déplaçait que d'une case en diagonale : c'était l'une des pièces les plus faibles du jeu. En Europe, il devient la **reine**, mais reste faible ; à la fin du XVᵉ siècle, il devient la **dame**, la pièce la plus forte. Tu verras au niveau 1 comment chaque pièce a gagné ses pouvoirs.
 :::
 
 ::: qcm reponse="c"
@@ -20,12 +20,12 @@ Quelle pièce descend de l'éléphant de l'armée indienne ?
 - [a] La tour
 - [b] Le cavalier
 - [c] Le fou
-> L'éléphant (*al-fil* en arabe) est devenu l'*alfil* espagnol, notre fou.
+> L'éléphant (*al-fil* en arabe) est devenu l'*aufin* de l'ancien français, puis notre fou.
 :::
 
 # Théorie
 
-Chaque pièce a sa façon de se déplacer. Une pièce **prend** (on dit aussi *capture*) en venant sur la case d'une pièce adverse, qui quitte l'échiquier : c'est la [[prise]]. On ne prend jamais ses propres pièces, et seul le cavalier peut sauter par-dessus les autres.
+Chaque pièce a sa façon de se déplacer. Une pièce **prend** (on dit aussi *capture*) en venant sur la case d'une pièce adverse, qui quitte l'échiquier : c'est la [[prise]]. On ne prend jamais ses propres pièces, et seul le cavalier peut sauter par-dessus les autres (en dehors du roque).
 
 ::: position fen="7k/8/8/8/3K4/8/8/8 w - - 0 1" cases="c3,d3,e3,c4,e4,c5,d5,e5"
 Le **roi** se déplace d'une seule case, dans toutes les directions. C'est la pièce la plus précieuse : si on ne peut plus le sauver, la partie est perdue.
@@ -74,7 +74,7 @@ Pour noter un coup, on écrit la lettre de la pièce puis sa case d'arrivée : *
 :::
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3" fleches="f1c4"
-Le fou qui va en c4 s'écrit **Fc4**. Pour une prise, on ajoute un **x** : un fou qui prendrait en c6 s'écrirait **Fxc6**, et un pion e4 qui prend en d5 s'écrit **exd5** (on note alors la colonne de départ du pion).
+Le fou qui va en c4 s'écrit **Fc4**. Pour une prise, on ajoute un **x** : un fou qui prendrait en f7 s'écrirait **Fxf7**, et un pion e4 qui prend en d5 s'écrit **exd5** (on note alors la colonne de départ du pion).
 :::
 
 ::: qcm reponse="a"

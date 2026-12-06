@@ -29,7 +29,7 @@ Joue le seul coup gagnant.
 
 ::: qcm reponse="a"
 Que dit le proverbe sur le cavalier au bord ?
-- [a] Cavalier au bord, cavalier sans espoir
+- [a] Cavalier au bord, cavalier mort
 - [b] Cavalier au bord, roi en danger
 - [c] Le cavalier n'a pas de bord
 > Au bord, il perd la moitié de ses cases.
@@ -136,11 +136,11 @@ Qu'est-ce que l'opposition ?
 :::
 
 ::: qcm reponse="c"
-Quelle pièce est restée identique depuis le chaturanga ?
+Laquelle de ces pièces se déplace encore comme dans le chaturanga ?
 - [a] Le fou
 - [b] La dame
 - [c] Le cavalier
-> Le fou et la dame ont été transformés à la fin du XVᵉ siècle.
+> Comme la tour et le roi, il n'a pas changé ; le fou et la dame ont été transformés à la fin du XVᵉ siècle.
 :::
 
 ::: qcm reponse="a"

@@ -48,7 +48,7 @@ Quand le roi est en échec et qu'**aucune** des trois parades n'existe, il est *
 :::
 
 ::: position fen="7k/5Q2/6K1/8/8/8/8/8 b - - 0 1" cases="h8,g8,g7,h7" eval="="
-Le **[[pat]]** est tout autre : le camp au trait n'est **pas en échec**, mais n'a **aucun coup légal**. Le roi noir n'est pas attaqué, mais chacune de ses cases l'est. C'est **nulle**, même avec une dame de moins.
+Le **[[pat]]** est tout autre : le camp au [[trait]] n'est **pas en échec**, mais n'a **aucun coup légal**. Le roi noir n'est pas attaqué, mais chacune de ses cases l'est. C'est **nulle**, même avec une dame de moins.
 :::
 
 ::: qcm reponse="c"
@@ -64,8 +64,8 @@ Quelles sont les trois façons de parer un échec ?
 Toutes les parties ne finissent pas par un mat. Une partie est **[[nulle]]** dans ces cas :
 - **pat** ;
 - **accord** entre les deux joueurs ;
-- **triple répétition** : la même position revient trois fois ;
-- **règle des 50 coups** : 50 coups de chaque camp sans prise ni mouvement de pion ;
+- **triple répétition** : la même position revient trois fois (la nulle se réclame à l'arbitre) ;
+- **règle des 50 coups** : 50 coups de chaque camp sans prise ni mouvement de pion (là aussi, on la réclame) ;
 - **matériel insuffisant** : aucun camp ne peut plus mater.
 
 ::: position fen="8/8/4k3/8/8/2B5/8/4K3 w - - 0 1" eval="="
@@ -75,15 +75,15 @@ Roi et fou contre roi : impossible de mater, même en le voulant. C'est nulle. M
 Pour savoir si un échange est bon, on utilise la **[[valeur-des-pieces|valeur des pièces]]** : pion **1**, cavalier **3**, fou **3**, tour **5**, dame **9**. Le roi n'a pas de valeur : sans lui, plus de partie.
 
 ::: position fen="6k1/6pp/5p2/4r3/8/2B5/5PPP/6K1 w - - 0 1" fleches="c3e5" eval="="
-Sur le papier, les Noirs ont une tour (5) contre un fou (3). Pourtant la position est **égale** : **Fxe5** échange le fou contre la tour, et après …fxe5, le matériel est le même des deux côtés. Donner 3 pour prendre 5, c'est gagner 2.
+Sur le papier, les Noirs ont une tour (5) contre un fou (3). Pourtant la position est **égale** : **Fxe5** échange le fou contre la tour, et après …fxe5, le matériel est le même des deux côtés. Donner 3 pour prendre 5 rapporte 2 points : ici, cela rétablit l'égalité.
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1" fleches="e1e8"
-Un dernier schéma à connaître dès maintenant : le **mat du couloir**. Les pions g7, f7, h7 enferment le roi noir sur sa rangée. **Te8** est mat.
+Un dernier schéma à connaître dès maintenant : le **[[mat-du-couloir|mat du couloir]]**. Les pions g7, f7, h7 enferment le roi noir sur sa rangée. **Te8** est mat.
 :::
 
 ::: coup fen="6k1/6pp/5p2/4r3/8/2B5/5PPP/6K1 w - - 0 1" solution="c3e5"
-À toi : gagne du matériel.
+À toi : rétablis l'équilibre matériel.
 > Indice : un fou vaut 3, une tour vaut 5.
 :::
 
@@ -120,13 +120,13 @@ Mat en 1.
 :::
 
 ::: coup fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" solution="h5f7"
-Mat en 1. Ce schéma s'appelle le « mat du berger ».
+Mat en 1. Ce schéma s'appelle le « [[mat-du-berger|mat du berger]] ».
 > Indice : la case f7 n'est défendue que par le roi.
 :::
 
 ::: coup fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" solution="g5f7"
 Mat en 1 avec le cavalier.
-> Indice : le roi noir est étouffé par ses propres pièces.
+> Indice : le roi noir est étouffé par ses propres pièces ([[mat-etouffe|mat étouffé]]).
 :::
 
 ::: coup fen="3r2k1/8/8/8/8/8/5PPP/6K1 b - - 0 1" solution="d8d1"
@@ -151,7 +151,7 @@ Mate le roi noir, sans le pater.
 # Limites
 
 ::: position fen="8/8/4k3/8/8/2N5/8/4K3 w - - 0 1" eval="="
-Le mat a ses limites : avec un roi et un seul cavalier, ou un roi et un seul fou, on ne peut **jamais** mater. Même un roi et deux cavaliers ne peuvent pas forcer le mat. Avoir plus de matériel ne suffit pas toujours.
+Le mat a ses limites : avec un roi et un seul cavalier, ou un roi et un seul fou, on ne peut **jamais** mater un roi seul. Même un roi et deux cavaliers ne peuvent pas forcer le mat. Avoir plus de matériel ne suffit pas toujours.
 :::
 
 ::: qcm reponse="a" fen="8/8/4k3/8/8/2N5/8/4K3 w - - 0 1"
@@ -254,7 +254,7 @@ Combien vaut un fou, comparé à un cavalier ?
 - [a] À peu près autant : 3 chacun
 - [b] Deux fois plus
 - [c] Deux fois moins
-> Fou et cavalier sont les « pièces mineures » : environ 3 pions chacun.
+> Fou et cavalier sont les « [[piece-mineure|pièces mineures]] » : environ 3 pions chacun.
 :::
 
 ::: qcm reponse="b"
@@ -278,5 +278,5 @@ Roi et deux cavaliers contre roi seul : que se passe-t-il ?
 - [a] Le mat ne peut pas être forcé
 - [b] Le mat est facile
 - [c] La partie est perdue pour les deux cavaliers
-> Le défenseur peut toujours éviter le mat ; on ne gagne que si il se trompe.
+> Le défenseur peut toujours éviter le mat ; on ne gagne que s'il se trompe.
 :::

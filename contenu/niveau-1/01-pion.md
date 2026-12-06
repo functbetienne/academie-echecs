@@ -62,7 +62,7 @@ Quel est le point faible de cette chaîne de pions ?
 :::
 
 ::: position fen="6k1/5ppp/2n1n3/8/3P4/8/5PPP/R5K1 w - - 0 1" fleches="d4d5" eval="+-"
-**Le pion fourchette.** Un pion qui attaque deux pièces à la fois est une arme redoutable : **d5** attaque les deux cavaliers, et aucun ne peut prendre le pion. Les Blancs gagnent une pièce.
+**Le pion [[fourchette]].** Un pion qui attaque deux pièces à la fois est une arme redoutable : **d5** attaque les deux cavaliers, et aucun ne peut prendre le pion. Les Blancs gagnent une pièce.
 :::
 
 ::: coup fen="8/8/8/6k1/1P6/8/8/7K w - - 0 1" solution="b4b5"
@@ -93,7 +93,7 @@ Tu as les Noirs. Perce !
 Le pion d5 est-il passé ?
 - [a] Non, il y a un pion noir en a7
 - [b] Oui, aucun pion noir sur les colonnes c, d et e
-> Seules comptent la colonne du pion et les deux colonnes voisines.
+> Seuls comptent les pions adverses devant lui, sur sa colonne et les deux colonnes voisines.
 :::
 
 ::: coup fen="8/8/8/6k1/1P6/8/8/7K w - - 0 1" solution="b4b5"
@@ -171,7 +171,7 @@ Pourquoi faut-il réfléchir avant d'avancer un pion ?
 - [a] Parce qu'il ne recule jamais
 - [b] Parce qu'il vaut 9 points
 - [c] Parce qu'il ne peut pas prendre
-> Chaque case qu'un pion quitte, il ne pourra plus jamais la défendre.
+> Les cases qu'un pion contrôlait, il ne les contrôlera plus jamais une fois avancé.
 :::
 
 ::: coup fen="8/8/8/6k1/1P6/8/8/7K w - - 0 1" solution="b4b5"
@@ -238,17 +238,17 @@ Que vaut cette position ?
 ::: qcm reponse="b"
 Dans le shatranj, en quoi un pion arrivé au bout se transformait-il ?
 - [a] En dame
-- [b] En conseiller, la pièce la plus faible
+- [b] En conseiller, l'une des pièces les plus faibles
 - [c] En tour
 > La promotion en dame n'existe qu'avec les échecs modernes européens.
 :::
 
 ::: qcm reponse="a"
-Combien de pions faut-il au minimum pour faire une percée contre trois pions bloqués ?
-- [a] Trois, côte à côte
-- [b] Un seul, s'il est passé
-- [c] Cinq
-> Trois pions contre trois : en sacrifiant celui du milieu, l'un d'eux passe.
+Dans la percée à trois pions contre trois, quel pion pousse-t-on en premier ?
+- [a] Celui du milieu
+- [b] Celui du bord
+- [c] N'importe lequel
+> On sacrifie le pion du milieu : quel que soit le pion qui le prend, l'un des deux autres passe.
 :::
 
 ::: qcm reponse="c"
@@ -256,5 +256,5 @@ Pourquoi les pièces craignent-elles les pions ?
 - [a] Parce que les pions sautent
 - [b] Parce que les pions reculent pour les prendre
 - [c] Parce qu'une pièce chassée par un pion perd du temps, et qu'un échange pièce contre pion est mauvais
-> Un pion vaut 1 : une pièce n'a jamais intérêt à se laisser prendre par lui.
+> Un pion vaut 1 : une pièce a rarement intérêt à se laisser prendre par lui.
 :::

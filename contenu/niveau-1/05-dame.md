@@ -16,19 +16,19 @@ Comment se déplaçait l'ancêtre de la dame dans le shatranj ?
 - [a] Comme la dame moderne
 - [b] D'une seule case en diagonale
 - [c] En sautant comme le cavalier
-> Le fers était la pièce la plus faible ; sa transformation date de la fin du XVᵉ siècle.
+> Le fers était l'une des pièces les plus faibles ; sa transformation date de la fin du XVᵉ siècle.
 :::
 
 # Théorie
 
-La dame vaut **9** : autant qu'une tour et un fou réunis, ou presque deux tours. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
+La dame vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
 
 ::: position fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" fleches="d1d5,d5g8,d5a8"
 Ici, **Dd5+** donne échec au roi et attaque en même temps la tour a8. Le roi doit répondre à l'échec, et la tour tombe.
 :::
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" cases="d1,b1,c1,f1"
-Mais sa valeur est aussi sa faiblesse : la dame ne peut pas s'échanger contre une pièce plus faible. Si elle sort trop tôt, chaque pièce adverse qui l'attaque **gagne un temps** de [[developpement|développement]]. En ouverture, on sort d'abord les cavaliers et les fous.
+Mais sa valeur est aussi sa faiblesse : la dame ne peut pas s'échanger contre une pièce plus faible. Si elle sort trop tôt, chaque pièce adverse qui l'attaque **gagne un [[temps]]** de [[developpement|développement]]. En [[ouverture]], on sort d'abord les cavaliers et les fous.
 :::
 
 ::: qcm reponse="a"
@@ -107,7 +107,7 @@ Punis la dame gourmande.
 
 # Limites
 
-::: position fen="2r3k1/5ppp/3bn3/8/8/8/5PPP/3Q2K1 w - - 0 1" eval="-+"
+::: position fen="2r3k1/2p2ppp/3bn3/8/8/7P/P4PP1/3Q2K1 w - - 0 1" eval="-+"
 La dame n'est pas invincible. Contre **trois pièces** (tour, fou et cavalier : 11 points), elle est souvent perdante : les pièces se protègent entre elles et la dame ne trouve plus de cible.
 :::
 
@@ -115,7 +115,7 @@ La dame n'est pas invincible. Contre **trois pièces** (tour, fou et cavalier : 
 Et elle a besoin de son roi pour mater : seule, elle peut donner mille échecs sans jamais mater. Tu l'as vu au niveau 0 : la dame enferme, le roi vient finir.
 :::
 
-::: qcm reponse="b" fen="2r3k1/5ppp/3bn3/8/8/8/5PPP/3Q2K1 w - - 0 1"
+::: qcm reponse="b" fen="2r3k1/2p2ppp/3bn3/8/8/7P/P4PP1/3Q2K1 w - - 0 1"
 Qui est le mieux ici ?
 - [a] Les Blancs : la dame est la pièce la plus forte
 - [b] Les Noirs : tour, fou et cavalier valent plus que la dame
@@ -219,7 +219,7 @@ Pourquoi dit-on que la dame « gagne des temps » à l'adversaire quand elle sor
 :::
 
 ::: qcm reponse="c"
-Quelle pièce combine les déplacements de la dame ?
+Quelles pièces la dame combine-t-elle ?
 - [a] Roi et cavalier
 - [b] Fou et cavalier
 - [c] Tour et fou

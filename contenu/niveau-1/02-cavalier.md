@@ -5,7 +5,7 @@ ordre: 2
 ---
 # Histoire
 
-Le cavalier est la seule pièce qui n'a **jamais changé**. Le cheval du [[chaturanga]] indien sautait déjà en « L », le cavalier du [[shatranj]] aussi, et le nôtre fait exactement la même chose. Pendant que la dame, le fou et le pion gagnaient de nouveaux pouvoirs, lui est resté identique depuis plus de mille ans.
+Avec la tour et le roi, le cavalier fait partie des pièces dont le déplacement n'a **jamais changé**. Le cheval du [[chaturanga]] indien sautait déjà en « L », le cavalier du [[shatranj]] aussi, et le nôtre fait exactement la même chose. Pendant que la dame, le fou et le pion gagnaient de nouveaux pouvoirs, lui est resté identique depuis plus de mille ans.
 
 ::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
 Son saut a fasciné les mathématiciens : le « problème du cavalier », parcourir les 64 cases sans repasser deux fois sur la même, a été étudié par Euler au XVIIIᵉ siècle.
@@ -16,7 +16,7 @@ Comment le déplacement du cavalier a-t-il changé depuis le chaturanga ?
 - [a] Il n'a pas changé
 - [b] Il sautait de deux cases en diagonale
 - [c] Il ne pouvait pas sauter
-> C'est la seule pièce restée identique depuis l'Inde ancienne.
+> Comme la tour et le roi, il se déplace comme dans l'Inde ancienne.
 :::
 
 # Théorie
@@ -24,7 +24,7 @@ Comment le déplacement du cavalier a-t-il changé depuis le chaturanga ?
 Le cavalier vaut **3**, comme le fou. Il est lent (une case à la fois en « L ») mais imprévisible : il **saute** par-dessus les pièces et attaque dans huit directions que l'adversaire voit mal.
 
 ::: position fen="k7/8/8/8/8/8/8/N6K w - - 0 1" cases="b3,c2"
-**Il aime le centre.** Au centre, il contrôle 8 cases ; au bord, 4 ; dans un coin, 2. Le proverbe le dit : *cavalier au bord, cavalier sans espoir*.
+**Il aime le centre.** Au centre, il contrôle 8 cases ; au bord, 4 ; dans un coin, 2. Le proverbe le dit : *cavalier au bord, cavalier mort*.
 :::
 
 ::: position fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1" cases="e5"
@@ -99,11 +99,11 @@ Une fourchette gagne du matériel. Trouve-la.
 # Pièges
 
 ::: position fen="r3k3/5ppp/8/1N6/8/8/5PPP/4K3 w - - 0 1" fleches="b5c7,c7a8" eval="="
-Piège : la fourchette qui **piège son propre cavalier**. Ici, **Cc7+** puis **Cxa8** gagne bien la tour… mais le cavalier reste enfermé dans le coin, et le roi noir viendra le prendre. Résultat : égalité. Regarde toujours **où atterrit** ton cavalier après la prise.
+Piège : la fourchette qui **piège son propre cavalier**. Ici, **Cc7+** puis **Cxa8** gagne bien la tour… mais le cavalier reste enfermé dans le coin, et le roi noir viendra le prendre. La fourchette ne rapporte rien de durable : résultat, égalité. Regarde toujours **où atterrit** ton cavalier après la prise.
 :::
 
 ::: position fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" cases="e8,d7,f6"
-Côté défense : ne place jamais ton roi et ta dame (ou ta tour) à **un saut de cavalier** l'un de l'autre quand un cavalier adverse rôde. Ici, roi e8 et dame d7 sont tous deux attaquables depuis f6.
+Côté défense : ne place jamais ton roi et ta dame (ou ta tour) à **un saut de cavalier d'une même case libre** quand un cavalier adverse rôde. Ici, roi e8 et dame d7 sont tous deux attaquables depuis f6.
 :::
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
@@ -131,7 +131,7 @@ Le cavalier h1 peut-il arrêter le pion a3 ?
 
 ::: qcm reponse="a"
 Que dit le proverbe sur le cavalier ?
-- [a] Cavalier au bord, cavalier sans espoir
+- [a] Cavalier au bord, cavalier mort
 - [b] Cavalier au centre, partie perdue
 - [c] Un cavalier vaut une tour
 > Au bord, le cavalier perd la moitié de ses cases.
@@ -220,7 +220,7 @@ Pourquoi le cavalier e5 est-il si bien placé ?
 :::
 
 ::: qcm reponse="c"
-Quelle pièce est restée identique depuis le chaturanga ?
+Laquelle de ces pièces se déplace encore comme dans le chaturanga ?
 - [a] La dame
 - [b] Le fou
 - [c] Le cavalier

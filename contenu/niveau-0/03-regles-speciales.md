@@ -8,11 +8,11 @@ ordre: 3
 Au Moyen Âge, une partie d'échecs était lente : les pions n'avançaient que d'une case, la dame et le fou étaient faibles. Les joueurs européens ont alors inventé des règles pour accélérer le jeu.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" fleches="e2e4"
-Le **double pas** du pion apparaît en Europe vers le XIIIᵉ siècle. La **prise en passant** naît pour le compenser, plus tard, et met longtemps à être acceptée partout : en Italie, on jouait encore sans elle au XIXᵉ siècle.
+Le **[[double-pas|double pas]]** du pion apparaît en Europe vers le XIIIᵉ siècle. La **prise en passant** naît pour le compenser, plus tard, et met longtemps à être acceptée partout : en Italie, on jouait encore sans elle au XIXᵉ siècle.
 :::
 
 ::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" cases="e1,g1,c1"
-Le **roque** descend d'un vieux « saut du roi ». Sa forme actuelle s'impose peu à peu entre le XVIᵉ et le XVIIᵉ siècle, après des siècles de variantes locales.
+Le **roque** descend d'un vieux « saut du roi ». Sa forme actuelle s'impose peu à peu entre le XVIᵉ et le XVIIᵉ siècle, après des siècles de variantes locales (l'Italie garde les siennes jusqu'au XIXᵉ siècle).
 :::
 
 ::: qcm reponse="a"
@@ -74,7 +74,7 @@ Ici, les Noirs viennent de jouer d7-d5. Avec **exd6**, le pion blanc file vers d
 :::
 
 ::: position fen="8/2q1P3/5k2/8/7P/7K/8/8 w - - 0 1" cases="e8,c7,f6" eval="+-"
-Pourquoi choisir autre chose qu'une dame ? Ici, **e8=C+** donne échec au roi f6 **et** attaque la dame c7 : c'est une [[fourchette]]. Le cavalier gagne la dame au coup suivant. Une dame en e8 ne ferait rien de tel.
+Pourquoi choisir autre chose qu'une dame ? Ici, **e8=C+** (les [[signes-de-notation|signes de notation]] : « =C » pour la promotion en cavalier, « + » pour l'échec) donne échec au roi f6 **et** attaque la dame c7 : c'est une [[fourchette]]. Le cavalier gagne la dame au coup suivant. Une dame en e8 ne ferait rien de tel.
 :::
 
 ::: position fen="1r4k1/8/8/8/8/8/8/R3K2R w KQ - 0 1" cases="b1" fleches="e1c1"

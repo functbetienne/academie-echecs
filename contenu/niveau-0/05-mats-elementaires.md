@@ -5,7 +5,7 @@ ordre: 5
 ---
 # Histoire
 
-Dans le [[shatranj]], la dame n'existait pas : son ancêtre, le conseiller, ne bougeait que d'une case en diagonale. Avec si peu de force, mater un roi seul était souvent impossible. Les joueurs arabes avaient donc une autre règle : celui qui prenait toutes les pièces adverses et laissait le roi **dépouillé** gagnait la partie.
+Dans le [[shatranj]], la dame n'existait pas : son ancêtre, le conseiller, ne bougeait que d'une case en diagonale. Mater était long et difficile. Les joueurs arabes avaient aussi une autre règle : celui qui prenait toutes les pièces adverses et laissait le roi **dépouillé** gagnait la partie.
 
 ::: position fen="4k3/8/4K3/8/8/8/8/7Q w - - 0 1" eval="+-"
 Aujourd'hui, prendre tout ne suffit plus : il faut **mater**. Avec une dame ou une tour, c'est toujours possible contre un roi seul, à condition de connaître la méthode. Ces mats sont les premiers que tout joueur apprend, depuis des siècles.
@@ -16,7 +16,7 @@ Dans le shatranj, comment pouvait-on gagner sans mater ?
 - [a] En prenant toutes les pièces adverses sauf le roi
 - [b] En atteignant le centre avec son roi
 - [c] En promouvant trois pions
-> C'était la règle du « roi dépouillé ». Aujourd'hui, seul le mat (ou l'abandon) donne la victoire.
+> C'était la règle du « roi dépouillé ». Aujourd'hui, seuls le mat, l'abandon ou le temps écoulé à la pendule donnent la victoire.
 :::
 
 # Théorie
@@ -27,7 +27,7 @@ Une idée unique guide tous les mats élémentaires : **enfermer le roi adverse 
 **Deux tours : l'[[escalier]].** Une tour coupe une rangée, l'autre donne échec sur la rangée suivante, et on recommence. Ici, **Ta7** enferme le roi sur la 8ᵉ rangée, puis **Tb8** est mat. Le roi n'a même pas besoin d'aider.
 :::
 
-::: position fen="8/8/8/4k3/2Q5/8/8/4K3 b - - 0 1" cases="d5,e5,f5,g5,h5,d6,e6,f6,g6,h6,d7,e7,f7,g7,h7,d8,e8,f8,g8,h8" eval="+-"
+::: position fen="8/8/8/4k3/2Q5/8/8/4K3 b - - 0 1" cases="e5,f5,g5,h5,d6,f6,g6,h6,d7,e7,g7,h7,d8,e8,f8,h8" eval="+-"
 **Dame et roi.** La dame c4 trace une boîte : le roi noir ne peut ni descendre sous la 5ᵉ rangée ni passer à gauche de la colonne *d*. On rétrécit la boîte en restant **à un saut de cavalier** du roi adverse : la dame le serre sans jamais se laisser prendre.
 :::
 
@@ -101,7 +101,7 @@ Le piège de la dame : le **pat**. Ici, **Dg6??** semble serrer le roi… mais l
 :::
 
 ::: position fen="7k/8/5KQ1/8/8/8/8/8 b - - 0 1" eval="="
-Le résultat : pat. Retiens le réflexe : **quand le roi adverse n'a plus que une ou deux cases, vérifie qu'il lui reste un coup, ou mate-le tout de suite.**
+Le résultat : pat. Retiens le réflexe : **quand le roi adverse n'a plus qu'une ou deux cases, vérifie qu'il lui reste un coup, ou mate-le tout de suite.**
 :::
 
 ::: coup fen="7k/8/5K2/6Q1/8/8/8/8 w - - 0 1" solution="g5g7"

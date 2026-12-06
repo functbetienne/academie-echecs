@@ -108,7 +108,7 @@ La tour noire est allée trop loin. Punis-la.
 # Limites
 
 ::: position fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1" eval="="
-Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin. Avoir « la qualité » de plus ne suffit pas toujours.
+Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin, celui de la couleur opposée à celle du fou. Avoir « la [[qualite|qualité]] » de plus ne suffit pas toujours.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1"

@@ -113,7 +113,7 @@ Côté défense : ne place jamais ton roi et ta dame (ou ta tour) à **un saut d
 :::
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
-Les Noirs ont placé leur roi et leur dame à un saut de cavalier d'une même case. Montre-leur pourquoi c'est une mauvaise idée.
+Les Noirs ont eu l'excellente idée de placer leur roi et leur dame à un saut de cavalier d'une même case. Remercie-les.
 :::
 
 # Limites

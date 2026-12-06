@@ -102,11 +102,11 @@ Le **[[mat-du-lion|mat du lion]]**, le plus rapide possible : après 1.f3 e5 2.g
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" cases="a2,b8"
-La **dame en promenade** : la dame noire est partie cueillir un pion en a2, très loin de son roi. Charmante excursion ; pendant ce temps, plus personne ne garde la dernière rangée.
+La **dame gourmande** : la dame noire est allée croquer un pion en a2, très loin de son roi. Délicieux, sans doute ; pendant ce temps, plus personne ne garde la dernière rangée.
 :::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" solution="b1b8"
-La dame est loin. Profite de son absence.
+Félicite la dame gourmande pour son pion.
 :::
 
 # Limites

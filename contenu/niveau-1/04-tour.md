@@ -112,7 +112,7 @@ Le remède : une **[[luft]]**, une case de fuite pour le roi. Ici, le pion h6 do
 :::
 
 ::: coup fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" solution="e1e8"
-La tour noire est partie visiter b2. Profite de son absence.
+Belle excursion de la tour noire jusqu'en b2. Montre-lui ce qu'elle a laissé derrière elle.
 :::
 
 # Limites

@@ -152,7 +152,7 @@ Autre piège : avancer un pion sur une case contrôlée par deux pions adverses.
 :::
 
 ::: coup fen="rnbqkbnr/ppppp2p/5p2/6p1/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3" solution="d1h5"
-Les Noirs ont poussé leurs pions avec beaucoup d'enthousiasme. Montre-leur ce que ça coûte.
+Les Noirs ont aéré leur roi avec un enthousiasme admirable. Fais-leur profiter de la vue.
 > Indice : regarde la diagonale qui mène au roi noir.
 :::
 

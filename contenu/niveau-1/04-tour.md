@@ -191,7 +191,7 @@ Les Noirs matent en 1.
 **La 7ᵉ rangée.** Une tour qui y entre attaque les pions encore sur leur case de départ : côte à côte, ils ne se protègent pas, un pion ne protégeant qu'en diagonale vers l'avant. Elle enferme aussi le roi sur la dernière rangée.
 :::
 
-::: position fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" cases="g8,f7,g7,h7" fleches="a1a8"
+::: position fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" cases="g8,f7,g7,h7" fleches="a1a8" eval="+-"
 **Le [[mat-du-couloir|mat du couloir]].** Le roi g8 est enfermé par ses propres pions : **Ta8** est mat. Le remède : créer à l'avance une case de fuite, en poussant un pion devant le roi.
 :::
 

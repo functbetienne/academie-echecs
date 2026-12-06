@@ -192,7 +192,7 @@ Les Noirs jouent et gagnent.
 
 # À retenir
 
-::: position fen="rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPPBP/RNBQK1NR w KQkq - 0 1" cases="g2,f3,e4,d5,c6,b7"
+::: position fen="rnbqkb1r/pppppppp/5n2/8/8/6P1/PPPPPPBP/RNBQK1NR b KQkq - 2 2" cases="g2,f3,e4,d5,c6,b7"
 **Le fou aime les longues diagonales.** Plus sa [[diagonale]] est longue et libre, plus il contrôle de cases. Le [[fianchetto]] (g3 puis Fg2) le place sur la grande diagonale, qui traverse le centre jusqu'à a8.
 :::
 

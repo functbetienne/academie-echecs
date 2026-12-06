@@ -235,7 +235,7 @@ Mat en 1 — attention au pat.
 :::
 
 ::: position fen="6k1/6pp/5p2/4r3/8/2B5/5PPP/6K1 w - - 0 1" fleches="c3e5" eval="="
-**La [[valeur-des-pieces|valeur des pièces]] : pion 1, cavalier 3, fou 3, tour 5, dame 9.** Pour juger un échange, additionne ce que tu prends et retire ce que tu donnes. Ici, **Fxe5** donne 3 pour prendre 5 : la tour de plus des Noirs ne compte plus, la position est égale.
+**La [[valeur-des-pieces|valeur des pièces]] : pion 1, cavalier 3, fou 3, tour 5, dame 9.** Pour juger un échange, additionne ce que tu prends et retire ce que tu donnes. Ici, les Noirs ont une tour (5) contre un fou (3). **Fxe5** donne 3 pour prendre 5 : après …fxe5, le matériel est le même, la position est égale.
 :::
 
 ::: position fen="8/8/4k3/8/8/2B5/8/4K3 w - - 0 1" eval="="

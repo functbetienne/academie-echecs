@@ -186,7 +186,7 @@ Mat en 1.
 
 # À retenir
 
-::: position fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" fleches="a2a7,b1b8"
+::: position fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" fleches="a2a7,b1b8" eval="+-"
 **Enfermer le roi dans une boîte, puis la rétrécir jusqu'au bord.** Avec deux tours, c'est l'[[escalier]] : une tour coupe une rangée, l'autre donne échec sur la suivante, et elles passent devant à tour de rôle. Ici, **Ta7** puis **Tb8** mat.
 :::
 

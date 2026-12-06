@@ -189,7 +189,7 @@ Les Noirs gagnent la tour.
 **Ne la sors pas trop tôt.** Elle vaut 9 : elle ne peut pas s'échanger contre une pièce plus faible et doit fuir chaque attaque. Chaque fuite donne un [[temps]] de [[developpement|développement]] à l'adversaire. On sort d'abord cavaliers et fous.
 :::
 
-::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" cases="f7" fleches="h5f7,c4f7"
+::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" cases="f7" fleches="h5f7,c4f7" eval="+-"
 **Le [[mat-du-berger|mat du berger]].** Dame et fou visent ensemble f7, défendue seulement par le roi : **Dxf7** est mat. La faiblesse de f7 (et de f2) vient de là : au départ, seul le roi la protège.
 :::
 

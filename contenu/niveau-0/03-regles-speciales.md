@@ -219,7 +219,7 @@ Les Noirs viennent de jouer e7-e5. Gagne la partie.
 :::
 
 ::: position fen="1r4k1/8/8/8/8/8/8/R3K2R w KQ - 0 1" cases="b1" fleches="e1c1"
-**Les conditions du roque.** Ni le roi ni la tour n'ont bougé, les cases entre eux sont vides, et le roi n'est pas en échec, ne traverse pas et n'arrive pas sur une case attaquée. La tour, elle, peut traverser une case attaquée : ici, le grand roque est permis malgré la tour noire sur b1.
+**Les conditions du roque.** Ni le roi ni la tour n'ont bougé, les cases entre eux sont vides, et le roi n'est pas en échec, ne traverse pas et n'arrive pas sur une case attaquée. La tour, elle, peut traverser une case attaquée : ici, le grand roque est permis même si la tour noire b8 attaque b1.
 :::
 
 # Bonus

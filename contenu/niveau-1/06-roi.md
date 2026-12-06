@@ -203,7 +203,7 @@ Gagne.
 
 # À retenir
 
-::: position fen="r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7" cases="g1,f2,g2,h2"
+::: position fen="r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 2 6" cases="g1,f2,g2,h2"
 **En ouverture et en [[milieu-de-partie|milieu de partie]], le roi se cache.** Tant que les dames sont là, chaque ligne ouverte vers lui peut mener au mat. Le roque l'abrite derrière trois pions, loin du centre où les colonnes s'ouvrent en premier.
 :::
 

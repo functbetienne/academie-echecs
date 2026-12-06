@@ -20,7 +20,7 @@ function faux(table: Record<string, Ligne[]>, scores: Record<string, number> = {
   return { analyser, appels };
 }
 
-function catalogue(blocs: Bloc[], o: { bonus?: Bloc[]; examen?: Bloc[] } = {}): Catalogue {
+function catalogue(blocs: Bloc[], o: { bonus?: Bloc[]; examen?: Bloc[]; aRetenir?: Bloc[] } = {}): Catalogue {
   return {
     glossaire: {},
     niveaux: [
@@ -36,6 +36,7 @@ function catalogue(blocs: Bloc[], o: { bonus?: Bloc[]; examen?: Bloc[] } = {}): 
             titre: 'Module',
             etapes: [{ id: 'exercices', titre: 'Exercices', blocs }],
             bonus: (o.bonus ?? []) as Catalogue['niveaux'][0]['modules'][0]['bonus'],
+            aRetenir: o.aRetenir ?? [],
           },
         ],
       },
@@ -119,6 +120,13 @@ describe('verifierCatalogue', () => {
     const ko = await verifierCatalogue(catalogue([texte(DEPART, '+-')]), faux2.analyser, {});
     expect(ko.problemes).toHaveLength(1);
     expect(ko.problemes[0]).toMatchObject({ ou: 'm1 › exercices', fen: DEPART });
+  });
+
+  it('vérifie les positions évaluées de À retenir', async () => {
+    const f = faux({ [DEPART]: [L('e2e4', 30)] });
+    const r = await verifierCatalogue(catalogue([], { aRetenir: [texte(DEPART, '+-')] }), f.analyser, {});
+    expect(r.problemes).toHaveLength(1);
+    expect(r.problemes[0]).toMatchObject({ ou: 'm1 › a-retenir', fen: DEPART });
   });
 
   it('eval="#" sur une position déjà matée : aucune analyse, aucun problème', async () => {

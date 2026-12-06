@@ -16,6 +16,8 @@
  *   # Histoire                ouvre une étape. Titres reconnus, dans cet ordre :
  *                             Histoire, Théorie, Démonstration, Exercices, Pièges,
  *                             Limites, Évaluation (obligatoire, dernière), puis
+ *                             « À retenir » (fiche de rappel : 3 à 5 positions, aucun
+ *                             exercice ; montrée au début du module suivant), puis
  *                             « Bonus » (exercices supplémentaires, facultatif).
  *   Texte Markdown libre.     → bloc texte
  *
@@ -253,7 +255,7 @@ function separerFrontmatter(source: string, ctx: Contexte): { entete: Record<str
   return { entete, lignes: m[2].split(/\r?\n/) };
 }
 
-const ETAPE_PAR_TITRE: Record<string, IdEtape | 'bonus'> = { bonus: 'bonus' };
+const ETAPE_PAR_TITRE: Record<string, IdEtape | 'bonus' | 'a-retenir'> = { bonus: 'bonus', 'a-retenir': 'a-retenir' };
 for (const id of ORDRE_ETAPES) ETAPE_PAR_TITRE[slug(TITRES_ETAPES[id])] = id;
 
 export function analyserModule(source: string, niveau: number, glossaire: Set<string>, nomFichier = 'module'): Module {
@@ -267,7 +269,7 @@ export function analyserModule(source: string, niveau: number, glossaire: Set<st
   ctx.source = `${nomFichier} [${id}]`;
 
   // Découpage par titres « # ».
-  const sections: { id: IdEtape | 'bonus'; lignes: string[] }[] = [];
+  const sections: { id: IdEtape | 'bonus' | 'a-retenir'; lignes: string[] }[] = [];
   for (const ligne of lignes) {
     const t = ligne.match(/^#\s+(.+?)\s*$/);
     if (t) {
@@ -283,9 +285,19 @@ export function analyserModule(source: string, niveau: number, glossaire: Set<st
 
   const etapes: Etape[] = [];
   let bonus: BlocExercice[] = [];
+  let aRetenir: Bloc[] = [];
+  let vuBonus = false;
   let rangPrecedent = -1;
   for (const s of sections) {
+    if (s.id === 'a-retenir') {
+      if (!etapes.some((e) => e.id === 'evaluation') || vuBonus)
+        throw new ErreurContenu(`${ctx.source} : « À retenir » doit suivre l'évaluation et précéder le Bonus`);
+      aRetenir = analyserBlocs(s.lignes, `${id}/a-retenir`, ctx);
+      if (aRetenir.some(estExercice)) throw new ErreurContenu(`${ctx.source} : « À retenir » ne contient pas d'exercice`);
+      continue;
+    }
     if (s.id === 'bonus') {
+      vuBonus = true;
       if (!etapes.some((e) => e.id === 'evaluation'))
         throw new ErreurContenu(`${ctx.source} : « Bonus » doit suivre l'évaluation`);
       bonus = analyserBlocs(s.lignes, `${id}/bonus`, ctx).filter(estExercice);
@@ -301,7 +313,7 @@ export function analyserModule(source: string, niveau: number, glossaire: Set<st
   if (!etapes[etapes.length - 1].blocs.some(estExercice))
     throw new ErreurContenu(`${ctx.source} : l'évaluation ne contient aucun exercice`);
 
-  const module: Module = { id, niveau, ordre, titre, etapes, bonus };
+  const module: Module = { id, niveau, ordre, titre, etapes, bonus, aRetenir };
   if (entete.application) {
     const a = entete.application as Record<string, unknown>;
     if (typeof a.fen !== 'string' || typeof a.objectif !== 'string' || typeof a.adversaire !== 'string' || typeof a.niveau !== 'number')

@@ -120,6 +120,37 @@ describe('analyserModule', () => {
     expect(() => analyserModule(module(`# Théorie\nA\n# Histoire\nB\n${EVAL}`), 0, GLOSSAIRE)).toThrow(ErreurContenu);
   });
 
+  it('range la section À retenir dans aRetenir', () => {
+    const m = analyserModule(
+      module(`# Théorie\nTexte.\n${EVAL}# À retenir\n::: position fen="${DEPART}"\nIdée.\n:::\n# Bonus\n::: qcm reponse="a"\nQ\n- [a] x\n- [b] y\n:::\n`),
+      0,
+      GLOSSAIRE,
+    );
+    expect(m.aRetenir).toHaveLength(1);
+    const b = m.aRetenir[0];
+    expect(b.type === 'texte' && b.position?.fen).toBe(DEPART);
+    expect(m.etapes.map((e) => e.id)).toEqual(['theorie', 'evaluation']);
+    expect(m.bonus).toHaveLength(1);
+  });
+
+  it('aRetenir vaut [] sans la section', () => {
+    expect(analyserModule(module(EVAL), 0, GLOSSAIRE).aRetenir).toEqual([]);
+  });
+
+  it('refuse un exercice dans À retenir', () => {
+    expect(() => analyserModule(module(`${EVAL}# À retenir\n::: qcm reponse="a"\nQ\n- [a] x\n- [b] y\n:::\n`), 0, GLOSSAIRE)).toThrow(/À retenir/);
+  });
+
+  it("refuse À retenir avant l'évaluation", () => {
+    expect(() => analyserModule(module(`# À retenir\nIdée.\n${EVAL}`), 0, GLOSSAIRE)).toThrow(/À retenir/);
+  });
+
+  it('refuse À retenir après le Bonus', () => {
+    expect(() =>
+      analyserModule(module(`${EVAL}# Bonus\n::: qcm reponse="a"\nQ\n- [a] x\n- [b] y\n:::\n# À retenir\nIdée.\n`), 0, GLOSSAIRE),
+    ).toThrow(/À retenir/);
+  });
+
   it('range les exercices Bonus à part', () => {
     const m = analyserModule(
       module(`${EVAL}# Bonus\n::: qcm reponse="a"\nQ1\n- [a] x\n- [b] y\n:::\n::: qcm reponse="b"\nQ2\n- [a] x\n- [b] y\n:::\n`),

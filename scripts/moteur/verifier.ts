@@ -103,6 +103,7 @@ export async function verifierCatalogue(
     for (const m of n.modules) {
       for (const e of m.etapes) await verifierBlocs(`${m.id} › ${e.id}`, e.blocs);
       await verifierBlocs(`${m.id} › bonus`, m.bonus);
+      await verifierBlocs(`${m.id} › a-retenir`, m.aRetenir ?? []);
     }
     await verifierBlocs(`examen ${n.numero}`, n.examen.blocs);
   }

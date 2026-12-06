@@ -20,7 +20,8 @@ Une notion importante prend plusieurs positions plutôt qu'un long paragraphe. L
 
 ## Structure d'un module
 
-- Étapes, dans cet ordre : Histoire → Théorie → Démonstration → Exercices → Pièges → Limites → Évaluation, puis Bonus.
+- Étapes, dans cet ordre : Histoire → Théorie → Démonstration → Exercices → Pièges → Limites → Évaluation, puis « À retenir », puis Bonus.
+- **À retenir** (obligatoire) : la fiche de rappel montrée au début du module suivant. 3 à 5 blocs `::: position`, un par idée clé, aucun exercice. Chaque idée dit **quoi** et **pourquoi** en deux à quatre phrases, avec les mots de la leçon, et se comprend seule.
 - Niveau 1 et suivants : les sept étapes. Niveau 0 : Pièges et Limites seulement là où elles ont un sens.
 - **Chaque étape se termine par un exercice** (le contrôle qui ouvre l'étape suivante).
 - Volumes minimaux : Évaluation ≥ 6 exercices (niveau 0) ou ≥ 8 dont ≥ 3 coups vérifiés (niveau 1+) ; Bonus ≥ 12 ; examen ≥ 20 (niveau 0) ou ≥ 24 (niveau 1), au moins 2 questions par module.

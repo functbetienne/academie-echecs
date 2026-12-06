@@ -14,7 +14,7 @@ const T = new Date('2026-12-05T10:00:00Z');
 const qcm = { type: 'qcm' as const, id: 'x', questionHtml: '', choix: [], reponse: 'a' };
 
 function mod(id: string, niveau: number, ordre: number, etapes: IdEtape[] = ['theorie', 'exercices', 'evaluation']): Module {
-  return { id, niveau, ordre, titre: id, bonus: [], etapes: etapes.map((e) => ({ id: e, titre: e, blocs: [qcm] })) };
+  return { id, niveau, ordre, titre: id, bonus: [], aRetenir: [], etapes: etapes.map((e) => ({ id: e, titre: e, blocs: [qcm] })) };
 }
 
 function catalogue(modA = mod('A', 0, 1)): Catalogue {

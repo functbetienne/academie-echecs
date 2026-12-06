@@ -87,6 +87,8 @@ export interface Module {
   titre: string;
   etapes: Etape[];
   bonus: BlocExercice[];
+  /** Fiche « À retenir » : 3 à 5 idées clés, montrée en rappel au début du module suivant. */
+  aRetenir: Bloc[];
   application?: Application;
 }
 

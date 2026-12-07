@@ -213,3 +213,15 @@ Dernière phase de la partie, quand il reste peu de pièces. Le roi y devient ac
 ## Position ouverte
 
 Position où le centre est dégagé et où les lignes sont libres. Le contraire est une position fermée, où les pions bloqués ferment les lignes.
+
+## Hypermodernes
+
+Maîtres des années 1920 (Réti, Nimzowitsch…) qui ont montré qu'on peut contrôler le [[centre]] de loin, avec des pièces, puis attaquer celui de l'adversaire au lieu de l'occuper soi-même.
+
+## Tension
+
+Deux pions adverses qui se touchent en diagonale et peuvent se prendre l'un l'autre (par exemple d4 contre e5). Celui qui garde la tension le plus longtemps choisit le moment de l'échange.
+
+## Gambit
+
+Ouverture où l'on donne du matériel, le plus souvent un pion, pour gagner du [[temps]] ou de l'activité. Le Gambit danois, le Gambit du roi et le Gambit dame en sont des exemples.

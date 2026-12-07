@@ -9,8 +9,10 @@ import { estExercice, ORDRE_ETAPES, type Bloc } from '../../src/contenu/types';
 const ATTENDUS: Record<number, string[]> = {
   0: ['n0-echiquier', 'n0-deplacements', 'n0-regles-speciales', 'n0-echec-mat', 'n0-mats-elementaires'],
   1: ['n1-pion', 'n1-cavalier', 'n1-fou', 'n1-tour', 'n1-dame', 'n1-roi'],
+  // Livré par parties (spec 2026-12-07) : partie A, les principes.
+  2: ['n2-centre', 'n2-developpement', 'n2-pions-ouverture', 'n2-pieces-mineures', 'n2-dame-tours', 'n2-roi-f7'],
 };
-const NB_MODULES: Record<number, number> = { 0: 5, 1: 6 };
+const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24 };
 
 const catalogue = construire('contenu');
@@ -41,8 +43,8 @@ describe('contenu réel', () => {
       }
   });
 
-  it('niveau 1 : les sept étapes', () => {
-    for (const m of niveau(1)?.modules ?? []) expect(m.etapes.map((e) => e.id), m.id).toEqual(ORDRE_ETAPES);
+  it('niveaux 1 et suivants : les sept étapes', () => {
+    for (const m of modules().filter((x) => x.niveau >= 1)) expect(m.etapes.map((e) => e.id), m.id).toEqual(ORDRE_ETAPES);
   });
 
   it('évaluation : volume minimal', () => {
@@ -105,7 +107,7 @@ describe('contenu réel', () => {
   });
 
   it('chaque module a une fiche À retenir de 3 à 5 positions, sans exercice', () => {
-    const FICHES_NIVEAUX = [0, 1];
+    const FICHES_NIVEAUX = [0, 1, 2];
     const fautifs: string[] = [];
     for (const n of catalogue.niveaux.filter((x) => FICHES_NIVEAUX.includes(x.numero))) {
       for (const m of n.modules) {

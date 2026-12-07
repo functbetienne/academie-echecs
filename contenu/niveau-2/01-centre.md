@@ -301,10 +301,7 @@ Dans un centre ouvert, quel camp est favorisé ?
 > Avec des lignes ouvertes, les pièces sorties agissent tout de suite.
 :::
 
-::: qcm reponse="a"
-Le cavalier noir s'est sacrifié en e4 et les Blancs l'ont pris avec leur cavalier. Comment les Noirs récupèrent-ils leur pièce ?
-- [a] Par …d5, une fourchette de pion
-- [b] Par …Dh4, qui attaque e4 et menace f2 en même temps
-- [c] Ils ne peuvent pas
-> La fourchette de pion au centre : l'astuce classique des ouvertures ouvertes.
+::: coup fen="r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5" solution="d7d5"
+Ton cavalier a pris e4 et le cavalier blanc l'a repris. Récupère ta pièce.
+> Indice : Un pion peut attaquer deux pièces à la fois.
 :::

@@ -237,12 +237,8 @@ Contre la Française, ferme le centre en avançant ton pion e.
 Tu as les Noirs. Prépare l'Est-indienne : cavalier, fianchetto, puis un pion qui tient e5.
 :::
 
-::: qcm reponse="b"
-Quelle célèbre partie Anderssen a-t-il gagnée en 1851 avec le Gambit du roi ?
-- [a] La Partie de l'Opéra
-- [b] L'Immortelle
-- [c] La Toujours-Jeune
-> L'Immortelle, jouée à Londres, où il sacrifie tour, tour et dame.
+::: coup fen="rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7" moteur="ouverture"
+Avec les Noirs, joue le Gambit dame refusé avec peu de coups de pion : deux suffisent, puis sors tes pièces et roque.
 :::
 
 ::: qcm reponse="a"
@@ -293,10 +289,7 @@ Après 2.f4 dans le Gambit du roi, quelle diagonale vers le roi blanc s'est ouve
 > La dame noire peut venir en h4 donner échec.
 :::
 
-::: qcm reponse="a"
-Qui a publié en 1961 un article contre le Gambit du roi, avant de le jouer lui-même ?
-- [a] Bobby Fischer
-- [b] Paul Morphy
-- [c] Emanuel Lasker
-> Le jeune Fischer, futur champion du monde.
+::: coup fen="rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq - 0 6" solution="e3f2 e1e2 f2g1n"
+Le piège de l'Albin. Ton pion est déjà en e3 : mène-le jusqu'au bout, et choisis bien ta pièce.
+> Indice : Une promotion avec échec vaut mieux qu'une promotion en dame qui se fait prendre.
 :::

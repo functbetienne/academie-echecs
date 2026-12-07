@@ -234,12 +234,8 @@ Pourquoi les hypermodernes laissent-ils l'adversaire occuper le centre ?
 > Un centre trop grand devient une cible.
 :::
 
-::: qcm reponse="c"
-Quel hypermoderne a donné son nom à une ouverture de flanc, 1.Cf3 ?
-- [a] Aaron Nimzowitsch
-- [b] Gyula Breyer
-- [c] Richard Réti
-> Nous la retrouverons plus tard.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="d7d6 d2d4 g8f6 b1c3 g7g6 g1f3 f8g7 f1e2 e8g8 e1g1 c8g4 c1e3 b8c6" moteur="ouverture"
+Avec les Noirs, joue la Pirc classique : fianchetto, roque, puis …Fg4 et …Cc6 contre d4.
 :::
 
 ::: qcm reponse="b"
@@ -274,12 +270,8 @@ Dans la ligne folle, pourquoi 10…Fxd4 plutôt que sauver la dame ?
 > Une contre-attaque vaut parfois mieux qu'une défense.
 :::
 
-::: qcm reponse="a"
-Quelle défense retarde même …Cf6 ?
-- [a] La Moderne (1…g6)
-- [b] La Pirc (1…d6 et 2…Cf6)
-- [c] La Française
-> Encore plus souple, encore plus risquée.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 c1e3 f8g7 d1d2 c7c6 f2f3 b7b5 g1e2 b8d7 e3h6" moteur="ouverture"
+Avec les Blancs, joue l'attaque 150 : Fe3, Dd2 et f3, puis Fh6 pour échanger le fou g7.
 :::
 
 ::: qcm reponse="c"
@@ -290,10 +282,6 @@ Dans la ligne classique (4.Cf3 et 5.Fe2), quel est le style des Blancs ?
 > La partie se jouera au milieu de jeu.
 :::
 
-::: qcm reponse="b"
-Quels joueurs appelle-t-on les hypermodernes ?
-- [a] Des joueurs du XXIᵉ siècle qui utilisent les ordinateurs
-- [b] Réti et Nimzowitsch, vers 1920
-- [c] Les champions du monde soviétiques
-> Ils contrôlent le centre à distance.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="g7g6 d2d4 f8g7 b1c3 d7d6 c1e3 a7a6 d1d2 b7b5 f2f3 b8d7" moteur="ouverture"
+Avec les Noirs, joue la Moderne : fianchetto d'abord, …Cf6 retardé, et de l'espace à l'aile dame avec …a6 et …b5.
 :::

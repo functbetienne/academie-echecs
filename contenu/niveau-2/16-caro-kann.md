@@ -263,20 +263,12 @@ Dans le sacrifice 8.Cxf7 de la Caro-Kann, quelle case est ensuite visée ?
 > Après Rxf7, Dxe6+ attaque un roi sans abri.
 :::
 
-::: qcm reponse="a"
-Dans la ligne 5.Fd3 Cgf6 6.Cg5 h6?? 7.Ce6, que se passe-t-il si les Noirs prennent avec le pion f ?
-- [a] Fg6 est mat
-- [b] Les Blancs perdent leur fou
-- [c] Rien de spécial
-> Le pion f7 parti, la diagonale du fou d3 atteint le roi.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4 g8f6 b1c3 e7e6 g1f3 f8e7 c4d5 f6d5 f1d3" moteur="ouverture"
+Avec les Blancs, joue l'attaque Panov : échange en d5, puis c4 contre le centre noir. Tu auras souvent un pion isolé en d4, mais des pièces actives.
 :::
 
-::: qcm reponse="b"
-Qui étaient Caro et Kann ?
-- [a] Deux champions du monde
-- [b] Horatio Caro et Marcus Kann, vers 1886
-- [c] Deux frères italiens, champions de Naples au XVIIᵉ siècle
-> Horatio Caro et Marcus Kann.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 e7e6 f1e2 c6c5 c1e3 b8d7 e1g1 g8e7" moteur="ouverture"
+Avec les Noirs, contre l'avance : sors ton fou en f5 avant …e6, puis frappe d4 avec …c5.
 :::
 
 ::: qcm reponse="c"
@@ -295,12 +287,8 @@ Dans l'échange (3.exd5 cxd5), quelle est la structure des pions ?
 > Une position calme et égale, qui demande de la patience.
 :::
 
-::: qcm reponse="b"
-Quelle réputation la Caro-Kann a-t-elle longtemps eue ?
-- [a] Celle d'une défense suicidaire pour les Noirs
-- [b] Celle d'une défense solide, sans ambition
-- [c] Celle d'une défense interdite en championnat
-> Karpov a prouvé qu'elle pouvait gagner.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c6 d2d4 d7d5 e4d5 c6d5 f1d3 b8c6 c2c3 g8f6 c1f4 c8g4 d1b3 d8d7" moteur="ouverture"
+Avec les Noirs, contre l'échange : développe vite, sors ton fou en g4, et protège b7 avec ta dame.
 :::
 
 ::: qcm reponse="c"

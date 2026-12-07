@@ -292,18 +292,11 @@ Dans l'attaque 7.Cc3 Cxe4 8.O-O Cxc3 9.bxc3, quel est le bon coup noir ?
 > La gourmandise laisse le roi au centre ; …d5 coupe le fou c4.
 :::
 
-::: qcm reponse="b"
-Que fait 7.Dd5 dans le piège de l'Italienne ?
-- [a] Elle cloue le cavalier c6
-- [b] Elle attaque à la fois f7 et le cavalier e4
-- [c] Elle prépare le grand roque
-> Une seule case, deux cibles : c'est une attaque double.
+::: coup fen="r1bqk2r/pppp1ppp/1bn5/4P3/2B1n3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 7" solution="d1d5"
+Le cavalier noir a pris e4. Trouve le coup de dame qui menace deux choses à la fois.
+> Indice : Pense à f7, et au cavalier e4.
 :::
 
-::: qcm reponse="a"
-À quelle époque l'Italienne revient-elle au sommet, sous sa forme lente ?
-- [a] Dans les années 2010
-- [b] Au XVIIᵉ siècle
-- [c] Elle n'a jamais quitté le sommet
-> Le *Giuoco Pianissimo* est devenu l'une des armes favorites des meilleurs joueurs du monde.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8 f1e1 a7a6 c4b3" moteur="ouverture"
+Avec les Blancs, joue le Giuoco Pianissimo : c3 et d3, le roque, la tour en e1, et le fou en b3 avant que …d5 ne le chasse.
 :::

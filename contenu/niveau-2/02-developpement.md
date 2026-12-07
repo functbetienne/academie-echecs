@@ -242,12 +242,8 @@ Tu as les Noirs. Offre ton pion d, puis reprends-le plus tard en développant un
 > Indice : …d5, puis …Cf6.
 :::
 
-::: qcm reponse="a"
-D'où venait Paul Morphy ?
-- [a] De La Nouvelle-Orléans
-- [b] De Paris
-- [c] De Londres
-> Né à La Nouvelle-Orléans en 1837, il conquit l'Europe en 1858.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 e1g1" moteur="ouverture"
+Avec les Blancs, sors tes pièces sans te presser : deux pions au centre, le cavalier, le fou, un petit coup de pion pour soutenir le centre, puis le roque.
 :::
 
 ::: qcm reponse="b"
@@ -274,12 +270,9 @@ Le fou b5 est chassé par …a6 et recule en a4. Les Blancs ont-ils perdu un tem
 > Un coup pour chasser, un coup pour reculer : le compte reste juste.
 :::
 
-::: qcm reponse="b"
-Dans le piège de la Petrov (1.e4 e5 2.Cf3 Cf6 3.Cxe5 Cxe4 4.De2 Cf6?), que se passe-t-il ?
-- [a] Les Noirs gagnent un pion et gardent l'avance de développement
-- [b] Cc6+ découvre un échec et attaque la dame
-- [c] C'est nulle
-> L'échec à la découverte de la dame e2 laisse le cavalier prendre la dame d8 au coup suivant.
+::: coup fen="rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5" solution="e5c6"
+Le cavalier noir a quitté la colonne e. Profites-en.
+> Indice : Ton cavalier peut bouger en découvrant un échec de la dame.
 :::
 
 ::: qcm reponse="c"

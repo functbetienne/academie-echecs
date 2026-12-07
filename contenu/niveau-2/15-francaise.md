@@ -273,20 +273,12 @@ Dans l'échange (3.exd5 exd5), quel fou noir est libéré ?
 > La structure devient symétrique.
 :::
 
-::: qcm reponse="c"
-Pourquoi les Blancs jouent-ils souvent b4 dans l'avance ?
-- [a] Pour attaquer le roi noir
-- [b] Pour ouvrir la colonne h à la tour blanche
-- [c] Pour gêner …c5
-> Le pion a3 soutient b4 et empêche …Fb4+.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 d8b6 f1e2 c5d4 c3d4 g8h6" moteur="ouverture"
+Avec les Noirs, attaque la chaîne de l'avance : …c5, …Cc6 et …Db6 contre d4, puis le cavalier par h6 vers f5.
 :::
 
-::: qcm reponse="b"
-Dans la Française, quel coup noir suit souvent …c5 contre la chaîne de pions ?
-- [a] …h6
-- [b] …Cc6 et …Db6
-- [c] …Fb4+
-> Trois pièces contre le pied de la chaîne, d4.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e6 d2d4 d7d5 b1d2 c7c5 e4d5 e6d5 g1f3 b8c6 f1b5 f8d6 d4c5 d6c5 e1g1" moteur="ouverture"
+Avec les Blancs, joue la Tarrasch (3.Cd2) : échange en d5, développe, cloue le cavalier c6, puis roque.
 :::
 
 ::: qcm reponse="a"
@@ -297,10 +289,7 @@ Quand les Noirs jouent-ils …f6 contre la tête de la chaîne ?
 > Un coup trop tôt affaiblit le roi noir.
 :::
 
-::: qcm reponse="c"
-Dans la Winawer, que menace la dame blanche après 7.Dg4 ?
-- [a] Le mat en e8
-- [b] La prise du cavalier e7
-- [c] La prise du pion g7
-> Le fou de cases noires a quitté l'aile roi.
+::: coup fen="r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQK2R w KQkq - 0 9" solution="d3b5"
+Les Noirs ont gagné le pion d4 avec leur dame. Trouve l'échec qui la gagne.
+> Indice : Un échec du fou peut libérer la route de ta dame d1.
 :::

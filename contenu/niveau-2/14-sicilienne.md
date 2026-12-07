@@ -249,20 +249,13 @@ Que menacent les Noirs avec …Cd4 dans le piège du gambit Morra ?
 > La dame et le cavalier g4 visaient déjà h2.
 :::
 
-::: qcm reponse="b"
-Dans le Dragon, pourquoi 6…Cg4? est-il une erreur ?
-- [a] Parce que le fou e3 peut le prendre
-- [b] À cause de l'échec Fb5+
-- [c] Parce que le cavalier est cloué sur la dame par le fou e3
-> Un cavalier sans protection n'aime pas les échecs au roi.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 c1e3 e7e5 d4b3 c8e6 f2f3 f8e7" moteur="ouverture"
+Avec les Noirs, joue la Najdorf : …a6, puis …e5 pour chasser le cavalier, et développe le fou de cases blanches avant …Fe7.
 :::
 
-::: qcm reponse="c"
-Quel champion du monde a fait de la Sicilienne son arme favorite ?
-- [a] José Raúl Capablanca
-- [b] Wilhelm Steinitz
-- [c] Bobby Fischer
-> Garry Kasparov aussi.
+::: coup fen="rnbqkb1r/pp2pp1p/3p2p1/8/3NP1n1/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7" solution="f1b5"
+Les Noirs ont attaqué ton fou e3 avec …Cg4. Trouve l'échec qui en profite.
+> Indice : Après l'échec, ta dame pourra prendre en g4.
 :::
 
 ::: qcm reponse="a"
@@ -289,12 +282,8 @@ Dans la Sicilienne ouverte, quel avantage ont les Blancs ?
 > Ils doivent s'en servir vite, avant que les Noirs ne rattrapent leur retard.
 :::
 
-::: qcm reponse="a"
-Que fait souvent le joueur de club face à une Sicilienne qu'il connaît mal ?
-- [a] Il joue une voie plus tranquille
-- [b] Il abandonne
-- [c] Il joue 2.Dh5
-> Comprendre une ligne tranquille vaut mieux que réciter une ligne folle.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 c7c5 c2c3 d7d5 e4d5 d8d5 d2d4 g8f6 g1f3 e7e6 f1e2 b8c6 e1g1" moteur="ouverture"
+Avec les Blancs, joue l'Alapin contre …d5 : prends en d5, bâtis ton centre avec d4, développe et roque.
 :::
 
 ::: qcm reponse="b"

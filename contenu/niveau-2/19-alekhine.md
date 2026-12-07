@@ -222,12 +222,8 @@ Tu as les Noirs. Après 6.Cxf7 Rxf7 7.Dh5+, ton cavalier d5 n'a plus de défense
 Le roi noir s'est caché en g8. Le cavalier d5 est seul, et ta dame le voit avec échec.
 :::
 
-::: qcm reponse="c"
-Après 2…Ce4? 3.d3 Cc5 4.d4 Ce4?, pourquoi 5.f3 gagne-t-il le cavalier ?
-- [a] Parce qu'il cloue le cavalier
-- [b] Parce que la dame le prend ensuite
-- [c] Il n'a plus de case sûre
-> Les pions blancs ont fermé toutes les sorties.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 c7d6 b1c3 g7g6 c1e3 f8g7 a1c1" moteur="ouverture"
+Avec les Blancs, joue la variante d'échange : chasse le cavalier avec c4, échange en d6, puis développe-toi et place ta tour sur la colonne c.
 :::
 
 ::: qcm reponse="a"
@@ -270,20 +266,12 @@ Dans l'Alekhine, pourquoi un pion avancé est-il une cible ?
 > C'est l'idée hypermoderne d'Alekhine.
 :::
 
-::: qcm reponse="c"
-Quel champion du monde a donné son nom à la défense 1…Cf6 ?
-- [a] Emanuel Lasker
-- [b] José Raúl Capablanca
-- [c] Alexandre Alekhine
-> Champion du monde en 1927.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 f2f4 d6e5 f4e5 b8c6 c1e3 c8f5 b1c3 e7e6" moteur="ouverture"
+Avec les Noirs, affronte l'attaque des quatre pions : échange en e5, puis attaque le centre avec …Cc6 et …Ff5.
 :::
 
-::: qcm reponse="b"
-Dans l'Alekhine, quel coup blanc chasse le cavalier de d5 vers b6 ?
-- [a] d4
-- [b] c4
-- [c] f4
-> Le pion c gagne du temps, mais s'éloigne de sa base.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="g8f6 e4e5 f6d5 d2d4 d7d6 g1f3 c8g4 f1e2 e7e6 e1g1 f8e7 c2c4 d5b6" moteur="ouverture"
+Avec les Noirs, contre la variante moderne (4.Cf3) : cloue le cavalier avec …Fg4, puis …e6 et …Fe7.
 :::
 
 ::: qcm reponse="a"

@@ -79,6 +79,15 @@ describe('contenu réel', () => {
     for (const m of modules()) expect(m.bonus.length, m.id).toBeGreaterThanOrEqual(12);
   });
 
+  it('bonus : au moins 6 vrais exercices sur l’échiquier (un coup à trouver ou une ligne à jouer), dès le niveau 1', () => {
+    const fautifs = modules()
+      .filter((m) => m.niveau >= 1)
+      .map((m) => ({ id: m.id, coups: m.bonus.filter((b) => b.type === 'exercice-coup' && b.moteur !== 'libre').length }))
+      .filter((x) => x.coups < 6)
+      .map((x) => `${x.id} : ${x.coups}`);
+    expect(fautifs).toEqual([]);
+  });
+
   it('examen : volume', () => {
     for (const [n, ids] of Object.entries(ATTENDUS)) {
       const num = Number(n);

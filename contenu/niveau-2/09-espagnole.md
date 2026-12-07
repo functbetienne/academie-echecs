@@ -292,18 +292,10 @@ Que fait le cavalier b1 dans l'Espagnole fermée ?
 > Le même voyage que dans le *Giuoco Pianissimo*.
 :::
 
-::: qcm reponse="b"
-Combien de temps l'attaque Marshall a-t-elle survécu à la défaite de son inventeur ?
-- [a] Elle a été abandonnée aussitôt, réfutée l'année suivante
-- [b] Plus d'un siècle
-- [c] Quelques années seulement
-> Une défaite ne réfute pas une idée : il fallait la réparer.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6 d7c6 e1g1 f7f6 d2d4 e5d4 f3d4 c6c5 d4b3 d8d1 f1d1" moteur="ouverture"
+Avec les Blancs, joue l'Espagnole d'échange : prends en c6, roque, puis ouvre le centre avec d4.
 :::
 
-::: qcm reponse="a"
-Dans la ligne 9…Ca5 10.Fc2 c5 11.d4, de quel côté joue chaque camp ?
-- [a] Les Noirs à l'aile dame, les Blancs à l'aile roi
-- [b] Les deux camps au centre seulement
-- [c] Les Blancs à l'aile dame, les Noirs à l'aile roi
-> …Ca5 et …c5 gagnent de l'espace à l'aile dame ; les Blancs préparent une attaque vers le roi noir.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6e4 d2d4 e4d6 b5c6 d7c6 d4e5 d6f5 d1d8 e8d8" moteur="ouverture"
+Avec les Noirs, joue la Berlinoise : prends en e4, recule le cavalier, puis accepte l'échange des dames.
 :::

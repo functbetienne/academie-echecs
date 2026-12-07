@@ -239,12 +239,9 @@ Pourquoi 3…Dd6 a-t-il gagné en popularité ?
 > Mais attention au saut Cb5, qui l'attaque.
 :::
 
-::: qcm reponse="c"
-Dans la position où le cavalier blanc saute en b5 contre la dame d6, pourquoi le pion c6 peut-il le prendre ?
-- [a] Parce que la dame protège b5
-- [b] Parce que le cavalier est cloué
-- [c] Il n'est défendu que par le fou f1
-> Un pion contre un cavalier, l'échange est vite fait.
+::: coup fen="rnb1kb1r/pp2pppp/2pq1n2/1N6/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 1 6" solution="c6b5"
+Le cavalier blanc attaque ta dame. Faut-il la déplacer ?
+> Indice : Le cavalier n'est protégé que par le fou f1.
 :::
 
 ::: qcm reponse="b"
@@ -271,20 +268,12 @@ Dans la ligne 5…Fg4 6.h3, que peuvent faire les Noirs ?
 > Deux plans, deux styles.
 :::
 
-::: qcm reponse="b"
-Quel joueur norvégien joue aussi la Scandinave ?
-- [a] Viswanathan Anand
-- [b] Magnus Carlsen
-- [c] Bobby Fischer
-> Un champion du monde moderne qui aime sortir des sentiers battus.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 e4d5 d8d5 b1c3 d5d6 d2d4 g8f6 g1f3 a7a6 g2g3 c8g4 f1g2 b8c6" moteur="ouverture"
+Avec les Noirs, joue la Scandinave avec …Dd6 : la dame se met à l'abri, …a6 interdit b5, puis les pièces sortent.
 :::
 
-::: qcm reponse="a"
-Pourquoi parle-t-on de « franchise » à propos de la Scandinave ?
-- [a] Les Noirs défient le centre aussitôt
-- [b] Parce que les Noirs annoncent leurs coups à l'avance
-- [c] Parce qu'elle ne comporte aucun piège
-> La partie prend tout de suite une forme connue.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 e4d5 g8f6 d2d4 f6d5 g1f3 g7g6 f1e2 f8g7 e1g1 e8g8" moteur="ouverture"
+Avec les Noirs, joue la Scandinave moderne : reprends en d5 avec le cavalier, puis fianchetto et roque.
 :::
 
 ::: qcm reponse="a"

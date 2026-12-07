@@ -223,12 +223,9 @@ Tu as les Noirs. Réponds au Gambit du roi par le contre-gambit Falkbeer.
 Tu as les Noirs. Contre le gambit du fou (3.Fc4), développe ton cavalier en attaquant e4 plutôt que de donner échec.
 :::
 
-::: qcm reponse="b"
-Dans le piège 3.fxe5?? Dh4+ 4.g3 Dxe4+, que gagnent les Noirs ?
-- [a] Le pion g3, devenu une tour après promotion
-- [b] La tour h1
-- [c] Le cavalier g1
-> La dame en e4 attaque à la fois le roi e1 et la tour h1.
+::: coup fen="rnbqk1nr/pppp1ppp/8/2b1P3/4P3/8/PPPP2PP/RNBQKBNR b KQkq - 0 3" solution="d8h4 g2g3 h4e4"
+Les Blancs ont pris en e5 sans réfléchir. Le roi blanc est exposé : trouve le bon échec, puis la suite.
+> Indice : La diagonale h4-e1 vient de s'ouvrir.
 :::
 
 ::: qcm reponse="c"
@@ -247,12 +244,8 @@ Dans le piège du Falkbeer (8.g4? O-O!), pourquoi les Noirs laissent-ils prendre
 > Le cavalier e4 pourra bouger en découvrant l'attaque de la tour sur la dame.
 :::
 
-::: qcm reponse="b"
-Dans le gambit du fou, après …Dh4+ et Rf1, le roi blanc a perdu le roque. Est-ce grave ?
-- [a] Oui, c'est toujours perdant
-- [b] Pas forcément
-- [c] Non, le roi est toujours mieux en f1 qu'en g1 dans ce gambit
-> Les Blancs gagnent souvent des temps en chassant la dame avec Cf3 ou g3.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 f2f4 e5f4 g1f3 d7d6 d2d4 g7g5 h2h4 g5g4 f3g1 f8h6" moteur="ouverture"
+Avec les Noirs, joue la défense Fischer : …d6 d'abord, puis …g5 pour garder le pion.
 :::
 
 ::: qcm reponse="c"
@@ -271,12 +264,8 @@ Pourquoi le Gambit du roi est-il un « examen » pour les deux camps ?
 > Une erreur, d'un côté comme de l'autre, coûte cher très vite.
 :::
 
-::: qcm reponse="b"
-Où Spassky a-t-il battu Bronstein avec le Gambit du roi en 1960 ?
-- [a] À New York
-- [b] À Leningrad
-- [c] À Londres
-> Pendant le championnat d'URSS.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 f2f4 f8c5 g1f3 d7d6 c2c3 g8f6 f4e5 d6e5" moteur="ouverture"
+Avec les Noirs, refuse le gambit : pose ton fou en c5, sur la diagonale du roi blanc, et garde e5.
 :::
 
 ::: qcm reponse="c"

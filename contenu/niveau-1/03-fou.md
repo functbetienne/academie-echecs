@@ -234,12 +234,9 @@ La tour d5 peut-elle aller en d1 ?
 > Si elle quittait la diagonale, le roi g8 serait en échec : c'est illégal.
 :::
 
-::: qcm reponse="c"
-Combien de cases un fou peut-il atteindre, au maximum, sur un échiquier vide ?
-- [a] 7
-- [b] 27
-- [c] 13
-> Au centre, ses deux diagonales lui donnent 13 cases.
+::: coup fen="6k1/5q2/B7/8/8/3P4/5PPP/6K1 w - - 0 1" solution="a6c4"
+Cloue la dame noire sur son roi.
+> Indice : La dame f7 et le roi g8 sont sur une diagonale. Ton fou doit s'y poser, protégé.
 :::
 
 ::: qcm reponse="a"
@@ -266,12 +263,9 @@ Où joue-t-on le fou en fianchetto côté roi, pour les Blancs ?
 > Après g3, le fou va en g2 sur la grande diagonale h1-a8.
 :::
 
-::: qcm reponse="a"
-D'où vient le plus ancien texte connu avec la dame et le fou modernes ?
-- [a] D'Espagne (Valence), vers 1475
-- [b] De Perse, vers l'an 800
-- [c] D'Angleterre, au début du XVIIIᵉ siècle
-> La réforme est née en Europe du Sud à la fin du XVᵉ siècle.
+::: coup fen="8/1q6/8/3k4/8/8/5PPP/3B2K1 w - - 0 1" solution="d1f3"
+Donne un échec qui gagne la dame cachée derrière le roi.
+> Indice : Le roi et la dame sont sur la même diagonale.
 :::
 
 ::: qcm reponse="b" fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1"

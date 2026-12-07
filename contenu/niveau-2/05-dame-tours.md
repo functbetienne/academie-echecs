@@ -238,20 +238,12 @@ Joue le Gambit dame refusé jusqu'à la position de la Cambridge Springs.
 Tu as les Noirs. Contre l'Espagnole, choisis la Berlinoise : le cavalier f6 attaque e4.
 :::
 
-::: qcm reponse="b"
-Quel livre de Lasker donne des règles simples pour l'ouverture ?
-- [a] Mon système
-- [b] Le Bon Sens aux échecs
-- [c] L'Analyse du jeu des échecs
-> Tiré de ses conférences de Londres en 1895.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c7c6 f1c4 c8f5" moteur="ouverture"
+Avec les Noirs, joue la Scandinave : ta dame sort tôt, alors mets-la vite sur une case sûre, en a5, puis développe tes pièces mineures.
 :::
 
-::: qcm reponse="a"
-Qui a fait de la Berlinoise un mur en 2000 pour battre Kasparov ?
-- [a] Vladimir Kramnik
-- [b] Anatoli Karpov
-- [c] Bobby Fischer
-> Kramnik prit ainsi le titre mondial à Londres.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7 a1c1" moteur="ouverture"
+Avec les Blancs, joue le Gambit dame : pièces mineures, roque préparé, puis la tour en c1, sur la colonne qui va s'ouvrir. La dame reste en d1.
 :::
 
 ::: qcm reponse="c"

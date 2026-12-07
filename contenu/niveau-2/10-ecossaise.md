@@ -285,12 +285,8 @@ Dans le gambit écossais, quel point le fou c4 vise-t-il ?
 > Comme dans l'Italienne : f7, défendu par le seul roi.
 :::
 
-::: qcm reponse="b"
-Combien de temps durait une partie par correspondance entre Édimbourg et Londres dans les années 1820 ?
-- [a] Une soirée
-- [b] Des mois
-- [c] Une semaine exactement
-> Chaque coup voyageait par la poste.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 f1d3 d7d5 e4d5 c6d5 e1g1 e8g8" moteur="ouverture"
+Avec les Noirs, joue les Quatre cavaliers écossais : cloue le cavalier c3 avec …Fb4, reprends vers le centre, puis frappe avec …d5.
 :::
 
 ::: qcm reponse="a"

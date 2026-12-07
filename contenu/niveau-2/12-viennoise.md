@@ -248,20 +248,12 @@ Pourquoi les Noirs jouent-ils …g6 contre 6.Cb5 ?
 > La dame doit partir, et le mat en f7 disparaît.
 :::
 
-::: qcm reponse="c"
-Pourquoi la variante s'appelle-t-elle Frankenstein-Dracula ?
-- [a] Parce qu'elle a été jouée pour la première fois à Halloween
-- [b] Parce qu'elle se joue la nuit
-- [c] Pour son côté effrayant
-> Les deux camps sacrifient du matériel dans tous les coins de l'échiquier.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 b1c3 g8f6 f1c4 f6e4 d1h5 e4d6 c4b3 f8e7" moteur="ouverture"
+Avec les Noirs, contre 3.Fc4, prends e4 ; puis, quand la dame blanche vise f7, défends avec le cavalier et sors ton fou.
 :::
 
-::: qcm reponse="a"
-Dans la Viennoise, d'où vient le nom de l'ouverture ?
-- [a] Des joueurs viennois du XIXᵉ siècle
-- [b] D'un tournoi joué à Vienne en 2000, gagné par un Autrichien
-- [c] D'un roi d'Autriche
-> Carl Hamppe et ses compatriotes l'ont analysée.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 b1c3 g8f6 g2g3 d7d5 e4d5 f6d5 f1g2 d5c3 b2c3 f8d6 g1f3 e8g8 e1g1" moteur="ouverture"
+Avec les Blancs, joue la Viennoise avec g3 : prends en d5, pose ton fou en g2, puis roque.
 :::
 
 ::: qcm reponse="b"
@@ -272,12 +264,9 @@ Contre 3.f4 exf4, que font les Blancs ?
 > On retrouve des idées du Gambit du roi.
 :::
 
-::: qcm reponse="c"
-Après 3.f4 exf4 4.e5, pourquoi 4…Ch5?? perd-il une pièce ?
-- [a] Parce que le cavalier h5 est cloué sur la dame noire
-- [b] Parce que le pion g2 l'attaque
-- [c] La dame d1 le prend en h5
-> Un cavalier au bord, sans défenseur, sur une diagonale ouverte.
+::: coup fen="rnbqkb1r/pppp1ppp/8/4P2n/5p2/2N5/PPPP2PP/R1BQKBNR w KQkq - 1 5" solution="d1h5"
+Le cavalier noir s'est réfugié au bord. Est-il vraiment à l'abri ?
+> Indice : Regarde la diagonale d1-h5.
 :::
 
 ::: qcm reponse="a"

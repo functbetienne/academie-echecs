@@ -232,20 +232,13 @@ Tu as les Noirs. Réponds à l'Italienne en sortant tes deux cavaliers : les Deu
 Tu as les Noirs. Défends le Gambit dame, puis défais le clouage du fou g5.
 :::
 
-::: qcm reponse="a"
-Contre qui Steinitz défendit-il son titre en 1889 et 1892 ?
-- [a] Mikhaïl Tchigorine
-- [b] Paul Morphy
-- [c] Emanuel Lasker
-> Deux matchs à La Havane, deux victoires de Steinitz.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1b5 f8b4 e1g1 e8g8 d2d3" moteur="ouverture"
+Avec les Blancs, joue les Quatre cavaliers : les cavaliers d'abord, puis le fou, puis le roque.
 :::
 
-::: qcm reponse="c"
-Quel est le nom du mat par trois pièces mineures, le fou noir ayant pris la dame blanche ?
-- [a] Le mat du berger
-- [b] Le mat du couloir
-- [c] Le mat de Légal
-> Du nom d'un joueur français du XVIIIᵉ siècle, maître de Philidor.
+::: coup fen="rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6" solution="c4f7 e8e7 c3d5"
+Le fou noir vient de prendre ta dame. Les trois pièces mineures qui te restent suffisent.
+> Indice : Commence par un échec en f7.
 :::
 
 ::: qcm reponse="b"

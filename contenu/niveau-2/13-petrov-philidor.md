@@ -273,12 +273,8 @@ Dans le contre-gambit Philidor (3…f5), pourquoi les Noirs souffrent-ils ?
 > Une défense solide ne devient pas une attaque par la seule volonté.
 :::
 
-::: qcm reponse="a"
-Pourquoi la Petrov s'appelle-t-elle aussi partie russe ?
-- [a] À cause d'Alexandre Petrov
-- [b] Parce qu'elle a été inventée à Moscou en 2000
-- [c] Parce qu'elle se joue avec des pièces russes
-> Petrov a étudié la défense au XIXᵉ siècle.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5 f1d3 b8c6 e1g1 f8e7" moteur="ouverture"
+Avec les Noirs, joue la Petrov sans tomber dans le piège : chasse d'abord le cavalier e5, puis seulement prends en e4.
 :::
 
 ::: qcm reponse="b"
@@ -289,12 +285,8 @@ Dans la Petrov, pourquoi 3…Cxe4 trop tôt est-il risqué ?
 > Le cavalier noir et le roi noir partagent la colonne e.
 :::
 
-::: qcm reponse="c"
-Dans le gambit Cochrane, que sacrifient les Blancs ?
-- [a] Leur dame
-- [b] Leur tour h1
-- [c] Un cavalier
-> Contre deux pions et un roi noir découvert.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 d7d6 d2d4 g8f6 b1c3 b8d7 f1c4 f8e7 e1g1 e8g8 f1e1 c7c6" moteur="ouverture"
+Avec les Noirs, joue la Philidor façon Hanham : garde e5 avec les pièces, roque, puis prépare …b5 ou …d5 avec …c6.
 :::
 
 ::: qcm reponse="a"

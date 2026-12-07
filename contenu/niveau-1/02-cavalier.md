@@ -248,12 +248,9 @@ Pourquoi le cavalier e5 est-il si bien placé ?
 > C'est la définition d'un avant-poste.
 :::
 
-::: qcm reponse="c"
-Laquelle de ces pièces se déplace encore comme dans le chaturanga ?
-- [a] La dame, la plus forte
-- [b] Le fou
-- [c] Le cavalier
-> La dame et le fou ont changé à la fin du XVᵉ siècle ; le cavalier jamais.
+::: coup fen="2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"
+Trouve le saut qui attaque deux pièces à la fois.
+> Indice : Le roi est en g8, la dame en c8. Quelle case du cavalier touche les deux ?
 :::
 
 ::: qcm reponse="b" fen="r3k3/5ppp/8/1N6/8/8/5PPP/4K3 w - - 0 1"

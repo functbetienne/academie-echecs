@@ -225,12 +225,8 @@ Joue le Gambit dame refusé jusqu'au roque noir.
 Tu as les Noirs. Prépare un roque rapide avec un fianchetto, comme dans l'Est-indienne.
 :::
 
-::: qcm reponse="a"
-Comment appelle-t-on l'attaque 6.Cxf7! dans les Deux cavaliers ?
-- [a] Le Foie frit
-- [b] Le mat de Légal
-- [c] Le Gambit danois
-> *Fegatello* en italien : le roi noir est tiré au centre.
+::: coup fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" solution="h5f7"
+Les Noirs ont attaqué ta dame au lieu de défendre f7. Conclus.
 :::
 
 ::: qcm reponse="c"
@@ -241,12 +237,9 @@ Dans le piège de la Budapest, pourquoi 5.fxe3?? perd-il ?
 > …Dh4+ puis …Dxg3# : le roi blanc n'a plus de défenseur.
 :::
 
-::: qcm reponse="b"
-Combien de pièces faut-il sortir avant le grand roque blanc ?
-- [a] Deux
-- [b] Trois : le cavalier b1, le fou c1 et la dame
-- [c] Quatre
-> D'où sa lenteur par rapport au petit roque.
+::: coup fen="r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8" solution="e5d3"
+Le piège de la Budapest. Les Blancs viennent de prendre ton fou. Leur roi n'a jamais bougé : trouve le mat.
+> Indice : Le pion e2 et la dame d1 enferment le roi blanc.
 :::
 
 ::: qcm reponse="a"

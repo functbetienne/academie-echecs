@@ -230,12 +230,8 @@ Joue 4.d3 avec les Blancs : protège e4, roque, puis place ta tour en e1.
 Tu as les Noirs contre 4.d4. Prends en e4, défends ton cavalier avec …d5, puis sauve ta dame en gardant e4.
 :::
 
-::: qcm reponse="b"
-Qui a joué en 1890 la contre-attaque 4…Fc5 contre 4.Cg5 ?
-- [a] Giulio Cesare Polerio
-- [b] Karel Traxler, prêtre tchèque
-- [c] Siegbert Tarrasch
-> Au lieu de défendre f7, les Noirs frappent f2.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 b8c6 f1c4 g8f6 d2d4 e5d4 e1g1 f6e4 f1e1 d7d5 c4d5 d8d5 b1c3 d5a5 c3e4 c8e6" moteur="ouverture"
+Avec les Noirs, réponds à 4.d4 : prends en d4, puis en e4, et rends la pièce au bon moment avec …d5.
 :::
 
 ::: qcm reponse="a"
@@ -254,12 +250,8 @@ Dans la ligne principale, à quoi sert le pion noir e4 ?
 > Le cavalier blanc doit repartir, cette fois en e5.
 :::
 
-::: qcm reponse="b"
-Après 8.Fa4?! h6 9.Cf3 e4 10.Ce5, quelle est l'idée de 10…Dd4 ?
-- [a] Mater en f2 tout de suite avec la dame et le fou
-- [b] Attaquer le fou a4 et le cavalier e5
-- [c] Échanger les dames
-> La dame centrale vise deux pièces que rien ne protège.
+::: coup fen="r1bqkb1r/p4pp1/2p2n1p/n3N3/B3p3/8/PPPP1PPP/RNBQK2R b KQkq - 1 10" solution="d8d4"
+Le fou blanc s'est réfugié en a4 et le cavalier en e5. Trouve le coup de dame qui les attaque tous les deux.
 :::
 
 ::: qcm reponse="a"
@@ -286,12 +278,8 @@ Dans la ligne 4.d4, quelle colonne rend le cavalier e4 vulnérable ?
 > Tant que le roi noir n'a pas roqué, la colonne e est un couloir.
 :::
 
-::: qcm reponse="a"
-Pourquoi 4.d3 mène-t-il à un jeu lent ?
-- [a] Le pion e4 est solide
-- [b] Les dames sont échangées
-- [c] Les deux rois restent au centre jusqu'à la finale
-> Comme dans le *Giuoco Pianissimo*, la bataille se gagne coup par coup.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 f8e7 e1g1 e8g8 f1e1 d7d6 c2c3" moteur="ouverture"
+Avec les Blancs, évite les complications : protège e4 avec d3, roque, puis place ta tour en e1 et prépare d4 avec c3.
 :::
 
 ::: qcm reponse="c"

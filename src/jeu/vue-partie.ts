@@ -1,0 +1,156 @@
+import { Chess } from 'chess.js';
+import { creerEchiquier, type Orientation } from '../echiquier/echiquier';
+import { creerAdversaire, NIVEAUX, type Adversaire } from './adversaire';
+import { issuePartie, notationPartie } from './partie';
+
+const CLE_NIVEAU = 'academie-niveau-adversaire';
+
+function lireNiveau(): number {
+  const brut = localStorage.getItem(CLE_NIVEAU);
+  if (brut === null) return 1;
+  const n = Number(brut);
+  return Number.isInteger(n) && n >= 0 && n < NIVEAUX.length ? n : 1;
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe = '', texte = ''): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+
+/**
+ * Fenêtre « Continuer contre Stockfish » : l'élève reprend la position finale d'une ligne,
+ * avec le camp de l'orientation, contre le moteur au niveau choisi (mémorisé d'une fois sur l'autre).
+ */
+export function ouvrirPartie(fenDepart: string, orientation: Orientation): void {
+  const camp = orientation === 'white' ? 'w' : 'b';
+  const retourFocus = document.activeElement as HTMLElement | null;
+
+  const voile = el('div', 'partie-voile');
+  const boite = el('div', 'partie-boite');
+  boite.setAttribute('role', 'dialog');
+  boite.setAttribute('aria-modal', 'true');
+  boite.setAttribute('aria-labelledby', 'partie-titre');
+  const titre = el('h2', '', 'Continuer contre Stockfish');
+  titre.id = 'partie-titre';
+  const fermer = el('button', 'bouton bouton-discret partie-fermer', '✕');
+  fermer.type = 'button';
+  fermer.setAttribute('aria-label', 'Fermer la partie');
+  const entete = el('header', 'partie-entete');
+  entete.append(titre, fermer);
+
+  const zoneEchiquier = el('div', 'partie-echiquier');
+  const cote = el('div', 'partie-cote');
+  const choixNiveau = el('select');
+  NIVEAUX.forEach((n, k) => {
+    const o = el('option', '', n.nom);
+    o.value = String(k);
+    choixNiveau.appendChild(o);
+  });
+  choixNiveau.value = String(lireNiveau());
+  const etiquette = el('label', 'partie-niveau', 'Niveau de Stockfish ');
+  etiquette.appendChild(choixNiveau);
+  const consigne = el(
+    'p',
+    'partie-aide',
+    `Tu as les ${camp === 'w' ? 'Blancs' : 'Noirs'}. Joue la suite comme dans une vraie partie : le développement, le roque, le centre.`,
+  );
+  const statut = el('p', 'partie-statut');
+  statut.setAttribute('aria-live', 'polite');
+  const coups = el('p', 'partie-coups');
+  const actions = el('div', 'bloc-actions');
+  const reprendre = el('button', 'bouton', '↶ Reprendre mon coup');
+  reprendre.type = 'button';
+  const recommencer = el('button', 'bouton', 'Recommencer');
+  recommencer.type = 'button';
+  actions.append(reprendre, recommencer);
+  cote.append(etiquette, consigne, statut, coups, actions);
+
+  const corps = el('div', 'partie-corps');
+  corps.append(zoneEchiquier, cote);
+  boite.append(entete, corps);
+  voile.appendChild(boite);
+  document.body.appendChild(voile);
+
+  const echiquier = creerEchiquier(zoneEchiquier);
+  let adversaire: Adversaire | null = null;
+  let jeu = new Chess(fenDepart);
+  // Toute boucle lancée avant un « reprendre », « recommencer » ou « fermer » s'arrête d'elle-même.
+  let generation = 0;
+
+  const majAffichage = () => {
+    coups.textContent = notationPartie(jeu);
+    reprendre.disabled = !jeu.history({ verbose: true }).some((c) => c.color === camp);
+  };
+
+  async function boucle(moi: number) {
+    while (moi === generation) {
+      majAffichage();
+      const issue = issuePartie(jeu, camp);
+      if (issue) {
+        statut.textContent = issue.texte;
+        statut.dataset.issue = issue.type;
+        return;
+      }
+      delete statut.dataset.issue;
+      if (jeu.turn() === camp) {
+        statut.textContent = 'À toi de jouer.';
+        const uci = await echiquier.attendreCoup();
+        if (moi !== generation) return;
+        jeu.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      } else {
+        statut.textContent = 'Stockfish réfléchit…';
+        let uci: string | null;
+        try {
+          adversaire ??= creerAdversaire();
+          uci = await adversaire.choisir(jeu.fen(), NIVEAUX[Number(choixNiveau.value)]);
+        } catch {
+          if (moi === generation) statut.textContent = 'Le moteur n’a pas pu démarrer. Recharge la page puis réessaie.';
+          return;
+        }
+        if (moi !== generation || !uci) return;
+        echiquier.jouer(uci);
+        jeu.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      }
+    }
+  }
+
+  const relancer = () => {
+    generation++;
+    echiquier.afficher({ fen: jeu.fen() }, orientation);
+    void boucle(generation);
+  };
+
+  reprendre.addEventListener('click', () => {
+    // Revient avant le dernier coup de l'élève (et la réponse du moteur, si elle est déjà jouée).
+    if (jeu.turn() === camp) jeu.undo();
+    jeu.undo();
+    relancer();
+  });
+  recommencer.addEventListener('click', () => {
+    jeu = new Chess(fenDepart);
+    relancer();
+  });
+  choixNiveau.addEventListener('change', () => localStorage.setItem(CLE_NIVEAU, choixNiveau.value));
+
+  const fermerPartie = () => {
+    generation++;
+    echiquier.detruire();
+    adversaire?.terminer();
+    voile.remove();
+    document.removeEventListener('keydown', surTouche);
+    retourFocus?.focus();
+  };
+  const surTouche = (ev: KeyboardEvent) => {
+    if (ev.key === 'Escape') fermerPartie();
+  };
+  fermer.addEventListener('click', fermerPartie);
+  voile.addEventListener('click', (ev) => {
+    if (ev.target === voile) fermerPartie();
+  });
+  document.addEventListener('keydown', surTouche);
+
+  fermer.focus();
+  relancer();
+}

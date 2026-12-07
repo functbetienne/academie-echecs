@@ -53,7 +53,7 @@ Dans la Pirc, avec quels coups de pion les Noirs frappent-ils le centre ?
 
 # Démonstration
 
-::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 e8g8"
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 e8g8" camp="noirs"
 Toute la ligne, coup par coup, jusqu'à l'attaque autrichienne. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Les Noirs contrôlent e5 sans occuper le centre.

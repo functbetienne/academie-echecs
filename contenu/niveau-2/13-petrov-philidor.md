@@ -57,7 +57,7 @@ Dans la Petrov, pourquoi les Noirs jouent-ils 3…d6 avant de prendre e4 ?
 
 # Démonstration
 
-::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 g8f6 f3e5 f6e4 d1e2 d8e7 e2e4 d7d6 d2d4 d6e5 d4e5"
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 g8f6 f3e5 f6e4 d1e2 d8e7 e2e4 d7d6 d2d4 d6e5 d4e5" camp="noirs"
 La ligne qui suit montre ce qu'il ne faut pas faire avec les Noirs. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Les Noirs répondent au centre.

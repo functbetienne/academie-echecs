@@ -7,6 +7,7 @@ import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
 import type { ContexteBloc } from '../retours/vue-retour';
 import { blocALire, DELAI_AVANT_SUIVANT } from './lecture';
 import { naviguer, type ActionLigne } from './ligne';
+import { ouvrirPartie } from '../jeu/vue-partie';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
 
@@ -299,7 +300,11 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       activer(i);
       montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length));
     });
-    s.append(nav, commentaire, liste);
+    // Après la ligne, l'élève reprend la position finale contre Stockfish.
+    const jouer = el('button', 'bouton ligne-jouer', '♞ Jouer la suite contre Stockfish');
+    jouer.type = 'button';
+    jouer.addEventListener('click', () => ouvrirPartie(b.coups.at(-1)?.fenApres ?? b.fen, b.orientation));
+    s.append(nav, commentaire, liste, jouer);
     return s;
   };
 

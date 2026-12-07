@@ -53,7 +53,7 @@ Pourquoi les Noirs jouent-ils 4…Ff5 avant …e6 dans la Classique ?
 
 # Démonstration
 
-::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6 h2h4 h7h6 g1f3 b8d7 h4h5 g6h7 f1d3 h7d3 d1d3"
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6 h2h4 h7h6 g1f3 b8d7 h4h5 g6h7 f1d3 h7d3 d1d3" camp="noirs"
 Toute la ligne, coup par coup, jusqu'à la [[variante]] classique. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Les Noirs préparent …d5 sans enfermer le fou c8.

@@ -156,6 +156,15 @@ describe('contenu réel', () => {
     expect(sansLigne).toEqual([]);
   });
 
+  it('défenses : la ligne commentée est vue des Noirs (l’élève les joue aussi contre Stockfish)', () => {
+    const DEFENSES = ['n2-petrov-philidor', 'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine'];
+    const orientations = niveau(2)!.modules.flatMap((m) =>
+      m.etapes.flatMap((e) => e.blocs).filter((b) => b.type === 'ligne').map((b) => `${m.id} ${(b as { orientation: string }).orientation}`),
+    );
+    for (const id of DEFENSES) expect(orientations).toContain(`${id} black`);
+    expect(orientations.filter((o) => o.endsWith('black')).length).toBe(DEFENSES.length);
+  });
+
   it('niveau 2 : chaque module renvoie au glossaire (au moins 5 termes)', () => {
     const termes = (blocs: Bloc[]) =>
       new Set(JSON.stringify(blocs).match(/data-terme=\\"[^\\"]+/g) ?? []).size;

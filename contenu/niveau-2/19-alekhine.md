@@ -53,7 +53,7 @@ Pourquoi les Noirs jouent-ils …d6 dans l'Alekhine ?
 
 # Démonstration
 
-::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 c7d6"
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 c7d6" camp="noirs"
 Toute la ligne, coup par coup, jusqu'à la variante d'échange. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Le cavalier attaque e4 et invite le pion à avancer.

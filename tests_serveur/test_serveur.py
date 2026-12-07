@@ -57,6 +57,13 @@ class TestServeur(unittest.TestCase):
         entetes = {"Content-Type": "application/json", **(entetes or {})}
         return self.requete("POST", "/api/retours", corps, entetes)[0]
 
+    def test_sert_le_moteur_wasm_avec_le_bon_type(self):
+        os.makedirs(os.path.join(self.app, "moteur"))
+        with open(os.path.join(self.app, "moteur", "stockfish.wasm"), "wb") as f:
+            f.write(b"\0asm")
+        with urllib.request.urlopen(self.url("/moteur/stockfish.wasm")) as r:
+            self.assertEqual(r.headers.get("Content-Type"), "application/wasm")
+
     def test_post_retour_refuse_un_type_non_json(self):
         doc = json.dumps({"id": "R-20261206-153012-ab12", "texte": "x"})
         self.assertEqual(self.requete("POST", "/api/retours", doc, {"Content-Type": "text/plain"})[0], 415)

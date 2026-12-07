@@ -53,7 +53,7 @@ Après 3…cxd4 4.Cxd4, quel atout les Noirs ont-ils gagné ?
 
 # Démonstration
 
-::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8 d1d2 b8c6 f1c4"
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8 d1d2 b8c6 f1c4" camp="noirs"
 Toute la ligne, coup par coup, jusqu'à l'attaque yougoslave contre le Dragon. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Les Noirs contrôlent d4 de côté, sans copier les Blancs.

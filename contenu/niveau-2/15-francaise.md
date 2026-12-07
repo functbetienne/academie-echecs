@@ -53,7 +53,7 @@ Dans l'avance (3.e5), où les Noirs attaquent-ils d'abord la chaîne de pions bl
 
 # Démonstration
 
-::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 b2c3 g8e7 d1g4"
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 b2c3 g8e7 d1g4" camp="noirs"
 Toute la ligne, coup par coup, jusqu'à la Winawer. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Les Noirs préparent …d5.

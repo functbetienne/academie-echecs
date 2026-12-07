@@ -53,7 +53,7 @@ Pourquoi la dame noire recule-t-elle dès le troisième coup ?
 
 # Démonstration
 
-::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8g4 h2h3"
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8g4 h2h3" camp="noirs"
 Toute la ligne, coup par coup. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Les Noirs attaquent e4 dès le premier coup.

@@ -15,9 +15,9 @@ Puis, aussi soudainement qu'il était apparu, Morphy quitte la scène et ne joue
 
 ::: qcm reponse="c"
 Quel était le secret de Morphy dans l'ouverture ?
-- [a] Attaquer le roi dès le deuxième coup
+- [a] Attaquer le roi dès le deuxième coup, avec la dame
 - [b] Jouer beaucoup de coups de pion
-- [c] Sortir toutes ses pièces avant d'ouvrir les lignes
+- [c] Sortir ses pièces avant d'ouvrir les lignes
 > Développer d'abord, ouvrir ensuite : son armée était prête avant celle de l'adversaire.
 :::
 
@@ -39,10 +39,10 @@ Et l'inverse : on **perd un temps** en bougeant deux fois la même pièce sans r
 
 ::: position fen="r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6"
 **La méthode**, en quatre règles :
-1. sors une pièce à chaque coup, de préférence vers le centre : les cavaliers en f3 et c3, les fous sur des diagonales ouvertes ;
+1. sors une pièce à chaque coup, de préférence vers le [[centre]] : les cavaliers en f3 et c3, les fous sur des [[diagonale|diagonales]] ouvertes ;
 2. ne joue que les coups de pion utiles : un ou deux pions du centre, pour ouvrir la route des fous ;
 3. ne bouge pas deux fois la même pièce sans raison concrète (prendre, fuir une attaque, gagner quelque chose) ;
-4. roque, puis relie tes tours.
+4. [[roque]], puis relie tes tours.
 
 Un repère ancien dit que **trois temps valent environ un pion**. Ce n'est pas une loi, mais il explique pourquoi on accepte parfois de donner un pion pour sortir ses pièces plus vite : c'est le [[gambit]].
 :::
@@ -54,8 +54,8 @@ Un repère ancien dit que **trois temps valent environ un pion**. Ce n'est pas u
 ::: qcm reponse="b"
 Après 1.e4 d5 2.exd5 Dxd5 3.Cc3, pourquoi dit-on que les Blancs ont gagné un temps ?
 - [a] Parce qu'ils ont pris un pion
-- [b] Parce que leur cavalier se développe en attaquant la dame, qui doit bouger encore
-- [c] Parce que le cavalier menace le mat
+- [b] Le cavalier se développe en chassant la dame
+- [c] Parce que le cavalier menace le mat en f7 avec la dame
 > La dame doit fuir sans rien développer, pendant que les Blancs ont sorti une pièce.
 :::
 
@@ -75,9 +75,9 @@ Que doivent faire les Noirs ? Surtout pas courir après un troisième pion. Ils 
 
 ::: qcm reponse="a" fen="rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5"
 Dans le Gambit danois, qu'ont obtenu les Blancs pour leurs deux pions ?
-- [a] Une avance de développement et deux fous actifs
+- [a] Une avance de développement
 - [b] Un pion passé
-- [c] Rien : c'est une erreur
+- [c] Rien : c'est une erreur qui coûte un pion et la partie
 > Les fous c4 et b2 sont déjà actifs, et les autres pièces blanches sortent vite : c'est le prix des deux pions.
 :::
 
@@ -93,7 +93,7 @@ Gagne un temps : prends le pion d5, puis développe-toi en attaquant la dame qui
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1 g8f6 d2d3" moteur="ouverture"
-Applique la méthode : un pion au centre, les pièces mineures du roi, le roque, puis un pion qui ouvre la route du fou c1.
+Applique la méthode : un pion au centre, les [[piece-mineure|pièces mineures]] du roi, le roque, puis un pion qui ouvre la route du fou c1.
 > Indice : e4, Cf3, Fc4, O-O, d3.
 :::
 
@@ -113,7 +113,7 @@ Après 1.e4 e5 2.Cf3 a6 3.Fc4 h6 4.Cc3 Cf6, combien de pièces chaque camp a-t-i
 ::: qcm reponse="b"
 Lequel de ces coups **perd** un temps dans l'ouverture, sans raison ?
 - [a] Sortir un cavalier vers le centre
-- [b] Rejouer un cavalier déjà développé alors que rien ne l'y oblige
+- [b] Rejouer sans raison une pièce déjà sortie
 - [c] Roquer
 > Bouger deux fois la même pièce sans raison laisse l'adversaire sortir une pièce de plus.
 :::
@@ -129,7 +129,7 @@ Les Blancs jouent **3.Cxe5!**, et si les Noirs reprennent **3…fxe5?**, leur ro
 :::
 
 ::: coup fen="rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4" solution="d1h5 e8e7 h5e5"
-Les Noirs ont repris ton cavalier avec un enthousiasme admirable. Montre-leur ce que coûte une diagonale ouverte vers le roi : échec, puis ramasse ce que tu peux.
+Les Noirs ont repris ton cavalier avec un enthousiasme admirable. Montre-leur ce que coûte une diagonale ouverte vers le roi : [[échec]], puis ramasse ce que tu peux.
 > Indice : la dame en h5, puis en e5 avec échec.
 :::
 
@@ -140,13 +140,13 @@ Les Noirs ont repris ton cavalier avec un enthousiasme admirable. Montre-leur ce
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5" eval="="
-Et un gambit n'est pas un cadeau gratuit : dans le Gambit danois, les Blancs ont deux pions de moins. Si les Noirs se développent sans faute, l'attaque s'essouffle et ces deux pions pèseront en finale. On donne du matériel pour des temps seulement si l'on peut les utiliser.
+Et un gambit n'est pas un cadeau gratuit : dans le Gambit danois, les Blancs ont deux pions de moins. Si les Noirs se développent sans faute, l'attaque s'essouffle et ces deux pions pèseront en [[finale]]. On donne du matériel pour des temps seulement si l'on peut les utiliser.
 :::
 
 ::: qcm reponse="a"
 Que devient une avance de développement qu'on n'utilise pas ?
-- [a] Elle disparaît quand l'adversaire termine son développement
-- [b] Elle se transforme en pion de plus
+- [a] Elle disparaît peu à peu
+- [b] Elle se transforme toujours en pion de plus, tôt ou tard
 - [c] Elle reste pour toute la partie
 > Les temps sont un capital qui fond : on les convertit vite, en ouvrant le jeu ou en créant des menaces.
 :::
@@ -163,7 +163,7 @@ Qu'appelle-t-on un temps ?
 
 ::: coup fen="rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5" solution="e5c6"
 Les Noirs ont imité tous tes coups, sauf le dernier. Montre-leur les limites de l'imitation.
-> Indice : un échec à la découverte.
+> Indice : un [[attaque-a-la-decouverte|échec à la découverte]].
 :::
 
 ::: coup fen="r1b1kb1r/ppqp1ppp/2n1p3/8/2B1P1n1/2N2N1P/PP2QPP1/R1B2RK1 b kq - 0 9" solution="c6d4"
@@ -179,23 +179,23 @@ Les Noirs se sont accrochés au pion du gambit au lieu de sortir leurs pièces. 
 Quel est l'ordre conseillé pour le développement ?
 - [a] La dame d'abord, puis les tours
 - [b] Tous les pions, puis les pièces
-- [c] Un ou deux pions du centre, les pièces mineures, le roque, puis les tours reliées
+- [c] Pions du centre, pièces mineures, roque, tours
 > On garde la dame et les tours pour la fin : elles ont besoin de lignes ouvertes.
 :::
 
 ::: qcm reponse="a"
 Qu'est-ce qu'un gambit ?
-- [a] Un pion donné pour gagner du temps ou de l'activité
+- [a] Un pion donné pour du temps
 - [b] Un échange de dames
-- [c] Un roque du côté de la dame
+- [c] Un roque du côté de la dame, fait avant le dixième coup
 > On donne du matériel pour des temps ; il faut ensuite les utiliser vite.
 :::
 
 ::: qcm reponse="b"
 Les Blancs ont trois pièces développées, les Noirs une seule. Que doivent faire les Blancs ?
 - [a] Attendre que les Noirs aient fini
-- [b] Ouvrir le jeu ou créer des menaces avant que l'avance ne fonde
-- [c] Échanger les dames tout de suite
+- [b] Ouvrir le jeu avant que l'avance ne fonde
+- [c] Échanger les dames tout de suite pour garder l'avantage
 > Une avance de développement se convertit vite, sinon elle disparaît.
 :::
 
@@ -242,12 +242,8 @@ Tu as les Noirs. Offre ton pion d, puis reprends-le plus tard en développant un
 > Indice : …d5, puis …Cf6.
 :::
 
-::: qcm reponse="a"
-D'où venait Paul Morphy ?
-- [a] De La Nouvelle-Orléans
-- [b] De Paris
-- [c] De Londres
-> Né à La Nouvelle-Orléans en 1837, il conquit l'Europe en 1858.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 e1g1" moteur="ouverture"
+Avec les Blancs, sors tes pièces sans te presser : deux pions au centre, le cavalier, le fou, un petit coup de pion pour soutenir le centre, puis le roque.
 :::
 
 ::: qcm reponse="b"
@@ -261,25 +257,22 @@ Combien de temps vaut environ un pion, selon le repère ancien ?
 ::: qcm reponse="c"
 Pourquoi 2…f6 est-il un mauvais coup après 1.e4 e5 2.Cf3 ?
 - [a] Il est illégal
-- [b] Il perd la dame tout de suite
-- [c] Il ne développe rien, prend f6 au cavalier et ouvre la diagonale du roi
+- [b] Il perd la dame tout de suite, à cause d'un échec
+- [c] Il ne développe rien et affaiblit le roi
 > Une triple erreur : 3.Cxe5! le démontre.
 :::
 
 ::: qcm reponse="a"
 Le fou b5 est chassé par …a6 et recule en a4. Les Blancs ont-ils perdu un temps ?
-- [a] Non : les Noirs ont aussi dépensé un coup avec …a6
+- [a] Non, …a6 a aussi coûté un coup
 - [b] Oui, toujours
-- [c] Oui, deux temps
+- [c] Oui, deux temps, car le fou a bougé deux fois
 > Un coup pour chasser, un coup pour reculer : le compte reste juste.
 :::
 
-::: qcm reponse="b"
-Dans le piège de la Petrov (1.e4 e5 2.Cf3 Cf6 3.Cxe5 Cxe4 4.De2 Cf6?), que se passe-t-il ?
-- [a] Les Noirs gagnent un pion
-- [b] Cc6+ découvre un échec de la dame et attaque la dame noire
-- [c] C'est nulle
-> L'échec à la découverte de la dame e2 laisse le cavalier prendre la dame d8 au coup suivant.
+::: coup fen="rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5" solution="e5c6"
+Le cavalier noir a quitté la [[colonne]] e. Profites-en.
+> Indice : Ton cavalier peut bouger en découvrant un échec de la dame.
 :::
 
 ::: qcm reponse="c"
@@ -287,7 +280,7 @@ Quelle pièce sort-on en général en dernier dans l'ouverture ?
 - [a] Les cavaliers
 - [b] Les fous
 - [c] Les tours
-> Les tours attendent les colonnes ouvertes ; on les relie après le roque.
+> Les tours attendent les [[colonne-ouverte|colonnes ouvertes]] ; on les relie après le roque.
 :::
 
 ::: qcm reponse="a"

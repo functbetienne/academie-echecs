@@ -12,7 +12,9 @@ const ATTENDUS: Record<number, string[]> = {
   // Livré par parties (spec 2026-12-07) : partie A, les principes ; partie B, les ouvertures ouvertes ; partie C, les semi-ouvertes.
   2: ['n2-centre', 'n2-developpement', 'n2-pions-ouverture', 'n2-pieces-mineures', 'n2-dame-tours', 'n2-roi-f7',
     'n2-italienne', 'n2-deux-cavaliers', 'n2-espagnole', 'n2-ecossaise', 'n2-gambit-roi', 'n2-viennoise', 'n2-petrov-philidor',
-    'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine'],
+    'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine',
+    // Avancé de la partie G : choisir ses ouvertures et les marquer (révisées en priorité dans le Rappel).
+    'n2-repertoire'],
 };
 const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24 };
@@ -26,8 +28,23 @@ const coups = (blocs: Bloc[]) => blocs.filter((b): b is Extract<Bloc, { type: 'e
 /** Une position = placement des pièces + trait. */
 const cle = (fen: string) => fen.split(' ').slice(0, 2).join(' ');
 const fens = (blocs: Bloc[]) =>
-  blocs.flatMap((b) => (b.type === 'exercice-coup' ? [b.fen] : b.type === 'texte' ? (b.position ? [b.position.fen] : []) : b.position ? [b.position.fen] : []));
+  blocs.flatMap((b) =>
+    b.type === 'exercice-coup' ? [b.fen] : b.type === 'ligne' ? [b.fen, ...b.coups.map((c) => c.fenApres)] : b.position ? [b.position.fen] : [],
+  );
 const qcmSansExplication = (blocs: Bloc[]) => blocs.filter((b) => b.type === 'qcm' && !b.explicationHtml);
+
+/** Longueur visible d'un choix de QCM (sans balises ni entités). */
+const longueur = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, 'x').trim().length;
+/** Les QCM dont la bonne réponse est, seule, le choix le plus long : un indice que l'élève apprend vite à exploiter. */
+const reponsesLesPlusLongues = (blocs: Bloc[]) => {
+  const q = blocs.filter((b): b is Extract<Bloc, { type: 'qcm' }> => b.type === 'qcm');
+  const juste = (b: (typeof q)[number]) => longueur(b.choix.find((c) => c.id === b.reponse)!.html);
+  const trahis = q.filter((b) => b.choix.every((c) => c.id === b.reponse || longueur(c.html) < juste(b)));
+  // L'excès inverse (la bonne réponse toujours la plus courte) serait un indice tout aussi exploitable.
+  const courtes = q.filter((b) => b.choix.every((c) => c.id === b.reponse || longueur(c.html) > juste(b)));
+  return { total: q.length, trahis: trahis.length, courtes: courtes.length };
+};
+const tousLesBlocs = (m: { etapes: { blocs: Bloc[] }[]; bonus: Bloc[] }) => [...m.etapes.flatMap((e) => e.blocs), ...m.bonus];
 
 describe('contenu réel', () => {
   it('les modules attendus existent, dans l\'ordre', () => {
@@ -62,6 +79,15 @@ describe('contenu réel', () => {
 
   it('bonus : au moins 12 exercices', () => {
     for (const m of modules()) expect(m.bonus.length, m.id).toBeGreaterThanOrEqual(12);
+  });
+
+  it('bonus : au moins 6 vrais exercices sur l’échiquier (un coup à trouver ou une ligne à jouer), dès le niveau 1', () => {
+    const fautifs = modules()
+      .filter((m) => m.niveau >= 1)
+      .map((m) => ({ id: m.id, coups: m.bonus.filter((b) => b.type === 'exercice-coup' && b.moteur !== 'libre').length }))
+      .filter((x) => x.coups < 6)
+      .map((x) => `${x.id} : ${x.coups}`);
+    expect(fautifs).toEqual([]);
   });
 
   it('examen : volume', () => {
@@ -119,5 +145,56 @@ describe('contenu réel', () => {
       }
     }
     expect(fautifs).toEqual([]);
+  });
+  it('ouvertures nommées : la Démonstration contient une ligne commentée coup par coup', () => {
+    // Les ouvertures nommées (celles que l'élève peut mettre dans son répertoire) font parcourir la ligne depuis le premier coup.
+    const ouvertures = niveau(2)!.modules.filter((m) => m.repertoire);
+    expect(ouvertures.length).toBeGreaterThanOrEqual(13);
+    const sansLigne = ouvertures
+      .filter((m) => !m.etapes.find((e) => e.id === 'demonstration')?.blocs.some((b) => b.type === 'ligne'))
+      .map((m) => m.id);
+    expect(sansLigne).toEqual([]);
+  });
+
+  it('défenses : la ligne commentée est vue des Noirs (l’élève les joue aussi contre Stockfish)', () => {
+    const DEFENSES = ['n2-petrov-philidor', 'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine'];
+    const orientations = niveau(2)!.modules.flatMap((m) =>
+      m.etapes.flatMap((e) => e.blocs).filter((b) => b.type === 'ligne').map((b) => `${m.id} ${(b as { orientation: string }).orientation}`),
+    );
+    for (const id of DEFENSES) expect(orientations).toContain(`${id} black`);
+    expect(orientations.filter((o) => o.endsWith('black')).length).toBe(DEFENSES.length);
+  });
+
+  it('niveau 2 : chaque module renvoie au glossaire (au moins 5 termes)', () => {
+    const termes = (blocs: Bloc[]) =>
+      new Set(JSON.stringify(blocs).match(/data-terme=\\"[^\\"]+/g) ?? []).size;
+    const fautifs = niveau(2)!.modules
+      .map((m) => ({ id: m.id, n: termes([...m.etapes.flatMap((e) => e.blocs), ...m.bonus]) }))
+      .filter((x) => x.n < 5)
+      .map((x) => `${x.id} : ${x.n}`);
+    expect(fautifs).toEqual([]);
+  });
+
+  it('niveau 2 : l’Histoire ne cite pas de coup que l’élève n’a pas encore vu (au-delà du 3ᵉ coup)', () => {
+    const texte = (blocs: Bloc[]) => JSON.stringify(blocs).replace(/<[^>]+>/g, '');
+    const coupProfond = /(?<![\d,])(?:[4-9]|\d{2,})(?:\.|…)\s?[RDTFC]?[a-h]?x?[a-h][1-8]/g;
+    const fautifs = niveau(2)!.modules.flatMap((m) =>
+      (texte(m.etapes.find((e) => e.id === 'histoire')!.blocs).match(coupProfond) ?? []).map((c) => `${m.id} : ${c}`),
+    );
+    expect(fautifs).toEqual([]);
+  });
+
+  it('QCM : la bonne réponse n’est pas trahie par sa longueur', () => {
+    for (const n of catalogue.niveaux) {
+      const blocs = [...n.modules.flatMap(tousLesBlocs), ...(n.examen?.blocs ?? [])];
+      const { total, trahis } = reponsesLesPlusLongues(blocs);
+      const { courtes } = reponsesLesPlusLongues(blocs);
+      expect(trahis / total, `niveau ${n.numero} : ${trahis}/${total} bonnes réponses sont le choix le plus long`).toBeLessThanOrEqual(0.4);
+      expect(courtes / total, `niveau ${n.numero} : ${courtes}/${total} bonnes réponses sont le choix le plus court`).toBeLessThanOrEqual(0.4);
+      for (const m of n.modules) {
+        const r = reponsesLesPlusLongues(tousLesBlocs(m));
+        if (r.total >= 6) expect(r.trahis / r.total, `${m.id} : ${r.trahis}/${r.total}`).toBeLessThanOrEqual(0.5);
+      }
+    }
   });
 });

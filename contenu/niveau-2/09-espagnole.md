@@ -2,6 +2,7 @@
 id: n2-espagnole
 titre: L'Espagnole
 ordre: 9
+repertoire: true
 ---
 # Histoire
 
@@ -17,7 +18,7 @@ Les Noirs, eux, ont passé des siècles à chercher comment s'en libérer. En 19
 
 ::: qcm reponse="a"
 Qui a recommandé 3.Fb5 dans un livre publié en 1561 ?
-- [a] Ruy López de Segura, prêtre espagnol
+- [a] Ruy López de Segura
 - [b] Gioachino Greco
 - [c] Frank Marshall
 > D'où le nom anglais de l'ouverture, *Ruy Lopez*.
@@ -34,11 +35,11 @@ Qui a recommandé 3.Fb5 dans un livre publié en 1561 ?
 :::
 
 ::: position fen="r1bq1rk1/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w - - 6 7" fleches="a4c6,f3e5" eval="+="
-**Avec Te1, la menace devient réelle.** Une fois e4 protégé par la tour, Fxc6 puis Cxe5 gagne vraiment un pion : la dame noire n'a plus de fourchette sur e4. Ici, les Noirs ont roqué trop tôt (6…O-O?) ; après **7.Fxc6 dxc6 8.Cxe5**, les Blancs ont un pion de plus. C'est pourquoi les Noirs chassent le fou au bon moment avec …b5, ou défendent e5 avec …d6.
+**Avec Te1, la menace devient réelle.** Une fois e4 protégé par la tour, Fxc6 puis Cxe5 gagne vraiment un pion : la dame noire n'a plus de fourchette sur e4. Ici, les Noirs ont [[roqué]] trop tôt (6…O-O?) ; après **7.Fxc6 dxc6 8.Cxe5**, les Blancs ont un pion de plus. C'est pourquoi les Noirs chassent le fou au bon moment avec …b5, ou défendent e5 avec …d6.
 :::
 
 ::: position fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9" fleches="c3d4"
-**Les plans de l'Espagnole fermée.** Les Blancs préparent d4 avec c3, pour avoir deux pions au centre ; h3 interdit …Fg4, qui clouerait le cavalier f3 ; le cavalier b1 fera le voyage d2-f1-g3. Les Noirs gagnent de l'espace à l'aile dame, chassent le fou b3 avec …Ca5, et préparent …c5.
+**Les plans de l'Espagnole fermée.** Les Blancs préparent d4 avec c3, pour avoir deux pions au [[centre]] ; h3 interdit …Fg4, qui clouerait le cavalier f3 ; le cavalier b1 fera le voyage d2-f1-g3. Les Noirs gagnent de l'espace à l'aile dame, chassent le fou b3 avec …Ca5, et préparent …c5.
 
 **La méthode**, avec les Blancs :
 1. attaque le défenseur de e5, mais ne prends en c6 que si e4 est protégé ;
@@ -48,13 +49,34 @@ Qui a recommandé 3.Fb5 dans un livre publié en 1561 ?
 
 ::: qcm reponse="b"
 Pourquoi 4.Fxc6 dxc6 5.Cxe5? ne gagne-t-il pas de pion ?
-- [a] Parce que le cavalier e5 est cloué
-- [b] Parce que 5…Dd4 attaque le cavalier e5 et le pion e4 à la fois
+- [a] Parce que le cavalier e5 est cloué sur le roi par le fou
+- [b] À cause de 5…Dd4
 - [c] Parce que les Noirs peuvent roquer
 > Sans tour en e1, le pion e4 n'est pas défendu.
 :::
 
 # Démonstration
+
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3"
+Toute la ligne principale, coup par coup. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Le cavalier attaque e5.
+- Le cavalier noir le défend.
+- Le fou attaque le cavalier c6, le défenseur de e5.
+- Les Noirs posent aussitôt la question au fou.
+- Le fou garde le contact avec c6.
+- Les Noirs attaquent e4.
+- Le roi se met à l'abri ; si les Noirs prennent e4, une tour en e1 regagnera le pion.
+- Les Noirs préparent leur roque.
+- La tour protège e4. Maintenant, Fxc6 puis Cxe5 menace vraiment de gagner e5.
+- Les Noirs chassent le fou loin de c6.
+- Le fou recule, et depuis b3 il vise toujours f7.
+- Le pion protège e5 pour de bon.
+- Les Blancs préparent d4, et gardent la case c2 pour leur fou.
+- Le roi noir est à l'abri.
+- Coup discret : il interdit …Fg4, qui clouerait le cavalier f3 avant la poussée d4.
+:::
 
 ::: position fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9" eval="="
 **La ligne principale.** Après 3…a6 4.Fa4 Cf6 5.O-O Fe7 6.Te1, la menace sur e5 est réelle : **6…b5 7.Fb3 d6** chassent le fou puis défendent e5. **8.c3 O-O 9.h3** : les Blancs préparent d4 sans laisser venir le fou noir en g4. La position est égale. Elle est aussi très riche : on y joue depuis plus d'un siècle sans en avoir fait le tour.
@@ -70,9 +92,9 @@ Une suite classique : **9…Ca5 10.Fc2 c5 11.d4**. Le cavalier a chassé le fou 
 
 ::: qcm reponse="c" fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9"
 Dans l'Espagnole fermée, pourquoi les Blancs jouent-ils 9.h3 ?
-- [a] Pour attaquer le roi noir
+- [a] Pour attaquer le roi noir sur l'aile roi
 - [b] Pour sortir la tour h1
-- [c] Pour interdire …Fg4 avant de jouer d4
+- [c] Pour interdire …Fg4
 > Le fou g4 clouerait le cavalier f3 et gênerait la poussée d4.
 :::
 
@@ -87,14 +109,14 @@ Tu as les Noirs. Défends e5 au bon moment : chasse le fou quand la menace devie
 :::
 
 ::: coup fen="r1bqkb1r/pppp1ppp/2n5/1n2N3/8/8/PPPP1PPP/RNBQR1K1 w kq - 0 7" solution="e5c6"
-Dans la défense Berlinoise, les Noirs ont pris le fou b5 avec leur cavalier, sans regarder la colonne e. Gagne du matériel.
+Dans la défense Berlinoise, les Noirs ont pris le fou b5 avec leur cavalier, sans regarder la [[colonne]] e. Gagne du matériel.
 > Indice : le cavalier e5 cache la tour e1, et la dame noire est en d8.
 :::
 
 ::: qcm reponse="a"
 Quand Fxc6 puis Cxe5 devient-il une vraie menace ?
-- [a] Quand le pion e4 est protégé, par exemple par une tour en e1
-- [b] Dès le troisième coup
+- [a] Quand le pion e4 est protégé
+- [b] Dès le troisième coup, pour gagner le pion e5
 - [c] Jamais
 > Sans défense de e4, …Dd4 attaque e5 et e4 et regagne le pion.
 :::
@@ -102,7 +124,7 @@ Quand Fxc6 puis Cxe5 devient-il une vraie menace ?
 ::: qcm reponse="b"
 Pourquoi les Noirs jouent-ils …Ca5 dans l'Espagnole fermée ?
 - [a] Pour attaquer le roi blanc
-- [b] Pour chasser le fou b3 de la diagonale de f7 et libérer le pion c
+- [b] Pour chasser le fou de la diagonale
 - [c] Pour défendre e5
 > Après …Ca5 et …c5, les Noirs gagnent de l'espace à l'aile dame.
 :::
@@ -110,7 +132,7 @@ Pourquoi les Noirs jouent-ils …Ca5 dans l'Espagnole fermée ?
 # Pièges
 
 ::: position fen="r2qkbnr/1pp2pp1/p1p5/4N3/4P1p1/8/PPPP1PP1/RNBQ1RK1 b kq - 0 8" fleches="d8h4" eval="-+"
-**La colonne ouverte.** Dans l'Espagnole d'échange (4.Fxc6 dxc6), les Noirs jouent 5…Fg4 6.h3 **h5!**. Si les Blancs prennent le fou (7.hxg4? hxg4), la colonne h s'ouvre devant leur roi. Le cavalier f3 est attaqué ; s'il prend un pion avec **8.Cxe5??**, la dame noire arrive en h4 et le roi blanc n'a plus d'abri : les Noirs matent en quelques coups.
+**La [[colonne ouverte]].** Dans l'Espagnole d'échange (4.Fxc6 dxc6), les Noirs jouent 5…Fg4 6.h3 **h5!**. Si les Blancs prennent le fou (7.hxg4? hxg4), la colonne h s'ouvre devant leur roi. Le cavalier f3 est attaqué ; s'il prend un pion avec **8.Cxe5??**, la dame noire arrive en h4 et le roi blanc n'a plus d'abri : les Noirs matent en quelques coups.
 :::
 
 ::: coup fen="r2qkbnr/1pp2pp1/p1p5/4N3/4P1p1/8/PPPP1PP1/RNBQ1RK1 b kq - 0 8" solution="d8h4"
@@ -125,21 +147,21 @@ Tu as les Noirs. Les Blancs ont pris ton fou, puis le pion e5. Ta tour h8 regard
 :::
 
 ::: position fen="r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" fleches="f5e4"
-Le **gambit Schliemann** (3…f5) va plus loin : les Noirs attaquent e4 tout de suite avec un pion de l'aile roi. C'est risqué, car le roi noir s'affaiblit, mais la défense a ses partisans. Contre une ouverture lente, une réponse rapide reste toujours possible ; elle demande simplement de connaître ses coups.
+Le **[[gambit]] Schliemann** (3…f5) va plus loin : les Noirs attaquent e4 tout de suite avec un pion de l'aile roi. C'est risqué, car le roi noir s'affaiblit, mais la défense a ses partisans. Contre une [[ouverture]] lente, une réponse rapide reste toujours possible ; elle demande simplement de connaître ses coups.
 :::
 
 ::: qcm reponse="c"
 Dans l'Espagnole ouverte, que font les Noirs au cinquième coup ?
 - [a] Ils roquent
-- [b] Ils jouent …d6
-- [c] Ils prennent le pion e4 avec le cavalier f6
+- [b] Ils jouent …d6 pour soutenir e5
+- [c] Ils prennent le pion e4
 > Ils rendent ensuite le pion, mais gagnent de l'activité.
 :::
 
 # Évaluation
 
 ::: coup fen="3r1rk1/ppp1bppp/8/4N3/4n3/8/PPP2PPP/R1B1R1K1 w - - 0 13" solution="e5d3"
-Le piège de Tarrasch. Dans la défense Steinitz (3…d6), les Noirs ont roqué trop tôt ; après une série d'échanges, leur cavalier e4 est cloué contre le fou e7 sur la colonne e. Attention : 13.Txe4? perd, car …Td1+ mate sur la dernière rangée. Trouve le coup qui ferme la colonne d et prépare f3.
+Le piège de Tarrasch. Dans la défense Steinitz (3…d6), les Noirs ont roqué trop tôt ; après une série d'échanges, leur cavalier e4 est cloué contre le fou e7 sur la colonne e. Attention : 13.Txe4? perd, car …Td1+ mate sur la dernière [[rangée]]. Trouve le coup qui ferme la colonne d et prépare f3.
 :::
 
 ::: coup fen="5rk1/ppp3pp/8/2nr1pB1/8/5P2/PPP3PP/R3R1K1 w - - 2 17" solution="g5e7"
@@ -157,7 +179,7 @@ Tu as les Noirs. Prépare l'attaque Marshall : roque avant …d6, puis frappe au
 
 ::: qcm reponse="a"
 Quel est le principe de 3.Fb5 ?
-- [a] Attaquer le défenseur de e5, le cavalier c6
+- [a] Attaquer le défenseur de e5
 - [b] Attaquer f7
 - [c] Préparer le grand roque
 > On n'attaque pas la cible, mais ce qui la protège.
@@ -166,22 +188,22 @@ Quel est le principe de 3.Fb5 ?
 ::: qcm reponse="b"
 Dans l'Espagnole fermée, pourquoi le fou blanc va-t-il en b3 ?
 - [a] Parce que c'est sa case de départ
-- [b] Parce que …b5 l'a chassé, et qu'en b3 il vise encore f7
-- [c] Pour protéger le pion c3
-> Le fou recule sans quitter la diagonale de f7.
+- [b] Il y vise encore f7
+- [c] Pour protéger le pion c3 contre le cavalier
+> Le fou recule sans quitter la [[diagonale]] de f7.
 :::
 
 ::: qcm reponse="c"
 Que donnent les Noirs dans l'attaque Marshall ?
 - [a] Une tour
 - [b] Leur fou de cases blanches
-- [c] Un pion, pour lancer leurs pièces vers le roi blanc
+- [c] Un pion
 > …Fd6, …Dh4, …Fg4 : l'attaque se joue sur l'aile roi.
 :::
 
 ::: qcm reponse="a"
 Contre qui Marshall a-t-il joué son attaque pour la première fois, en 1918 ?
-- [a] Capablanca, qui a trouvé la défense et gagné
+- [a] Capablanca
 - [b] Lasker
 - [c] Morphy
 > L'attaque a survécu à cette défaite et se joue encore.
@@ -226,16 +248,16 @@ Tu as les Noirs contre l'Espagnole d'échange. Développe ton fou en g4, et si l
 ::: qcm reponse="b"
 Dans le piège 5…Fg4 6.h3 h5!, pourquoi 7.hxg4? est-il dangereux pour les Blancs ?
 - [a] Parce que les Noirs gagnent une tour
-- [b] Parce que la colonne h s'ouvre devant le roi blanc, où la tour h8 et la dame peuvent arriver
+- [b] La colonne h s'ouvre vers le roi
 - [c] Parce que le fou g4 était protégé
 > Après 7…hxg4, le cavalier f3 est attaqué et la colonne h mène droit au roi.
 :::
 
 ::: qcm reponse="a"
 Pourquoi, dans le piège de Tarrasch, 13.Txe4? perd-il ?
-- [a] Parce que …Td1+ mate sur la dernière rangée
+- [a] À cause du mat …Td1+
 - [b] Parce que la tour est clouée
-- [c] Parce que le cavalier e4 est protégé
+- [c] Parce que le cavalier e4 est protégé par le pion d5
 > Le roi blanc n'a pas de case de fuite : 13.Cd3 ferme d'abord la colonne d.
 :::
 
@@ -243,46 +265,38 @@ Pourquoi, dans le piège de Tarrasch, 13.Txe4? perd-il ?
 Quelle est l'idée du gambit Schliemann (3…f5) ?
 - [a] Défendre e5 avec le pion f
 - [b] Préparer le petit roque
-- [c] Attaquer e4 tout de suite, au prix d'un roi affaibli
+- [c] Attaquer e4 tout de suite
 > Une réponse rapide à une ouverture lente.
 :::
 
 ::: qcm reponse="b"
 Pourquoi le roi blanc doit-il roquer avant de prendre en e5 dans l'Espagnole d'échange ?
 - [a] Parce que la tour h1 protège e5
-- [b] Parce qu'après le roque, Te1 pourra défendre e4 et rendre la menace sur e5 réelle
-- [c] Parce que le roque attaque la dame noire
+- [b] Te1 défendra bientôt e4
+- [c] Parce que le roque attaque la dame noire sur la colonne f
 > Sans protection de e4, …Dd4 regagne le pion.
 :::
 
 ::: qcm reponse="a"
 Dans la défense Berlinoise, pourquoi 6…Cxb5?? perd-il ?
-- [a] Parce que 7.Cxc6+ découvre un échec de la tour e1 et attaque la dame d8
+- [a] À cause de 7.Cxc6+ à la découverte
 - [b] Parce que le cavalier b5 est cloué
 - [c] Parce que les Blancs matent en f7
-> Un échec à la découverte : le roi doit parer, et la dame tombe.
+> Un [[attaque-a-la-decouverte|échec à la découverte]] : le roi doit parer, et la dame tombe.
 :::
 
 ::: qcm reponse="c"
 Que fait le cavalier b1 dans l'Espagnole fermée ?
 - [a] Il va en c3, puis d5
-- [b] Il reste en b1 jusqu'à la finale
-- [c] Il passe par d2 et f1 pour aller en g3, car c3 est occupé par un pion
+- [b] Il reste en b1 jusqu'à la finale pour protéger a2
+- [c] Il passe par d2 et f1, vers g3
 > Le même voyage que dans le *Giuoco Pianissimo*.
 :::
 
-::: qcm reponse="b"
-Combien de temps l'attaque Marshall a-t-elle survécu à la défaite de son inventeur ?
-- [a] Elle a été abandonnée aussitôt
-- [b] Plus d'un siècle : on la joue toujours au plus haut niveau
-- [c] Quelques années seulement
-> Une défaite ne réfute pas une idée : il fallait la réparer.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6 d7c6 e1g1 f7f6 d2d4 e5d4 f3d4 c6c5 d4b3 d8d1 f1d1" moteur="ouverture"
+Avec les Blancs, joue l'Espagnole d'échange : prends en c6, roque, puis ouvre le centre avec d4.
 :::
 
-::: qcm reponse="a"
-Dans la ligne 9…Ca5 10.Fc2 c5 11.d4, de quel côté joue chaque camp ?
-- [a] Les Noirs à l'aile dame, les Blancs à l'aile roi
-- [b] Les deux camps au centre seulement
-- [c] Les Blancs à l'aile dame, les Noirs à l'aile roi
-> …Ca5 et …c5 gagnent de l'espace à l'aile dame ; les Blancs préparent une attaque vers le roi noir.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6e4 d2d4 e4d6 b5c6 d7c6 d4e5 d6f5 d1d8 e8d8" moteur="ouverture"
+Avec les Noirs, joue la Berlinoise : prends en e4, recule le cavalier, puis accepte l'échange des dames.
 :::

@@ -2,6 +2,7 @@
 id: n2-gambit-roi
 titre: Le Gambit du roi
 ordre: 11
+repertoire: true
 ---
 # Histoire
 
@@ -18,23 +19,23 @@ Aujourd'hui, les ordinateurs ont rendu leur verdict : les Noirs peuvent se défe
 ::: qcm reponse="c"
 Quelle partie du Gambit du roi s'est retrouvée, à peine modifiée, dans un film de James Bond ?
 - [a] L'Immortelle d'Anderssen
-- [b] Une partie de Morphy
-- [c] La victoire de Spassky contre Bronstein, en 1960
+- [b] Une partie de Morphy à Paris, contre un duc et un comte
+- [c] Spassky contre Bronstein, 1960
 > Trois ans après la partie, sa position finale apparaissait à l'écran.
 :::
 
 # Théorie
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2" fleches="f4e5,e1h4"
-**Ce que veut 2.f4.** Le pion f s'offre pour détourner le pion e5. Si les Noirs le prennent, les Blancs jouent d4 et ont deux pions au centre, puis ouvrent la colonne f vers f7. Le prix est connu : la diagonale e1-h4 s'est ouverte devant le roi blanc, et la dame noire peut venir donner échec en h4.
+**Ce que veut 2.f4.** Le pion f s'offre pour détourner le pion e5. Si les Noirs le prennent, les Blancs jouent d4 et ont deux pions au [[centre]], puis ouvrent la [[colonne]] f vers f7. Le prix est connu : la [[diagonale]] e1-h4 s'est ouverte devant le roi blanc, et la dame noire peut venir donner [[échec]] en h4.
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3" fleches="f3h4"
-**Le gambit accepté.** Après 2…exf4, les Blancs jouent presque toujours **3.Cf3** : le cavalier garde h4 et empêche l'échec de la dame. Les Noirs choisissent alors entre deux idées. Garder le pion avec **3…g5**, au prix d'une aile roi affaiblie. Ou le rendre avec **3…d5**, pour se développer librement.
+**Le gambit accepté.** Après 2…exf4, les Blancs jouent presque toujours **3.Cf3** : le cavalier garde h4 et empêche l'échec de la dame. Les Noirs choisissent alors entre deux idées. Garder le pion avec **3…g5**, au prix d'une [[aile roi]] affaiblie. Ou le rendre avec **3…d5**, pour se développer librement.
 :::
 
 ::: position fen="rnbqk1nr/pppp1ppp/8/2b1p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3" fleches="c5g1"
-**Le gambit refusé.** Avec **2…Fc5**, les Noirs ne prennent pas, et leur fou se poste sur la diagonale a7-g1. Il interdit le petit roque blanc, car le roi ne peut pas passer par une case attaquée ni arriver sur l'une d'elles. Et il rend la prise 3.fxe5 dangereuse : la dame noire attend son tour en h4.
+**Le gambit refusé.** Avec **2…Fc5**, les Noirs ne prennent pas, et leur fou se poste sur la diagonale a7-g1. Il interdit le petit [[roque]] blanc, car le roi ne peut pas passer par une case attaquée ni arriver sur l'une d'elles. Et il rend la prise 3.fxe5 dangereuse : la dame noire attend son tour en h4.
 
 **La méthode**, avec les Noirs :
 1. contre 2.f4, ne prends que si tu sais quoi faire ensuite ;
@@ -45,19 +46,32 @@ Quelle partie du Gambit du roi s'est retrouvée, à peine modifiée, dans un fil
 ::: qcm reponse="b"
 Pourquoi les Blancs jouent-ils 3.Cf3 après 2…exf4 ?
 - [a] Pour attaquer e5
-- [b] Pour garder h4 et empêcher l'échec de la dame noire
-- [c] Pour préparer le grand roque
+- [b] Pour garder la case h4
+- [c] Pour préparer le grand roque, plus sûr ici
 > Sans Cf3, …Dh4+ chasserait le roi blanc.
 :::
 
 # Démonstration
+
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 f2f4 e5f4 g1f3 g7g5 h2h4 g5g4 f3e5"
+Toute la ligne, coup par coup, jusqu'au gambit Kieseritzky. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Les Blancs offrent un pion pour ouvrir la colonne f et chasser le pion e5. Les moteurs le jugent un peu risqué, mais il est très riche.
+- Les Noirs acceptent le [[gambit]].
+- Le cavalier se développe et garde h4 : la dame noire ne pourra pas y donner échec.
+- Les Noirs protègent le pion f4 avec un second pion.
+- Les Blancs attaquent la chaîne g5-f4 par le côté.
+- Le pion avance en attaquant le cavalier.
+- Le cavalier saute au centre : c'est le gambit Kieseritzky. Il vise g4 et f7.
+:::
 
 ::: position fen="rnbqkbnr/pppp1p1p/8/4N3/4PppP/8/PPPP2P1/RNBQKB1R b KQkq - 1 5" fleches="e5g4,e5f7"
 **Garder le pion : 3…g5.** Les Noirs protègent f4 avec un second pion. Les Blancs attaquent cette chaîne par le côté : **4.h4 g4 5.Ce5**. C'est le gambit **Kieseritzky**. Le cavalier e5 vise g4 et f7, et les Blancs regagneront souvent un pion. Les Noirs ont des pions avancés et des cases faibles, mais un pion de plus pour l'instant.
 :::
 
 ::: position fen="rnbqkb1r/ppp2ppp/5n2/3P4/5p2/5N2/PPPP2PP/RNBQKB1R w KQkq - 1 5" eval="="
-**Rendre le pion : 3…d5.** Après 4.exd5 Cf6, les Noirs ont rendu un pion du centre pour développer leurs pièces sans perdre de temps. Ils récupéreront souvent le pion d5, et le pion f4 gêne le fou c1 blanc. La position est égale : c'est la réponse moderne, simple et solide.
+**Rendre le pion : 3…d5.** Après 4.exd5 Cf6, les Noirs ont rendu un pion du centre pour développer leurs pièces sans perdre de [[temps]]. Ils récupéreront souvent le pion d5, et le pion f4 gêne le fou c1 blanc. La position est égale : c'est la réponse moderne, simple et solide.
 :::
 
 ::: position fen="rnbqkbnr/pppp1p1p/8/8/2B1Ppp1/5N2/PPPP2PP/RNBQ1RK1 b kq - 1 5" fleches="c4f7"
@@ -66,7 +80,7 @@ Pourquoi les Blancs jouent-ils 3.Cf3 après 2…exf4 ?
 
 ::: qcm reponse="a" fen="rnbqkb1r/ppp2ppp/5n2/3P4/5p2/5N2/PPPP2PP/RNBQKB1R w KQkq - 1 5"
 Pourquoi 3…d5 est-il une réponse simple au gambit accepté ?
-- [a] Les Noirs rendent un pion du centre pour se développer sans perdre de temps
+- [a] Les Noirs rendent le pion pour se développer
 - [b] Les Noirs gagnent un deuxième pion
 - [c] Les Noirs empêchent les Blancs de roquer
 > Le pion f4 reste noir pour l'instant, et les pièces noires sortent librement.
@@ -84,16 +98,16 @@ Tu as les Noirs. Garde le pion avec …g5, puis, quand le cavalier blanc arrive 
 
 ::: qcm reponse="c"
 Dans le gambit refusé par 2…Fc5, pourquoi le roi blanc ne peut-il pas faire le petit roque ?
-- [a] Parce que la tour h1 est attaquée
+- [a] Parce que la tour h1 est attaquée par le fou noir
 - [b] Parce que le pion f2 a bougé
-- [c] Parce que le fou c5 attaque g1, la case d'arrivée du roi
+- [c] Le fou c5 contrôle g1
 > Un roi ne peut pas roquer vers une case attaquée.
 :::
 
 ::: qcm reponse="a"
 Que prépare 4.h4 contre 3…g5 ?
-- [a] Attaquer la chaîne de pions noirs g5-f4 par le côté
-- [b] Faire le grand roque
+- [a] Attaquer la chaîne g5-f4
+- [b] Faire le grand roque pour lancer les pions de l'aile roi
 - [c] Mater en h7
 > Le pion g5 doit avancer ou être pris ; la chaîne se fragilise.
 :::
@@ -115,14 +129,14 @@ Tu as les Noirs. Les Blancs ont pris ton pion e5 au troisième coup. Montre-leur
 :::
 
 ::: position fen="rnbqkbnr/ppp2ppp/8/3P4/4pP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 4" fleches="e4d3"
-Les Noirs peuvent aussi répondre au gambit par un gambit : c'est le **contre-gambit Falkbeer**, 2…d5 3.exd5 e4. Le pion e4 gêne le développement blanc (le cavalier g1 n'a plus la case f3 aussi facilement), et les Noirs donnent un pion pour l'activité. Au jeu de l'audace, les deux camps peuvent jouer.
+Les Noirs peuvent aussi répondre au gambit par un gambit : c'est le **[[contre-gambit]] Falkbeer**, 2…d5 3.exd5 e4. Le pion e4 gêne le [[développement]] blanc (le cavalier g1 n'a plus la case f3 aussi facilement), et les Noirs donnent un pion pour l'activité. Au jeu de l'audace, les deux camps peuvent jouer.
 :::
 
 ::: qcm reponse="b"
 Que fait le contre-gambit Falkbeer ?
 - [a] Il défend e5 avec le pion d
-- [b] Il répond au gambit par un autre gambit : 2…d5, puis …e4
-- [c] Il échange les dames tout de suite
+- [b] Un contre-gambit : 2…d5
+- [c] Il échange les dames tout de suite pour calmer le jeu
 > Le pion e4 gêne les pièces blanches ; les Noirs donnent un pion pour l'activité.
 :::
 
@@ -138,7 +152,7 @@ Tu as les Noirs, dans le contre-gambit Falkbeer. Les Blancs attaquent ton fou f5
 :::
 
 ::: coup fen="rnb1k1nr/pppp1ppp/1b6/8/2BPPpq1/5N2/PPP3PP/RNBQ1K1R w kq - 3 7" solution="c4f7"
-Dans le gambit du fou (3.Fc4), la dame noire a donné échec en h4, puis s'est installée en g4, d'où elle vise le pion g2. Trouve le sacrifice qui crée une fourchette.
+Dans le gambit du fou (3.Fc4), la dame noire a donné échec en h4, puis s'est installée en g4, d'où elle vise le pion g2. Trouve le [[sacrifice]] qui crée une [[fourchette]].
 > Indice : après Fxf7+ Rxf7, quelle case du cavalier f3 attaque à la fois le roi et la dame ?
 :::
 
@@ -148,9 +162,9 @@ Tu as les Noirs. Refuse le Gambit du roi avec ton fou, puis défends e5 avec un 
 
 ::: qcm reponse="a"
 Quel est le prix de 2.f4 pour les Blancs ?
-- [a] La diagonale e1-h4 s'ouvre devant le roi blanc
+- [a] La diagonale e1-h4 s'ouvre
 - [b] Le fou c1 est enfermé
-- [c] Le cavalier g1 ne peut plus sortir
+- [c] Le cavalier g1 ne peut plus sortir par f3
 > D'où tous les pièges en …Dh4+.
 :::
 
@@ -158,7 +172,7 @@ Quel est le prix de 2.f4 pour les Blancs ?
 Dans le gambit Muzio, que donnent les Blancs ?
 - [a] Un pion
 - [b] Une tour
-- [c] Une pièce entière, le cavalier f3, pour l'attaque sur f7
+- [c] Une pièce, pour attaquer f7
 > Après 5.O-O gxf3 6.Dxf3, la colonne f et le fou c4 visent f7.
 :::
 
@@ -172,8 +186,8 @@ Qui a publié en 1961 un article contre le Gambit du roi, avant de le jouer lui-
 
 ::: qcm reponse="a"
 Contre 3.Cf3, quelles sont les deux grandes idées des Noirs ?
-- [a] Garder le pion avec …g5, ou le rendre avec …d5
-- [b] Roquer tout de suite, ou jouer …a6
+- [a] Garder le pion, ou le rendre
+- [b] Roquer tout de suite, ou jouer …a6 pour gagner de l'espace
 - [c] Échanger les dames, ou jouer …h6
 > Défendre le pion d'avance ou l'échanger contre un développement libre.
 :::
@@ -210,12 +224,9 @@ Tu as les Noirs. Réponds au Gambit du roi par le contre-gambit Falkbeer.
 Tu as les Noirs. Contre le gambit du fou (3.Fc4), développe ton cavalier en attaquant e4 plutôt que de donner échec.
 :::
 
-::: qcm reponse="b"
-Dans le piège 3.fxe5?? Dh4+ 4.g3 Dxe4+, que gagnent les Noirs ?
-- [a] Le pion g3
-- [b] La tour h1, après l'interposition de la dame blanche
-- [c] Le cavalier g1
-> La dame en e4 attaque à la fois le roi e1 et la tour h1.
+::: coup fen="rnbqk1nr/pppp1ppp/8/2b1P3/4P3/8/PPPP2PP/RNBQKBNR b KQkq - 0 3" solution="d8h4 g2g3 h4e4"
+Les Blancs ont pris en e5 sans réfléchir. Le roi blanc est exposé : trouve le bon échec, puis la suite.
+> Indice : La diagonale h4-e1 vient de s'ouvrir.
 :::
 
 ::: qcm reponse="c"
@@ -228,56 +239,48 @@ Dans le Kieseritzky (5.Ce5), que vise le cavalier blanc ?
 
 ::: qcm reponse="a"
 Dans le piège du Falkbeer (8.g4? O-O!), pourquoi les Noirs laissent-ils prendre leur fou f5 ?
-- [a] Parce qu'après …Te8, la dame e2 se trouve devant son roi sur la colonne e
-- [b] Parce que le fou f5 ne vaut rien
+- [a] À cause du clouage par …Te8
+- [b] Parce que le fou f5 ne vaut rien sur cette diagonale fermée
 - [c] Parce qu'ils matent en un coup
 > Le cavalier e4 pourra bouger en découvrant l'attaque de la tour sur la dame.
 :::
 
-::: qcm reponse="b"
-Dans le gambit du fou, après …Dh4+ et Rf1, le roi blanc a perdu le roque. Est-ce grave ?
-- [a] Oui, c'est toujours perdant
-- [b] Pas forcément : le roi n'est pas en danger immédiat, et la dame noire peut devenir une cible
-- [c] Non, le roi est mieux en f1 qu'en g1
-> Les Blancs gagnent souvent des temps en chassant la dame avec Cf3 ou g3.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 f2f4 e5f4 g1f3 d7d6 d2d4 g7g5 h2h4 g5g4 f3g1 f8h6" moteur="ouverture"
+Avec les Noirs, joue la défense Fischer : …d6 d'abord, puis …g5 pour garder le pion.
 :::
 
 ::: qcm reponse="c"
 Dans le piège 7.Fxf7+ Rxf7 8.Ce5+, que fait le cavalier ?
 - [a] Il prend un pion
-- [b] Il protège le roi blanc
-- [c] Il donne échec au roi f7 et attaque la dame g4 : une fourchette
+- [b] Il protège le roi blanc contre l'échec en h4
+- [c] Une fourchette roi et dame
 > Le fou a été sacrifié pour attirer le roi sur la case de la fourchette.
 :::
 
 ::: qcm reponse="a"
 Pourquoi le Gambit du roi est-il un « examen » pour les deux camps ?
-- [a] L'attaquant doit être précis, et le défenseur doit savoir quand rendre le pion
+- [a] Les deux camps doivent être précis
 - [b] Parce qu'il mène toujours à la nulle
-- [c] Parce qu'il est interdit en tournoi
+- [c] Parce qu'il est interdit en tournoi depuis le XXᵉ siècle
 > Une erreur, d'un côté comme de l'autre, coûte cher très vite.
 :::
 
-::: qcm reponse="b"
-Où Spassky a-t-il battu Bronstein avec le Gambit du roi en 1960 ?
-- [a] À New York
-- [b] À Leningrad
-- [c] À Londres
-> Pendant le championnat d'URSS.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 f2f4 f8c5 g1f3 d7d6 c2c3 g8f6 f4e5 d6e5" moteur="ouverture"
+Avec les Noirs, refuse le gambit : pose ton fou en c5, sur la diagonale du roi blanc, et garde e5.
 :::
 
 ::: qcm reponse="c"
 Pourquoi la prise 3.fxe5 est-elle plus dangereuse que 3.Cf3 contre 2…Fc5 ?
 - [a] Parce qu'elle développe une pièce
 - [b] Parce qu'elle gagne un pion trop tard
-- [c] Parce que le pion f quitte la diagonale e1-h4 sans qu'aucune pièce ne garde h4
+- [c] Elle ouvre la diagonale e1-h4
 > 3.Cf3 garde h4 ; 3.fxe5 l'abandonne.
 :::
 
 ::: qcm reponse="a"
 Dans le Gambit du roi accepté, pourquoi les Noirs rendent-ils souvent le pion avec …d5 ?
-- [a] Pour frapper le centre et ouvrir le jeu pour leurs pièces
+- [a] Pour frapper le centre
 - [b] Pour protéger le pion f4
-- [c] Pour préparer le grand roque des Blancs
+- [c] Pour préparer le grand roque des Blancs, plus rapide ici
 > Rendre un pion au bon moment vaut mieux que s'y accrocher.
 :::

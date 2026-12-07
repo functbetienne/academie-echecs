@@ -57,6 +57,14 @@ export type Bloc =
       moteur?: 'libre' | 'ouverture';
     }
   | {
+      /** Ligne commentée : l'élève la parcourt coup par coup, un commentaire par coup. */
+      type: 'ligne';
+      fen: string;
+      orientation: 'white' | 'black';
+      introHtml: string;
+      coups: { uci: string; libelle: string; html: string; fenApres: string }[];
+    }
+  | {
       type: 'qcm';
       id: string;
       questionHtml: string;
@@ -93,6 +101,8 @@ export interface Module {
   /** Fiche « À retenir » : 3 à 5 idées clés, montrée en rappel au début du module suivant. */
   aRetenir: Bloc[];
   application?: Application;
+  /** Ouverture nommée que l'élève peut ajouter à son répertoire (révisée en priorité dans le Rappel). */
+  repertoire?: boolean;
 }
 
 export interface Examen {

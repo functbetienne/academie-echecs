@@ -5,7 +5,7 @@ ordre: 5
 ---
 # Histoire
 
-Dans le [[shatranj]], la dame n'existait pas encore : son ancêtre, le conseiller, avançait d'une case en diagonale. Avec des pièces si lentes, mater était une longue affaire. Les joueurs arabes connaissaient aussi une autre voie vers la victoire : prendre toutes les pièces adverses et laisser le roi seul, **dépouillé**.
+Dans le [[shatranj]], la dame n'existait pas encore : son ancêtre, le conseiller, avançait d'une case en [[diagonale]]. Avec des pièces si lentes, mater était une longue affaire. Les joueurs arabes connaissaient aussi une autre voie vers la victoire : prendre toutes les pièces adverses et laisser le roi seul, **dépouillé**.
 
 ::: position fen="4k3/8/4K3/8/8/8/8/7Q w - - 0 1" eval="+-"
 Aujourd'hui, la règle est plus exigeante : il faut **mater**. Avec une dame ou une tour, c'est toujours possible contre un roi seul, à condition de connaître la méthode. Ces mats sont le premier savoir que les joueurs se transmettent depuis des siècles : à ton tour de le recevoir.
@@ -13,8 +13,8 @@ Aujourd'hui, la règle est plus exigeante : il faut **mater**. Avec une dame ou 
 
 ::: qcm reponse="a"
 Dans le shatranj, comment pouvait-on gagner sans mater ?
-- [a] En prenant toutes les pièces adverses sauf le roi
-- [b] En atteignant le centre avec son roi
+- [a] En prenant toutes les pièces sauf le roi
+- [b] En amenant son roi au centre, à côté du roi adverse
 - [c] En promouvant trois pions
 > C'était la règle du « roi dépouillé ». Aujourd'hui, seuls le mat, l'abandon ou le temps écoulé à la pendule donnent la victoire.
 :::
@@ -24,13 +24,13 @@ Dans le shatranj, comment pouvait-on gagner sans mater ?
 Une idée unique, simple comme toutes les idées redoutables, guide tous les mats élémentaires : **enfermer le roi adverse dans une boîte**, puis **rétrécir la boîte** jusqu'au bord de l'échiquier, où il ne lui reste plus de cases.
 
 ::: position fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" fleches="a2a7,b1b8"
-**Deux tours : l'[[escalier]].** Une tour **coupe** une rangée : le roi ne peut plus la franchir. L'autre tour donne échec sur la rangée suivante : le roi doit reculer. Puis la première tour passe devant et donne échec à son tour, et ainsi de suite, marche après marche. Ici, **Ta7** enferme le roi sur la 8ᵉ rangée, puis **Tb8** est mat. Le roi n'a même pas besoin d'aider.
+**Deux tours : l'[[escalier]].** Une tour **coupe** une [[rangée]] : le roi ne peut plus la franchir. L'autre tour donne [[échec]] sur la rangée suivante : le roi doit reculer. Puis la première tour passe devant et donne échec à son tour, et ainsi de suite, marche après marche. Ici, **Ta7** enferme le roi sur la 8ᵉ rangée, puis **Tb8** est mat. Le roi n'a même pas besoin d'aider.
 
 Un piège : si le roi adverse s'approche d'une tour, éloigne-la à l'autre bout de sa rangée avant de continuer.
 :::
 
 ::: position fen="8/8/8/4k3/2Q5/8/8/4K3 b - - 0 1" cases="e5,f5,g5,h5,d6,f6,g6,h6,d7,e7,g7,h7,d8,e8,f8,h8" eval="+-"
-**Dame et roi.** La dame c4 trace une boîte : le roi noir ne peut ni descendre sous la 5ᵉ rangée ni passer à gauche de la colonne *d*.
+**Dame et roi.** La dame c4 trace une boîte : le roi noir ne peut ni descendre sous la 5ᵉ rangée ni passer à gauche de la [[colonne]] *d*.
 
 **La méthode : suivre le roi à un saut de cavalier.** À chaque coup du roi noir, place la dame à un saut de cavalier de lui (comme c4 face à e5). Pourquoi cette distance : la dame n'est pas à côté du roi, il ne peut donc pas la prendre ; elle ne donne pas échec, un échec ne ferait que le laisser courir ; et elle lui retire le plus de cases possible. La boîte rétrécit à chaque coup, jusqu'au bord.
 :::
@@ -49,8 +49,8 @@ Quand le roi adverse est au bord, on amène **son propre roi** en face de lui. I
 
 ::: qcm reponse="b"
 Quelle est l'idée commune à tous les mats élémentaires ?
-- [a] Donner échec à chaque coup
-- [b] Enfermer le roi dans une boîte et la rétrécir jusqu'au bord
+- [a] Donner échec à chaque coup, pour ne jamais laisser respirer le roi
+- [b] Enfermer le roi dans une boîte qui rétrécit
 - [c] Échanger toutes les pièces
 > Les échecs inutiles laissent le roi fuir ; la boîte, elle, le pousse au bord.
 :::
@@ -136,7 +136,7 @@ Plus surprenant : **roi et deux cavaliers** ne peuvent pas forcer le mat. Le dé
 
 ::: qcm reponse="c"
 Avec laquelle de ces pièces (plus le roi) ne peut-on pas mater un roi seul ?
-- [a] Une dame
+- [a] Une dame seule
 - [b] Une tour
 - [c] Un cavalier
 > Un cavalier seul (ou un fou seul) ne suffit pas : la partie est nulle.
@@ -146,17 +146,17 @@ Avec laquelle de ces pièces (plus le roi) ne peut-on pas mater un roi seul ?
 
 ::: qcm reponse="a"
 Pourquoi la dame se place-t-elle à un saut de cavalier du roi adverse ?
-- [a] Pour le serrer sans pouvoir être prise
+- [a] Pour le serrer sans être prise
 - [b] Pour lui donner échec
-- [c] Pour le laisser revenir au centre
+- [c] Pour le laisser revenir au centre et l'y attendre
 > À un saut de cavalier, elle lui retire un maximum de cases sans être à sa portée.
 :::
 
 ::: qcm reponse="b"
 Dans le mat tour et roi, que cherche-t-on avec son roi ?
 - [a] À rester loin pour ne pas gêner
-- [b] L'opposition : les rois face à face, une case entre eux
-- [c] À protéger la tour en permanence
+- [b] L'opposition : les rois face à face
+- [c] À protéger la tour en permanence, pour qu'elle ne soit jamais prise
 > Avec l'opposition, l'échec de la tour sur le bord devient mat.
 :::
 

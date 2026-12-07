@@ -5,10 +5,10 @@ ordre: 3
 ---
 # Histoire
 
-Au XIXᵉ siècle, les joueurs romantiques jettent leurs pions dans la bataille comme on jette des fleurs aux pieds d'un vainqueur. Leur ouverture favorite, le **Gambit du roi**, commence par 1.e4 e5 2.f4 : le pion f s'offre dès le deuxième coup pour ouvrir une colonne vers le roi adverse.
+Au XIXᵉ siècle, les joueurs romantiques jettent leurs pions dans la bataille comme on jette des fleurs aux pieds d'un vainqueur. Leur [[ouverture]] favorite, le **[[Gambit]] du roi**, commence par 1.e4 e5 2.f4 : le pion f s'offre dès le deuxième coup pour ouvrir une [[colonne]] vers le roi adverse.
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2" fleches="f4e5"
-En 1851, à Londres, **Adolf Anderssen** gagne avec ce gambit une partie restée si célèbre qu'on l'appelle l'**Immortelle** : il y sacrifie une tour, puis une autre, puis sa dame, et mate avec ses trois pièces mineures. Pendant des décennies, refuser un pion offert passe pour un manque de courage.
+En 1851, à Londres, **Adolf Anderssen** gagne avec ce gambit une partie restée si célèbre qu'on l'appelle l'**Immortelle** : il y sacrifie une tour, puis une autre, puis sa dame, et mate avec ses trois [[piece-mineure|pièces mineures]]. Pendant des décennies, refuser un pion offert passe pour un manque de courage.
 
 Puis le siècle tourne, et les joueurs apprennent à compter. Un pion qui avance ne revient jamais ; chaque pas laisse derrière lui des cases que plus aucun pion ne gardera. En 1961, le jeune **Bobby Fischer**, futur champion du monde, publie même un article pour démontrer que le Gambit du roi est réfuté. Ce qui ne l'empêche pas, quelques années plus tard, de le jouer lui-même et de gagner avec. Les pions ont décidément le don de faire changer d'avis les plus grands.
 :::
@@ -16,15 +16,15 @@ Puis le siècle tourne, et les joueurs apprennent à compter. Un pion qui avance
 ::: qcm reponse="b"
 Pourquoi les joueurs ont-ils appris à se méfier des coups de pion ?
 - [a] Parce que les pions sont faibles
-- [b] Parce qu'un pion ne recule jamais : il laisse derrière lui des cases que plus aucun pion ne gardera
-- [c] Parce que les règles limitent leur nombre
+- [b] Un pion ne recule jamais
+- [c] Parce que les règles limitent le nombre de coups de pion en ouverture
 > Chaque coup de pion est définitif : c'est sa force et son danger.
 :::
 
 # Théorie
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="d2,e2,c2"
-Un coup de pion est une promesse : on ne la reprend pas. Dans l'ouverture, il faut donc choisir ses pions comme on choisit ses mots devant un juge. Trois pions ont la faveur des maîtres : les pions **e** et **d**, qui prennent le centre, et le pion **c**, qui frappe le centre adverse par le côté.
+Un coup de pion est une promesse : on ne la reprend pas. Dans l'ouverture, il faut donc choisir ses pions comme on choisit ses mots devant un juge. Trois pions ont la faveur des maîtres : les pions **e** et **d**, qui prennent le [[centre]], et le pion **c**, qui frappe le centre adverse par le côté.
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2" fleches="f1a6,d1h5,c1h6"
@@ -32,11 +32,11 @@ Un coup de pion est une promesse : on ne la reprend pas. Dans l'ouverture, il fa
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2" fleches="d8h4"
-**Les pions du roi.** Les pions f, g et h forment le mur derrière lequel le roi viendra s'abriter. Les pousser ouvre des chemins vers lui. Ici, 2.f4 a ouvert la diagonale h4-e1 : la dame noire peut déjà donner échec en h4 si le pion g ne s'interpose pas. Les gambits avec le pion f se jouent, mais en connaissant ce prix.
+**Les pions du roi.** Les pions f, g et h forment le mur derrière lequel le roi viendra s'abriter. Les pousser ouvre des chemins vers lui. Ici, 2.f4 a ouvert la [[diagonale]] h4-e1 : la dame noire peut déjà donner [[échec]] en h4 si le pion g ne s'interpose pas. Les gambits avec le pion f se jouent, mais en connaissant ce prix.
 :::
 
 ::: position fen="r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4" cases="a6"
-**Les pions de bord.** Un coup comme a3 ou h3 ne développe rien et ne prend pas le centre : sans raison, c'est un temps perdu. Avec une raison, c'est un bon coup : ici, …a6 a chassé le fou b5, et plus tard il permettra …b5. On pousse un pion de bord pour chasser une pièce, l'empêcher de venir, ou donner une case au roi.
+**Les pions de bord.** Un coup comme a3 ou h3 ne développe rien et ne prend pas le centre : sans raison, c'est un [[temps]] perdu. Avec une raison, c'est un bon coup : ici, …a6 a chassé le fou b5, et plus tard il permettra …b5. On pousse un pion de bord pour chasser une pièce, l'empêcher de venir, ou donner une case au roi.
 :::
 
 ::: position fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4" fleches="c3d4"
@@ -58,7 +58,7 @@ Quels pions joue-t-on en priorité dans l'ouverture ?
 # Démonstration
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" eval="="
-Les premiers coups de pion dessinent la **structure** de la partie, et la structure décide des plans. Premier modèle, le centre **ouvert** : après 1.e4 e5 2.Cf3 Cc6 3.d4 exd4 4.Cxd4, les pions e5 et d4 se sont échangés. Les lignes sont libres : c'est le terrain des pièces rapides et du développement.
+Les premiers coups de pion dessinent la **structure** de la partie, et la structure décide des plans. Premier modèle, le centre **ouvert** : après 1.e4 e5 2.Cf3 Cc6 3.d4 exd4 4.Cxd4, les pions e5 et d4 se sont échangés. Les lignes sont libres : c'est le terrain des pièces rapides et du [[développement]].
 :::
 
 ::: position fen="rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7" cases="d5,e5,e4,d6"
@@ -75,9 +75,9 @@ Enfin, voici comment un pion bien préparé change tout. Dans l'Italienne, 4.c3 
 
 ::: qcm reponse="c" fen="rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7"
 Le centre est fermé. Où les Noirs doivent-ils chercher leur jeu ?
-- [a] Au centre, en poussant …d5
+- [a] Au centre, en poussant …d5 pour ouvrir la position
 - [b] À l'aile dame, avec …b5
-- [c] À l'aile roi, avec …f5, du côté où pointe leur chaîne
+- [c] À l'aile roi, avec …f5
 > La chaîne noire d6-e5 pointe vers l'aile roi : c'est là que les Noirs attaquent.
 :::
 
@@ -103,8 +103,8 @@ Les Noirs ont poussé tous les pions devant leur roi, avec un enthousiasme qui f
 
 ::: qcm reponse="b"
 Pourquoi le coup c3 est-il utile dans l'Italienne ?
-- [a] Il développe une pièce
-- [b] Il prépare d4, pour prendre le centre avec deux pions
+- [a] Il développe une pièce en libérant la dame
+- [b] Il prépare d4
 - [c] Il protège le roi
 > c3 soutient la poussée d4 : si les Noirs prennent en d4, le pion c3 reprend.
 :::
@@ -124,7 +124,7 @@ Quel est le danger d'un coup comme f3 ou f4 en début de partie ?
 :::
 
 ::: coup fen="rnbqk1nr/pppp1ppp/8/2b1P3/4P3/8/PPPP2PP/RNBQKBNR b KQkq - 0 3" solution="d8h4 g2g3 h4e4"
-Tu as les Noirs. Les Blancs ont trouvé le pion e5 délicieux. Fais-leur payer l'addition : échec, puis attaque double.
+Tu as les Noirs. Les Blancs ont trouvé le pion e5 délicieux. Fais-leur payer l'addition : échec, puis [[attaque double]].
 > Indice : Dh4+, puis Dxe4+.
 :::
 
@@ -140,21 +140,21 @@ Et les gambits du pion f vivent toujours : le Gambit du roi reste jouable, et le
 
 ::: qcm reponse="a"
 Dans la Najdorf (5…a6), pourquoi le coup de bord est-il bon ?
-- [a] Il interdit b5 aux pièces blanches et prépare …e5 ou …b5
+- [a] Il interdit b5 et prépare …b5
 - [b] Il développe la tour a8
-- [c] Il menace le roi blanc
+- [c] Il menace le roi blanc en ouvrant la colonne a
 > Un coup de pion de bord est bon quand il a une raison précise.
 :::
 
 # Évaluation
 
 ::: coup fen="rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq - 0 6" solution="e3f2"
-Tu as les Noirs, dans le contre-gambit Albin (1.d4 d5 2.c4 e5). Les Blancs viennent de prendre ton fou en b4, oubliant le pion qui avance au cœur de leur camp. Gagne.
+Tu as les Noirs, dans le [[contre-gambit]] Albin (1.d4 d5 2.c4 e5). Les Blancs viennent de prendre ton fou en b4, oubliant le pion qui avance au cœur de leur camp. Gagne.
 :::
 
 ::: coup fen="rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7" solution="f2g1n"
 Tu as les Noirs. Ton pion arrive en g1. Choisis bien ce qu'il devient : une dame serait prise, et la colonne d est ouverte entre les deux dames.
-> Indice : une promotion qui donne échec ne laisse pas aux Blancs le temps de prendre ta dame.
+> Indice : une [[promotion]] qui donne échec ne laisse pas aux Blancs le temps de prendre ta dame.
 :::
 
 ::: coup fen="rnbqk1nr/ppp2ppp/3b4/8/8/2N5/PPPPP1PP/R1BQKBNR b KQkq - 1 4" solution="d8h4 g2g3 h4g3 h2g3 d6g3|d8h4 g2g3 d6g3 h2g3 h4g3"
@@ -172,14 +172,14 @@ Que libère le coup e4 ?
 ::: qcm reponse="c"
 Dans une structure fermée, où attaque-t-on ?
 - [a] Toujours au centre
-- [b] Toujours à l'aile dame
-- [c] Du côté où pointe sa chaîne de pions
+- [b] Toujours à l'aile dame, loin des pions adverses
+- [c] Du côté où pointe sa chaîne
 > La chaîne indique la direction de l'attaque.
 :::
 
 ::: qcm reponse="a"
 Quand un pion de bord (a ou h) est-il un bon coup dans l'ouverture ?
-- [a] Quand il chasse une pièce, lui interdit une case ou fait respirer le roi
+- [a] Quand il a une vraie raison
 - [b] Toujours
 - [c] Jamais
 > Sans raison précise, c'est un temps perdu ; avec une raison, c'est souvent excellent.
@@ -188,16 +188,16 @@ Quand un pion de bord (a ou h) est-il un bon coup dans l'ouverture ?
 ::: qcm reponse="b"
 Dans la Sicilienne ouverte, qu'ont obtenu les Noirs en échangeant …cxd4 ?
 - [a] Un pion de plus
-- [b] Deux pions centraux contre un, et une colonne c à demi ouverte
-- [c] Le roque immédiat
+- [b] Un pion central de plus et la colonne c
+- [c] Le roque immédiat, grâce à la diagonale ouverte
 > Ils ont échangé un pion de côté contre un pion central.
 :::
 
 ::: qcm reponse="c"
 Pourquoi faut-il réfléchir avant chaque coup de pion ?
 - [a] Parce qu'un pion peut être promu
-- [b] Parce que les pions valent beaucoup
-- [c] Parce qu'un pion ne recule jamais : les cases qu'il abandonne le sont pour toujours
+- [b] Parce que les pions valent plus que les pièces en ouverture
+- [c] Un pion ne recule jamais
 > Chaque coup de pion modifie la structure pour le reste de la partie.
 :::
 
@@ -234,15 +234,11 @@ Contre la Française, ferme le centre en avançant ton pion e.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1" solution="g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6" moteur="ouverture"
-Tu as les Noirs. Prépare l'Est-indienne : cavalier, fianchetto, puis un pion qui tient e5.
+Tu as les Noirs. Prépare l'Est-indienne : cavalier, [[fianchetto]], puis un pion qui tient e5.
 :::
 
-::: qcm reponse="b"
-Quelle célèbre partie Anderssen a-t-il gagnée en 1851 avec le Gambit du roi ?
-- [a] La Partie de l'Opéra
-- [b] L'Immortelle
-- [c] La Toujours-Jeune
-> L'Immortelle, jouée à Londres, où il sacrifie tour, tour et dame.
+::: coup fen="rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7" moteur="ouverture"
+Avec les Noirs, joue le Gambit dame refusé avec peu de coups de pion : deux suffisent, puis sors tes pièces et [[roque]].
 :::
 
 ::: qcm reponse="a"
@@ -256,8 +252,8 @@ Dans le piège 1.e4 e5 2.f4 Fc5 3.fxe5?? Dh4+ 4.g3, que fait la dame noire ?
 ::: qcm reponse="c"
 Dans un centre ouvert, qui est favorisé ?
 - [a] Le camp qui a le plus de pions
-- [b] Le camp qui n'a pas roqué
-- [c] Le camp aux pièces les plus actives et le mieux développé
+- [b] Le camp qui n'a pas roqué et garde son roi au centre
+- [c] Le camp aux pièces les plus actives
 > Les lignes libres donnent tout leur pouvoir aux pièces.
 :::
 
@@ -293,10 +289,7 @@ Après 2.f4 dans le Gambit du roi, quelle diagonale vers le roi blanc s'est ouve
 > La dame noire peut venir en h4 donner échec.
 :::
 
-::: qcm reponse="a"
-Qui a publié en 1961 un article contre le Gambit du roi, avant de le jouer lui-même ?
-- [a] Bobby Fischer
-- [b] Paul Morphy
-- [c] Emanuel Lasker
-> Le jeune Fischer, futur champion du monde.
+::: coup fen="rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq - 0 6" solution="e3f2 e1e2 f2g1n"
+Le piège de l'Albin. Ton pion est déjà en e3 : mène-le jusqu'au bout, et choisis bien ta pièce.
+> Indice : Une promotion avec échec vaut mieux qu'une promotion en dame qui se fait prendre.
 :::

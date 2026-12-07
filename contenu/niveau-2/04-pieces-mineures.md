@@ -10,13 +10,13 @@ ordre: 4
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="b1,g1,c1,f1,b8,g8,c8,f8"
 De l'autre, le Russe **Mikhaïl Tchigorine**, artiste imprévisible, qui préfère ses cavaliers bondissants aux fous trop sages. Les deux hommes s'affrontent pour le titre en 1889 puis en 1892, à La Havane. Steinitz l'emporte deux fois, mais Tchigorine laisse une école entière de joueurs russes amoureux des positions vivantes et des cavaliers rusés.
 
-Qui avait raison ? Les deux, bien sûr, et c'est tout l'art de l'ouverture : savoir où chaque pièce mineure sera la plus utile, et quand l'échanger contre l'autre.
+Qui avait raison ? Les deux, bien sûr, et c'est tout l'art de l'ouverture : savoir où chaque [[pièce mineure]] sera la plus utile, et quand l'échanger contre l'autre.
 :::
 
 ::: qcm reponse="a"
 Quelle pièce Steinitz défendait-il avec le plus d'ardeur ?
 - [a] La paire de fous
-- [b] Le cavalier
+- [b] Le cavalier, plus agile au centre
 - [c] La dame
 > Pour Steinitz, deux fous finissent par percer n'importe quelle défense ; Tchigorine, lui, préférait les cavaliers.
 :::
@@ -24,7 +24,7 @@ Quelle pièce Steinitz défendait-il avec le plus d'ardeur ?
 # Théorie
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3" cases="f3,c6,c4"
-**Les cavaliers d'abord, souvent.** Un cavalier sait tout de suite où aller : f3 et c3 (f6 et c6 pour les Noirs), d'où il vise le centre. Un fou, lui, a plusieurs diagonales possibles, et la meilleure dépend des pions. On sort donc souvent les cavaliers en premier, puis on choisit la diagonale des fous quand la structure se dessine. Ici, dans l'Italienne, le cavalier blanc (Cf3) et le cavalier noir (…Cc6) sont sortis avant que le fou blanc ne choisisse c4, d'où il vise f7.
+**Les cavaliers d'abord, souvent.** Un cavalier sait tout de suite où aller : f3 et c3 (f6 et c6 pour les Noirs), d'où il vise le [[centre]]. Un fou, lui, a plusieurs [[diagonale|diagonales]] possibles, et la meilleure dépend des pions. On sort donc souvent les cavaliers en premier, puis on choisit la diagonale des fous quand la structure se dessine. Ici, dans l'Italienne, le cavalier blanc (Cf3) et le cavalier noir (…Cc6) sont sortis avant que le fou blanc ne choisisse c4, d'où il vise f7.
 :::
 
 ::: position fen="rnbqkbnr/ppp1pppp/8/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR b KQkq - 1 2" cases="c3,c2"
@@ -36,7 +36,7 @@ Quelle pièce Steinitz défendait-il avec le plus d'ardeur ?
 :::
 
 ::: position fen="rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4" fleches="g5f6,f6d8"
-**Le [[clouage]] dans l'ouverture.** Après 1.d4 d5 2.c4 e6 3.Cc3 Cf6 4.Fg5, le fou cloue le cavalier f6 sur la dame d8. C'est un clouage **relatif** : le cavalier a le droit de bouger, mais la dame serait prise. Les Noirs le défont simplement par **…Fe7**, qui s'interpose et prépare le roque. Contre un clouage **absolu** (sur le roi), comme Fb4 contre un cavalier c3, aucune pièce clouée ne peut bouger.
+**Le [[clouage]] dans l'ouverture.** Après 1.d4 d5 2.c4 e6 3.Cc3 Cf6 4.Fg5, le fou cloue le cavalier f6 sur la dame d8. C'est un clouage **relatif** : le cavalier a le droit de bouger, mais la dame serait prise. Les Noirs le défont simplement par **…Fe7**, qui s'interpose et prépare le [[roque]]. Contre un clouage **absolu** (sur le roi), comme Fb4 contre un cavalier c3, aucune pièce clouée ne peut bouger.
 
 **La méthode**, pour les pièces mineures :
 1. sors un ou deux cavaliers vers le centre (f3, c3 ou f6, c6) ;
@@ -49,14 +49,14 @@ Quelle pièce Steinitz défendait-il avec le plus d'ardeur ?
 Pourquoi un fou en d3 est-il mal placé quand le pion d est encore en d2 ?
 - [a] Il peut être pris par un pion
 - [b] Il bloque le pion d, et donc le fou c1
-- [c] Il ne contrôle aucune case
+- [c] Il ne contrôle aucune case du centre, ni de l'aile roi
 > Le pion d2 ne peut plus avancer, et le fou c1 reste enfermé.
 :::
 
 # Démonstration
 
 ::: position fen="rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4" eval="="
-Le Gambit dame montre l'ordre idéal : **1.d4 d5 2.c4** (le pion c frappe avant que le cavalier ne le bloque), **2…e6 3.Cc3 Cf6 4.Fg5**. Le fou blanc cloue le cavalier, qui défend d5. La position reste égale : les Noirs répondent …Fe7, roquent, et le clouage n'est plus qu'un souvenir.
+Le [[Gambit]] dame montre l'ordre idéal : **1.d4 d5 2.c4** (le pion c frappe avant que le cavalier ne le bloque), **2…e6 3.Cc3 Cf6 4.Fg5**. Le fou blanc cloue le cavalier, qui défend d5. La position reste égale : les Noirs répondent …Fe7, roquent, et le clouage n'est plus qu'un souvenir.
 :::
 
 ::: position fen="rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5" fleches="g4d1,f3e5"
@@ -71,7 +71,7 @@ Voici le **mat de Légal**, du nom d'un joueur français du XVIIIᵉ siècle, ma
 Pourquoi 5.Cxe5 est-il possible alors que le cavalier f3 est cloué ?
 - [a] Parce que le fou g4 ne cloue rien
 - [b] Parce que le cavalier peut sauter par-dessus le clouage
-- [c] Parce que le clouage est relatif : le cavalier a le droit de bouger, et le mat suit si les Noirs prennent la dame
+- [c] Le clouage était relatif : le cavalier pouvait bouger
 > Un clouage sur la dame est relatif ; quitter la case est légal, et ici c'est même gagnant.
 :::
 
@@ -98,8 +98,8 @@ Les Noirs ont pris ta dame avec une satisfaction bien compréhensible. Félicite
 
 ::: qcm reponse="a"
 Dans les ouvertures avec 1.d4, pourquoi joue-t-on souvent c4 avant Cc3 ?
-- [a] Pour que le cavalier ne bloque pas le pion c, qui doit frapper d5
-- [b] Parce que Cc3 est illégal avant c4
+- [a] Pour libérer le pion c
+- [b] Parce que Cc3 est illégal tant que le pion c n'a pas avancé
 - [c] Pour protéger le roi
 > Le pion c frappe le centre ; le cavalier vient ensuite derrière lui.
 :::
@@ -108,7 +108,7 @@ Dans les ouvertures avec 1.d4, pourquoi joue-t-on souvent c4 avant Cc3 ?
 Quelle est la différence entre un clouage absolu et un clouage relatif ?
 - [a] Aucune
 - [b] Le clouage absolu ne dure qu'un coup
-- [c] Absolu : sur le roi, la pièce ne peut pas bouger ; relatif : sur une autre pièce, elle peut bouger mais la laisse prendre
+- [c] Absolu : sur le roi, la pièce ne peut pas bouger
 > Le relatif peut être rompu, parfois avec profit, comme dans le mat de Légal.
 :::
 
@@ -124,13 +124,13 @@ Bilan : les Noirs ont un cavalier de plus. Le clouage qui devait rapporter un pi
 
 ::: coup fen="r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6" solution="f6d5"
 Tu as les Noirs. Les Blancs ont pris ton pion d5, confiants dans leur clouage. Montre-leur ce que vaut un clouage relatif.
-> Indice : laisse ta dame : un échec du fou f8 rattrapera tout.
+> Indice : laisse ta dame : un [[échec]] du fou f8 rattrapera tout.
 :::
 
 # Limites
 
 ::: position fen="r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5" eval="="
-**Donner un fou n'est pas une faute.** Dans l'Espagnole, variante d'échange (3…a6 4.Fxc6 dxc6), les Blancs rendent la paire de fous à leur adversaire. En échange, ils abîment ses pions : les pions c doublés pèseront en finale, où les Blancs auront une majorité utile à l'aile roi. La position reste égale, et des champions du monde l'ont jouée.
+**Donner un fou n'est pas une faute.** Dans l'Espagnole, [[variante]] d'échange (3…a6 4.Fxc6 dxc6), les Blancs rendent la [[paire de fous]] à leur adversaire. En échange, ils abîment ses pions : les pions c doublés pèseront en [[finale]], où les Blancs auront une majorité utile à l'aile roi. La position reste égale, et des champions du monde l'ont jouée.
 :::
 
 ::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4" fleches="b4c3"
@@ -140,9 +140,9 @@ Dans la Nimzo-indienne, les Noirs sont même **prêts** à donner leur fou b4 co
 ::: qcm reponse="b"
 Pourquoi les Blancs peuvent-ils jouer 4.Fxc6 dans l'Espagnole ?
 - [a] Pour gagner un pion tout de suite
-- [b] Parce que les pions noirs doublés seront une faiblesse durable
-- [c] Parce que le fou ne pouvait pas reculer
-> On rend la paire de fous contre une structure de pions abîmée.
+- [b] Pour doubler les pions noirs
+- [c] Parce que le fou ne pouvait plus reculer sur une case sûre
+> On rend la paire de fous contre une [[structure de pions]] abîmée.
 :::
 
 # Évaluation
@@ -171,23 +171,23 @@ Où le cavalier g1 est-il le mieux placé dans la plupart des ouvertures ?
 ::: qcm reponse="c"
 Comment les Noirs répondent-ils simplement au clouage 4.Fg5 dans le Gambit dame ?
 - [a] Par …Dd7
-- [b] Par …g5
-- [c] Par …Fe7, qui s'interpose et prépare le roque
+- [b] Par …g5, qui chasse aussitôt le fou
+- [c] Par …Fe7
 > Le fou défait le clouage tout en se développant.
 :::
 
 ::: qcm reponse="b"
 Dans le piège de l'Éléphant, pourquoi 6.Cxd5?? perd-il une pièce ?
 - [a] Parce que le cavalier d5 est pris par un pion
-- [b] Parce que 6…Cxd5 7.Fxd8 Fb4+ rattrape la dame et les Noirs gardent une pièce de plus
+- [b] À cause de 6…Cxd5 7.Fxd8 Fb4+
 - [c] Parce que le roi blanc est mat
 > Le clouage était relatif : la dame se rend, l'échec du fou la reprend.
 :::
 
 ::: qcm reponse="a"
 Pourquoi sort-on souvent les cavaliers avant les fous ?
-- [a] Parce que les cases des cavaliers sont évidentes, alors que la meilleure diagonale d'un fou dépend des pions
-- [b] Parce que les fous ne peuvent pas sortir avant le roque
+- [a] La bonne case d'un fou dépend des pions
+- [b] Parce que les fous ne peuvent pas sortir avant le roque, d'après la règle
 - [c] Parce que les cavaliers valent plus
 > On garde le choix des fous pour plus tard, quand la structure se dessine.
 :::
@@ -221,7 +221,7 @@ Joue la variante d'échange de l'Espagnole : donne ton fou pour abîmer les pion
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="g1f3 g8f6 g2g3 g7g6 f1g2 f8g7" moteur="ouverture"
-Un cavalier, puis un fianchetto : place ton fou sur la grande diagonale.
+Un cavalier, puis un [[fianchetto]] : place ton fou sur la grande diagonale.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 b8c6 f1c4 g8f6" moteur="ouverture"
@@ -232,20 +232,13 @@ Tu as les Noirs. Réponds à l'Italienne en sortant tes deux cavaliers : les Deu
 Tu as les Noirs. Défends le Gambit dame, puis défais le clouage du fou g5.
 :::
 
-::: qcm reponse="a"
-Contre qui Steinitz défendit-il son titre en 1889 et 1892 ?
-- [a] Mikhaïl Tchigorine
-- [b] Paul Morphy
-- [c] Emanuel Lasker
-> Deux matchs à La Havane, deux victoires de Steinitz.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1b5 f8b4 e1g1 e8g8 d2d3" moteur="ouverture"
+Avec les Blancs, joue les Quatre cavaliers : les cavaliers d'abord, puis le fou, puis le roque.
 :::
 
-::: qcm reponse="c"
-Quel est le nom du mat par trois pièces mineures, le fou noir ayant pris la dame blanche ?
-- [a] Le mat du berger
-- [b] Le mat du couloir
-- [c] Le mat de Légal
-> Du nom d'un joueur français du XVIIIᵉ siècle, maître de Philidor.
+::: coup fen="rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6" solution="c4f7 e8e7 c3d5"
+Le fou noir vient de prendre ta dame. Les trois pièces mineures qui te restent suffisent.
+> Indice : Commence par un échec en f7.
 :::
 
 ::: qcm reponse="b"
@@ -267,8 +260,8 @@ Quelle case vise le fou blanc en c4, dans l'Italienne ?
 ::: qcm reponse="c"
 Pourquoi un cavalier en h3 est-il souvent mal placé ?
 - [a] Il est en prise
-- [b] Il bloque la tour
-- [c] Au bord, il contrôle moins de cases et ne vise pas le centre
+- [b] Il bloque la tour sur la première rangée
+- [c] Au bord, il contrôle moins de cases
 > Cavalier au bord : moins de cases, et loin du centre.
 :::
 
@@ -291,7 +284,7 @@ Quel fou est enfermé si le fou f1 se place en d3 devant le pion d2 ?
 ::: qcm reponse="c"
 Que fait le fou g5 après 1.d4 d5 2.c4 e6 3.Cc3 Cf6 4.Fg5 ?
 - [a] Il menace le mat
-- [b] Il attaque le pion d5 directement
-- [c] Il cloue le cavalier f6, qui défend d5, sur la dame d8
+- [b] Il attaque le pion d5 directement, en le prenant au coup suivant
+- [c] Il cloue le cavalier f6 sur la dame
 > Clouage relatif : le cavalier défend moins bien d5.
 :::

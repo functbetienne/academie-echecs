@@ -24,13 +24,13 @@ Qui a dit que les pions sont « l'âme des échecs » ?
 Le pion est la plus humble des pièces (valeur **1**), et pourtant il a deux atouts uniques : il peut devenir une dame, et il chasse les pièces adverses, qui ne veulent pas s'échanger contre lui. Surtout, **il ne recule jamais** : chaque pas de pion change la position pour toujours, comme une parole qu'on ne reprend pas. C'est pourquoi on étudie leur placement de si près.
 
 ::: position fen="4k3/8/8/8/4P3/3P4/2P5/4K3 w - - 0 1" cases="c2,d3,e4"
-**La [[chaine-de-pions|chaîne]].** Ces pions se protègent en diagonale : c2 protège d3, qui protège e4. Si une pièce prend e4, d3 reprend ; si elle prend d3, c2 reprend.
+**La [[chaine-de-pions|chaîne]].** Ces pions se protègent en [[diagonale]] : c2 protège d3, qui protège e4. Si une pièce prend e4, d3 reprend ; si elle prend d3, c2 reprend.
 
 Mais **qui protège c2 ?** Personne : aucun pion ne peut se placer derrière lui en diagonale. La **base** de la chaîne est son seul pion que les autres ne défendent pas. Règle pratique : pour attaquer une chaîne, vise sa base. Si la base tombe, le pion suivant devient à son tour une base sans protection.
 :::
 
 ::: position fen="4k3/p7/8/3P4/8/8/P7/4K3 w - - 0 1" cases="d5,d6,d7,d8,c6,c7,e6,e7"
-**Le [[pion-passe|pion passé]].** Un pion n'est arrêté par un autre pion que de deux façons : un pion adverse se place **devant lui**, ou un pion adverse le **prend en diagonale** depuis une colonne voisine. Le pion d5 n'a aucun pion noir sur les cases surlignées : plus aucun pion ne pourra l'arrêter.
+**Le [[pion-passe|pion passé]].** Un pion n'est arrêté par un autre pion que de deux façons : un pion adverse se place **devant lui**, ou un pion adverse le **prend en diagonale** depuis une [[colonne]] voisine. Le pion d5 n'a aucun pion noir sur les cases surlignées : plus aucun pion ne pourra l'arrêter.
 
 Seules les pièces peuvent encore le faire, et chaque pièce occupée à le surveiller ne joue plus ailleurs. Plus il avance, plus il coûte cher à arrêter : on dit qu'**un pion passé doit avancer**.
 :::
@@ -42,13 +42,13 @@ Seules les pièces peuvent encore le faire, et chaque pièce occupée à le surv
 ::: position fen="4k3/pp3pp1/8/8/3P4/8/PP3PP1/4K3 w - - 0 1" cases="d4,d5"
 **Le [[pion-isole|pion isolé]].** Aucun pion blanc sur les colonnes c et e : d4 est seul au monde, et aucun pion ne pourra jamais le protéger. Pour le défendre, il faut une pièce, qui ne fait plus rien d'autre.
 
-Deuxième faiblesse, souvent la plus grave : la case **devant** lui, d5, ne pourra jamais être attaquée par un pion blanc. Une pièce noire peut s'y installer sans être chassée : c'est un [[avant-poste]] pour l'adversaire. En échange, le pion isolé donne de l'espace et des lignes ouvertes aux pièces : il est surtout faible en finale, quand il reste peu de pièces pour l'aider.
+Deuxième faiblesse, souvent la plus grave : la case **devant** lui, d5, ne pourra jamais être attaquée par un pion blanc. Une pièce noire peut s'y installer sans être chassée : c'est un [[avant-poste]] pour l'adversaire. En échange, le pion isolé donne de l'espace et des lignes ouvertes aux pièces : il est surtout faible en [[finale]], quand il reste peu de pièces pour l'aider.
 :::
 
 ::: position fen="4k3/8/8/8/2P5/2P5/8/4K3 w - - 0 1" cases="c3,c4,c5"
 **Les [[pions-doubles|pions doublés]].** Deux pions sur la même colonne. Le pion c3 ne peut pas avancer tant que c4 est devant lui, et ils ne se protègent pas : un pion protège en diagonale, jamais tout droit. Une seule pièce adverse posée en c5 bloque les deux.
 
-Ils ont une petite compensation : ils contrôlent plus de cases à côté d'eux (b4, d4, b5, d5), et ils laissent souvent une colonne ouverte à une tour.
+Ils ont une petite compensation : ils contrôlent plus de cases à côté d'eux (b4, d4, b5, d5), et ils laissent souvent une [[colonne ouverte]] à une tour.
 :::
 
 ::: position fen="4k3/8/8/2p1p3/2P1P3/3P4/8/4K3 w - - 0 1" cases="d3,d4"
@@ -78,7 +78,7 @@ Un roi seul peut-il rattraper un pion passé ? Inutile de compter coup par coup 
 ::: position fen="8/8/8/6k1/1P6/8/8/7K b - - 0 1" cases="b4,b8,f8,f4" eval="="
 **Pourquoi ça marche.** À chaque coup, le pion avance d'une case et son carré rétrécit d'une case avec lui. Un roi qui est dans le carré y reste en le suivant, et arrive à temps devant le pion. Un roi qui est dehors n'y entre jamais.
 
-Ici, le pion est en b4 : son carré va de b4 à f8. Les Noirs ont le trait : **…Rf5** (ou …Rf4) entre dans le carré, et le roi rattrapera le pion. C'est nulle. Le **trait** décide de tout : avec les Blancs au trait, b5 rétrécit le carré avant que le roi y entre.
+Ici, le pion est en b4 : son carré va de b4 à f8. Les Noirs ont le trait : **…Rf5** (ou …Rf4) entre dans le carré, et le roi rattrapera le pion. C'est nulle. Le **trait** décide de tout : avec les Blancs au [[trait]], b5 rétrécit le carré avant que le roi y entre.
 :::
 
 ::: position fen="8/8/8/8/7k/8/1P6/7K w - - 0 1" fleches="b2b4" eval="+-"
@@ -94,11 +94,11 @@ Ici, on croirait que le roi h4 est dans le carré du pion b2. Mais **b4!** saute
 ::: position fen="8/pp4k1/1p6/P1P5/8/8/8/7K w - - 0 2" fleches="a5a6" eval="+-"
 **Si …cxb6**, alors **a6!** Le pion a6 menace de prendre en b7. Si …bxa6, **c6!** : le pion dépasse b6, et plus aucun pion noir ne peut l'arrêter. Il file à dame (c7, c8). Avec …axb6, c'est l'inverse : **c6!** puis **a6** passe.
 
-Pourquoi ça marche : chaque sacrifice **attire** un pion noir sur une autre colonne. Au bout de deux sacrifices, il reste un pion blanc sans adversaire, à trois pas de la promotion.
+Pourquoi ça marche : chaque [[sacrifice]] **attire** un pion noir sur une autre colonne. Au bout de deux sacrifices, il reste un pion blanc sans adversaire, à trois pas de la promotion.
 :::
 
 ::: position fen="8/pppk4/8/PPP5/8/8/8/7K w - - 0 1" eval="-+"
-**Quand ça ne marche pas.** La percée exige deux conditions : les pions blancs sur la 5ᵉ rangée, à trois pas de la promotion, et le **roi adverse trop loin**. Ici, le roi noir est en d7 : il ramasse le pion passé après la percée, puis les autres pions blancs. Ce sont même les Noirs qui gagnent.
+**Quand ça ne marche pas.** La percée exige deux conditions : les pions blancs sur la 5ᵉ [[rangée]], à trois pas de la promotion, et le **roi adverse trop loin**. Ici, le roi noir est en d7 : il ramasse le pion passé après la percée, puis les autres pions blancs. Ce sont même les Noirs qui gagnent.
 :::
 
 ::: position fen="6k1/5ppp/2n1n3/8/3P4/8/5PPP/R5K1 w - - 0 1" fleches="d4d5" eval="+-"
@@ -132,7 +132,7 @@ Tu as les Noirs. Perce !
 ::: qcm reponse="b" fen="4k3/p7/8/3P4/8/8/P7/4K3 w - - 0 1"
 Le pion d5 est-il passé ?
 - [a] Non, il y a un pion noir en a7
-- [b] Oui, aucun pion noir sur les colonnes c, d et e
+- [b] Oui, aucun pion noir en c, d ou e
 - [c] Non, un pion passé doit être sur la 7ᵉ rangée
 > Seuls comptent les pions adverses devant lui, sur sa colonne et les deux colonnes voisines.
 :::
@@ -178,7 +178,7 @@ Les Blancs jouent a4. Le roi noir rattrape-t-il le pion ?
 
 ::: qcm reponse="b"
 Qu'est-ce qu'un pion passé ?
-- [a] Un pion qui a déjà fait son double pas
+- [a] Un pion qui a déjà fait son double pas et dépassé le centre
 - [b] Un pion qu'aucun pion adverse ne peut arrêter
 - [c] Un pion qui a été pris en passant
 > Aucun pion adverse devant lui ni sur les colonnes voisines : il peut aller à dame.
@@ -186,8 +186,8 @@ Qu'est-ce qu'un pion passé ?
 
 ::: qcm reponse="a"
 Qu'est-ce qu'un pion isolé ?
-- [a] Un pion sans pion de son camp sur les colonnes voisines
-- [b] Un pion sans pièce pour le protéger
+- [a] Sans pion ami sur les colonnes voisines
+- [b] Un pion qu'aucune pièce de son camp ne protège
 - [c] Un pion entouré de pions adverses
 > Aucun pion ne pourra jamais le protéger.
 :::
@@ -202,7 +202,7 @@ Où attaque-t-on une chaîne de pions ?
 
 ::: qcm reponse="b"
 À quoi sert la règle du carré ?
-- [a] À savoir si un roi est en échec
+- [a] À savoir si un roi peut aller sur une case sans être en échec
 - [b] À savoir si un roi rattrape un pion passé
 - [c] À compter les cases du centre
 > Si le roi entre dans le carré du pion, il le rattrape.
@@ -287,7 +287,7 @@ Comment s'appellent ces deux pions ?
 ::: qcm reponse="c" fen="4k3/8/8/2p1p3/2P1P3/3P4/8/4K3 w - - 0 1"
 Comment appelle-t-on le pion d3 ?
 - [a] Un pion passé
-- [b] Un pion isolé
+- [b] Un pion isolé, sans voisin
 - [c] Un pion arriéré
 > Resté derrière ses voisins, il ne peut pas avancer sans être pris.
 :::
@@ -301,10 +301,10 @@ Que vaut cette position ?
 :::
 
 ::: qcm reponse="b"
-Dans le shatranj, en quoi un pion arrivé au bout se transformait-il ?
+Dans le [[shatranj]], en quoi un pion arrivé au bout se transformait-il ?
 - [a] En dame
-- [b] En conseiller, l'une des pièces les plus faibles
-- [c] En tour
+- [b] En conseiller, une pièce faible
+- [c] En tour, comme aujourd'hui
 > La promotion en dame n'existe qu'avec les échecs modernes européens.
 :::
 
@@ -319,7 +319,7 @@ Dans la percée à trois pions contre trois, quel pion pousse-t-on en premier ?
 ::: qcm reponse="c"
 Pourquoi les pièces craignent-elles les pions ?
 - [a] Parce que les pions sautent
-- [b] Parce que les pions reculent pour les prendre
-- [c] Parce qu'une pièce chassée par un pion perd du temps, et qu'un échange pièce contre pion est mauvais
+- [b] Parce que les pions reculent pour prendre les pièces qui les dépassent
+- [c] Une pièce chassée par un pion perd du temps
 > Un pion vaut 1 : une pièce a rarement intérêt à se laisser prendre par lui.
 :::

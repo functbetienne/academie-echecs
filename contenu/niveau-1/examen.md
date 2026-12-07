@@ -6,7 +6,7 @@ Cet examen valide tout le niveau 1 : le pion, le cavalier, le fou, la tour, la d
 ::: qcm reponse="b"
 Qu'est-ce qu'un pion passé ?
 - [a] Un pion qui a fait son double pas
-- [b] Un pion qu'aucun pion adverse ne peut arrêter
+- [b] Aucun pion adverse ne peut l'arrêter
 - [c] Un pion pris en passant
 > Aucun pion adverse devant lui ni sur les colonnes voisines.
 :::
@@ -45,8 +45,8 @@ Les Blancs gagnent la tour.
 
 ::: qcm reponse="b"
 Qu'est-ce qu'un clouage absolu ?
-- [a] Une pièce bloquée par un pion
-- [b] Une pièce qui ne peut pas bouger car son roi est derrière elle
+- [a] Une pièce bloquée par un pion qui se trouve devant elle
+- [b] Une pièce qui protège son roi derrière elle
 - [c] Une pièce attaquée deux fois
 > La bouger exposerait le roi : c'est illégal.
 :::
@@ -63,7 +63,7 @@ Gagne la tour.
 Qu'est-ce qu'un mauvais fou ?
 - [a] Un fou de cases claires
 - [b] Un fou qui a été échangé
-- [c] Un fou gêné par ses propres pions placés sur sa couleur
+- [c] Un fou gêné par ses propres pions
 > Ses pions lui bouchent les diagonales.
 :::
 
@@ -86,7 +86,7 @@ Gagne la dame.
 ::: qcm reponse="b"
 Qu'est-ce qu'une luft ?
 - [a] Une tour sur la 7ᵉ rangée
-- [b] Une case de fuite pour le roi, créée en avançant un pion
+- [b] Une case de fuite pour le roi
 - [c] Un échange de dames
 > Elle protège du mat du couloir.
 :::
@@ -101,9 +101,9 @@ La dame blanche s'est offert le pion h7. Félicite-la à ta façon.
 
 ::: qcm reponse="c"
 Pourquoi ne sort-on pas la dame trop tôt ?
-- [a] C'est interdit avant le dixième coup
+- [a] C'est interdit par les règles avant le dixième coup
 - [b] Elle ne peut pas revenir en arrière
-- [c] Les pièces adverses l'attaquent en se développant et gagnent du temps
+- [c] Les pièces adverses la chassent en se développant
 > Chaque fuite de la dame offre un temps à l'adversaire.
 :::
 
@@ -130,7 +130,7 @@ Mat en 1.
 ::: qcm reponse="b"
 Qu'est-ce que l'opposition ?
 - [a] Deux rois en échec
-- [b] Deux rois face à face, une case entre eux
+- [b] Deux rois face à face
 - [c] Un roi contre une dame
 > Celui qui n'a pas le trait garde l'opposition.
 :::

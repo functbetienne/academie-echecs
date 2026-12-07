@@ -34,17 +34,36 @@ function melanger<T>(t: T[], hasard: () => number): T[] {
   return r;
 }
 
+const piocher = (m: Module): BlocExercice[] => [
+  ...m.etapes.filter((e) => ETAPES_PIOCHE.includes(e.id)).flatMap((e) => e.blocs.filter(estExercice)),
+  ...m.bonus,
+];
+
 /** Jusqu'à n exercices du module : d'abord les ratés, puis les jamais faits, puis les autres. */
 export function choisirExercices(precedent: Module, p: Progression, hasard: () => number = Math.random, n = 3): BlocExercice[] {
-  const candidats = [
-    ...precedent.etapes.filter((e) => ETAPES_PIOCHE.includes(e.id)).flatMap((e) => e.blocs.filter(estExercice)),
-    ...precedent.bonus,
-  ];
+  return trier(piocher(precedent), p, hasard).slice(0, n);
+}
+
+function trier(candidats: BlocExercice[], p: Progression, hasard: () => number): BlocExercice[] {
   const resultats = p.exercices ?? {};
   const rates = candidats.filter((b) => resultats[b.id]?.reussi === false);
   const jamais = candidats.filter((b) => !resultats[b.id]);
   const reussis = candidats.filter((b) => resultats[b.id]?.reussi === true);
-  return [rates, jamais, reussis].flatMap((g) => melanger(g, hasard)).slice(0, n);
+  return [rates, jamais, reussis].flatMap((g) => melanger(g, hasard));
+}
+
+/** Nombre d'exercices tirés du répertoire au début de chaque rappel. */
+const DU_REPERTOIRE = 2;
+
+/**
+ * Exercices du rappel : d'abord ceux des ouvertures du répertoire (sur l'échiquier seulement :
+ * une ligne à rejouer ou un coup à trouver), puis ceux du module précédent.
+ */
+export function exercicesDuRappel(c: Catalogue, precedent: Module, p: Progression, hasard: () => number = Math.random): BlocExercice[] {
+  const marques = new Set((p.repertoire ?? []).filter((id) => id !== precedent.id));
+  const ouvertures = c.niveaux.flatMap((n) => n.modules).filter((m) => marques.has(m.id));
+  const surEchiquier = ouvertures.flatMap(piocher).filter((b) => b.type === 'exercice-coup');
+  return [...trier(surEchiquier, p, hasard).slice(0, DU_REPERTOIRE), ...choisirExercices(precedent, p, hasard)];
 }
 
 /** Après le rappel : l'étape demandée si elle est accessible, sinon la première étape ouverte, sinon la carte. */

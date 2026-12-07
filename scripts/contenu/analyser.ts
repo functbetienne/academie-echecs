@@ -7,6 +7,7 @@
  *   id: n0-echiquier          identifiant stable (sert de clé de progression)
  *   titre: L'échiquier
  *   ordre: 1                  position dans le niveau
+ *   repertoire: true          facultatif : ouverture que l'élève peut mettre dans son répertoire
  *   application:              facultatif : partie d'application
  *     fen: "…"
  *     objectif: Gagner
@@ -36,6 +37,13 @@
  *   du meilleur) ; les coups de l'app ne sont pas vérifiés.
  *   > Indice : texte de l'indice
  *   :::
+ *
+ *   ::: ligne fen="…" coups="e2e4 e7e5 g1f3" camp="noirs"   (camp facultatif : orientation)
+ *   Introduction facultative.
+ *   - Commentaire du premier coup (un tiret par coup, dans l'ordre).
+ *   - Commentaire du deuxième coup.
+ *   :::
+ *   L'élève parcourt la ligne coup par coup ; la notation (1.e4, 1…e5, 2.Cf3) est calculée.
  *
  *   ::: qcm reponse="b" fen="…"      (fen facultatif)
  *   Question ?
@@ -151,6 +159,45 @@ function lirePosition(attrs: Record<string, string>, ctx: Contexte): Position {
   return position;
 }
 
+const LETTRES_FR: Record<string, string> = { K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' };
+/** Notation algébrique anglaise → française (pièces et promotions). */
+export function sanFrancais(san: string): string {
+  return san.replace(/[KQRBN]/g, (l) => LETTRES_FR[l]);
+}
+
+function analyserLigne(attrs: Record<string, string>, corps: string[], ctx: Contexte): Bloc {
+  if (!attrs.fen || !attrs.coups) throw new ErreurContenu(`${ctx.source} : bloc ligne sans fen ou coups`);
+  const uci = attrs.coups.trim().split(/\s+/);
+  verifierLigne(attrs.fen, uci, ctx);
+  const intro: string[] = [];
+  const commentaires: string[] = [];
+  for (const l of corps) {
+    const c = l.match(/^\s*-\s+(.*)$/);
+    if (c) commentaires.push(c[1].trim());
+    else if (commentaires.length && l.trim()) commentaires[commentaires.length - 1] += ' ' + l.trim();
+    else intro.push(l);
+  }
+  if (commentaires.length !== uci.length)
+    throw new ErreurContenu(`${ctx.source} : ligne « ${attrs.coups} » : ${uci.length} coups, ${commentaires.length} commentaire(s)`);
+  if (attrs.camp !== undefined && attrs.camp !== 'blancs' && attrs.camp !== 'noirs')
+    throw new ErreurContenu(`${ctx.source} : camp="${attrs.camp}" inconnu (valeurs : blancs, noirs)`);
+  const jeu = new Chess(attrs.fen);
+  const coups = uci.map((u, i) => {
+    const trait = jeu.turn();
+    const numero = jeu.moveNumber();
+    const joue = jeu.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+    const libelle = `${numero}${trait === 'w' ? '.' : '…'}${sanFrancais(joue.san)}`;
+    return { uci: u, libelle, html: rendre(commentaires[i], ctx, true), fenApres: jeu.fen() };
+  });
+  return {
+    type: 'ligne',
+    fen: attrs.fen,
+    orientation: attrs.camp === 'noirs' ? 'black' : 'white',
+    introHtml: rendre(intro.join('\n').trim(), ctx),
+    coups,
+  };
+}
+
 function verifierLigne(fen: string, ligne: string[], ctx: Contexte): void {
   const jeu = verifierFen(fen, ctx);
   for (const uci of ligne) {
@@ -228,9 +275,13 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
         ex.moteur = attrs.moteur;
       }
       blocs.push(ex);
+    } else if (type === 'ligne') {
+      blocs.push(analyserLigne(attrs, corps, ctx));
     } else if (type === 'qcm') {
       if (!attrs.reponse) throw new ErreurContenu(`${ctx.source} : qcm sans reponse`);
       if (choix.length < 2) throw new ErreurContenu(`${ctx.source} : qcm avec moins de deux choix`);
+      if (choix.some((c) => /\[\[/.test(c.texte)))
+        throw new ErreurContenu(`${ctx.source} : pas de lien de glossaire dans un choix de QCM (le choix est déjà un bouton)`);
       if (!choix.some((c) => c.id === attrs.reponse))
         throw new ErreurContenu(`${ctx.source} : la réponse « ${attrs.reponse} » n'est pas un choix`);
       const q: Bloc = {
@@ -317,6 +368,7 @@ export function analyserModule(source: string, niveau: number, glossaire: Set<st
     throw new ErreurContenu(`${ctx.source} : l'évaluation ne contient aucun exercice`);
 
   const module: Module = { id, niveau, ordre, titre, etapes, bonus, aRetenir };
+  if (entete.repertoire === true) module.repertoire = true;
   if (entete.application) {
     const a = entete.application as Record<string, unknown>;
     if (typeof a.fen !== 'string' || typeof a.objectif !== 'string' || typeof a.adversaire !== 'string' || typeof a.niveau !== 'number')

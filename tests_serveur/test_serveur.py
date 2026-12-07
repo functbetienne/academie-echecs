@@ -57,6 +57,13 @@ class TestServeur(unittest.TestCase):
         entetes = {"Content-Type": "application/json", **(entetes or {})}
         return self.requete("POST", "/api/retours", corps, entetes)[0]
 
+    def test_sert_le_moteur_wasm_avec_le_bon_type(self):
+        os.makedirs(os.path.join(self.app, "moteur"))
+        with open(os.path.join(self.app, "moteur", "stockfish.wasm"), "wb") as f:
+            f.write(b"\0asm")
+        with urllib.request.urlopen(self.url("/moteur/stockfish.wasm")) as r:
+            self.assertEqual(r.headers.get("Content-Type"), "application/wasm")
+
     def test_post_retour_refuse_un_type_non_json(self):
         doc = json.dumps({"id": "R-20261206-153012-ab12", "texte": "x"})
         self.assertEqual(self.requete("POST", "/api/retours", doc, {"Content-Type": "text/plain"})[0], 415)
@@ -206,6 +213,32 @@ class TestServeur(unittest.TestCase):
         self.requete("PUT", "/api/progression", json.dumps(sans))
         doc = json.loads(self.requete("GET", "/api/progression")[1])
         self.assertEqual(doc["rappelsVus"], ["n0-deplacements"])
+
+    def test_put_garde_le_repertoire_modifie_le_plus_recemment(self):
+        base = {"version": 1, "etapes": {}, "examens": {}, "tempsParJour": {}}
+        recent = dict(base, majLe="2026-12-06T10:00:00Z", repertoireMajLe="2026-12-06T10:00:00Z", repertoire=["n2-italienne"])
+        ancien = dict(base, majLe="2026-12-05T10:00:00Z", repertoireMajLe="2026-12-05T10:00:00Z", repertoire=["n2-italienne", "n2-sicilienne"])
+        self.requete("PUT", "/api/progression", json.dumps(recent))
+        self.requete("PUT", "/api/progression", json.dumps(ancien))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["repertoire"], ["n2-italienne"])
+        # Un autre onglet, chargé avant, envoie plus tard un exercice sans répertoire : rien ne revient.
+        sans = dict(base, majLe="2026-12-07T10:00:00Z")
+        self.requete("PUT", "/api/progression", json.dumps(sans))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["repertoire"], ["n2-italienne"])
+        self.assertEqual(doc["repertoireMajLe"], "2026-12-06T10:00:00Z")
+        vieux = dict(base, majLe="2026-12-08T10:00:00Z", repertoireMajLe="2026-12-01T10:00:00Z", repertoire=["n2-sicilienne"])
+        self.requete("PUT", "/api/progression", json.dumps(vieux))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["repertoire"], ["n2-italienne"])
+
+    def test_put_repertoire_meme_date_fait_l_union(self):
+        base = {"version": 1, "etapes": {}, "examens": {}, "tempsParJour": {}, "repertoireMajLe": "2026-12-07T10:00:00Z"}
+        self.requete("PUT", "/api/progression", json.dumps(dict(base, repertoire=["n2-sicilienne"])))
+        self.requete("PUT", "/api/progression", json.dumps(dict(base, repertoire=["n2-italienne"])))
+        doc = json.loads(self.requete("GET", "/api/progression")[1])
+        self.assertEqual(doc["repertoire"], ["n2-italienne", "n2-sicilienne"])
 
     def test_put_garde_le_resultat_exercice_le_plus_recent(self):
         base = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}

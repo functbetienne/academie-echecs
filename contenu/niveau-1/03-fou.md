@@ -14,7 +14,7 @@ Puis vient la révolution. À la fin du XVᵉ siècle, en Europe du Sud, la dame
 ::: qcm reponse="c"
 Comment se déplaçait l'ancêtre du fou dans le shatranj ?
 - [a] Comme le fou moderne
-- [b] D'une case en diagonale
+- [b] D'une seule case en diagonale, comme le conseiller
 - [c] En sautant de deux cases en diagonale
 > L'alfil sautait exactement deux cases ; la longue portée date de la réforme de la fin du XVᵉ siècle.
 :::
@@ -24,7 +24,7 @@ Comment se déplaçait l'ancêtre du fou dans le shatranj ?
 Le fou vaut **3**, comme le cavalier. Il va vite et loin, mais reste prisonnier de sa couleur : un fou de cases claires ne touchera jamais une case foncée.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPPBP/RNBQK1NR w KQkq - 0 1" cases="g2,f3,e4,d5,c6,b7"
-**La grande diagonale.** Le fou aime les longues diagonales ouvertes : plus la diagonale est longue et libre, plus il contrôle de cases. Placé en g2 après g3, il vise tout l'échiquier jusqu'à a8, en passant par le centre (e4, d5) : c'est le **[[fianchetto]]**. Bonus : après le petit roque, ce fou reste près du roi et protège les cases autour de lui.
+**La grande diagonale.** Le fou aime les longues diagonales ouvertes : plus la diagonale est longue et libre, plus il contrôle de cases. Placé en g2 après g3, il vise tout l'échiquier jusqu'à a8, en passant par le [[centre]] (e4, d5) : c'est le **[[fianchetto]]**. Bonus : après le petit [[roque]], ce fou reste près du roi et protège les cases autour de lui.
 :::
 
 ::: position fen="6k1/6pp/8/3r4/2B5/8/5PPP/6K1 b - - 0 1" fleches="c4d5,d5g8"
@@ -88,7 +88,7 @@ Gagne du matériel.
 
 ::: qcm reponse="a" fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1"
 Les deux fous peuvent-ils un jour se prendre ?
-- [a] Non : l'un est sur les cases claires, l'autre sur les foncées
+- [a] Non, ils n'ont pas la même couleur
 - [b] Oui, s'ils se rapprochent
 - [c] Oui, mais seulement en finale
 > Des fous de couleurs opposées ne se rencontrent jamais.
@@ -121,7 +121,7 @@ Les Noirs ont le trait. Que doivent-ils jouer ?
 # Limites
 
 ::: position fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1" eval="="
-Le fou ne voit que la moitié de l'échiquier. Avec des **[[fous-de-couleurs-opposees|fous de couleurs opposées]]**, chaque fou contrôle des cases que l'autre ne pourra jamais attaquer. Le défenseur en profite : il bloque les pions adverses sur des cases de la couleur de **son** fou. Le fou attaquant ne peut jamais chasser le bloqueur. Ces finales sont donc très souvent nulles, même avec un ou deux pions de plus.
+Le fou ne voit que la moitié de l'échiquier. Avec des **[[fous-de-couleurs-opposees|fous de couleurs opposées]]**, chaque fou contrôle des cases que l'autre ne pourra jamais attaquer. Le défenseur en profite : il bloque les pions adverses sur des cases de la couleur de **son** fou. Le fou attaquant ne peut jamais chasser le bloqueur. Ces [[finale|finales]] sont donc très souvent nulles, même avec un ou deux pions de plus.
 :::
 
 ::: position fen="8/8/4k3/8/8/8/8/4KB2 w - - 0 1" eval="="
@@ -132,7 +132,7 @@ Et un fou seul ne peut pas mater.
 Pourquoi les finales de fous de couleurs opposées sont-elles souvent nulles ?
 - [a] Parce que les fous sont faibles
 - [b] Parce qu'il n'y a plus de pions
-- [c] Parce que chaque fou bloque les cases de sa couleur, que l'autre ne peut jamais attaquer
+- [c] Chaque fou défend des cases que l'autre n'atteint pas
 > Le défenseur bloque les pions sur la couleur de son fou, et l'attaquant ne peut rien y faire.
 :::
 
@@ -140,16 +140,16 @@ Pourquoi les finales de fous de couleurs opposées sont-elles souvent nulles ?
 
 ::: qcm reponse="b"
 Qu'est-ce qu'une enfilade ?
-- [a] Deux pièces attaquées par un cavalier
-- [b] Une attaque sur une pièce de valeur, qui doit s'écarter et découvre une pièce derrière elle
+- [a] Deux pièces attaquées en même temps par un seul cavalier, en fourchette
+- [b] Une pièce de valeur attaquée qui, en s'écartant, découvre celle de derrière
 - [c] Une pièce clouée sur sa dame
 > C'est le clouage inversé : la pièce la plus précieuse est devant.
 :::
 
 ::: qcm reponse="a"
 Qu'est-ce que le fianchetto ?
-- [a] Placer le fou sur la grande diagonale, en b2 ou g2 (b7 ou g7)
-- [b] Échanger son fou contre un cavalier
+- [a] Placer le fou sur la grande diagonale
+- [b] Échanger son fou contre un cavalier pour gagner du temps au centre
 - [c] Un clouage sur la dame
 > Après g3 (ou b3), le fou se place en g2 (ou b2) et vise la grande diagonale.
 :::
@@ -157,8 +157,8 @@ Qu'est-ce que le fianchetto ?
 ::: qcm reponse="c"
 Qu'est-ce qu'un mauvais fou ?
 - [a] Un fou qui a été pris
-- [b] Un fou de cases claires
-- [c] Un fou gêné par ses propres pions placés sur sa couleur
+- [b] Un fou de cases claires, toujours moins bon que l'autre
+- [c] Un fou gêné par ses propres pions
 > Ses pions lui bouchent les diagonales.
 :::
 
@@ -231,15 +231,12 @@ La tour d5 peut-elle aller en d1 ?
 - [a] Oui
 - [b] Non, elle est clouée sur son roi
 - [c] Oui, à condition de donner échec
-> Si elle quittait la diagonale, le roi g8 serait en échec : c'est illégal.
+> Si elle quittait la diagonale, le roi g8 serait en [[échec]] : c'est illégal.
 :::
 
-::: qcm reponse="c"
-Combien de cases un fou peut-il atteindre, au maximum, sur un échiquier vide ?
-- [a] 7
-- [b] 27
-- [c] 13
-> Au centre, ses deux diagonales lui donnent 13 cases.
+::: coup fen="6k1/5q2/B7/8/8/3P4/5PPP/6K1 w - - 0 1" solution="a6c4"
+Cloue la dame noire sur son roi.
+> Indice : La dame f7 et le roi g8 sont sur une diagonale. Ton fou doit s'y poser, protégé.
 :::
 
 ::: qcm reponse="a"
@@ -252,7 +249,7 @@ Sur quelles cases placer tes pions si ton fou est de cases claires ?
 
 ::: qcm reponse="b"
 Que vaut la paire de fous dans une position ouverte ?
-- [a] Moins qu'un fou et un cavalier
+- [a] Moins qu'un fou et un cavalier, car elle sort tard
 - [b] Souvent un peu plus qu'un fou et un cavalier
 - [c] Autant qu'une dame
 > Les deux fous couvrent les deux couleurs et dominent quand les diagonales sont ouvertes.
@@ -266,12 +263,9 @@ Où joue-t-on le fou en fianchetto côté roi, pour les Blancs ?
 > Après g3, le fou va en g2 sur la grande diagonale h1-a8.
 :::
 
-::: qcm reponse="a"
-D'où vient le plus ancien texte connu avec la dame et le fou modernes ?
-- [a] D'Espagne (Valence), vers 1475
-- [b] De Perse, vers l'an 800
-- [c] D'Angleterre, vers 1700
-> La réforme est née en Europe du Sud à la fin du XVᵉ siècle.
+::: coup fen="8/1q6/8/3k4/8/8/5PPP/3B2K1 w - - 0 1" solution="d1f3"
+Donne un échec qui gagne la dame cachée derrière le roi.
+> Indice : Le roi et la dame sont sur la même diagonale.
 :::
 
 ::: qcm reponse="b" fen="6k1/Bppn1ppp/8/8/8/8/P4PPP/6K1 b - - 0 1"

@@ -1,5 +1,5 @@
 /** Construit public/contenu/catalogue.json à partir du dossier contenu/. */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
@@ -84,9 +84,20 @@ async function principal(racine: string, sansMoteur: boolean): Promise<number> {
   const sortie = join(racine, 'public', 'contenu');
   mkdirSync(sortie, { recursive: true });
   writeFileSync(join(sortie, 'catalogue.json'), JSON.stringify(catalogue));
+  copierMoteur(racine);
   const nbModules = catalogue.niveaux.reduce((n, niv) => n + niv.modules.length, 0);
   console.log(`Catalogue construit : ${catalogue.niveaux.length} niveau(x), ${nbModules} module(s).`);
   return 0;
+}
+
+/** Stockfish « lite » à un seul thread, pour jouer dans le navigateur : le .wasm porte le nom du .js. */
+export function copierMoteur(racine: string): void {
+  const source = join(racine, 'node_modules', 'stockfish');
+  const sortie = join(racine, 'public', 'moteur');
+  mkdirSync(sortie, { recursive: true });
+  copyFileSync(join(source, 'bin', 'stockfish-19-lite-single.js'), join(sortie, 'stockfish.js'));
+  copyFileSync(join(source, 'bin', 'stockfish-19-lite-single.wasm'), join(sortie, 'stockfish.wasm'));
+  copyFileSync(join(source, 'Copying.txt'), join(sortie, 'Copying.txt'));
 }
 
 const estPrincipal = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

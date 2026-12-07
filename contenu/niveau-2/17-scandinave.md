@@ -2,6 +2,7 @@
 id: n2-scandinave
 titre: La Scandinave
 ordre: 17
+repertoire: true
 ---
 # Histoire
 
@@ -12,13 +13,13 @@ Son nom vient des joueurs scandinaves qui l'ont étudiée à la fin du XIXᵉ si
 :::
 
 ::: position fen="rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4" fleches="a5e1"
-Son charme est sa franchise : dès le premier coup, les Noirs posent la question du centre, et la partie prend tout de suite une forme qu'ils connaissent. Contre un adversaire qui a préparé vingt coups de Sicilienne, c'est une façon élégante de changer de terrain.
+Son charme est sa franchise : dès le premier coup, les Noirs posent la question du [[centre]], et la partie prend tout de suite une forme qu'ils connaissent. Contre un adversaire qui a préparé vingt coups de Sicilienne, c'est une façon élégante de changer de terrain.
 :::
 
 ::: qcm reponse="a"
 Que fait le coup 1…d5 de la Scandinave ?
 - [a] Il attaque e4 tout de suite
-- [b] Il prépare …c5
+- [b] Il prépare …c5 pour un gambit sur l'aile dame
 - [c] Il protège le pion e7
 > Les Noirs posent la question du centre dès le premier coup.
 :::
@@ -34,7 +35,7 @@ Que fait le coup 1…d5 de la Scandinave ?
 :::
 
 ::: position fen="rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
-**Le plan noir.** Les Noirs développent leur fou c8 **avant** …e6 (en f5 ou en g4), puis jouent …c6, …e6, …Cbd7 et roquent. On retrouve une structure proche de la Caro-Kann. Les Blancs ont un peu plus d'espace et d'avance de développement.
+**Le plan noir.** Les Noirs développent leur fou c8 **avant** …e6 (en f5 ou en g4), puis jouent …c6, …e6, …Cbd7 et [[roque|roquent]]. On retrouve une structure proche de la Caro-Kann. Les Blancs ont un peu plus d'espace et d'avance de [[développement]].
 
 **La méthode**, avec les Noirs :
 1. reprends en d5, puis mets ta dame à l'abri (a5 ou d6) ;
@@ -46,11 +47,26 @@ Que fait le coup 1…d5 de la Scandinave ?
 Pourquoi la dame noire recule-t-elle dès le troisième coup ?
 - [a] Parce qu'elle est clouée
 - [b] Parce qu'elle protège le roi
-- [c] Parce que 3.Cc3 l'attaque avec gain de temps
+- [c] 3.Cc3 la chasse
 > C'est le prix à payer pour une sortie si rapide.
 :::
 
 # Démonstration
+
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8g4 h2h3" camp="noirs"
+Toute la ligne, coup par coup. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs attaquent e4 dès le premier coup.
+- Les Blancs prennent.
+- La dame reprend, au centre.
+- Le cavalier se développe en attaquant la dame : les Blancs gagnent un [[temps]].
+- La dame s'écarte vers une case sûre, loin des pièces blanches.
+- Les Blancs prennent le centre.
+- Les Noirs se développent.
+- Les Blancs aussi.
+- Le fou sort avant …e6, et cloue le cavalier f3 sur la dame.
+- Les Blancs posent la question au fou.
+:::
 
 ::: position fen="rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6" fleches="g4f3"
 **La ligne principale.** Après 3…Da5 4.d4 Cf6 5.Cf3 Fg4 6.h3, les Blancs posent la question au fou. Les Noirs peuvent l'échanger (…Fxf3) ou le garder (…Fh5). Les Blancs gardent un léger avantage d'espace, mais les Noirs sont solides.
@@ -61,7 +77,7 @@ Pourquoi la dame noire recule-t-elle dès le troisième coup ?
 :::
 
 ::: position fen="rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8" fleches="d2a5,c3d5"
-**L'alignement dangereux.** Dans cette position, la dame noire a5 est sur la même diagonale que le fou blanc d2. Seul le cavalier c3 les sépare. Si ce cavalier saute (en d5, par exemple), le fou attaque la dame : c'est une **attaque à la découverte**.
+**L'alignement dangereux.** Dans cette position, la dame noire a5 est sur la même [[diagonale]] que le fou blanc d2. Seul le cavalier c3 les sépare. Si ce cavalier saute (en d5, par exemple), le fou attaque la dame : c'est une **[[attaque à la découverte]]**.
 :::
 
 ::: qcm reponse="b" fen="rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8"
@@ -121,7 +137,7 @@ Tu as les Noirs. Le cavalier blanc vient de sauter en d5, et le fou blanc d2 att
 ::: qcm reponse="b"
 Quel est le prix principal de la Scandinave avec 2…Dxd5 ?
 - [a] Un pion
-- [b] Un temps : la dame bouge deux fois
+- [b] Un temps
 - [c] Le droit au roque
 > Les Blancs ont une petite avance de développement.
 :::
@@ -152,21 +168,21 @@ Quelle est la plus ancienne partie connue avec la Scandinave ?
 Pourquoi la dame noire est-elle bien en a5 ?
 - [a] Parce qu'elle attaque le roi blanc
 - [b] Parce qu'elle ne peut plus être attaquée
-- [c] Parce qu'elle est loin des pièces blanches, cloue parfois le cavalier c3 et surveille e5
+- [c] Elle y est à l'abri des pièces blanches
 > Mais attention aux pièces qui se démasquent sur la diagonale a5-e1.
 :::
 
 ::: qcm reponse="b"
 Dans la Scandinave, quand les Noirs sortent-ils leur fou c8 ?
 - [a] Après …e6
-- [b] Avant …e6, en f5 ou en g4
+- [b] Avant …e6
 - [c] Jamais
 > Comme dans la Caro-Kann.
 :::
 
 ::: qcm reponse="a"
 Avec 2…Cf6, que proposent les Noirs ?
-- [a] De reprendre en d5 avec le cavalier, plus tard
+- [a] De reprendre en d5 plus tard
 - [b] De sacrifier leur dame
 - [c] De jouer …e5 tout de suite
 > La dame reste à la maison.
@@ -218,18 +234,15 @@ Après 8.Cd5, pourquoi les Noirs ne peuvent-ils pas prendre le cavalier avec la 
 
 ::: qcm reponse="a"
 Pourquoi 3…Dd6 a-t-il gagné en popularité ?
-- [a] La dame est près du centre et ne craint pas les découvertes sur la diagonale a5-e1
+- [a] Aucune découverte ne la menace
 - [b] La dame y attaque le roi blanc
 - [c] La dame y est protégée par deux pions
 > Mais attention au saut Cb5, qui l'attaque.
 :::
 
-::: qcm reponse="c"
-Dans la position où le cavalier blanc saute en b5 contre la dame d6, pourquoi le pion c6 peut-il le prendre ?
-- [a] Parce que la dame protège b5
-- [b] Parce que le cavalier est cloué
-- [c] Parce que le cavalier n'est défendu que par le fou f1 : après …cxb5 Fxb5+, les Noirs ont gagné un cavalier contre un pion
-> Un pion contre un cavalier, l'échange est vite fait.
+::: coup fen="rnb1kb1r/pp2pppp/2pq1n2/1N6/3P4/5N2/PPP2PPP/R1BQKB1R b KQkq - 1 6" solution="c6b5"
+Le cavalier blanc attaque ta dame. Faut-il la déplacer ?
+> Indice : Le cavalier n'est protégé que par le fou f1.
 :::
 
 ::: qcm reponse="b"
@@ -242,7 +255,7 @@ Dans la Scandinave, quand le pion blanc arrive en d5 contre un cavalier c6, que 
 
 ::: qcm reponse="a"
 Pourquoi les Blancs jouent-ils 3.Cc3 dans la Scandinave ?
-- [a] Pour développer une pièce en attaquant la dame
+- [a] Pour attaquer la dame
 - [b] Pour préparer le grand roque
 - [c] Pour protéger e4
 > Un développement avec gain de temps.
@@ -250,31 +263,23 @@ Pourquoi les Blancs jouent-ils 3.Cc3 dans la Scandinave ?
 
 ::: qcm reponse="c"
 Dans la ligne 5…Fg4 6.h3, que peuvent faire les Noirs ?
-- [a] Seulement reculer le fou en c8
+- [a] Seulement reculer le fou en c8, sur sa case de départ
 - [b] Prendre le pion h3
-- [c] Échanger le fou en f3 ou le garder avec …Fh5
+- [c] Échanger en f3 ou reculer en h5
 > Deux plans, deux styles.
 :::
 
-::: qcm reponse="b"
-Quel joueur norvégien joue aussi la Scandinave ?
-- [a] Viswanathan Anand
-- [b] Magnus Carlsen
-- [c] Bobby Fischer
-> Un champion du monde moderne qui aime sortir des sentiers battus.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 e4d5 d8d5 b1c3 d5d6 d2d4 g8f6 g1f3 a7a6 g2g3 c8g4 f1g2 b8c6" moteur="ouverture"
+Avec les Noirs, joue la Scandinave avec …Dd6 : la dame se met à l'abri, …a6 interdit b5, puis les pièces sortent.
 :::
 
-::: qcm reponse="a"
-Pourquoi parle-t-on de « franchise » à propos de la Scandinave ?
-- [a] Parce que les Noirs posent la question du centre dès le premier coup
-- [b] Parce que les Noirs annoncent leurs coups à l'avance
-- [c] Parce qu'elle ne comporte aucun piège
-> La partie prend tout de suite une forme connue.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 e4d5 g8f6 d2d4 f6d5 g1f3 g7g6 f1e2 f8g7 e1g1 e8g8" moteur="ouverture"
+Avec les Noirs, joue la Scandinave moderne : reprends en d5 avec le cavalier, puis [[fianchetto]] et roque.
 :::
 
 ::: qcm reponse="a"
 Dans la Scandinave, que doivent vérifier les Noirs avant de laisser leur dame en a5 ?
-- [a] Qu'aucune pièce blanche ne peut se démasquer sur la diagonale a5-e1
+- [a] Que la diagonale a5-e1 est sûre
 - [b] Que le roi blanc a roqué
 - [c] Que le pion h7 est protégé
 > Un cavalier qui saute peut ouvrir la ligne d'un fou.

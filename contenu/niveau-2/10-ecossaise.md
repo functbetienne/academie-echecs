@@ -2,10 +2,11 @@
 id: n2-ecossaise
 titre: L'Écossaise
 ordre: 10
+repertoire: true
 ---
 # Histoire
 
-Entre 1824 et 1828, deux clubs s'affrontent par courrier : celui d'Édimbourg et celui de Londres. Chaque coup voyage par la poste, et une seule partie peut durer des mois. Les Écossais y jouent avec succès une ouverture qui frappe le centre dès le troisième coup, 3.d4. Elle gardera leur nom : l'**Écossaise**.
+Entre 1824 et 1828, deux clubs s'affrontent par courrier : celui d'Édimbourg et celui de Londres. Chaque coup voyage par la poste, et une seule partie peut durer des mois. Les Écossais y jouent avec succès une [[ouverture]] qui frappe le [[centre]] dès le troisième coup, 3.d4. Elle gardera leur nom : l'**Écossaise**.
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3" fleches="d4e5,f3e5"
 Le XIXᵉ siècle l'aime, puis l'oublie. On la croit trop directe : elle ouvre le centre si vite que les Noirs, disait-on, s'y développent sans peine. Pendant près d'un siècle, on ne la voit presque plus au sommet.
@@ -18,7 +19,7 @@ En 1990, **Garry Kasparov** la sort de l'oubli pour son match de championnat du 
 ::: qcm reponse="b"
 D'où vient le nom de l'Écossaise ?
 - [a] D'un joueur écossais du XVIIIᵉ siècle
-- [b] D'un match par correspondance entre les clubs d'Édimbourg et de Londres, dans les années 1820
+- [b] D'un match par correspondance, vers 1820
 - [c] D'un tournoi joué à Glasgow en 1990
 > Les Écossais y jouaient 3.d4 avec succès.
 :::
@@ -30,7 +31,7 @@ D'où vient le nom de l'Écossaise ?
 :::
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" fleches="c6d4"
-**Le bilan après 4.Cxd4.** Les Blancs ont un pion en e4 ; les Noirs n'ont plus de pion au centre. C'est un avantage d'espace. Mais le cavalier d4 est seul au milieu de l'échiquier, et les Noirs vont s'en servir : chaque coup qui l'attaque est un coup de développement gagné. Deux réponses principales : **4…Fc5**, qui attaque d4, et **4…Cf6**, qui attaque e4.
+**Le bilan après 4.Cxd4.** Les Blancs ont un pion en e4 ; les Noirs n'ont plus de pion au centre. C'est un avantage d'espace. Mais le cavalier d4 est seul au milieu de l'échiquier, et les Noirs vont s'en servir : chaque coup qui l'attaque est un coup de [[développement]] gagné. Deux réponses principales : **4…Fc5**, qui attaque d4, et **4…Cf6**, qui attaque e4.
 :::
 
 ::: position fen="r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq - 2 7" fleches="c5d4,f6d4,c6d4"
@@ -38,7 +39,7 @@ D'où vient le nom de l'Écossaise ?
 :::
 
 ::: position fen="r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq - 0 6" fleches="e5f6"
-**Contre 4…Cf6 : chasser le cavalier.** Les Blancs échangent en c6 (5.Cxc6 bxc6), puis poussent **6.e5** : le pion chasse le cavalier f6. Les Noirs répondent par **6…De7!** : la dame attaque e5, sur la colonne e où se trouve aussi le roi blanc. Si les Blancs défendent mal ce pion, il tombe avec échec ; ils jouent donc 7.De2.
+**Contre 4…Cf6 : chasser le cavalier.** Les Blancs échangent en c6 (5.Cxc6 bxc6), puis poussent **6.e5** : le pion chasse le cavalier f6. Les Noirs répondent par **6…De7!** : la dame attaque e5, sur la [[colonne]] e où se trouve aussi le roi blanc. Si les Blancs défendent mal ce pion, il tombe avec [[échec]] ; ils jouent donc 7.De2.
 
 **La méthode**, avec les Noirs :
 1. contre 3.d4, prends en d4 ;
@@ -48,13 +49,32 @@ D'où vient le nom de l'Écossaise ?
 
 ::: qcm reponse="a"
 Après 4.Cxd4, quel avantage ont les Blancs ?
-- [a] De l'espace : un pion en e4 contre aucun pion noir au centre
+- [a] De l'espace au centre
 - [b] Un pion de plus
 - [c] Le roque déjà fait
 > En échange, le cavalier d4 devient une cible pour le développement noir.
 :::
 
 # Démonstration
+
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c2c4"
+Toute la ligne, coup par coup, jusqu'à la [[variante]] Mieses. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Le cavalier attaque e5.
+- Le cavalier noir le défend.
+- Les Blancs ouvrent le centre tout de suite.
+- Les Noirs prennent : garder e5 serait difficile.
+- Le cavalier reprend, au centre.
+- Les Noirs attaquent e4 en développant une pièce.
+- Les Blancs échangent les cavaliers : c'est la variante Mieses.
+- Les Noirs reprennent vers le centre.
+- Le pion chasse le cavalier f6.
+- La dame attaque e5 ; si le pion tombe, ce sera avec échec.
+- La dame blanche protège e5, face à la dame noire.
+- Le cavalier se réfugie au centre.
+- Le pion chasse encore le cavalier en gagnant de l'espace.
+:::
 
 ::: position fen="r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8" fleches="c4d5" eval="="
 **La variante Mieses.** Après 6.e5 De7 7.De2 Cd5 **8.c4**, le cavalier d5 est encore chassé. Il recule en b6, et les Noirs jouent ensuite …a5 et …Fa6 contre le pion c4. Bilan : les Blancs ont de l'espace et le pion e5 gêne les Noirs ; les Noirs ont deux fous actifs et des cibles. La position est égale.
@@ -70,8 +90,8 @@ Après 4.Cxd4, quel avantage ont les Blancs ?
 
 ::: qcm reponse="b" fen="r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8"
 Dans la variante Mieses, pourquoi les Noirs jouent-ils 6…De7 ?
-- [a] Pour préparer le grand roque
-- [b] Pour attaquer le pion e5 et forcer la dame blanche à le défendre
+- [a] Pour préparer le grand roque, plus rapide ici
+- [b] Pour attaquer le pion e5
 - [c] Pour protéger le pion c6
 > Le pion e5 est attaqué : 7.De2 est presque forcé, et le fou f1 reste enfermé un moment.
 :::
@@ -94,9 +114,9 @@ Tu as les Noirs. Après 4…Cxd4 5.Dxd4 Cf6 6.e5 Cd5 7.Fc4, ton cavalier est att
 ::: qcm reponse="c"
 Pourquoi le cavalier d4 est-il une cible dans l'Écossaise ?
 - [a] Parce qu'il est cloué
-- [b] Parce qu'il ne peut pas reculer
-- [c] Parce qu'il est seul au centre : chaque pièce noire qui l'attaque se développe en même temps
-> …Fc5, …Df6, …Cf6 : les Noirs gagnent du temps sur lui.
+- [b] Parce qu'il ne peut pas reculer, comme tout pion
+- [c] Seul au centre, il devient une cible
+> …Fc5, …Df6, …Cf6 : les Noirs gagnent du [[temps]] sur lui.
 :::
 
 ::: qcm reponse="a"
@@ -130,7 +150,7 @@ Le **gambit Göring** va plus loin : 4.c3 dxc3 5.Cxc3. Les Blancs ont donné un 
 ::: qcm reponse="b"
 Dans le gambit écossais (4.Fc4), que font les Blancs au lieu de reprendre en d4 ?
 - [a] Ils roquent
-- [b] Ils développent le fou vers f7, en laissant le pion d4 aux Noirs pour un temps
+- [b] Ils sortent le fou vers f7
 - [c] Ils échangent les dames
 > On retrouve les idées de l'Italienne.
 :::
@@ -151,22 +171,22 @@ Les Noirs ont pris ton pion e4 avec leur cavalier. Compte les attaquants et les 
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 f1d3 d7d5 e4d5 c6d5 e1g1 e8g8 c1g5" moteur="ouverture"
-Joue les quatre cavaliers écossais avec les Blancs : échange en c6 avant de développer ton fou en d3, puis roque et cloue le cavalier f6.
+Joue les quatre cavaliers écossais avec les Blancs : échange en c6 avant de développer ton fou en d3, puis [[roque]] et cloue le cavalier f6.
 :::
 
 ::: qcm reponse="c"
 Quel est le premier but de 3.d4 dans l'Écossaise ?
 - [a] Préparer le grand roque
-- [b] Gagner le pion e5 de force
-- [c] Ouvrir le centre tout de suite, au lieu de faire pression lentement
+- [b] Gagner le pion e5 de force, grâce au clouage
+- [c] Ouvrir le centre tout de suite
 > Après 3…exd4 4.Cxd4, les Blancs ont de l'espace au centre.
 :::
 
 ::: qcm reponse="a"
 Dans la ligne 5.Cc3 Fb4, pourquoi 6.Fd3? perd-il une pièce ?
-- [a] Le fou coupe la défense du cavalier d4 par la dame d1
+- [a] Le fou coupe la défense du cavalier d4
 - [b] Le fou d3 est attaqué
-- [c] Le cavalier c3 est cloué
+- [c] Le cavalier c3 est cloué sur le roi par le fou b4
 > Un coup naturel peut retirer un défenseur sans qu'on s'en aperçoive.
 :::
 
@@ -182,7 +202,7 @@ Qui a ramené l'Écossaise au plus haut niveau en 1990 ?
 Dans le gambit Göring, que reçoivent les Blancs pour le pion ?
 - [a] Une pièce
 - [b] Le droit de roquer des deux côtés
-- [c] Du temps : leurs pièces sortent plus vite
+- [c] Du temps
 > 5.Cxc3 développe une pièce en reprenant ; le fou f1 suit.
 :::
 
@@ -228,9 +248,9 @@ Tu as les Noirs. Les Blancs ont encore sauté en b5 pour viser c7, avec leur fou
 
 ::: qcm reponse="a"
 Pourquoi 6.Cb5? perd-il dans la ligne 4…Fc5 5.Fe3 Df6 ?
-- [a] Après …Fxe3 fxe3, la dame noire entre en h4 avec échec, puis prend e4
+- [a] La dame entre en h4 avec échec
 - [b] Parce que le cavalier b5 est cloué
-- [c] Parce que les Noirs matent en f2
+- [c] Parce que les Noirs matent en f2 avec la dame et le fou
 > Le cavalier ne défendait plus rien au centre, et le roi blanc s'est affaibli.
 :::
 
@@ -245,15 +265,15 @@ Dans la variante Mieses, où va le cavalier noir chassé par 8.c4 ?
 ::: qcm reponse="b"
 Après 4…Cxd4 5.Dxd4, où est la dame blanche ?
 - [a] Exposée : elle sera chassée sans conséquence
-- [b] Au centre, très active, mais elle peut être attaquée avec gain de temps
+- [b] Active, mais exposée aux attaques
 - [c] Enfermée
 > …Cf6, …Fc5 ou …c5 peuvent la chasser en développant une pièce.
 :::
 
 ::: qcm reponse="a"
 Dans les quatre cavaliers écossais, que font les Noirs avec 5…Fb4 ?
-- [a] Ils clouent le cavalier c3, qui défend e4
-- [b] Ils préparent le grand roque
+- [a] Ils clouent le cavalier c3
+- [b] Ils préparent le grand roque en libérant la case
 - [c] Ils attaquent d4
 > Le pion e4 perd un défenseur : les Blancs échangent en c6 et jouent Fd3.
 :::
@@ -266,17 +286,13 @@ Dans le gambit écossais, quel point le fou c4 vise-t-il ?
 > Comme dans l'Italienne : f7, défendu par le seul roi.
 :::
 
-::: qcm reponse="b"
-Combien de temps durait une partie par correspondance entre Édimbourg et Londres dans les années 1820 ?
-- [a] Une soirée
-- [b] Des mois
-- [c] Une semaine exactement
-> Chaque coup voyageait par la poste.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 f1d3 d7d5 e4d5 c6d5 e1g1 e8g8" moteur="ouverture"
+Avec les Noirs, joue les Quatre cavaliers écossais : cloue le cavalier c3 avec …Fb4, reprends vers le centre, puis frappe avec …d5.
 :::
 
 ::: qcm reponse="a"
 Pourquoi les Noirs prennent-ils en d4 après 3.d4 ?
-- [a] Parce qu'ils n'ont pas de bon moyen de garder e5
+- [a] Ils ne peuvent pas garder e5
 - [b] Pour gagner un pion
 - [c] Parce que c'est le seul coup légal
 > 3…d6 tient e5, mais laisse les Blancs prendre en e5 ou garder un centre plus grand.

@@ -5,7 +5,7 @@ ordre: 5
 ---
 # Histoire
 
-Voici l'histoire la plus spectaculaire des échecs : celle d'une pièce minuscule devenue toute-puissante. Dans le [[shatranj]], le conseiller du roi, le *firzan* (ou *fers*), ne faisait qu'**un pas en diagonale**. En Europe, il devient peu à peu la « reine », mais garde, pendant des siècles, ce pas timide.
+Voici l'histoire la plus spectaculaire des échecs : celle d'une pièce minuscule devenue toute-puissante. Dans le [[shatranj]], le conseiller du roi, le *firzan* (ou *fers*), ne faisait qu'**un pas en [[diagonale]]**. En Europe, il devient peu à peu la « reine », mais garde, pendant des siècles, ce pas timide.
 
 ::: position fen="k7/8/8/8/3Q4/8/8/7K w - - 0 1" cases="d1,d2,d3,d5,d6,d7,d8,a4,b4,c4,e4,f4,g4,h4,a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
 Puis, à la fin du XVᵉ siècle, en Europe du Sud, la réforme éclate comme un coup de tonnerre : la dame peut désormais traverser l'échiquier d'un bout à l'autre, en ligne droite comme en diagonale. Les contemporains parlent d'échecs « de la dame enragée ». Les parties, autrefois lentes, deviennent soudain rapides, tranchantes, pleines de pièges. Un jeu vieux de près de mille ans renaît : ce sont les échecs modernes, ceux que tu joues aujourd'hui.
@@ -21,9 +21,9 @@ Comment se déplaçait l'ancêtre de la dame dans le shatranj ?
 
 # Théorie
 
-La dame, la plus puissante et la plus convoitée des pièces, vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Au centre d'un échiquier vide, elle contrôle 27 cases. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
+La dame, la plus puissante et la plus convoitée des pièces, vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Au [[centre]] d'un échiquier vide, elle contrôle 27 cases. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
 
-**Comment trouver une attaque double** : repère les cibles (le roi, les pièces non protégées), puis cherche une case d'où la dame les attaque **en même temps**. Si l'une des menaces est un échec, l'adversaire doit d'abord le parer, et l'autre menace passe.
+**Comment trouver une attaque double** : repère les cibles (le roi, les pièces non protégées), puis cherche une case d'où la dame les attaque **en même temps**. Si l'une des menaces est un [[échec]], l'adversaire doit d'abord le parer, et l'autre menace passe.
 
 ::: position fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" fleches="d1d5,d5g8,d5a8"
 Ici, **Dd5+** donne échec au roi et attaque en même temps la tour a8. Le roi doit répondre à l'échec, et la tour tombe.
@@ -35,8 +35,8 @@ Mais sa valeur est aussi sa faiblesse : trop précieuse pour s'échanger contre 
 
 ::: qcm reponse="a"
 Pourquoi ne sort-on pas la dame trop tôt ?
-- [a] Parce que les pièces adverses l'attaquent en se développant, et gagnent du temps
-- [b] Parce que c'est interdit avant le roque
+- [a] Les pièces adverses l'attaquent en se développant
+- [b] Parce que c'est interdit par les règles avant le roque
 - [c] Parce qu'elle ne peut pas revenir
 > Chaque fois qu'elle doit fuir, l'adversaire sort une pièce de plus.
 :::
@@ -59,7 +59,7 @@ Comment s'en défendre ? Ici, la dame et le fou menacent déjà **Dxf7#**. La me
 
 ::: qcm reponse="b" fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
 Les Noirs ont le trait. Quelle est la meilleure défense ?
-- [a] …Cf6, qui développe une pièce
+- [a] …Cf6, qui développe une pièce et défend la case h7
 - [b] …g6, qui pare le mat et chasse la dame
 - [c] …d6, qui ouvre le fou c8
 > …Cf6?? et …d6?? permettent Dxf7#. …g6 bloque la diagonale h5-f7 et attaque la dame, qui doit reculer.
@@ -92,7 +92,7 @@ Combien vaut la dame ?
 :::
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
-La dame non plus n'est pas à l'abri d'une fourchette. Gagne-la.
+La dame non plus n'est pas à l'abri d'une [[fourchette]]. Gagne-la.
 :::
 
 # Pièges
@@ -102,7 +102,7 @@ Le **[[mat-du-lion|mat du lion]]**, le plus rapide possible : après 1.f3 e5 2.g
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" cases="a2,b8"
-La **dame gourmande** : la dame noire est allée croquer un pion en a2, très loin de son roi. Délicieux, sans doute ; pendant ce temps, plus personne ne garde la dernière rangée.
+La **dame gourmande** : la dame noire est allée croquer un pion en a2, très loin de son roi. Délicieux, sans doute ; pendant ce temps, plus personne ne garde la dernière [[rangée]].
 :::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" solution="b1b8"
@@ -121,8 +121,8 @@ Et elle a besoin de son roi pour mater : seule, elle peut donner mille échecs s
 
 ::: qcm reponse="b" fen="2r3k1/2p2ppp/3bn3/8/8/7P/P4PP1/3Q2K1 w - - 0 1"
 Qui est le mieux ici ?
-- [a] Les Blancs : la dame est la pièce la plus forte
-- [b] Les Noirs : tour, fou et cavalier valent plus que la dame
+- [a] Les Blancs, car la dame est la pièce la plus forte
+- [b] Les Noirs : 11 points contre 9
 - [c] Personne : 9 contre 9, c'est égal
 > 5 + 3 + 3 = 11 contre 9, et les pièces se protègent entre elles.
 :::
@@ -132,7 +132,7 @@ Qui est le mieux ici ?
 ::: qcm reponse="a"
 Qu'est-ce qu'une attaque double ?
 - [a] Un coup qui crée deux menaces à la fois
-- [b] Deux pièces qui attaquent la même case
+- [b] Deux pièces qui attaquent la même case, l'une derrière l'autre
 - [c] Un échec donné deux fois de suite
 > L'adversaire ne peut parer qu'une menace : l'autre réussit.
 :::
@@ -140,7 +140,7 @@ Qu'est-ce qu'une attaque double ?
 ::: qcm reponse="c"
 Quand la dame est-elle devenue la pièce la plus forte ?
 - [a] Dans le chaturanga
-- [b] Au XIXᵉ siècle
+- [b] Au XIXᵉ siècle, avec les premiers tournois
 - [c] À la fin du XVᵉ siècle, en Europe
 > Les « échecs de la dame enragée » marquent la naissance du jeu moderne.
 :::
@@ -157,8 +157,8 @@ Quelle case vise le mat du berger ?
 Que faut-il sortir en premier dans l'ouverture ?
 - [a] Les cavaliers et les fous
 - [b] La dame
-- [c] Les tours
-> Les pièces mineures d'abord ; la dame et les tours ensuite.
+- [c] Les tours, sur les colonnes ouvertes
+> Les [[piece-mineure|pièces mineures]] d'abord ; la dame et les tours ensuite.
 :::
 
 ::: qcm reponse="c"
@@ -235,8 +235,8 @@ Dans le mat du lion, quels coups blancs ouvrent la diagonale du roi ?
 
 ::: qcm reponse="a"
 Pourquoi dit-on que la dame « gagne des temps » à l'adversaire quand elle sort trop tôt ?
-- [a] Chaque attaque contre elle développe une pièce adverse
-- [b] Elle fait perdre du temps à la pendule
+- [a] Chaque attaque contre elle aide l'adversaire
+- [b] Elle fait perdre du temps à la pendule, car il faut beaucoup calculer
 - [c] Elle doit rester à côté du roi
 > Elle doit fuir à chaque attaque : l'adversaire, lui, avance.
 :::
@@ -252,8 +252,8 @@ Quelles pièces la dame combine-t-elle ?
 ::: qcm reponse="b"
 Comment appelait-on l'ancêtre de la dame dans le shatranj ?
 - [a] L'alfil
-- [b] Le fers (ou firzan), le conseiller
-- [c] Le rukh
+- [b] Le fers, le conseiller
+- [c] Le rukh, ancêtre de la tour
 > L'alfil est l'ancêtre du fou, le rukh celui de la tour.
 :::
 
@@ -261,7 +261,7 @@ Comment appelait-on l'ancêtre de la dame dans le shatranj ?
 Pourquoi …g6 est-elle la défense la plus active ?
 - [a] Elle pare le mat et attaque la dame
 - [b] Elle développe une pièce
-- [c] Elle prépare le roque côté dame
+- [c] Elle prépare le grand roque et ouvre la colonne b
 > La dame blanche doit fuir : les Noirs gagnent un temps.
 :::
 

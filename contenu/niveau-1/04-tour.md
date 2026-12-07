@@ -13,8 +13,8 @@ En vieux français, on l'appelait le **roc**, du persan *rukh*. Le mot vit encor
 
 ::: qcm reponse="a"
 D'où vient le mot « roque » ?
-- [a] De « roc », l'ancien nom de la tour, venu du persan *rukh*
-- [b] Du roi, qui « roque » en se cachant
+- [a] De « roc », l'ancien nom de la tour
+- [b] Du roi, qui « roque » en se cachant derrière ses pions
 - [c] D'une règle inventée au XXᵉ siècle
 > La tour s'appelait le roc ; le roque est le coup du roc.
 :::
@@ -24,22 +24,22 @@ D'où vient le mot « roque » ?
 La tour vaut **5**. Au début de la partie, pourtant, enfermée dans son coin, derrière le mur de ses propres pions, elle ne voit rien. Tant que ses lignes restent fermées, la plus lourde des pièces après la dame n'est qu'une pierre. Mais qu'une ligne s'ouvre, et la pierre devient torrent : une tour n'a de force que sur une **ligne libre**, et tout son jeu consiste à en trouver une.
 
 ::: position fen="r5k1/pp3ppp/2p5/8/8/2P5/PP3PPP/3R2K1 w - - 0 1" cases="d1,d2,d3,d4,d5,d6,d7,d8"
-**Les [[colonne-ouverte|colonnes ouvertes]].** Une colonne sans aucun pion est une autoroute pour la tour. Sur une colonne fermée, elle bute sur son propre pion ; ici, la tour d1 tient toute la colonne *d*, de d2 à d8.
+**Les [[colonne-ouverte|colonnes ouvertes]].** Une [[colonne]] sans aucun pion est une autoroute pour la tour. Sur une colonne fermée, elle bute sur son propre pion ; ici, la tour d1 tient toute la colonne *d*, de d2 à d8.
 
-**Comment s'en servir**, en trois temps :
+**Comment s'en servir**, en trois [[temps]] :
 1. **occupe** la colonne ouverte la première ;
 2. **double** tes tours dessus si l'adversaire la conteste ;
-3. **entre** dans le camp adverse, le plus souvent par la 7ᵉ rangée.
+3. **entre** dans le camp adverse, le plus souvent par la 7ᵉ [[rangée]].
 
 Une colonne avec seulement des pions adverses est **semi-ouverte** : la tour y attaque le pion qui la ferme.
 :::
 
 ::: position fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" cases="b7,c7,d7,e7,f7,g7,h7"
-**La 7ᵉ rangée.** Une tour qui entre sur la 7ᵉ rangée prend le camp adverse à revers : elle attaque les pions encore sur leur case de départ. Pourquoi ils sont si faibles : des pions côte à côte ne se protègent pas, un pion ne protège qu'en diagonale vers l'avant. Il faut donc des pièces pour les défendre. En plus, la tour enferme le roi sur la dernière rangée. Deux tours sur la 7ᵉ sont souvent décisives : le camp adverse ressemble alors à une ville dont les remparts sont tombés.
+**La 7ᵉ rangée.** Une tour qui entre sur la 7ᵉ rangée prend le camp adverse à revers : elle attaque les pions encore sur leur case de départ. Pourquoi ils sont si faibles : des pions côte à côte ne se protègent pas, un pion ne protège qu'en [[diagonale]] vers l'avant. Il faut donc des pièces pour les défendre. En plus, la tour enferme le roi sur la dernière rangée. Deux tours sur la 7ᵉ sont souvent décisives : le camp adverse ressemble alors à une ville dont les remparts sont tombés.
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" cases="g8,f7,g7,h7" fleches="a1a8"
-**Le [[mat-du-couloir|mat du couloir]].** Le roi g8 est enfermé par ses propres pions f7, g7 et h7 : il ne peut pas monter. Une tour qui arrive sur la dernière rangée lui donne échec, et il n'a aucune case de fuite. **Ta8** est mat. Le remède, une case de fuite créée à l'avance, est expliqué dans les Pièges.
+**Le [[mat-du-couloir|mat du couloir]].** Le roi g8 est enfermé par ses propres pions f7, g7 et h7 : il ne peut pas monter. Une tour qui arrive sur la dernière rangée lui donne [[échec]], et il n'a aucune case de fuite. **Ta8** est mat. Le remède, une case de fuite créée à l'avance, est expliqué dans les Pièges.
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1" cases="d1,e1"
@@ -61,7 +61,7 @@ La tour sait aussi faire l'**[[enfilade]]** : **Te1+** attaque le roi, qui doit 
 :::
 
 ::: position fen="6k1/5ppp/8/1P6/8/8/5PPP/1R4K1 w - - 0 1" cases="b2,b3,b4,b5" eval="+-"
-**La tour derrière le pion passé.** Suis la colonne *b* : la tour b1 voit b2, b3, b4, et elle protège son pion b5. Quand le pion monte en b6, la tour gagne une case : b5. En b7, encore une. Plus le pion avance, plus la tour tient de terrain derrière lui, et elle l'escorte jusqu'à la promotion.
+**La tour derrière le [[pion passé]].** Suis la colonne *b* : la tour b1 voit b2, b3, b4, et elle protège son pion b5. Quand le pion monte en b6, la tour gagne une case : b5. En b7, encore une. Plus le pion avance, plus la tour tient de terrain derrière lui, et elle l'escorte jusqu'à la [[promotion]].
 :::
 
 ::: position fen="1R6/5pkp/6p1/1P6/8/8/5PPP/6K1 w - - 0 1" cases="b6,b7"
@@ -69,7 +69,7 @@ La tour sait aussi faire l'**[[enfilade]]** : **Te1+** attaque le roi, qui doit 
 :::
 
 ::: position fen="1R6/5pk1/6p1/8/1p6/8/5PPP/6K1 w - - 0 1" cases="b7,b6,b5,b4"
-**La règle de Tarrasch.** Siegbert Tarrasch (1862-1934), médecin allemand, fut l'un des meilleurs joueurs du monde à la fin du XIXᵉ siècle, et surtout un grand professeur : ses livres ont formé des générations de joueurs. On lui attribue cette règle des finales : **les tours se placent derrière les pions passés**. Derrière les tiens, pour les pousser ; derrière ceux de l'adversaire, pour les freiner. Ici, la tour b8 se tient derrière le pion noir b4 : elle l'attaque déjà, et s'il avance, elle le suit en gardant toute la colonne derrière lui.
+**La règle de Tarrasch.** Siegbert Tarrasch (1862-1934), médecin allemand, fut l'un des meilleurs joueurs du monde à la fin du XIXᵉ siècle, et surtout un grand professeur : ses livres ont formé des générations de joueurs. On lui attribue cette règle des [[finale|finales]] : **les tours se placent derrière les pions passés**. Derrière les tiens, pour les pousser ; derrière ceux de l'adversaire, pour les freiner. Ici, la tour b8 se tient derrière le pion noir b4 : elle l'attaque déjà, et s'il avance, elle le suit en gardant toute la colonne derrière lui.
 :::
 
 ::: position fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" fleches="b1b8"
@@ -123,11 +123,11 @@ Belle excursion de la tour noire jusqu'en b2. Montre-lui ce qu'elle a laissé de
 # Limites
 
 ::: position fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1" eval="="
-Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin, celui de la couleur opposée à celle du fou. Là, le fou peut le plus souvent s'interposer contre les échecs, et les tentatives de mat finissent en pat. Dans le coin de la couleur du fou, au contraire, il existe des mats : c'est le mauvais coin. Avoir « la [[qualite|qualité]] » de plus ne suffit pas toujours.
+Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin, celui de la couleur opposée à celle du fou. Là, le fou peut le plus souvent s'interposer contre les échecs, et les tentatives de mat finissent en [[pat]]. Dans le coin de la couleur du fou, au contraire, il existe des mats : c'est le mauvais coin. Avoir « la [[qualite|qualité]] » de plus ne suffit pas toujours.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1"
-Et au début de la partie, la tour ne sert à rien : elle est enfermée dans son coin. Il faut d'abord sortir les pièces mineures et roquer pour qu'elle entre en jeu.
+Et au début de la partie, la tour ne sert à rien : elle est enfermée dans son coin. Il faut d'abord sortir les [[piece-mineure|pièces mineures]] et roquer pour qu'elle entre en jeu.
 :::
 
 ::: qcm reponse="b" fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1"
@@ -135,7 +135,7 @@ Que vaut cette finale tour contre fou ?
 - [a] Gagnante pour les Blancs, qui ont une tour
 - [b] Généralement nulle
 - [c] Gagnante pour les Noirs, dont le fou est actif
-> Sans pions, tour contre fou est le plus souvent une nulle.
+> Sans pions, tour contre fou est le plus souvent une [[nulle]].
 :::
 
 # Évaluation
@@ -158,8 +158,8 @@ Où placer une tour pour soutenir un pion passé ?
 
 ::: qcm reponse="b"
 Qu'est-ce qu'une luft ?
-- [a] Une tour sur la 7ᵉ rangée
-- [b] Une case de fuite créée pour le roi en avançant un pion
+- [a] Une tour installée sur la 7ᵉ rangée, chez l'adversaire
+- [b] Une case de fuite pour le roi
 - [c] Une colonne ouverte
 > Elle évite le mat du couloir.
 :::
@@ -168,7 +168,7 @@ Qu'est-ce qu'une luft ?
 Pourquoi la 7ᵉ rangée est-elle si forte pour une tour ?
 - [a] Parce qu'on y fait une dame
 - [b] Parce qu'elle y est protégée
-- [c] Parce qu'elle attaque les pions de départ et enferme le roi
+- [c] Elle attaque les pions et enferme le roi
 > Les pions de la 7ᵉ ne se protègent pas entre eux de côté.
 :::
 
@@ -238,8 +238,8 @@ Enfilade.
 
 ::: qcm reponse="b"
 Que veut dire « doubler les tours » ?
-- [a] Avoir deux tours de plus
-- [b] Placer ses deux tours l'une derrière l'autre sur une même colonne
+- [a] Avoir deux tours de plus que l'adversaire après des échanges
+- [b] Mettre ses deux tours sur une même colonne
 - [c] Échanger les deux tours
 > Doublées sur une colonne ouverte, elles exercent une pression énorme.
 :::
@@ -255,8 +255,8 @@ Qu'est-ce qu'une colonne semi-ouverte ?
 ::: qcm reponse="c"
 Comment « relie »-t-on ses tours ?
 - [a] En les échangeant
-- [b] En les mettant sur la 7ᵉ rangée
-- [c] En développant les autres pièces et en roquant, pour libérer la première rangée
+- [b] En les mettant tout de suite sur la 7ᵉ rangée, par les colonnes a et h
+- [c] En développant les pièces et en roquant
 > Une fois reliées, elles se protègent mutuellement.
 :::
 
@@ -270,9 +270,9 @@ Ta8+ est-il mat ici ?
 
 ::: qcm reponse="a"
 Qu'appelle-t-on « gagner la qualité » ?
-- [a] Gagner une tour contre un fou ou un cavalier
+- [a] Gagner une tour contre une pièce mineure
 - [b] Gagner un pion
-- [c] Promouvoir un pion
+- [c] Promouvoir un pion en tour plutôt qu'en dame
 > Tour (5) contre pièce mineure (3) : un gain de 2.
 :::
 

@@ -2,6 +2,7 @@
 id: n2-caro-kann
 titre: La Caro-Kann
 ordre: 16
+repertoire: true
 ---
 # Histoire
 
@@ -19,7 +20,7 @@ Les joueurs d'attaque la trouvent ennuyeuse. Ses partisans répondent que l'ennu
 Quelle différence entre la Caro-Kann et la Française ?
 - [a] La Caro-Kann ne joue jamais …d5
 - [b] La Caro-Kann attaque e4 dès le premier coup
-- [c] La Caro-Kann prépare …d5 avec le pion c, sans enfermer le fou c8
+- [c] Le fou c8 n'y est pas enfermé
 > Le fou c8 peut sortir en f5 ou en g4.
 :::
 
@@ -34,30 +35,53 @@ Quelle différence entre la Caro-Kann et la Française ?
 :::
 
 ::: position fen="rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5" eval="="
-**L'avance.** Après 3.e5 Ff5, les Noirs ont sorti leur fou avant de jouer …e6 : c'est le grand avantage sur la Française. Ils attaquent ensuite la chaîne de pions avec …c5, comme en Française, mais avec un temps de retard, car le pion c est passé par c6.
+**L'avance.** Après 3.e5 Ff5, les Noirs ont sorti leur fou avant de jouer …e6 : c'est le grand avantage sur la Française. Ils attaquent ensuite la [[chaîne de pions]] avec …c5, comme en Française, mais avec un [[temps]] de retard, car le pion c est passé par c6.
 
 **La méthode**, avec les Noirs :
 1. sors ton fou c8 (en f5 ou en g4) **avant** de jouer …e6 ;
 2. développe ton cavalier b8 en d7, où il ne gêne pas le pion c ;
-3. vise une position solide, puis frappe le centre avec …c5 ou …e5 au bon moment.
+3. vise une position solide, puis frappe le [[centre]] avec …c5 ou …e5 au bon moment.
 :::
 
 ::: qcm reponse="a"
 Pourquoi les Noirs jouent-ils 4…Ff5 avant …e6 dans la Classique ?
-- [a] Pour sortir le fou avant que le pion e6 ne l'enferme
-- [b] Pour préparer le grand roque
+- [a] Pour sortir le fou avant …e6
+- [b] Pour préparer le grand roque en libérant la première rangée
 - [c] Pour gagner le pion e4
 > C'est l'avantage de la Caro-Kann sur la Française.
 :::
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6 h2h4 h7h6 g1f3 b8d7 h4h5 g6h7 f1d3 h7d3 d1d3" camp="noirs"
+Toute la ligne, coup par coup, jusqu'à la [[variante]] classique. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs préparent …d5 sans enfermer le fou c8.
+- Les Blancs prennent le centre.
+- Les Noirs attaquent e4.
+- Le cavalier le défend.
+- Les Noirs prennent.
+- Les Blancs reprennent avec le cavalier.
+- Le fou sort avant …e6 et attaque le cavalier : c'est la variante classique.
+- Le cavalier recule en attaquant le fou.
+- Le fou s'écarte sans quitter la [[diagonale]].
+- Les Blancs menacent h5, qui enfermerait le fou.
+- Les Noirs préparent une case de retraite en h7.
+- Les Blancs se développent.
+- Le cavalier contrôle e5.
+- Le pion chasse le fou.
+- Le fou recule sur sa diagonale.
+- Les Blancs proposent l'échange des fous.
+- Les Noirs acceptent.
+- La dame reprend : les Blancs ont de l'espace, les Noirs aucune faiblesse.
+:::
+
 ::: position fen="r2qkbnr/pp1nppp1/2p4p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R b KQkq - 0 10" eval="="
-**La Classique en action.** Après 4…Ff5 5.Cg3 Fg6 6.h4 h6 7.Cf3 Cd7 8.h5 Fh7 9.Fd3 Fxd3 10.Dxd3, les Blancs ont pris de l'espace à l'aile roi et forcé l'échange des fous. Les Noirs n'ont aucune faiblesse : …e6, …Cgf6, …Fe7 ou …Dc7, et souvent le grand roque. La partie sera longue.
+**La Classique en action.** Après 4…Ff5 5.Cg3 Fg6 6.h4 h6 7.Cf3 Cd7 8.h5 Fh7 9.Fd3 Fxd3 10.Dxd3, les Blancs ont pris de l'espace à l'aile roi et forcé l'échange des fous. Les Noirs n'ont aucune faiblesse : …e6, …Cgf6, …Fe7 ou …Dc7, et souvent le grand [[roque]]. La partie sera longue.
 :::
 
 ::: position fen="rnbqkb1r/pp3ppp/4pn2/3p4/2PP4/2N2N2/PP3PPP/R1BQKB1R b KQkq - 1 6"
-**L'attaque Panov.** Avec 3.exd5 cxd5 4.c4, les Blancs changent la structure : la position ressemble alors à un Gambit dame. Un pion isolé apparaît souvent en d4 ou en d5. Le jeu devient plus ouvert, avec des pièces actives des deux côtés.
+**L'attaque Panov.** Avec 3.exd5 cxd5 4.c4, les Blancs changent la structure : la position ressemble alors à un [[Gambit]] dame. Un [[pion isolé]] apparaît souvent en d4 ou en d5. Le jeu devient plus ouvert, avec des pièces actives des deux côtés.
 :::
 
 ::: position fen="r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/1QPB4/PP3PPP/RN2K1NR b KQkq - 4 7" fleches="b3b7,b3d5"
@@ -67,7 +91,7 @@ Pourquoi les Noirs jouent-ils 4…Ff5 avant …e6 dans la Classique ?
 ::: qcm reponse="b" fen="r2qkb1r/pp2pppp/2n2n2/3p4/3P1Bb1/1QPB4/PP3PPP/RN2K1NR b KQkq - 4 7"
 Que vise la dame blanche en b3 ?
 - [a] Le roi noir
-- [b] Le pion b7 et le pion d5
+- [b] Les pions b7 et d5
 - [c] Le fou g4
 > Les Noirs défendent calmement.
 :::
@@ -79,19 +103,19 @@ Tu as les Noirs. Joue la Caro-Kann classique : prépare …d5, prends en e4, sor
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 e7e6 f1e2" moteur="ouverture"
-Joue l'avance avec les Blancs contre la Caro-Kann : prends le centre, avance ton pion e, puis développe ton aile roi tranquillement.
+Joue l'avance avec les Blancs contre la Caro-Kann : prends le centre, avance ton pion e, puis développe ton [[aile roi]] tranquillement.
 :::
 
 ::: qcm reponse="c"
 Dans la Caro-Kann, sur quelle case va souvent le cavalier b8 ?
 - [a] En c6
 - [b] En a6
-- [c] En d7, où il ne gêne pas le pion c
+- [c] En d7
 > Le pion c6 occupe la case habituelle du cavalier.
 :::
 
 ::: qcm reponse="a"
-Dans l'attaque Panov, à quelle ouverture ressemble la position ?
+Dans l'attaque Panov, à quelle [[ouverture]] ressemble la position ?
 - [a] Au Gambit dame
 - [b] À l'Italienne
 - [c] À la Sicilienne Dragon
@@ -107,8 +131,8 @@ Dans l'attaque Panov, à quelle ouverture ressemble la position ?
 ::: qcm reponse="b"
 Après 5.De2, pourquoi 5…Cgf6?? perd-il tout de suite ?
 - [a] Parce que le cavalier f6 est cloué
-- [b] Parce que Cd6 est mat : le pion e7, cloué par la dame e2, ne peut pas prendre
-- [c] Parce que la dame blanche prend f7 avec mat
+- [b] À cause du mat Cd6
+- [c] Parce que la dame blanche prend f7 avec mat, aidée du fou c4
 > Le roi noir est entouré par ses propres pièces.
 :::
 
@@ -119,14 +143,14 @@ Après 5.De2, pourquoi 5…Cgf6?? perd-il tout de suite ?
 :::
 
 ::: position fen="r1bqkb1r/pp1n1ppp/2p1pn2/6N1/2BP4/8/PPP1QPPP/R1B1K1NR b KQkq - 1 7" fleches="g5f7,e2e6"
-**Le cavalier g5 et le point f7.** Dans certaines lignes, les Blancs posent un cavalier en g5 pour viser f7 et e6. Le coup …h6, qui chasse ce cavalier, semble naturel ; il peut pourtant ouvrir la porte à un sacrifice en f7 ou en e6. Avant de chasser une pièce, il faut regarder où elle peut aller.
+**Le cavalier g5 et le point f7.** Dans certaines lignes, les Blancs posent un cavalier en g5 pour viser f7 et e6. Le coup …h6, qui chasse ce cavalier, semble naturel ; il peut pourtant ouvrir la porte à un [[sacrifice]] en f7 ou en e6. Avant de chasser une pièce, il faut regarder où elle peut aller.
 :::
 
 ::: qcm reponse="c"
 Quel est le danger d'une Caro-Kann trop passive ?
-- [a] Perdre le droit au roque
+- [a] Perdre le droit au roque après un échec
 - [b] Perdre la dame
-- [c] Étouffer faute d'espace, si les Noirs ne frappent jamais le centre
+- [c] Étouffer faute d'espace
 > Il faut jouer …c5 ou …e5 au bon moment.
 :::
 
@@ -154,8 +178,8 @@ Qui a fait de la Caro-Kann l'une de ses armes favorites ?
 
 ::: qcm reponse="b"
 Dans la Classique, pourquoi le fou noir recule-t-il en g6 après 5.Cg3 ?
-- [a] Pour attaquer le pion g2
-- [b] Parce que le cavalier g3 l'attaque, et que g6 garde la diagonale
+- [a] Pour attaquer le pion g2 et la tour h1 derrière lui
+- [b] Le cavalier g3 l'attaque
 - [c] Pour préparer le petit roque
 > Ensuite, h4-h5 le chasse encore.
 :::
@@ -164,7 +188,7 @@ Dans la Classique, pourquoi le fou noir recule-t-il en g6 après 5.Cg3 ?
 Dans l'avance (3.e5 Ff5), quel avantage la Caro-Kann a-t-elle sur la Française ?
 - [a] Un pion de plus
 - [b] Le roi déjà roqué
-- [c] Le fou c8 est sorti avant …e6
+- [c] Le fou c8 est sorti
 > En contrepartie, …c5 coûte un temps de plus.
 :::
 
@@ -179,7 +203,7 @@ Quel coup noir les Blancs attendent-ils après 5.De2 dans le piège Cd6# ?
 ::: qcm reponse="b"
 Dans la Classique, pourquoi les Blancs jouent-ils h4-h5 ?
 - [a] Pour préparer le petit roque
-- [b] Pour chasser le fou noir et gagner de l'espace à l'aile roi
+- [b] Pour chasser le fou noir
 - [c] Pour attaquer le pion c6
 > Le fou recule de g6 en h7, puis s'échange en d3.
 :::
@@ -218,7 +242,7 @@ Le coup naturel des Noirs a laissé une case libre à ton cavalier.
 
 ::: qcm reponse="a"
 Pourquoi la dame e2 rend-elle le pion e7 incapable de prendre en d6 ?
-- [a] Parce qu'elle le cloue devant le roi e8
+- [a] Elle le cloue sur le roi
 - [b] Parce qu'elle l'attaque deux fois
 - [c] Parce que le pion e7 est déjà parti
 > Un pion cloué ne défend plus rien.
@@ -228,62 +252,50 @@ Pourquoi la dame e2 rend-elle le pion e7 incapable de prendre en d6 ?
 Pourquoi les Blancs jouent-ils parfois 5.De2 dans la Caro-Kann ?
 - [a] Pour préparer le petit roque
 - [b] Pour protéger le pion d4
-- [c] Pour tendre le piège Cd6#, en clouant le pion e7
+- [c] Pour tendre le piège Cd6#
 > Le coup bouche le fou f1 : c'est un pari.
 :::
 
 ::: qcm reponse="b"
 Dans le sacrifice 8.Cxf7 de la Caro-Kann, quelle case est ensuite visée ?
 - [a] La case a8
-- [b] Le pion e6, devant le roi noir, avec la dame e2
+- [b] Le pion e6
 - [c] La case h8
 > Après Rxf7, Dxe6+ attaque un roi sans abri.
 :::
 
-::: qcm reponse="a"
-Dans la ligne 5.Fd3 Cgf6 6.Cg5 h6?? 7.Ce6, que se passe-t-il si les Noirs prennent avec le pion f ?
-- [a] Fg6 est mat
-- [b] Les Blancs perdent leur fou
-- [c] Rien de spécial
-> Le pion f7 parti, la diagonale du fou d3 atteint le roi.
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4 g8f6 b1c3 e7e6 g1f3 f8e7 c4d5 f6d5 f1d3" moteur="ouverture"
+Avec les Blancs, joue l'attaque Panov : échange en d5, puis c4 contre le centre noir. Tu auras souvent un pion isolé en d4, mais des pièces actives.
 :::
 
-::: qcm reponse="b"
-Qui étaient Caro et Kann ?
-- [a] Deux champions du monde
-- [b] Un Anglais installé à Berlin et un Autrichien, qui analysent la défense vers 1886
-- [c] Deux frères italiens
-> Horatio Caro et Marcus Kann.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 e7e6 f1e2 c6c5 c1e3 b8d7 e1g1 g8e7" moteur="ouverture"
+Avec les Noirs, contre l'avance : sors ton fou en f5 avant …e6, puis frappe d4 avec …c5.
 :::
 
 ::: qcm reponse="c"
 Dans la Caro-Kann, quand les Noirs doivent-ils frapper le centre ?
 - [a] Jamais
-- [b] Dès le deuxième coup, avec …e5
-- [c] Quand leurs pièces sont développées, avec …c5 ou …e5
+- [b] Dès le deuxième coup, avec …e5, sans préparation
+- [c] Une fois les pièces sorties
 > Sinon la solidité devient une prison.
 :::
 
 ::: qcm reponse="a"
 Dans l'échange (3.exd5 cxd5), quelle est la structure des pions ?
-- [a] Une colonne c à moitié ouverte pour les Noirs, une colonne e ouverte
-- [b] Avec des pions doublés noirs
+- [a] Une colonne c à moitié ouverte
+- [b] Avec des pions doublés noirs sur la colonne f
 - [c] Avec un pion isolé blanc en e4
 > Une position calme et égale, qui demande de la patience.
 :::
 
-::: qcm reponse="b"
-Quelle réputation la Caro-Kann a-t-elle longtemps eue ?
-- [a] Celle d'une défense suicidaire
-- [b] Celle d'une défense solide mais sans ambition
-- [c] Celle d'une défense interdite
-> Karpov a prouvé qu'elle pouvait gagner.
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c6 d2d4 d7d5 e4d5 c6d5 f1d3 b8c6 c2c3 g8f6 c1f4 c8g4 d1b3 d8d7" moteur="ouverture"
+Avec les Noirs, contre l'échange : développe vite, sors ton fou en g4, et protège b7 avec ta dame.
 :::
 
 ::: qcm reponse="c"
 Dans la Caro-Kann classique, où le roi noir va-t-il souvent ?
-- [a] Il reste en e8 jusqu'à la finale
+- [a] Il reste en e8 jusqu'à la finale, protégé par les pions
 - [b] En f8, sans roquer
-- [c] Au grand roque, quand les Blancs ont avancé leurs pions h et g
+- [c] Au grand roque, parfois
 > Un roi s'abrite loin des pions qui avancent.
 :::

@@ -96,7 +96,7 @@ export async function verifierCatalogue(
   const verifierBlocs = async (ou: string, blocs: Bloc[]) => {
     for (const b of blocs) {
       if (b.type === 'exercice-coup') await verifierExercice(ou, b);
-      else if (b.position) await verifierPosition(ou, b.type === 'qcm' ? b.id : undefined, b.position);
+      else if (b.type !== 'ligne' && b.position) await verifierPosition(ou, b.type === 'qcm' ? b.id : undefined, b.position);
     }
   };
 

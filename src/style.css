@@ -281,6 +281,55 @@ button {
   font-size: 0.94rem;
 }
 
+/* Ligne commentée : navigation coup par coup. */
+.ligne-nav {
+  margin-top: 10px;
+}
+
+.ligne-nav .bouton {
+  min-width: 44px;
+}
+
+.ligne-commentaire {
+  margin-top: 10px;
+  padding: 10px 14px;
+  min-height: 3.2em;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.ligne-aide {
+  color: var(--texte-2);
+}
+
+.ligne-coups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+
+.ligne-coups button {
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--texte-2);
+  cursor: pointer;
+}
+
+.ligne-coups button:hover {
+  border-color: var(--bord);
+}
+
+.ligne-coups button.coup-courant {
+  background: var(--accent-doux);
+  border-color: var(--accent);
+  color: var(--texte);
+  font-weight: 600;
+}
+
 .qcm-choix {
   display: grid;
   gap: 8px;
@@ -1016,5 +1065,98 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .bloc-accepte {
     animation: none;
+  }
+}
+
+/* Ouverture mise au répertoire de l'élève. */
+.bouton.repertoire.marque {
+  color: var(--or);
+  border-color: var(--or);
+}
+
+/* Après une ligne : partie contre Stockfish. */
+.ligne-jouer {
+  margin-top: 12px;
+}
+
+.partie-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 16, 8, 0.55);
+}
+
+.partie-boite {
+  width: min(960px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 18px 22px 22px;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.partie-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.partie-entete h2 {
+  margin: 0;
+}
+
+.partie-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 14px;
+}
+
+.partie-echiquier {
+  width: 100%;
+  max-width: 560px;
+}
+
+.partie-niveau select {
+  margin-left: 6px;
+  font: inherit;
+}
+
+.partie-aide {
+  color: var(--texte-2);
+}
+
+.partie-statut {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.partie-statut[data-issue='victoire'] {
+  background: var(--accent-doux);
+  color: var(--accent);
+}
+
+.partie-statut[data-issue='defaite'] {
+  background: var(--erreur-doux);
+  color: var(--erreur);
+}
+
+.partie-coups {
+  min-height: 1.5em;
+  font-family: var(--serif);
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .partie-corps {
+    grid-template-columns: 1fr;
   }
 }

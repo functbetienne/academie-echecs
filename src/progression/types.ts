@@ -27,6 +27,10 @@ export interface Progression {
   exercices?: Record<string, ResultatExercice>;
   /** Modules dont le rappel a déjà été montré ; facultatif. */
   rappelsVus?: string[];
+  /** Modules d'ouverture que l'élève a mis dans son répertoire ; facultatif. */
+  repertoire?: string[];
+  /** Date de la dernière modification du répertoire (arbitre la fusion, indépendamment de majLe). */
+  repertoireMajLe?: string;
 }
 
 export type Etat = 'verrouille' | 'ouvert' | 'valide';

@@ -13,7 +13,7 @@ Au Moyen Âge, en Europe, on lui accorde pourtant un privilège : un **saut** à
 
 ::: qcm reponse="c"
 Quel est l'ancêtre du roque ?
-- [a] Le double pas du pion
+- [a] Le double pas du pion, ajouté à la même époque
 - [b] La promotion
 - [c] Le saut du roi à son premier coup
 > Le roi médiéval pouvait sauter à son premier coup ; le roque en est la forme codifiée.
@@ -24,7 +24,7 @@ Quel est l'ancêtre du roque ?
 Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il mène pourtant deux vies au cours d'une partie : souverain caché tant que l'orage gronde, il se fait soldat quand le calme revient.
 
 ::: position fen="r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7" cases="g1,f2,g2,h2"
-**En ouverture et en [[milieu-de-partie|milieu de partie]], il se cache.** Tant que les dames et beaucoup de pièces sont là, chaque ligne ouverte vers le roi peut mener au mat. Le roque le met à l'abri derrière trois pions (f2, g2, h2), loin du centre où les colonnes s'ouvrent en premier, et relie les tours. Un roi resté au centre quand les colonnes s'ouvrent est une cible.
+**En [[ouverture]] et en [[milieu-de-partie|milieu de partie]], il se cache.** Tant que les dames et beaucoup de pièces sont là, chaque ligne ouverte vers le roi peut mener au mat. Le roque le met à l'abri derrière trois pions (f2, g2, h2), loin du [[centre]] où les [[colonne|colonnes]] s'ouvrent en premier, et relie les tours. Un roi resté au centre quand les colonnes s'ouvrent est une cible.
 :::
 
 ::: position fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" cases="c4,d4,e4" eval="+-"
@@ -32,7 +32,7 @@ Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il mène
 :::
 
 ::: position fen="4k3/8/4K3/4P3/8/8/8/8 b - - 0 1" cases="e6,e7,e8,d7,f7"
-**L'[[opposition]] : quoi.** Deux rois ne peuvent jamais être côte à côte, car chacun serait en échec. Quand ils se font face sur une colonne, **une case entre eux**, cette case (ici e7) est interdite aux deux, et les cases d7 et f7 aussi : chacune touche les deux rois.
+**L'[[opposition]] : quoi.** Deux rois ne peuvent jamais être côte à côte, car chacun serait en [[échec]]. Quand ils se font face sur une colonne, **une case entre eux**, cette case (ici e7) est interdite aux deux, et les cases d7 et f7 aussi : chacune touche les deux rois.
 
 **Pourquoi c'est décisif.** Celui qui a le trait ne peut pas avancer : toutes les cases vers l'autre roi sont interdites. Aux échecs, on ne peut pas passer son tour : il doit **reculer ou s'écarter**, et l'autre roi passe. Pour une fois, avoir le trait est un fardeau. Celui qui **n'a pas** le trait garde donc l'opposition. Ici, les Noirs ont le trait : les Blancs ont l'opposition.
 
@@ -41,7 +41,7 @@ Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il mène
 
 ::: qcm reponse="b"
 Quel est le rôle du roi en finale ?
-- [a] Rester caché dans un coin
+- [a] Rester caché dans un coin jusqu'à la fin de la partie
 - [b] Devenir actif et soutenir ses pions
 - [c] Aucun, il ne peut plus bouger
 > Sans dames, le danger de mat diminue et le roi devient une pièce d'attaque.
@@ -52,7 +52,7 @@ Quel est le rôle du roi en finale ?
 Roi et pion contre roi : c'est la finale la plus fréquente de toutes, et tout se joue avec l'opposition et les **cases clés**.
 
 ::: position fen="8/8/3k4/8/8/3K4/3P4/8 w - - 0 1" cases="c4,d4,e4" eval="+-"
-**Les cases clés.** Pour un pion qui n'a pas encore passé la moitié de l'échiquier, les cases clés sont les **trois cases situées deux rangées devant lui**. Pour le pion d2 : c4, d4 et e4.
+**Les cases clés.** Pour un pion qui n'a pas encore passé la moitié de l'échiquier, les cases clés sont les **trois cases situées deux [[rangee|rangées]] devant lui**. Pour le pion d2 : c4, d4 et e4.
 
 **La règle.** Si le roi qui attaque atteint une case clé, il gagne, quel que soit le trait. Ici, les Blancs jouent **Rd4**, **Rc4** ou **Re4** et gagnent. La méthode : le roi passe **devant** son pion, le pion suit derrière lui.
 :::
@@ -70,7 +70,7 @@ Si ce sont les Noirs qui ont le trait, c'est encore plus simple : ils doivent c�
 ::: position fen="8/8/8/8/4k3/8/4PK2/8 b - - 0 1" fleches="e4f4" cases="d4,e4,f4" eval="="
 **En défense.** Le défenseur fait l'inverse : il **empêche le roi adverse d'atteindre une case clé**. Les cases clés du pion e2 sont d4, e4 et f4 : le roi noir en occupe déjà une. Ici, **…Rf4!** se place face au roi blanc et prend l'opposition : le roi blanc ne peut plus avancer.
 
-La méthode du défenseur : rester **devant** le pion ; quand le pion avance, reculer **tout droit** devant lui ; quand le roi adverse s'approche, reprendre l'opposition. Le pion arrive alors en 7ᵉ rangée sans pouvoir passer : c'est nulle (ou pat).
+La méthode du défenseur : rester **devant** le pion ; quand le pion avance, reculer **tout droit** devant lui ; quand le roi adverse s'approche, reprendre l'opposition. Le pion arrive alors en 7ᵉ rangée sans pouvoir passer : c'est nulle (ou [[pat]]).
 :::
 
 ::: position fen="7k/8/6K1/7P/8/8/8/8 w - - 0 1" cases="h8" eval="="
@@ -153,14 +153,14 @@ Le roi blanc peut-il aller en d4 ?
 Qu'est-ce que l'opposition ?
 - [a] Deux rois en échec en même temps
 - [b] Deux rois sur la même diagonale
-- [c] Deux rois face à face, une case entre eux
+- [c] Deux rois face à face
 > Celui qui n'a pas le trait garde l'opposition.
 :::
 
 ::: qcm reponse="a"
 Quand faut-il roquer ?
-- [a] Tôt, avant que les colonnes centrales s'ouvrent
-- [b] Le plus tard possible
+- [a] Tôt, avant l'ouverture du centre
+- [b] Le plus tard possible, pour garder le choix du côté
 - [c] Seulement en finale
 > Un roi au centre devient une cible dès que les lignes s'ouvrent.
 :::
@@ -170,7 +170,7 @@ Combien vaut à peu près un roi actif en finale ?
 - [a] 1 point
 - [b] Environ 4 points
 - [c] 9 points
-> En finale, le roi est une pièce forte, à peu près comme une pièce mineure.
+> En finale, le roi est une pièce forte, à peu près comme une [[pièce mineure]].
 :::
 
 ::: qcm reponse="c"
@@ -269,8 +269,8 @@ Que pouvait faire le roi au Moyen Âge, à son premier coup ?
 Pourquoi cette position est-elle nulle ?
 - [a] Parce que le pion est bloqué par un pion
 - [b] Parce que les Blancs ont trop de matériel
-- [c] Parce que le roi noir tient l'opposition devant le pion
-> Le roi blanc ne peut pas passer : il manque un temps.
+- [c] Le roi noir tient l'opposition
+> Le roi blanc ne peut pas passer : il manque un [[temps]].
 :::
 
 ::: qcm reponse="b"
@@ -283,16 +283,16 @@ Que doit avoir un roi pour être en sécurité ?
 
 ::: qcm reponse="a"
 Le déplacement du roi a-t-il changé depuis le chaturanga ?
-- [a] Non, toujours une case dans toutes les directions
+- [a] Non, toujours une seule case
 - [b] Oui, il allait plus loin
-- [c] Oui, il sautait comme le cavalier
+- [c] Oui, il se déplaçait comme la dame d'aujourd'hui
 > Son pas est le même ; seuls le saut médiéval, puis le roque, lui ont ajouté un coup spécial.
 :::
 
 ::: qcm reponse="c"
 Où doit se placer le roi qui défend une finale roi et pion contre roi ?
 - [a] S'éloigner du pion
-- [b] Attaquer le pion par derrière
+- [b] Attaquer le pion par derrière, pour le prendre avant qu'il n'avance
 - [c] Se placer devant le pion, en opposition
-> Devant le pion, en opposition, le défenseur tient la nulle.
+> Devant le pion, en opposition, le défenseur tient la [[nulle]].
 :::

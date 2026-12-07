@@ -18,8 +18,8 @@ Aujourd'hui, les deux camps ont fait la paix : les meilleurs joueurs occupent le
 ::: qcm reponse="b"
 Que proposaient les hypermodernes ?
 - [a] D'abandonner le centre pour attaquer le roi
-- [b] De contrôler le centre de loin, puis d'attaquer celui de l'adversaire
-- [c] D'occuper le centre avec tous ses pions
+- [b] De contrôler le centre de loin
+- [c] D'occuper le centre avec tous ses pions, le plus vite possible
 > Pour eux, contrôler une case compte autant que l'occuper : on laisse l'adversaire avancer, puis on attaque son centre.
 :::
 
@@ -34,11 +34,11 @@ Le [[centre]], ce sont les quatre cases d4, e4, d5 et e5 : un carré minuscule q
 :::
 
 ::: position fen="rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - 0 2" cases="d4,e5,d5"
-**Contrôler de loin.** La façon des hypermodernes. Après 1.Cf3 d5 2.g3, aucun pion blanc n'est au centre, et pourtant le cavalier f3 surveille d4 et e5. Le fou viendra en g2 viser d5 tout au long de la grande diagonale. Les Blancs n'occupent rien : ils visent.
+**Contrôler de loin.** La façon des hypermodernes. Après 1.Cf3 d5 2.g3, aucun pion blanc n'est au centre, et pourtant le cavalier f3 surveille d4 et e5. Le fou viendra en g2 viser d5 tout au long de la grande [[diagonale]]. Les Blancs n'occupent rien : ils visent.
 :::
 
 ::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" fleches="c4d5"
-**Frapper le centre par le côté.** Un pion central se combat avec un pion d'une colonne voisine. Après 1.d4 d5 2.c4, le pion c4 attaque d5 : si les Noirs le prennent, les Blancs pourront reprendre le centre avec e4. Les Noirs répondent de même : …c5 contre d4, …e5 contre d4, …f5 contre e4. Deux pions qui se touchent créent une [[tension]] : chacun peut prendre l'autre, et celui qui garde ses nerfs le plus longtemps choisit le moment.
+**Frapper le centre par le côté.** Un pion central se combat avec un pion d'une [[colonne]] voisine. Après 1.d4 d5 2.c4, le pion c4 attaque d5 : si les Noirs le prennent, les Blancs pourront reprendre le centre avec e4. Les Noirs répondent de même : …c5 contre d4, …e5 contre d4, …f5 contre e4. Deux pions qui se touchent créent une [[tension]] : chacun peut prendre l'autre, et celui qui garde ses nerfs le plus longtemps choisit le moment.
 
 **La méthode**, en trois temps :
 1. place un ou deux pions au centre (e4, d4, ou …e5, …d5) ;
@@ -52,9 +52,9 @@ Le [[centre]], ce sont les quatre cases d4, e4, d5 et e5 : un carré minuscule q
 
 ::: qcm reponse="c"
 Après 1.d4 d5 2.c4, pourquoi le pion c4 attaque-t-il d5 ?
-- [a] Pour ouvrir la colonne c à la tour
+- [a] Pour ouvrir la colonne c à la tour et à la dame
 - [b] Pour gagner un pion à coup sûr
-- [c] Pour frapper le centre noir avec un pion d'une colonne voisine
+- [c] Pour frapper le centre avec un pion voisin
 > On combat un pion central avec un pion d'une colonne voisine : si …dxc4, les Blancs pourront jouer e4 et tenir le centre seuls.
 :::
 
@@ -78,9 +78,9 @@ Regarde comment la lutte s'engage dès les premiers coups. **1.e4 e5** : chaque 
 
 ::: qcm reponse="a" fen="r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
 Pourquoi les Noirs prennent-ils 3…exd4 ?
-- [a] Sinon les Blancs prennent e5 et restent seuls au centre
+- [a] Sinon les Blancs restent seuls au centre
 - [b] Pour gagner un pion
-- [c] Parce que le pion e5 était cloué
+- [c] Parce que le pion e5 était cloué par le fou blanc
 > 3…exd4 relâche la tension ; laisser les Blancs jouer dxe5 leur donnerait le centre : les Noirs n'y auraient plus de pion.
 :::
 
@@ -98,7 +98,7 @@ Rejoue la Démonstration : pion au centre, cavalier qui attaque e5, frappe par l
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c5 g1f3 d7d6 d2d4 c5d4|c7c5 g1f3 b8c6 d2d4 c5d4|c7c5 g1f3 e7e6 d2d4 c5d4" moteur="ouverture"
 Tu as les Noirs. Combats e4 sans le copier : frappe d4 par le côté avec ton pion c, développe-toi, puis échange ton pion c contre le pion central blanc.
-> Indice : …c5, un coup de développement (…d6, …Cc6 ou …e6), puis …cxd4.
+> Indice : …c5, un coup de [[développement]] (…d6, …Cc6 ou …e6), puis …cxd4.
 :::
 
 ::: coup fen="rnbqk2r/pppp1ppp/3bpn2/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 4" solution="e4e5"
@@ -122,7 +122,7 @@ Quelles cases le centre idéal e4 + d4 contrôle-t-il ?
 # Pièges
 
 ::: position fen="r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5" fleches="g5e5,g5g2" eval="=+"
-**Le pion empoisonné.** Après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Cd4, le pion e5 a l'air abandonné, et 4.Cxe5? le croque. Mais **4…Dg5!** attaque à la fois le cavalier e5 et le pion g2, derrière lequel se cache la tour h1. Les Noirs sont déjà mieux. La leçon : avant de prendre un pion central, demande-toi pourquoi on te l'offre.
+**Le [[pion empoisonné]].** Après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Cd4, le pion e5 a l'air abandonné, et 4.Cxe5? le croque. Mais **4…Dg5!** attaque à la fois le cavalier e5 et le pion g2, derrière lequel se cache la tour h1. Les Noirs sont déjà mieux. La leçon : avant de prendre un pion central, demande-toi pourquoi on te l'offre.
 :::
 
 ::: position fen="r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7" cases="f3"
@@ -164,8 +164,8 @@ Quelles sont les quatre cases du centre ?
 ::: qcm reponse="b"
 Pourquoi le centre compte-t-il autant ?
 - [a] Parce que le roi doit s'y installer
-- [b] Parce qu'une pièce y contrôle plus de cases et rejoint vite les deux ailes
-- [c] Parce que les pions y avancent de deux cases
+- [b] Une pièce y contrôle plus de cases
+- [c] Parce que les pions y avancent de deux cases à chaque coup
 > Plus de cases contrôlées, et toutes les directions à portée.
 :::
 
@@ -191,7 +191,7 @@ Tu as les Noirs. Prends ta part du centre avec un pion, puis soutiens-le quand l
 Que veut dire « contrôler le centre de loin » ?
 - [a] Garder ses pièces sur la première rangée
 - [b] Échanger tous les pions du centre
-- [c] Viser les cases du centre avec des pièces, sans y mettre de pions
+- [c] Viser le centre avec des pièces
 > Comme le cavalier f3 et le fou g2 qui visent d4, e5 et d5.
 :::
 
@@ -205,8 +205,8 @@ Un pion central se combat de préférence…
 
 ::: qcm reponse="b"
 Les Blancs ont poussé quatre pions au centre sans sortir une seule pièce. Qu'en penser ?
-- [a] C'est gagnant : le centre fait tout
-- [b] Le centre devient une cible s'il n'est pas soutenu par les pièces
+- [a] C'est gagnant : le centre fait tout, même sans les pièces
+- [b] Sans pièces pour le soutenir, il devient une cible
 - [c] C'est interdit par les règles
 > Un centre conquis trop vite doit être défendu ; l'adversaire l'attaque avec ses pions et ses pièces.
 :::
@@ -255,17 +255,17 @@ Les Noirs jouent la Caro-Kann (1…c6). Construis le centre idéal.
 
 ::: qcm reponse="a"
 Qui étaient les hypermodernes ?
-- [a] Des maîtres des années 1920, comme Réti et Nimzowitsch
+- [a] Réti, Nimzowitsch et les maîtres des années 1920
 - [b] Les inventeurs du jeu en Inde
-- [c] Des ordinateurs des années 2000
+- [c] Les premiers programmes d'échecs des années 2000, qui jouaient au centre
 > Réti, Nimzowitsch et leurs amis ont bousculé la règle classique dans les années 1920.
 :::
 
 ::: qcm reponse="c"
 Qu'est-ce qu'une tension au centre ?
-- [a] Un pion bloqué par une pièce
+- [a] Un pion bloqué par une pièce adverse posée devant lui
 - [b] Un roi resté au centre
-- [c] Deux pions qui se touchent en diagonale et peuvent se prendre
+- [c] Deux pions qui peuvent se prendre
 > Chacun peut prendre l'autre ; celui qui garde la tension le plus longtemps choisit le moment de l'échange.
 :::
 
@@ -279,18 +279,18 @@ Après 1.e4 e5 2.Cf3, que fait le cavalier ?
 
 ::: qcm reponse="a"
 Le centre est fermé par des pions bloqués. Que se passe-t-il ?
-- [a] La lutte passe sur les ailes ; on attaque la base des chaînes
+- [a] La lutte passe sur les ailes
 - [b] La partie est nulle
-- [c] Il faut ouvrir le centre avec la dame
+- [c] Il faut ouvrir le centre avec la dame, même en sacrifiant un pion
 > Un centre bloqué ne décide plus rien seul : on l'attaque par le côté.
 :::
 
 ::: qcm reponse="b"
 Après 4.Cxe5? Dg5!, pourquoi les Noirs sont-ils mieux ?
-- [a] Leur dame menace le mat en f2
-- [b] La dame attaque à la fois le cavalier e5 et le pion g2
+- [a] Leur dame menace le mat en f2, avec l'aide du fou c5
+- [b] La dame attaque e5 et g2
 - [c] Le cavalier e5 est cloué
-> Une attaque double : les Blancs ne peuvent pas tout sauver.
+> Une [[attaque double]] : les Blancs ne peuvent pas tout sauver.
 :::
 
 ::: qcm reponse="c"
@@ -301,10 +301,7 @@ Dans un centre ouvert, quel camp est favorisé ?
 > Avec des lignes ouvertes, les pièces sorties agissent tout de suite.
 :::
 
-::: qcm reponse="a"
-Le cavalier noir s'est sacrifié en e4 et les Blancs l'ont pris avec leur cavalier. Comment les Noirs récupèrent-ils leur pièce ?
-- [a] Par …d5, qui attaque le fou c4 et le cavalier e4 à la fois
-- [b] Par …Dh4, qui attaque e4
-- [c] Ils ne peuvent pas
-> La fourchette de pion au centre : l'astuce classique des ouvertures ouvertes.
+::: coup fen="r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5" solution="d7d5"
+Ton cavalier a pris e4 et le cavalier blanc l'a repris. Récupère ta pièce.
+> Indice : Un pion peut attaquer deux pièces à la fois.
 :::

@@ -279,6 +279,8 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
     } else if (type === 'qcm') {
       if (!attrs.reponse) throw new ErreurContenu(`${ctx.source} : qcm sans reponse`);
       if (choix.length < 2) throw new ErreurContenu(`${ctx.source} : qcm avec moins de deux choix`);
+      if (choix.some((c) => /\[\[/.test(c.texte)))
+        throw new ErreurContenu(`${ctx.source} : pas de lien de glossaire dans un choix de QCM (le choix est déjà un bouton)`);
       if (!choix.some((c) => c.id === attrs.reponse))
         throw new ErreurContenu(`${ctx.source} : la réponse « ${attrs.reponse} » n'est pas un choix`);
       const q: Bloc = {

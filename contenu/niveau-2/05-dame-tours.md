@@ -8,9 +8,9 @@ ordre: 5
 En 1895, à Londres, un jeune Allemand, futur docteur en mathématiques, donne une série de conférences sur les échecs. Il s'appelle **Emanuel Lasker**, il vient de devenir champion du monde, et il gardera ce titre vingt-sept ans, plus longtemps que quiconque avant ou après lui.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="d1,a1,h1,d8,a8,h8"
-L'année suivante, ses leçons deviennent un petit livre au titre modeste, *Le Bon Sens aux échecs*. On n'y trouve ni formules secrètes ni variantes interminables, mais des conseils d'une simplicité désarmante : sortir les cavaliers avant les fous, ne pas jouer deux fois la même pièce, et surtout **ne pas sortir la dame trop tôt**.
+L'année suivante, ses leçons deviennent un petit livre au titre modeste, *Le Bon Sens aux échecs*. On n'y trouve ni formules secrètes ni [[variante|variantes]] interminables, mais des conseils d'une simplicité désarmante : sortir les cavaliers avant les fous, ne pas jouer deux fois la même pièce, et surtout **ne pas sortir la dame trop tôt**.
 
-Pourquoi tant de prudence envers la pièce la plus puissante ? Justement parce qu'elle est la plus puissante. Chaque pièce adverse qui l'attaque gagne un temps, et la dame, trop précieuse pour se laisser échanger, doit fuir devant le dernier des cavaliers. Quant aux tours, elles attendent en réserve, comme une garde lourde : elles n'entrent en scène que lorsque les lignes s'ouvrent.
+Pourquoi tant de prudence envers la pièce la plus puissante ? Justement parce qu'elle est la plus puissante. Chaque pièce adverse qui l'attaque gagne un [[temps]], et la dame, trop précieuse pour se laisser échanger, doit fuir devant le dernier des cavaliers. Quant aux tours, elles attendent en réserve, comme une garde lourde : elles n'entrent en scène que lorsque les lignes s'ouvrent.
 :::
 
 ::: qcm reponse="c"
@@ -28,21 +28,21 @@ On n'ouvre pas le bal avec la dame. Après 1.e4 e5 2.Dh5, la dame blanche menace
 :::
 
 ::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PPQ1PPPP/R1B1KBNR b KQkq - 3 4" cases="c2"
-**Où placer la dame.** Une fois les pièces mineures en route, la dame quitte d1 pour une case **modeste** et sûre, où aucune pièce mineure ne viendra la chasser : e2, c2, d2 (ou e7, c7, d7 pour les Noirs). Ici, dans la Nimzo-indienne, 4.Dc2 protège le cavalier c3, contrôle e4, et libère la première rangée.
+**Où placer la dame.** Une fois les [[piece-mineure|pièces mineures]] en route, la dame quitte d1 pour une case **modeste** et sûre, où aucune pièce mineure ne viendra la chasser : e2, c2, d2 (ou e7, c7, d7 pour les Noirs). Ici, dans la Nimzo-indienne, 4.Dc2 protège le cavalier c3, contrôle e4, et libère la première [[rangée]].
 :::
 
 ::: position fen="r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 b - - 2 7" cases="e1,e4,e5"
-**Les tours.** Ce sont les dernières à entrer en jeu : il leur faut des lignes ouvertes, et au début toutes les colonnes sont fermées par les pions. On les **relie** (roque, puis dame déplacée), et on les place sur les colonnes qui **vont** s'ouvrir. Ici, dans l'Italienne, la tour e1 soutient le pion e4 et attend que la colonne e s'ouvre après la poussée d4.
+**Les tours.** Ce sont les dernières à entrer en jeu : il leur faut des lignes ouvertes, et au début toutes les [[colonne|colonnes]] sont fermées par les pions. On les **relie** ([[roque]], puis dame déplacée), et on les place sur les colonnes qui **vont** s'ouvrir. Ici, dans l'Italienne, la tour e1 soutient le pion e4 et attend que la colonne e s'ouvre après la poussée d4.
 
 **La méthode**, pour les pièces lourdes :
 1. la dame sort après les pièces mineures, sur une case modeste où rien ne la chasse ;
 2. ne va pas chercher un pion lointain avec la dame (b2, b7) tant que tes pièces ne sont pas prêtes ;
 3. relie tes tours : roque, puis dégage la première rangée ;
-4. place tes tours sur les colonnes du centre, qui vont s'ouvrir, ou sur une colonne déjà ouverte.
+4. place tes tours sur les colonnes du [[centre]], qui vont s'ouvrir, ou sur une colonne déjà ouverte.
 :::
 
 ::: qcm reponse="b"
-Où la dame est-elle bien placée après le développement des pièces mineures ?
+Où la dame est-elle bien placée après le [[développement]] des pièces mineures ?
 - [a] En h5 ou en a4, le plus loin possible
 - [b] Sur une case modeste et sûre
 - [c] Toujours en d1
@@ -116,7 +116,7 @@ Dans la Scandinave, pourquoi la dame noire va-t-elle en a5 après 3.Cc3 ?
 :::
 
 ::: position fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" fleches="c3d5,d5c7"
-**5.Cxd5!** prend un pion et menace **Cc7+**, une fourchette du roi e8 et de la tour a8. La dame b2, trop loin, ne défend rien. Moralité : un pion pris par la dame se paie souvent en temps, et les temps se paient en pièces.
+**5.Cxd5!** prend un pion et menace **Cc7+**, une [[fourchette]] du roi e8 et de la tour a8. La dame b2, trop loin, ne défend rien. Moralité : un pion pris par la dame se paie souvent en temps, et les temps se paient en pièces.
 :::
 
 ::: coup fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" solution="c3d5"
@@ -126,7 +126,7 @@ La dame noire s'est offert le pion b2. Félicite-la : profite de son absence.
 # Limites
 
 ::: position fen="r1bk1b1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 w - - 0 9" eval="="
-**Les dames peuvent aussi partir tôt.** Dans la défense **Berlinoise** de l'Espagnole, les dames s'échangent dès le huitième coup. Le roi noir a perdu le roque, mais sans dames il ne craint plus grand-chose, et les Noirs ont la paire de fous. La position est égale. En 2000, Vladimir Kramnik en fait un mur infranchissable et prend le titre mondial à Garry Kasparov.
+**Les dames peuvent aussi partir tôt.** Dans la défense **Berlinoise** de l'Espagnole, les dames s'échangent dès le huitième coup. Le roi noir a perdu le roque, mais sans dames il ne craint plus grand-chose, et les Noirs ont la [[paire de fous]]. La position est égale. En 2000, Vladimir Kramnik en fait un mur infranchissable et prend le titre mondial à Garry Kasparov.
 :::
 
 ::: position fen="rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4" cases="a5"
@@ -138,18 +138,18 @@ Dans la Berlinoise, pourquoi les Noirs acceptent-ils de perdre le roque ?
 - [a] Parce que le roque est interdit après un échange de dames
 - [b] Sans dames, leur roi ne craint plus rien
 - [c] Parce qu'ils gagnent un pion
-> Sans dames, le roi peut rester au centre ; c'est même une bonne case en finale.
+> Sans dames, le roi peut rester au centre ; c'est même une bonne case en [[finale]].
 :::
 
 # Évaluation
 
 ::: coup fen="r1b1kbnr/pppp1ppp/2n5/4P3/8/2B2N2/PqP1PPPP/RN1QKB1R b KQkq - 1 6" solution="f8b4 d1d2 b4c3 d2c3 b2c1"
-Tu as les Noirs, dans le gambit Englund (1.d4 e5). Ta dame a pris b2, et les Blancs croient l'enfermer avec Fc3. Mat en 3.
+Tu as les Noirs, dans le [[gambit]] Englund (1.d4 e5). Ta dame a pris b2, et les Blancs croient l'enfermer avec Fc3. Mat en 3.
 > Indice : cloue le fou c3, prends-le, puis la dame entre en c1.
 :::
 
 ::: coup fen="rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 2 7" solution="f3b3"
-Gagne du matériel avec une attaque double de la dame.
+Gagne du matériel avec une [[attaque double]] de la dame.
 :::
 
 ::: coup fen="r1b1kb1r/pp1n1ppp/2p1p3/q2p2B1/2PPn3/2NBPN2/PP3PPP/R2Q1RK1 b kq - 5 8" solution="e4g5"

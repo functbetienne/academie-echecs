@@ -12,7 +12,7 @@ Son nom vient des joueurs scandinaves qui l'ont étudiée à la fin du XIXᵉ si
 :::
 
 ::: position fen="rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4" fleches="a5e1"
-Son charme est sa franchise : dès le premier coup, les Noirs posent la question du centre, et la partie prend tout de suite une forme qu'ils connaissent. Contre un adversaire qui a préparé vingt coups de Sicilienne, c'est une façon élégante de changer de terrain.
+Son charme est sa franchise : dès le premier coup, les Noirs posent la question du [[centre]], et la partie prend tout de suite une forme qu'ils connaissent. Contre un adversaire qui a préparé vingt coups de Sicilienne, c'est une façon élégante de changer de terrain.
 :::
 
 ::: qcm reponse="a"
@@ -34,7 +34,7 @@ Que fait le coup 1…d5 de la Scandinave ?
 :::
 
 ::: position fen="rnb1kbnr/ppp1pppp/3q4/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
-**Le plan noir.** Les Noirs développent leur fou c8 **avant** …e6 (en f5 ou en g4), puis jouent …c6, …e6, …Cbd7 et roquent. On retrouve une structure proche de la Caro-Kann. Les Blancs ont un peu plus d'espace et d'avance de développement.
+**Le plan noir.** Les Noirs développent leur fou c8 **avant** …e6 (en f5 ou en g4), puis jouent …c6, …e6, …Cbd7 et [[roque|roquent]]. On retrouve une structure proche de la Caro-Kann. Les Blancs ont un peu plus d'espace et d'avance de [[développement]].
 
 **La méthode**, avec les Noirs :
 1. reprends en d5, puis mets ta dame à l'abri (a5 ou d6) ;
@@ -76,7 +76,7 @@ Toute la ligne, coup par coup. Avance avec ▶ et lis chaque commentaire.
 :::
 
 ::: position fen="rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8" fleches="d2a5,c3d5"
-**L'alignement dangereux.** Dans cette position, la dame noire a5 est sur la même diagonale que le fou blanc d2. Seul le cavalier c3 les sépare. Si ce cavalier saute (en d5, par exemple), le fou attaque la dame : c'est une **attaque à la découverte**.
+**L'alignement dangereux.** Dans cette position, la dame noire a5 est sur la même [[diagonale]] que le fou blanc d2. Seul le cavalier c3 les sépare. Si ce cavalier saute (en d5, par exemple), le fou attaque la dame : c'est une **[[attaque à la découverte]]**.
 :::
 
 ::: qcm reponse="b" fen="rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8"
@@ -273,7 +273,7 @@ Avec les Noirs, joue la Scandinave avec …Dd6 : la dame se met à l'abri, …a6
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="d7d5 e4d5 g8f6 d2d4 f6d5 g1f3 g7g6 f1e2 f8g7 e1g1 e8g8" moteur="ouverture"
-Avec les Noirs, joue la Scandinave moderne : reprends en d5 avec le cavalier, puis fianchetto et roque.
+Avec les Noirs, joue la Scandinave moderne : reprends en d5 avec le cavalier, puis [[fianchetto]] et roque.
 :::
 
 ::: qcm reponse="a"

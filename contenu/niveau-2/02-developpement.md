@@ -39,10 +39,10 @@ Et l'inverse : on **perd un temps** en bougeant deux fois la même pièce sans r
 
 ::: position fen="r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6"
 **La méthode**, en quatre règles :
-1. sors une pièce à chaque coup, de préférence vers le centre : les cavaliers en f3 et c3, les fous sur des diagonales ouvertes ;
+1. sors une pièce à chaque coup, de préférence vers le [[centre]] : les cavaliers en f3 et c3, les fous sur des [[diagonale|diagonales]] ouvertes ;
 2. ne joue que les coups de pion utiles : un ou deux pions du centre, pour ouvrir la route des fous ;
 3. ne bouge pas deux fois la même pièce sans raison concrète (prendre, fuir une attaque, gagner quelque chose) ;
-4. roque, puis relie tes tours.
+4. [[roque]], puis relie tes tours.
 
 Un repère ancien dit que **trois temps valent environ un pion**. Ce n'est pas une loi, mais il explique pourquoi on accepte parfois de donner un pion pour sortir ses pièces plus vite : c'est le [[gambit]].
 :::
@@ -93,7 +93,7 @@ Gagne un temps : prends le pion d5, puis développe-toi en attaquant la dame qui
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1 g8f6 d2d3" moteur="ouverture"
-Applique la méthode : un pion au centre, les pièces mineures du roi, le roque, puis un pion qui ouvre la route du fou c1.
+Applique la méthode : un pion au centre, les [[piece-mineure|pièces mineures]] du roi, le roque, puis un pion qui ouvre la route du fou c1.
 > Indice : e4, Cf3, Fc4, O-O, d3.
 :::
 
@@ -129,7 +129,7 @@ Les Blancs jouent **3.Cxe5!**, et si les Noirs reprennent **3…fxe5?**, leur ro
 :::
 
 ::: coup fen="rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4" solution="d1h5 e8e7 h5e5"
-Les Noirs ont repris ton cavalier avec un enthousiasme admirable. Montre-leur ce que coûte une diagonale ouverte vers le roi : échec, puis ramasse ce que tu peux.
+Les Noirs ont repris ton cavalier avec un enthousiasme admirable. Montre-leur ce que coûte une diagonale ouverte vers le roi : [[échec]], puis ramasse ce que tu peux.
 > Indice : la dame en h5, puis en e5 avec échec.
 :::
 
@@ -140,7 +140,7 @@ Les Noirs ont repris ton cavalier avec un enthousiasme admirable. Montre-leur ce
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5" eval="="
-Et un gambit n'est pas un cadeau gratuit : dans le Gambit danois, les Blancs ont deux pions de moins. Si les Noirs se développent sans faute, l'attaque s'essouffle et ces deux pions pèseront en finale. On donne du matériel pour des temps seulement si l'on peut les utiliser.
+Et un gambit n'est pas un cadeau gratuit : dans le Gambit danois, les Blancs ont deux pions de moins. Si les Noirs se développent sans faute, l'attaque s'essouffle et ces deux pions pèseront en [[finale]]. On donne du matériel pour des temps seulement si l'on peut les utiliser.
 :::
 
 ::: qcm reponse="a"
@@ -163,7 +163,7 @@ Qu'appelle-t-on un temps ?
 
 ::: coup fen="rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5" solution="e5c6"
 Les Noirs ont imité tous tes coups, sauf le dernier. Montre-leur les limites de l'imitation.
-> Indice : un échec à la découverte.
+> Indice : un [[attaque-a-la-decouverte|échec à la découverte]].
 :::
 
 ::: coup fen="r1b1kb1r/ppqp1ppp/2n1p3/8/2B1P1n1/2N2N1P/PP2QPP1/R1B2RK1 b kq - 0 9" solution="c6d4"
@@ -271,7 +271,7 @@ Le fou b5 est chassé par …a6 et recule en a4. Les Blancs ont-ils perdu un tem
 :::
 
 ::: coup fen="rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5" solution="e5c6"
-Le cavalier noir a quitté la colonne e. Profites-en.
+Le cavalier noir a quitté la [[colonne]] e. Profites-en.
 > Indice : Ton cavalier peut bouger en découvrant un échec de la dame.
 :::
 
@@ -280,7 +280,7 @@ Quelle pièce sort-on en général en dernier dans l'ouverture ?
 - [a] Les cavaliers
 - [b] Les fous
 - [c] Les tours
-> Les tours attendent les colonnes ouvertes ; on les relie après le roque.
+> Les tours attendent les [[colonne-ouverte|colonnes ouvertes]] ; on les relie après le roque.
 :::
 
 ::: qcm reponse="a"

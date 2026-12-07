@@ -5,7 +5,7 @@ ordre: 5
 ---
 # Histoire
 
-Dans le [[shatranj]], la dame n'existait pas encore : son ancêtre, le conseiller, avançait d'une case en diagonale. Avec des pièces si lentes, mater était une longue affaire. Les joueurs arabes connaissaient aussi une autre voie vers la victoire : prendre toutes les pièces adverses et laisser le roi seul, **dépouillé**.
+Dans le [[shatranj]], la dame n'existait pas encore : son ancêtre, le conseiller, avançait d'une case en [[diagonale]]. Avec des pièces si lentes, mater était une longue affaire. Les joueurs arabes connaissaient aussi une autre voie vers la victoire : prendre toutes les pièces adverses et laisser le roi seul, **dépouillé**.
 
 ::: position fen="4k3/8/4K3/8/8/8/8/7Q w - - 0 1" eval="+-"
 Aujourd'hui, la règle est plus exigeante : il faut **mater**. Avec une dame ou une tour, c'est toujours possible contre un roi seul, à condition de connaître la méthode. Ces mats sont le premier savoir que les joueurs se transmettent depuis des siècles : à ton tour de le recevoir.
@@ -24,13 +24,13 @@ Dans le shatranj, comment pouvait-on gagner sans mater ?
 Une idée unique, simple comme toutes les idées redoutables, guide tous les mats élémentaires : **enfermer le roi adverse dans une boîte**, puis **rétrécir la boîte** jusqu'au bord de l'échiquier, où il ne lui reste plus de cases.
 
 ::: position fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" fleches="a2a7,b1b8"
-**Deux tours : l'[[escalier]].** Une tour **coupe** une rangée : le roi ne peut plus la franchir. L'autre tour donne échec sur la rangée suivante : le roi doit reculer. Puis la première tour passe devant et donne échec à son tour, et ainsi de suite, marche après marche. Ici, **Ta7** enferme le roi sur la 8ᵉ rangée, puis **Tb8** est mat. Le roi n'a même pas besoin d'aider.
+**Deux tours : l'[[escalier]].** Une tour **coupe** une [[rangée]] : le roi ne peut plus la franchir. L'autre tour donne [[échec]] sur la rangée suivante : le roi doit reculer. Puis la première tour passe devant et donne échec à son tour, et ainsi de suite, marche après marche. Ici, **Ta7** enferme le roi sur la 8ᵉ rangée, puis **Tb8** est mat. Le roi n'a même pas besoin d'aider.
 
 Un piège : si le roi adverse s'approche d'une tour, éloigne-la à l'autre bout de sa rangée avant de continuer.
 :::
 
 ::: position fen="8/8/8/4k3/2Q5/8/8/4K3 b - - 0 1" cases="e5,f5,g5,h5,d6,f6,g6,h6,d7,e7,g7,h7,d8,e8,f8,h8" eval="+-"
-**Dame et roi.** La dame c4 trace une boîte : le roi noir ne peut ni descendre sous la 5ᵉ rangée ni passer à gauche de la colonne *d*.
+**Dame et roi.** La dame c4 trace une boîte : le roi noir ne peut ni descendre sous la 5ᵉ rangée ni passer à gauche de la [[colonne]] *d*.
 
 **La méthode : suivre le roi à un saut de cavalier.** À chaque coup du roi noir, place la dame à un saut de cavalier de lui (comme c4 face à e5). Pourquoi cette distance : la dame n'est pas à côté du roi, il ne peut donc pas la prendre ; elle ne donne pas échec, un échec ne ferait que le laisser courir ; et elle lui retire le plus de cases possible. La boîte rétrécit à chaque coup, jusqu'au bord.
 :::

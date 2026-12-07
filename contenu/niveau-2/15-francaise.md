@@ -12,7 +12,7 @@ L'idée est simple et têtue : préparer …d5 avec un pion qui protège déjà 
 :::
 
 ::: position fen="r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6" fleches="c5d4,b6d4,c6d4"
-La Française a un défaut célèbre : son fou c8 reste souvent enfermé derrière le pion e6. On l'appelle parfois « le mauvais fou de la Française ». Ses partisans répondent qu'un fou enfermé vaut mieux qu'un roi exposé, et ils ont souvent raison.
+La Française a un défaut célèbre : son fou c8 reste souvent enfermé derrière le pion e6. On l'appelle parfois « le [[mauvais fou]] de la Française ». Ses partisans répondent qu'un fou enfermé vaut mieux qu'un roi exposé, et ils ont souvent raison.
 :::
 
 ::: qcm reponse="a"
@@ -34,7 +34,7 @@ D'où vient le nom de la défense Française ?
 :::
 
 ::: position fen="rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4" fleches="f6e4"
-**La défense du pion e4.** Après 3.Cc3, les Noirs ont plusieurs choix : 3…Fb4, la Winawer, qui cloue le cavalier ; 3…Cf6, la Classique, qui attaque e4 ; ou 3…dxe4, la Rubinstein, qui simplifie le centre.
+**La défense du pion e4.** Après 3.Cc3, les Noirs ont plusieurs choix : 3…Fb4, la Winawer, qui cloue le cavalier ; 3…Cf6, la Classique, qui attaque e4 ; ou 3…dxe4, la Rubinstein, qui simplifie le [[centre]].
 
 **La méthode**, avec les Noirs :
 1. contre une chaîne de pions, attaque son pied, d4, avec …c5 ;
@@ -70,7 +70,7 @@ Toute la ligne, coup par coup, jusqu'à la Winawer. Avance avec ▶ et lis chaqu
 :::
 
 ::: position fen="rnbqk2r/pp2nppp/4p3/2ppP3/3P2Q1/P1P5/2P2PPP/R1B1KBNR b KQkq - 2 7" eval="+="
-**La Winawer : un pari sur la structure.** Après 3.Cc3 Fb4 4.e5 c5 5.a3 Fxc3+ 6.bxc3 Ce7 7.Dg4, les Noirs ont donné leur bon fou contre un cavalier, et les pions blancs sont doublés. En échange, la dame blanche menace g7, et les Blancs ont la paire de fous. Chaque camp a misé sur un avantage différent ; les Blancs sont un peu mieux.
+**La Winawer : un pari sur la structure.** Après 3.Cc3 Fb4 4.e5 c5 5.a3 Fxc3+ 6.bxc3 Ce7 7.Dg4, les Noirs ont donné leur bon fou contre un cavalier, et les pions blancs sont doublés. En échange, la dame blanche menace g7, et les Blancs ont la [[paire de fous]]. Chaque camp a misé sur un avantage différent ; les Blancs sont un peu mieux.
 :::
 
 ::: position fen="r1bqkb1r/ppp2ppp/4pn2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 0 7"
@@ -78,7 +78,7 @@ Toute la ligne, coup par coup, jusqu'à la Winawer. Avance avec ▶ et lis chaqu
 :::
 
 ::: position fen="r1bqk1nr/pp3ppp/2nb4/1Bpp4/3P4/5N2/PPPN1PPP/R1BQK2R w KQkq - 4 7"
-**La Tarrasch et le pion isolé.** Avec 3.Cd2, les Blancs évitent le clouage …Fb4. Après 3…c5 4.exd5 exd5, les Noirs obtiennent souvent un [[pion-isole|pion isolé]] en d5 : une faiblesse à long terme, mais aussi un pion qui donne de l'espace et des cases actives à leurs pièces.
+**La Tarrasch et le pion isolé.** Avec 3.Cd2, les Blancs évitent le [[clouage]] …Fb4. Après 3…c5 4.exd5 exd5, les Noirs obtiennent souvent un [[pion-isole|pion isolé]] en d5 : une faiblesse à long terme, mais aussi un pion qui donne de l'espace et des cases actives à leurs pièces.
 :::
 
 ::: qcm reponse="b" fen="rnbqk2r/pp2nppp/4p3/2ppP3/3P2Q1/P1P5/2P2PPP/R1B1KBNR b KQkq - 2 7"
@@ -118,7 +118,7 @@ Avec quel coup les Noirs attaquent-ils la tête de la chaîne blanche, en e5 ?
 # Pièges
 
 ::: position fen="r1b1kbnr/pp3ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQK2R w KQkq - 0 8" fleches="d3b5,b5e8"
-**Le pion empoisonné de d4.** Dans l'avance, après 5…Db6 6.Fd3 cxd4 7.cxd4, le pion d4 semble ne tenir qu'à un fil. Les Noirs le prennent : **7…Cxd4?**. Après 8.Cxd4 Dxd4, la dame noire a bien gagné un pion, mais elle se trouve sur la même colonne que la dame blanche d1, et seul le fou d3 les sépare. Fb5+ s'écarte en donnant échec : le roi doit répondre, et la dame d4 tombe.
+**Le [[pion empoisonné]] de d4.** Dans l'avance, après 5…Db6 6.Fd3 cxd4 7.cxd4, le pion d4 semble ne tenir qu'à un fil. Les Noirs le prennent : **7…Cxd4?**. Après 8.Cxd4 Dxd4, la dame noire a bien gagné un pion, mais elle se trouve sur la même [[colonne]] que la dame blanche d1, et seul le fou d3 les sépare. Fb5+ s'écarte en donnant [[échec]] : le roi doit répondre, et la dame d4 tombe.
 :::
 
 ::: qcm reponse="c"
@@ -132,7 +132,7 @@ Après 7…Cxd4? 8.Cxd4 Dxd4, comment les Blancs gagnent-ils la dame ?
 # Limites
 
 ::: position fen="rnb2rk1/pp1nqppp/4p3/2ppP3/3P1P2/2NB1N2/PPP3PP/R2QK2R b KQ - 1 9" fleches="d3h7"
-**Le roque noir sous surveillance.** Dans la Française, le pion e5 chasse le cavalier f6, le meilleur défenseur du roque. Le fou d3 vise h7, le cavalier f3 peut sauter en g5, la dame rejoindre h5 : c'est le décor du **sacrifice grec**, Fxh7+. Les Noirs doivent compter ces pièces avant chaque coup.
+**Le [[roque]] noir sous surveillance.** Dans la Française, le pion e5 chasse le cavalier f6, le meilleur défenseur du roque. Le fou d3 vise h7, le cavalier f3 peut sauter en g5, la dame rejoindre h5 : c'est le décor du **[[sacrifice grec]]**, Fxh7+. Les Noirs doivent compter ces pièces avant chaque coup.
 :::
 
 ::: position fen="rnbqkbnr/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4" eval="="
@@ -242,7 +242,7 @@ Dans le sacrifice grec Fxh7+, que font ensuite le cavalier et la dame blancs ?
 :::
 
 ::: qcm reponse="a"
-Dans la Winawer, pourquoi les pions doublés c2-c3 ne sont-ils pas qu'une faiblesse ?
+Dans la Winawer, pourquoi les [[pions doublés]] c2-c3 ne sont-ils pas qu'une faiblesse ?
 - [a] Ils renforcent le centre
 - [b] Parce qu'ils vont tous deux à dame
 - [c] Parce qu'ils protègent le roi blanc contre les échecs

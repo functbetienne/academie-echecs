@@ -25,14 +25,14 @@ Quelle pièce descend de l'éléphant de l'armée indienne ?
 
 # Théorie
 
-Chaque pièce a sa façon de se déplacer. Une pièce **prend** (on dit aussi *capture*) en venant sur la case d'une pièce adverse, qui quitte l'échiquier : c'est la [[prise]]. On ne prend jamais ses propres pièces, et seul le cavalier peut sauter par-dessus les autres (en dehors du roque).
+Chaque pièce a sa façon de se déplacer. Une pièce **prend** (on dit aussi *capture*) en venant sur la case d'une pièce adverse, qui quitte l'échiquier : c'est la [[prise]]. On ne prend jamais ses propres pièces, et seul le cavalier peut sauter par-dessus les autres (en dehors du [[roque]]).
 
 ::: position fen="7k/8/8/8/3K4/8/8/8 w - - 0 1" cases="c3,d3,e3,c4,e4,c5,d5,e5"
 Le **roi** se déplace d'une seule case, dans toutes les directions, avec la prudente lenteur des souverains. C'est la pièce la plus précieuse : si on ne peut plus le sauver, la partie est perdue.
 :::
 
 ::: position fen="k7/8/8/8/3R4/8/8/7K w - - 0 1" cases="d1,d2,d3,d5,d6,d7,d8,a4,b4,c4,e4,f4,g4,h4"
-La **tour** va en ligne droite, sur sa [[colonne]] ou sa [[rangee|rangée]], aussi loin qu'elle veut tant que la route est libre. Au centre d'un échiquier vide, elle contrôle 14 cases, et elle en contrôle 14 partout ailleurs aussi.
+La **tour** va en ligne droite, sur sa [[colonne]] ou sa [[rangee|rangée]], aussi loin qu'elle veut tant que la route est libre. Au [[centre]] d'un échiquier vide, elle contrôle 14 cases, et elle en contrôle 14 partout ailleurs aussi.
 :::
 
 ::: position fen="k7/8/8/8/3B4/8/8/7K w - - 0 1" cases="a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"

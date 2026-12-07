@@ -8,7 +8,7 @@ ordre: 6
 Au début du XVIIᵉ siècle, un jeune Calabrais parcourt les cours d'Europe, de Rome à Paris et à Madrid, en gagnant sa vie aux échecs. Il s'appelle **Gioachino Greco**, et il laisse derrière lui des manuscrits remplis de courtes parties, souvent inventées pour l'enseignement, où les rois s'effondrent en quelques coups.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="f7,f2"
-Le héros malheureux de ces parties est presque toujours le même : un roi resté trop longtemps au centre, dont le pion f7 tombe sous les coups d'un fou et d'une dame. Greco en tire des schémas si clairs qu'on les enseigne encore quatre siècles plus tard. Ses parties comptent parmi les plus anciennes qu'on étudie encore.
+Le héros malheureux de ces parties est presque toujours le même : un roi resté trop longtemps au [[centre]], dont le pion f7 tombe sous les coups d'un fou et d'une dame. Greco en tire des schémas si clairs qu'on les enseigne encore quatre siècles plus tard. Ses parties comptent parmi les plus anciennes qu'on étudie encore.
 
 Sa leçon tient en deux phrases : mets ton roi à l'abri avant que le centre ne s'ouvre, et surveille la case f7, que seul ton roi défend au début de la partie.
 :::
@@ -28,11 +28,11 @@ Quel est le héros malheureux des parties de Greco ?
 :::
 
 ::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5" cases="g1,f1,f2,g2,h2"
-**Le roque.** Il range le roi derrière trois pions (f2, g2, h2), loin du centre qui va s'ouvrir, et rapproche une tour du jeu. Le petit roque est le plus rapide : il ne faut sortir que le cavalier et le fou du côté du roi. Le grand roque demande aussi de sortir la dame et l'autre fou, et le roi y est un peu moins abrité (le pion a2 est loin).
+**Le [[roque]].** Il range le roi derrière trois pions (f2, g2, h2), loin du centre qui va s'ouvrir, et rapproche une tour du jeu. Le petit roque est le plus rapide : il ne faut sortir que le cavalier et le fou du côté du roi. Le grand roque demande aussi de sortir la dame et l'autre fou, et le roi y est un peu moins abrité (le pion a2 est loin).
 :::
 
 ::: position fen="r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR b KQkq - 2 5" fleches="e2e7,e7e8"
-**Le roi au centre.** Tant que le roi n'a pas roqué, la colonne e est son couloir. Ici, la dame blanche e2 regarde le pion e7, et derrière lui le roi noir : ce pion est cloué. Le roi, entouré de ses propres pièces et avec e7 cloué, peut être maté par un simple saut de cavalier (tu le verras à l'Évaluation).
+**Le roi au centre.** Tant que le roi n'a pas roqué, la [[colonne]] e est son couloir. Ici, la dame blanche e2 regarde le pion e7, et derrière lui le roi noir : ce pion est cloué. Le roi, entouré de ses propres pièces et avec e7 cloué, peut être maté par un simple saut de cavalier (tu le verras à l'Évaluation).
 
 **La méthode**, pour le roi :
 1. roque tôt, en général du côté où tes pièces sont déjà sorties (le plus souvent, le petit roque) ;
@@ -52,7 +52,7 @@ Pourquoi la case f7 est-elle si faible au début de la partie ?
 # Démonstration
 
 ::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4" fleches="g5f7,c4f7"
-**L'assaut sur f7.** Dans la défense des Deux cavaliers, après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Cf6, les Blancs jouent **4.Cg5** : le cavalier et le fou visent f7 ensemble. Le roi seul ne suffit plus. La meilleure réponse noire est **4…d5!**, qui coupe la diagonale du fou.
+**L'assaut sur f7.** Dans la défense des Deux cavaliers, après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Cf6, les Blancs jouent **4.Cg5** : le cavalier et le fou visent f7 ensemble. Le roi seul ne suffit plus. La meilleure réponse noire est **4…d5!**, qui coupe la [[diagonale]] du fou.
 :::
 
 ::: position fen="r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8" cases="e6" eval="+="
@@ -60,7 +60,7 @@ Mais après 5.exd5, si les Noirs reprennent naïvement par **5…Cxd5?**, voici 
 :::
 
 ::: position fen="r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6" fleches="a5c4"
-La bonne réponse est **5…Ca5!** : le cavalier attaque le fou c4, qui doit partir, et les Noirs donnent un pion pour gagner des temps contre le cavalier g5 et le fou. Défendre f7, ici, c'est chasser ses agresseurs.
+La bonne réponse est **5…Ca5!** : le cavalier attaque le fou c4, qui doit partir, et les Noirs donnent un pion pour gagner des [[temps]] contre le cavalier g5 et le fou. Défendre f7, ici, c'est chasser ses agresseurs.
 :::
 
 ::: qcm reponse="a" fen="r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4"
@@ -146,7 +146,7 @@ Tu as les Noirs. C'est la contre-attaque Traxler. Le cavalier blanc a pris en f7
 :::
 
 ::: coup fen="r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6" solution="e4d6"
-Les Noirs ont joué un coup de développement tout naturel, sans regarder leur pion e7 cloué. Mat en 1.
+Les Noirs ont joué un coup de [[développement]] tout naturel, sans regarder leur pion e7 cloué. Mat en 1.
 :::
 
 ::: qcm reponse="b"
@@ -218,11 +218,11 @@ Avec les Blancs, attaque f7 avec deux pièces dans les Deux cavaliers.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8" moteur="ouverture"
-Joue le Gambit dame refusé jusqu'au roque noir.
+Joue le [[Gambit]] dame refusé jusqu'au roque noir.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1" solution="g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8" moteur="ouverture"
-Tu as les Noirs. Prépare un roque rapide avec un fianchetto, comme dans l'Est-indienne.
+Tu as les Noirs. Prépare un roque rapide avec un [[fianchetto]], comme dans l'Est-indienne.
 :::
 
 ::: coup fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" solution="h5f7"

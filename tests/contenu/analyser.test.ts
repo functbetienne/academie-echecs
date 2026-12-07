@@ -101,6 +101,12 @@ describe('analyserModule', () => {
     ).toThrow(ErreurContenu);
   });
 
+  it('refuse un lien de glossaire dans un choix de QCM (un bouton dans un bouton)', () => {
+    expect(() =>
+      analyserModule(module(`# Évaluation\n::: qcm reponse="a"\nQuestion ?\n- [a] Le [[chaturanga]]\n- [b] Non\n:::\n`), 0, GLOSSAIRE),
+    ).toThrow(/choix de QCM/);
+  });
+
   it('rend un terme du glossaire cliquable', () => {
     const m = analyserModule(module(`# Histoire\nLe [[chaturanga]] puis [[chaturanga|le jeu indien]].\n${EVAL}`), 0, GLOSSAIRE);
     const b = m.etapes[0].blocs[0];

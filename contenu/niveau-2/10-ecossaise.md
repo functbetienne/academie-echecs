@@ -5,7 +5,7 @@ ordre: 10
 ---
 # Histoire
 
-Entre 1824 et 1828, deux clubs s'affrontent par courrier : celui d'Édimbourg et celui de Londres. Chaque coup voyage par la poste, et une seule partie peut durer des mois. Les Écossais y jouent avec succès une ouverture qui frappe le centre dès le troisième coup, 3.d4. Elle gardera leur nom : l'**Écossaise**.
+Entre 1824 et 1828, deux clubs s'affrontent par courrier : celui d'Édimbourg et celui de Londres. Chaque coup voyage par la poste, et une seule partie peut durer des mois. Les Écossais y jouent avec succès une [[ouverture]] qui frappe le [[centre]] dès le troisième coup, 3.d4. Elle gardera leur nom : l'**Écossaise**.
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3" fleches="d4e5,f3e5"
 Le XIXᵉ siècle l'aime, puis l'oublie. On la croit trop directe : elle ouvre le centre si vite que les Noirs, disait-on, s'y développent sans peine. Pendant près d'un siècle, on ne la voit presque plus au sommet.
@@ -30,7 +30,7 @@ D'où vient le nom de l'Écossaise ?
 :::
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" fleches="c6d4"
-**Le bilan après 4.Cxd4.** Les Blancs ont un pion en e4 ; les Noirs n'ont plus de pion au centre. C'est un avantage d'espace. Mais le cavalier d4 est seul au milieu de l'échiquier, et les Noirs vont s'en servir : chaque coup qui l'attaque est un coup de développement gagné. Deux réponses principales : **4…Fc5**, qui attaque d4, et **4…Cf6**, qui attaque e4.
+**Le bilan après 4.Cxd4.** Les Blancs ont un pion en e4 ; les Noirs n'ont plus de pion au centre. C'est un avantage d'espace. Mais le cavalier d4 est seul au milieu de l'échiquier, et les Noirs vont s'en servir : chaque coup qui l'attaque est un coup de [[développement]] gagné. Deux réponses principales : **4…Fc5**, qui attaque d4, et **4…Cf6**, qui attaque e4.
 :::
 
 ::: position fen="r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq - 2 7" fleches="c5d4,f6d4,c6d4"
@@ -38,7 +38,7 @@ D'où vient le nom de l'Écossaise ?
 :::
 
 ::: position fen="r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq - 0 6" fleches="e5f6"
-**Contre 4…Cf6 : chasser le cavalier.** Les Blancs échangent en c6 (5.Cxc6 bxc6), puis poussent **6.e5** : le pion chasse le cavalier f6. Les Noirs répondent par **6…De7!** : la dame attaque e5, sur la colonne e où se trouve aussi le roi blanc. Si les Blancs défendent mal ce pion, il tombe avec échec ; ils jouent donc 7.De2.
+**Contre 4…Cf6 : chasser le cavalier.** Les Blancs échangent en c6 (5.Cxc6 bxc6), puis poussent **6.e5** : le pion chasse le cavalier f6. Les Noirs répondent par **6…De7!** : la dame attaque e5, sur la [[colonne]] e où se trouve aussi le roi blanc. Si les Blancs défendent mal ce pion, il tombe avec [[échec]] ; ils jouent donc 7.De2.
 
 **La méthode**, avec les Noirs :
 1. contre 3.d4, prends en d4 ;
@@ -57,7 +57,7 @@ Après 4.Cxd4, quel avantage ont les Blancs ?
 # Démonstration
 
 ::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c2c4"
-Toute la ligne, coup par coup, jusqu'à la variante Mieses. Avance avec ▶ et lis chaque commentaire.
+Toute la ligne, coup par coup, jusqu'à la [[variante]] Mieses. Avance avec ▶ et lis chaque commentaire.
 - Le pion prend le centre.
 - Les Noirs répondent au centre.
 - Le cavalier attaque e5.
@@ -115,7 +115,7 @@ Pourquoi le cavalier d4 est-il une cible dans l'Écossaise ?
 - [a] Parce qu'il est cloué
 - [b] Parce qu'il ne peut pas reculer, comme tout pion
 - [c] Seul au centre, il devient une cible
-> …Fc5, …Df6, …Cf6 : les Noirs gagnent du temps sur lui.
+> …Fc5, …Df6, …Cf6 : les Noirs gagnent du [[temps]] sur lui.
 :::
 
 ::: qcm reponse="a"
@@ -170,7 +170,7 @@ Les Noirs ont pris ton pion e4 avec leur cavalier. Compte les attaquants et les 
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 f1d3 d7d5 e4d5 c6d5 e1g1 e8g8 c1g5" moteur="ouverture"
-Joue les quatre cavaliers écossais avec les Blancs : échange en c6 avant de développer ton fou en d3, puis roque et cloue le cavalier f6.
+Joue les quatre cavaliers écossais avec les Blancs : échange en c6 avant de développer ton fou en d3, puis [[roque]] et cloue le cavalier f6.
 :::
 
 ::: qcm reponse="c"

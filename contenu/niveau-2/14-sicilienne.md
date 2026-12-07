@@ -5,14 +5,14 @@ ordre: 14
 ---
 # Histoire
 
-Contre 1.e4, la plupart des défenses du niveau précédent répondaient par 1…e5 : un pion face à un pion, au centre. La Sicilienne refuse ce face-à-face. Avec **1…c5**, les Noirs surveillent d4 de côté, depuis l'aile dame.
+Contre 1.e4, la plupart des défenses du niveau précédent répondaient par 1…e5 : un pion face à un pion, au [[centre]]. La Sicilienne refuse ce face-à-face. Avec **1…c5**, les Noirs surveillent d4 de côté, depuis l'aile dame.
 
 ::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="c5d4"
 L'idée est ancienne : des auteurs italiens la décrivent dès la fin du XVIᵉ siècle, et son nom rappelle les joueurs de Sicile. Pendant longtemps, on la juge pourtant un peu bizarre. Il faut attendre le XXᵉ siècle pour qu'elle devienne la réponse la plus jouée à 1.e4 au haut niveau. **Bobby Fischer** et **Garry Kasparov** en font leur arme favorite avec les Noirs.
 :::
 
 ::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" fleches="a6b5"
-Sa variante la plus célèbre porte le nom de **Miguel Najdorf**, un maître polonais resté en Argentine après l'Olympiade de 1939. Son petit coup 5…a6 semble timide ; il cache un ressort tendu. Dans la Sicilienne, rien n'est symétrique, et c'est justement ce que cherchent ceux qui veulent gagner avec les Noirs.
+Sa [[variante]] la plus célèbre porte le nom de **Miguel Najdorf**, un maître polonais resté en Argentine après l'Olympiade de 1939. Son petit coup 5…a6 semble timide ; il cache un ressort tendu. Dans la Sicilienne, rien n'est symétrique, et c'est justement ce que cherchent ceux qui veulent gagner avec les Noirs.
 :::
 
 ::: qcm reponse="b"
@@ -26,15 +26,15 @@ Que fait le coup 1…c5 de la Sicilienne ?
 # Théorie
 
 ::: position fen="rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4"
-**L'échange qui décide de tout.** Dans la Sicilienne ouverte, après 2.Cf3 d6 3.d4 cxd4 4.Cxd4, les Noirs ont échangé leur pion c contre le pion d blanc. Le bilan est simple : les Noirs ont **un pion central de plus** (d et e contre e seul), et une **colonne c à moitié ouverte**. Les Blancs ont **de l'avance de développement** et plus d'espace.
+**L'échange qui décide de tout.** Dans la Sicilienne ouverte, après 2.Cf3 d6 3.d4 cxd4 4.Cxd4, les Noirs ont échangé leur pion c contre le pion d blanc. Le bilan est simple : les Noirs ont **un pion central de plus** (d et e contre e seul), et une **[[colonne]] c à moitié ouverte**. Les Blancs ont **de l'avance de [[développement]]** et plus d'espace.
 :::
 
 ::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" eval="="
-**Les plans des deux camps.** Les Blancs attaquent souvent l'aile roi noire, parfois après avoir fait le grand roque. Les Noirs contre-attaquent à l'aile dame, sur la colonne c, avec …b5 et …Tc8. Les deux armées courent chacune vers un roi différent : c'est une course, et le premier arrivé gagne souvent.
+**Les plans des deux camps.** Les Blancs attaquent souvent l'aile roi noire, parfois après avoir fait le grand [[roque]]. Les Noirs contre-attaquent à l'aile dame, sur la colonne c, avec …b5 et …Tc8. Les deux armées courent chacune vers un roi différent : c'est une course, et le premier arrivé gagne souvent.
 :::
 
 ::: position fen="rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" fleches="f8g7"
-**Le Dragon.** Avec 5…g6, les Noirs placent leur fou en g7, d'où il regarde toute la grande diagonale jusqu'à b2. La silhouette des pions noirs, de d6 à h7, rappelle, dit-on, la constellation du Dragon. C'est l'arme la plus pointue de la Sicilienne.
+**Le Dragon.** Avec 5…g6, les Noirs placent leur fou en g7, d'où il regarde toute la grande [[diagonale]] jusqu'à b2. La silhouette des pions noirs, de d6 à h7, rappelle, dit-on, la constellation du Dragon. C'est l'arme la plus pointue de la Sicilienne.
 
 **La méthode**, avec les Noirs :
 1. échange ton pion c contre le pion d blanc ;
@@ -82,7 +82,7 @@ Toute la ligne, coup par coup, jusqu'à l'attaque yougoslave contre le Dragon. A
 :::
 
 ::: position fen="rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4"
-**Le gambit Morra.** Avec 2.d4 cxd4 3.c3 dxc3 4.Cxc3, les Blancs donnent un pion pour un développement éclair. Les colonnes c et d s'ouvrent, et les Noirs doivent jouer avec précision. Le moteur rend le pion aux Noirs, mais la pratique rend souvent la partie aux Blancs.
+**Le [[gambit]] Morra.** Avec 2.d4 cxd4 3.c3 dxc3 4.Cxc3, les Blancs donnent un pion pour un développement éclair. Les colonnes c et d s'ouvrent, et les Noirs doivent jouer avec précision. Le moteur rend le pion aux Noirs, mais la pratique rend souvent la partie aux Blancs.
 :::
 
 ::: qcm reponse="a"
@@ -122,7 +122,7 @@ Pourquoi les Blancs jouent-ils 2.c3 dans l'Alapin ?
 # Pièges
 
 ::: position fen="rnbq1rk1/pp2ppbp/3p1np1/8/3NP3/1BN5/PPP2PPP/R1BQ1RK1 b - - 5 8" fleches="f6e4,d6d5"
-**La fourchette qui n'existe pas.** Dans le Dragon, les Noirs connaissent le petit truc du niveau précédent : …Cxe4, Cxe4 et …d5, une fourchette de pion qui regagne la pièce. Mais ici, le fou blanc est en **b3**, pas en c4. Si les Noirs jouent 8…Cxe4?, leur pion d5 ne fera fourchette que dans leur imagination.
+**La [[fourchette]] qui n'existe pas.** Dans le Dragon, les Noirs connaissent le petit truc du niveau précédent : …Cxe4, Cxe4 et …d5, une fourchette de pion qui regagne la pièce. Mais ici, le fou blanc est en **b3**, pas en c4. Si les Noirs jouent 8…Cxe4?, leur pion d5 ne fera fourchette que dans leur imagination.
 :::
 
 ::: coup fen="rnbq1rk1/pp2ppbp/3p2p1/8/3Nn3/1BN5/PPP2PPP/R1BQ1RK1 w - - 0 9" solution="c3e4"
@@ -150,7 +150,7 @@ Dans le Dragon, pourquoi le truc …Cxe4 puis …d5 ne marche-t-il pas avec le f
 # Évaluation
 
 ::: coup fen="rnbqkb1r/pp2pp1p/3p2p1/8/3NP1n1/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7" solution="f1b5"
-Dans le Dragon, les Noirs ont joué 6…Cg4 pour chasser ton fou. Ce cavalier n'est protégé par rien. Donne un échec qui en profite.
+Dans le Dragon, les Noirs ont joué 6…Cg4 pour chasser ton fou. Ce cavalier n'est protégé par rien. Donne un [[échec]] qui en profite.
 :::
 
 ::: coup fen="r1bqkb1r/p3pp1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9" solution="c4f7"

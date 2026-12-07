@@ -5,7 +5,7 @@ ordre: 5
 ---
 # Histoire
 
-Voici l'histoire la plus spectaculaire des échecs : celle d'une pièce minuscule devenue toute-puissante. Dans le [[shatranj]], le conseiller du roi, le *firzan* (ou *fers*), ne faisait qu'**un pas en diagonale**. En Europe, il devient peu à peu la « reine », mais garde, pendant des siècles, ce pas timide.
+Voici l'histoire la plus spectaculaire des échecs : celle d'une pièce minuscule devenue toute-puissante. Dans le [[shatranj]], le conseiller du roi, le *firzan* (ou *fers*), ne faisait qu'**un pas en [[diagonale]]**. En Europe, il devient peu à peu la « reine », mais garde, pendant des siècles, ce pas timide.
 
 ::: position fen="k7/8/8/8/3Q4/8/8/7K w - - 0 1" cases="d1,d2,d3,d5,d6,d7,d8,a4,b4,c4,e4,f4,g4,h4,a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
 Puis, à la fin du XVᵉ siècle, en Europe du Sud, la réforme éclate comme un coup de tonnerre : la dame peut désormais traverser l'échiquier d'un bout à l'autre, en ligne droite comme en diagonale. Les contemporains parlent d'échecs « de la dame enragée ». Les parties, autrefois lentes, deviennent soudain rapides, tranchantes, pleines de pièges. Un jeu vieux de près de mille ans renaît : ce sont les échecs modernes, ceux que tu joues aujourd'hui.
@@ -21,9 +21,9 @@ Comment se déplaçait l'ancêtre de la dame dans le shatranj ?
 
 # Théorie
 
-La dame, la plus puissante et la plus convoitée des pièces, vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Au centre d'un échiquier vide, elle contrôle 27 cases. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
+La dame, la plus puissante et la plus convoitée des pièces, vaut **9** : un peu plus qu'une tour et un fou réunis (8), presque deux tours. Au [[centre]] d'un échiquier vide, elle contrôle 27 cases. Sa force est l'**[[attaque-double|attaque double]]** : elle menace dans huit directions à la fois.
 
-**Comment trouver une attaque double** : repère les cibles (le roi, les pièces non protégées), puis cherche une case d'où la dame les attaque **en même temps**. Si l'une des menaces est un échec, l'adversaire doit d'abord le parer, et l'autre menace passe.
+**Comment trouver une attaque double** : repère les cibles (le roi, les pièces non protégées), puis cherche une case d'où la dame les attaque **en même temps**. Si l'une des menaces est un [[échec]], l'adversaire doit d'abord le parer, et l'autre menace passe.
 
 ::: position fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" fleches="d1d5,d5g8,d5a8"
 Ici, **Dd5+** donne échec au roi et attaque en même temps la tour a8. Le roi doit répondre à l'échec, et la tour tombe.
@@ -92,7 +92,7 @@ Combien vaut la dame ?
 :::
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
-La dame non plus n'est pas à l'abri d'une fourchette. Gagne-la.
+La dame non plus n'est pas à l'abri d'une [[fourchette]]. Gagne-la.
 :::
 
 # Pièges
@@ -102,7 +102,7 @@ Le **[[mat-du-lion|mat du lion]]**, le plus rapide possible : après 1.f3 e5 2.g
 :::
 
 ::: position fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" cases="a2,b8"
-La **dame gourmande** : la dame noire est allée croquer un pion en a2, très loin de son roi. Délicieux, sans doute ; pendant ce temps, plus personne ne garde la dernière rangée.
+La **dame gourmande** : la dame noire est allée croquer un pion en a2, très loin de son roi. Délicieux, sans doute ; pendant ce temps, plus personne ne garde la dernière [[rangée]].
 :::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" solution="b1b8"
@@ -158,7 +158,7 @@ Que faut-il sortir en premier dans l'ouverture ?
 - [a] Les cavaliers et les fous
 - [b] La dame
 - [c] Les tours, sur les colonnes ouvertes
-> Les pièces mineures d'abord ; la dame et les tours ensuite.
+> Les [[piece-mineure|pièces mineures]] d'abord ; la dame et les tours ensuite.
 :::
 
 ::: qcm reponse="c"

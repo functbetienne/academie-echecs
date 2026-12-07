@@ -24,7 +24,7 @@ Comment le déplacement du cavalier a-t-il changé depuis le chaturanga ?
 Le cavalier vaut **3**, comme le fou. Il est lent (une case à la fois en « L ») mais imprévisible : il **saute** par-dessus les pièces et attaque dans huit directions que l'adversaire voit mal.
 
 ::: position fen="k7/8/8/8/8/8/8/N6K w - - 0 1" cases="b3,c2"
-**Il aime le centre.** Au centre, il contrôle 8 cases ; au bord, 4 ; dans un coin, 2. Pourquoi : la moitié de ses sauts sortiraient de l'échiquier. Et comme il est lent, un cavalier au bord met plusieurs coups à revenir là où ça se passe. Le proverbe le dit : *cavalier au bord, cavalier mort*.
+**Il aime le [[centre]].** Au centre, il contrôle 8 cases ; au bord, 4 ; dans un coin, 2. Pourquoi : la moitié de ses sauts sortiraient de l'échiquier. Et comme il est lent, un cavalier au bord met plusieurs coups à revenir là où ça se passe. Le proverbe le dit : *cavalier au bord, cavalier mort*.
 :::
 
 ::: position fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1" cases="e5"
@@ -38,11 +38,11 @@ Pourquoi c'est si fort : les pièces fuient devant un pion, mais là, aucun pion
 ::: position fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" cases="g8,c8" fleches="d5e7"
 **C'est le roi de la [[fourchette]].** Il attaque deux pièces à la fois, et comme il saute, aucune pièce ne peut s'interposer. Ici, **Ce7+** attaque le roi et la tour.
 
-**Comment la trouver** : repère les cibles (le roi, la dame, les tours, les pièces non protégées), puis cherche une case **à un saut de cavalier de deux d'entre elles** que ton cavalier peut atteindre. Une fourchette avec échec est la meilleure : l'adversaire doit parer l'échec et ne peut pas sauver l'autre pièce.
+**Comment la trouver** : repère les cibles (le roi, la dame, les tours, les pièces non protégées), puis cherche une case **à un saut de cavalier de deux d'entre elles** que ton cavalier peut atteindre. Une fourchette avec [[échec]] est la meilleure : l'adversaire doit parer l'échec et ne peut pas sauver l'autre pièce.
 :::
 
 ::: position fen="k7/8/8/8/3N4/8/8/7K w - - 0 1" cases="b3,b5,c2,c6,e2,e6,f3,f5"
-Une particularité : le cavalier **change de couleur de case à chaque saut**. Un cavalier sur case claire attaque toujours des cases foncées. Conséquence pratique : pour attaquer une pièce sur une case foncée, ton cavalier doit partir d'une case claire. Et il ne peut pas « perdre un temps » : il lui faut toujours un nombre pair de coups pour revenir sur une case de sa couleur.
+Une particularité : le cavalier **change de couleur de case à chaque saut**. Un cavalier sur case claire attaque toujours des cases foncées. Conséquence pratique : pour attaquer une pièce sur une case foncée, ton cavalier doit partir d'une case claire. Et il ne peut pas « perdre un [[temps]] » : il lui faut toujours un nombre pair de coups pour revenir sur une case de sa couleur.
 :::
 
 ::: qcm reponse="b"

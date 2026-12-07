@@ -24,7 +24,7 @@ Comment se déplaçait l'ancêtre du fou dans le shatranj ?
 Le fou vaut **3**, comme le cavalier. Il va vite et loin, mais reste prisonnier de sa couleur : un fou de cases claires ne touchera jamais une case foncée.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPPBP/RNBQK1NR w KQkq - 0 1" cases="g2,f3,e4,d5,c6,b7"
-**La grande diagonale.** Le fou aime les longues diagonales ouvertes : plus la diagonale est longue et libre, plus il contrôle de cases. Placé en g2 après g3, il vise tout l'échiquier jusqu'à a8, en passant par le centre (e4, d5) : c'est le **[[fianchetto]]**. Bonus : après le petit roque, ce fou reste près du roi et protège les cases autour de lui.
+**La grande diagonale.** Le fou aime les longues diagonales ouvertes : plus la diagonale est longue et libre, plus il contrôle de cases. Placé en g2 après g3, il vise tout l'échiquier jusqu'à a8, en passant par le [[centre]] (e4, d5) : c'est le **[[fianchetto]]**. Bonus : après le petit [[roque]], ce fou reste près du roi et protège les cases autour de lui.
 :::
 
 ::: position fen="6k1/6pp/8/3r4/2B5/8/5PPP/6K1 b - - 0 1" fleches="c4d5,d5g8"
@@ -121,7 +121,7 @@ Les Noirs ont le trait. Que doivent-ils jouer ?
 # Limites
 
 ::: position fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1" eval="="
-Le fou ne voit que la moitié de l'échiquier. Avec des **[[fous-de-couleurs-opposees|fous de couleurs opposées]]**, chaque fou contrôle des cases que l'autre ne pourra jamais attaquer. Le défenseur en profite : il bloque les pions adverses sur des cases de la couleur de **son** fou. Le fou attaquant ne peut jamais chasser le bloqueur. Ces finales sont donc très souvent nulles, même avec un ou deux pions de plus.
+Le fou ne voit que la moitié de l'échiquier. Avec des **[[fous-de-couleurs-opposees|fous de couleurs opposées]]**, chaque fou contrôle des cases que l'autre ne pourra jamais attaquer. Le défenseur en profite : il bloque les pions adverses sur des cases de la couleur de **son** fou. Le fou attaquant ne peut jamais chasser le bloqueur. Ces [[finale|finales]] sont donc très souvent nulles, même avec un ou deux pions de plus.
 :::
 
 ::: position fen="8/8/4k3/8/8/8/8/4KB2 w - - 0 1" eval="="
@@ -231,7 +231,7 @@ La tour d5 peut-elle aller en d1 ?
 - [a] Oui
 - [b] Non, elle est clouée sur son roi
 - [c] Oui, à condition de donner échec
-> Si elle quittait la diagonale, le roi g8 serait en échec : c'est illégal.
+> Si elle quittait la diagonale, le roi g8 serait en [[échec]] : c'est illégal.
 :::
 
 ::: coup fen="6k1/5q2/B7/8/8/3P4/5PPP/6K1 w - - 0 1" solution="a6c4"

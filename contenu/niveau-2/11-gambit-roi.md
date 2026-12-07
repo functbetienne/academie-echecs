@@ -26,15 +26,15 @@ Quelle partie du Gambit du roi s'est retrouvée, à peine modifiée, dans un fil
 # Théorie
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2" fleches="f4e5,e1h4"
-**Ce que veut 2.f4.** Le pion f s'offre pour détourner le pion e5. Si les Noirs le prennent, les Blancs jouent d4 et ont deux pions au centre, puis ouvrent la colonne f vers f7. Le prix est connu : la diagonale e1-h4 s'est ouverte devant le roi blanc, et la dame noire peut venir donner échec en h4.
+**Ce que veut 2.f4.** Le pion f s'offre pour détourner le pion e5. Si les Noirs le prennent, les Blancs jouent d4 et ont deux pions au [[centre]], puis ouvrent la [[colonne]] f vers f7. Le prix est connu : la [[diagonale]] e1-h4 s'est ouverte devant le roi blanc, et la dame noire peut venir donner [[échec]] en h4.
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 3" fleches="f3h4"
-**Le gambit accepté.** Après 2…exf4, les Blancs jouent presque toujours **3.Cf3** : le cavalier garde h4 et empêche l'échec de la dame. Les Noirs choisissent alors entre deux idées. Garder le pion avec **3…g5**, au prix d'une aile roi affaiblie. Ou le rendre avec **3…d5**, pour se développer librement.
+**Le gambit accepté.** Après 2…exf4, les Blancs jouent presque toujours **3.Cf3** : le cavalier garde h4 et empêche l'échec de la dame. Les Noirs choisissent alors entre deux idées. Garder le pion avec **3…g5**, au prix d'une [[aile roi]] affaiblie. Ou le rendre avec **3…d5**, pour se développer librement.
 :::
 
 ::: position fen="rnbqk1nr/pppp1ppp/8/2b1p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3" fleches="c5g1"
-**Le gambit refusé.** Avec **2…Fc5**, les Noirs ne prennent pas, et leur fou se poste sur la diagonale a7-g1. Il interdit le petit roque blanc, car le roi ne peut pas passer par une case attaquée ni arriver sur l'une d'elles. Et il rend la prise 3.fxe5 dangereuse : la dame noire attend son tour en h4.
+**Le gambit refusé.** Avec **2…Fc5**, les Noirs ne prennent pas, et leur fou se poste sur la diagonale a7-g1. Il interdit le petit [[roque]] blanc, car le roi ne peut pas passer par une case attaquée ni arriver sur l'une d'elles. Et il rend la prise 3.fxe5 dangereuse : la dame noire attend son tour en h4.
 
 **La méthode**, avec les Noirs :
 1. contre 2.f4, ne prends que si tu sais quoi faire ensuite ;
@@ -70,7 +70,7 @@ Toute la ligne, coup par coup, jusqu'au gambit Kieseritzky. Avance avec ▶ et l
 :::
 
 ::: position fen="rnbqkb1r/ppp2ppp/5n2/3P4/5p2/5N2/PPPP2PP/RNBQKB1R w KQkq - 1 5" eval="="
-**Rendre le pion : 3…d5.** Après 4.exd5 Cf6, les Noirs ont rendu un pion du centre pour développer leurs pièces sans perdre de temps. Ils récupéreront souvent le pion d5, et le pion f4 gêne le fou c1 blanc. La position est égale : c'est la réponse moderne, simple et solide.
+**Rendre le pion : 3…d5.** Après 4.exd5 Cf6, les Noirs ont rendu un pion du centre pour développer leurs pièces sans perdre de [[temps]]. Ils récupéreront souvent le pion d5, et le pion f4 gêne le fou c1 blanc. La position est égale : c'est la réponse moderne, simple et solide.
 :::
 
 ::: position fen="rnbqkbnr/pppp1p1p/8/8/2B1Ppp1/5N2/PPPP2PP/RNBQ1RK1 b kq - 1 5" fleches="c4f7"
@@ -128,7 +128,7 @@ Tu as les Noirs. Les Blancs ont pris ton pion e5 au troisième coup. Montre-leur
 :::
 
 ::: position fen="rnbqkbnr/ppp2ppp/8/3P4/4pP2/8/PPPP2PP/RNBQKBNR w KQkq - 0 4" fleches="e4d3"
-Les Noirs peuvent aussi répondre au gambit par un gambit : c'est le **contre-gambit Falkbeer**, 2…d5 3.exd5 e4. Le pion e4 gêne le développement blanc (le cavalier g1 n'a plus la case f3 aussi facilement), et les Noirs donnent un pion pour l'activité. Au jeu de l'audace, les deux camps peuvent jouer.
+Les Noirs peuvent aussi répondre au gambit par un gambit : c'est le **[[contre-gambit]] Falkbeer**, 2…d5 3.exd5 e4. Le pion e4 gêne le [[développement]] blanc (le cavalier g1 n'a plus la case f3 aussi facilement), et les Noirs donnent un pion pour l'activité. Au jeu de l'audace, les deux camps peuvent jouer.
 :::
 
 ::: qcm reponse="b"
@@ -151,7 +151,7 @@ Tu as les Noirs, dans le contre-gambit Falkbeer. Les Blancs attaquent ton fou f5
 :::
 
 ::: coup fen="rnb1k1nr/pppp1ppp/1b6/8/2BPPpq1/5N2/PPP3PP/RNBQ1K1R w kq - 3 7" solution="c4f7"
-Dans le gambit du fou (3.Fc4), la dame noire a donné échec en h4, puis s'est installée en g4, d'où elle vise le pion g2. Trouve le sacrifice qui crée une fourchette.
+Dans le gambit du fou (3.Fc4), la dame noire a donné échec en h4, puis s'est installée en g4, d'où elle vise le pion g2. Trouve le [[sacrifice]] qui crée une [[fourchette]].
 > Indice : après Fxf7+ Rxf7, quelle case du cavalier f3 attaque à la fois le roi et la dame ?
 :::
 

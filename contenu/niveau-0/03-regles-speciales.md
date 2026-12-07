@@ -40,11 +40,11 @@ Attention : ce droit ne dure **qu'un seul coup**. Si les Blancs jouent autre cho
 :::
 
 ::: position fen="4k3/4P3/8/8/8/8/8/4K3 w - - 0 1" cases="e8"
-**La [[promotion]].** Voici la plus belle des métamorphoses : un pion qui atteint la dernière rangée se transforme, au choix, en **dame, tour, fou ou cavalier** de sa couleur. Presque toujours on choisit la dame ; on peut ainsi avoir plusieurs dames.
+**La [[promotion]].** Voici la plus belle des métamorphoses : un pion qui atteint la dernière [[rangée]] se transforme, au choix, en **dame, tour, fou ou cavalier** de sa couleur. Presque toujours on choisit la dame ; on peut ainsi avoir plusieurs dames.
 :::
 
 ::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" fleches="e1g1,h1f1"
-**Le [[roque]].** C'est le seul coup où l'on bouge deux pièces. Il sert deux buts à la fois : mettre le roi à l'abri derrière ses pions, loin du centre, et sortir la tour de son coin pour la rapprocher du jeu. Pour le **petit roque** (côté roi), le roi va de e1 à g1 et la tour h1 saute en f1. On le note **O-O**.
+**Le [[roque]].** C'est le seul coup où l'on bouge deux pièces. Il sert deux buts à la fois : mettre le roi à l'abri derrière ses pions, loin du [[centre]], et sortir la tour de son coin pour la rapprocher du jeu. Pour le **petit roque** (côté roi), le roi va de e1 à g1 et la tour h1 saute en f1. On le note **O-O**.
 :::
 
 ::: position fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" fleches="e1c1,a1d1"
@@ -55,7 +55,7 @@ Pour le **grand roque** (côté dame), le roi va de e1 à c1 et la tour a1 vient
 Les conditions du roque, toutes obligatoires :
 1. ni le roi ni cette tour n'ont encore bougé ;
 2. les cases entre eux sont vides ;
-3. le roi n'est **pas en échec** ;
+3. le roi n'est **pas en [[échec]]** ;
 4. le roi ne **traverse** pas et n'**arrive** pas sur une case attaquée.
 
 La tour, elle, a le droit d'être attaquée ou de traverser une case attaquée.

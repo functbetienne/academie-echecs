@@ -5,10 +5,10 @@ ordre: 7
 ---
 # Histoire
 
-Parmi les ouvertures qu'on joue encore, l'Italienne est l'une des plus anciennes. Les joueurs italiens de la Renaissance l'étudiaient déjà, et elle porte leur nom. Au début du XVIIᵉ siècle, **Gioachino Greco** en laisse des parties qui servent encore de leçons. On l'appelle aussi *Giuoco Piano*, le « jeu tranquille » : un nom bien sage pour une ouverture où les deux fous visent, dès le troisième coup, le point le plus fragile du camp adverse.
+Parmi les ouvertures qu'on joue encore, l'Italienne est l'une des plus anciennes. Les joueurs italiens de la Renaissance l'étudiaient déjà, et elle porte leur nom. Au début du XVIIᵉ siècle, **Gioachino Greco** en laisse des parties qui servent encore de leçons. On l'appelle aussi *Giuoco Piano*, le « jeu tranquille » : un nom bien sage pour une [[ouverture]] où les deux fous visent, dès le troisième coup, le point le plus fragile du camp adverse.
 
 ::: position fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="c4f7,c5f2"
-Au XIXᵉ siècle, l'Italienne devient le terrain de jeu des romantiques. Vers 1827, un capitaine de navire gallois, **William Evans**, y invente un gambit qui porte son nom : il offre un pion de l'aile dame pour gagner le temps d'une attaque. Pendant des décennies, les plus grands maîtres jouent l'Italienne comme on monte à l'assaut.
+Au XIXᵉ siècle, l'Italienne devient le terrain de jeu des romantiques. Vers 1827, un capitaine de navire gallois, **William Evans**, y invente un [[gambit]] qui porte son nom : il offre un pion de l'aile dame pour gagner le temps d'une attaque. Pendant des décennies, les plus grands maîtres jouent l'Italienne comme on monte à l'assaut.
 :::
 
 ::: position fen="r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 b - - 0 9"
@@ -34,7 +34,7 @@ Que veut dire *Giuoco Piano* ?
 :::
 
 ::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6" fleches="d4c5"
-**Le fou c5 est attaqué : il doit gagner un temps en partant.** Après 5.d4 exd4 6.cxd4, le pion d4 chasse le fou. S'il recule simplement (6…Fb6?), les pions blancs avancent : 7.d5 ou 7.e5 chasse un cavalier, et l'autre pion suit. La bonne réponse est **6…Fb4+** : le fou s'échappe avec échec, et les Blancs perdent un [[temps]] à parer.
+**Le fou c5 est attaqué : il doit gagner un temps en partant.** Après 5.d4 exd4 6.cxd4, le pion d4 chasse le fou. S'il recule simplement (6…Fb6?), les pions blancs avancent : 7.d5 ou 7.e5 chasse un cavalier, et l'autre pion suit. La bonne réponse est **6…Fb4+** : le fou s'échappe avec [[échec]], et les Blancs perdent un [[temps]] à parer.
 
 **La méthode**, avec les Noirs :
 1. contre c3 et d4, attaque e4 avec le cavalier f6 ;
@@ -43,7 +43,7 @@ Que veut dire *Giuoco Piano* ?
 :::
 
 ::: position fen="r1bq1rk1/bpp2ppp/p1np1n2/4p3/4P3/1BPP1N1P/PP3PP1/RNBQR1K1 b - - 0 9"
-**Le jeu très tranquille.** Avec **5.d3**, les Blancs renoncent à d4 pour l'instant. Le pion e4 est défendu pour longtemps, et le plan devient une lente préparation : roque, Te1, Fb3 (à l'abri de …d5, qui l'attaquerait avec gain de temps), h3 (pour interdire …Fg4 et …Cg4). Le cavalier b1 fera le voyage d2-f1-g3, vers l'aile roi. Ce n'est qu'ensuite que d4 arrive, cette fois bien préparé.
+**Le jeu très tranquille.** Avec **5.d3**, les Blancs renoncent à d4 pour l'instant. Le pion e4 est défendu pour longtemps, et le plan devient une lente préparation : [[roque]], Te1, Fb3 (à l'abri de …d5, qui l'attaquerait avec gain de temps), h3 (pour interdire …Fg4 et …Cg4). Le cavalier b1 fera le voyage d2-f1-g3, vers l'aile roi. Ce n'est qu'ensuite que d4 arrive, cette fois bien préparé.
 :::
 
 ::: qcm reponse="c"
@@ -108,7 +108,7 @@ Tu as les Noirs. Joue la ligne principale jusqu'au coup qui frappe le centre bla
 
 ::: coup fen="r1bqk2r/pppp1ppp/2n2n2/2b1P3/2Bp4/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 6" solution="d7d5" moteur="ouverture"
 Tu as les Noirs. Après 5.d4 exd4, les Blancs n'ont pas repris : ils ont poussé 6.e5 contre ton cavalier f6. Applique la méthode et frappe le centre.
-> Indice : ton pion d, en avançant de deux cases, attaque le fou c4 et ouvre la diagonale de ton fou c8.
+> Indice : ton pion d, en avançant de deux cases, attaque le fou c4 et ouvre la [[diagonale]] de ton fou c8.
 :::
 
 ::: qcm reponse="b"
@@ -141,7 +141,7 @@ Les Noirs ont cueilli le pion e4. Montre-leur ce qu'il coûtait.
 # Limites
 
 ::: position fen="r1bqk1nr/pppp1ppp/2n5/b7/2BpP3/2P2N2/P4PPP/RNBQ1RK1 b kq - 1 7" eval="="
-**Le jeu tranquille peut devenir une tempête.** Dans le gambit Evans (4.b4), les Blancs donnent le pion b pour gagner le temps de jouer c3 et d4 en attaquant le fou. Ici, après 4…Fxb4 5.c3 Fa5 6.d4 exd4 7.O-O, ils ont deux pions de moins pour l'instant, mais un développement rapide et des lignes ouvertes vers le roi noir. La position reste égale : le matériel d'avance compense le retard des Noirs.
+**Le jeu tranquille peut devenir une tempête.** Dans le gambit Evans (4.b4), les Blancs donnent le pion b pour gagner le temps de jouer c3 et d4 en attaquant le fou. Ici, après 4…Fxb4 5.c3 Fa5 6.d4 exd4 7.O-O, ils ont deux pions de moins pour l'instant, mais un [[développement]] rapide et des lignes ouvertes vers le roi noir. La position reste égale : le matériel d'avance compense le retard des Noirs.
 :::
 
 ::: position fen="r1bqk2r/pppp1ppp/2n5/8/2BP4/2b2N2/P4PPP/R1BQ1RK1 w kq - 0 10" eval="+-"
@@ -257,7 +257,7 @@ Dans le piège 5…Fb6 6.dxe5 Cxe4?, que menace 7.Dd5 ?
 - [a] Le mat en f7 et la prise du cavalier e4
 - [b] La prise du fou b6
 - [c] Le mat en h7
-> Une attaque double : les Noirs ne peuvent parer qu'une menace.
+> Une [[attaque double]] : les Noirs ne peuvent parer qu'une menace.
 :::
 
 ::: qcm reponse="c"
@@ -281,7 +281,7 @@ Pourquoi le pion d4 isolé est-il à la fois une force et une faiblesse ?
 - [a] De l'espace, mais aucun pion pour le soutenir
 - [b] Il peut se transformer en dame tout de suite
 - [c] Il bloque le fou c4
-> Force au milieu de partie, cible en finale.
+> Force au [[milieu de partie]], cible en [[finale]].
 :::
 
 ::: qcm reponse="c"

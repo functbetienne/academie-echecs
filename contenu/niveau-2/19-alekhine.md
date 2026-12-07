@@ -8,11 +8,11 @@ ordre: 19
 En 1921, au tournoi de Budapest, **Alexandre Alekhine** répond à 1.e4 par un coup que personne ne prend au sérieux : **1…Cf6**. Le cavalier attaque e4 ; le pion avance en e5 et le chasse ; le cavalier fuit en d5, puis plus loin encore. Beaucoup y voient une plaisanterie.
 
 ::: position fen="rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" fleches="e5f6,c2c4"
-Mais Alekhine, qui deviendra champion du monde six ans plus tard, ne plaisante jamais aux échecs. Son idée est hypermoderne : **provoquer** les pions blancs, les laisser avancer, puis les attaquer quand ils sont trop loin de leurs bases. Un pion qui avance ne peut plus reculer.
+Mais Alekhine, qui deviendra champion du monde six ans plus tard, ne plaisante jamais aux échecs. Son idée est [[hypermodernes|hypermoderne]] : **provoquer** les pions blancs, les laisser avancer, puis les attaquer quand ils sont trop loin de leurs bases. Un pion qui avance ne peut plus reculer.
 :::
 
 ::: position fen="rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5"
-En 1972, lors du match du siècle contre Spassky, **Bobby Fischer** choisit l'Alekhine dans la treizième partie, et la gagne. La défense reste rare au plus haut niveau, mais elle surprend toujours : peu de joueurs aiment voir leur centre transformé en cible.
+En 1972, lors du match du siècle contre Spassky, **Bobby Fischer** choisit l'Alekhine dans la treizième partie, et la gagne. La défense reste rare au plus haut niveau, mais elle surprend toujours : peu de joueurs aiment voir leur [[centre]] transformé en cible.
 :::
 
 ::: qcm reponse="c"
@@ -34,7 +34,7 @@ Quelle est l'idée de la défense Alekhine ?
 :::
 
 ::: position fen="rn1qk2r/ppp1bppp/1n1pp3/4P3/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w kq - 1 8" eval="+="
-**La variante moderne.** Avec 4.Cf3, les Blancs se contentent de deux pions au centre et développent leurs pièces. Les Noirs clouent le cavalier avec …Fg4, jouent …e6, …Fe7 et roquent. Les Blancs gardent un peu d'espace ; les Noirs, une position solide.
+**La [[variante]] moderne.** Avec 4.Cf3, les Blancs se contentent de deux pions au centre et développent leurs pièces. Les Noirs clouent le cavalier avec …Fg4, jouent …e6, …Fe7 et [[roque|roquent]]. Les Blancs gardent un peu d'espace ; les Noirs, une position solide.
 
 **La méthode**, avec les Noirs :
 1. laisse le cavalier être chassé, mais vers une bonne case (d5, puis b6) ;
@@ -115,7 +115,7 @@ Pourquoi le cavalier noir va-t-il souvent en b6 ?
 # Pièges
 
 ::: position fen="r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6" fleches="e5f7,d1h5,h5d5"
-**Le cavalier d5 sans défenseur.** Après 6.Cxf7 Rxf7 7.Dh5+, le roi noir doit aller en e6 pour garder le cavalier d5. S'il préfère se cacher (7…g6? ou 7…Rg8?), la dame prend en d5 avec échec, et les Blancs récupèrent leur cavalier avec un pion de plus.
+**Le cavalier d5 sans défenseur.** Après 6.Cxf7 Rxf7 7.Dh5+, le roi noir doit aller en e6 pour garder le cavalier d5. S'il préfère se cacher (7…g6? ou 7…Rg8?), la dame prend en d5 avec [[échec]], et les Blancs récupèrent leur cavalier avec un pion de plus.
 :::
 
 ::: coup fen="r1bq1b1r/pppnpk1p/6p1/3n3Q/3P4/8/PPP2PPP/RNB1KB1R w KQ - 0 8" solution="h5d5"
@@ -125,7 +125,7 @@ Le roi noir a préféré bloquer l'échec avec 7…g6. Le cavalier d5 n'a plus d
 # Limites
 
 ::: position fen="rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5"
-**Une défense de spécialiste.** L'Alekhine donne aux Blancs beaucoup d'espace. Si les Noirs ne savent pas attaquer ce centre, ils étouffent ; s'ils l'attaquent trop tôt, ils perdent des temps. C'est une défense de joueur patient, qui aime les positions déséquilibrées.
+**Une défense de spécialiste.** L'Alekhine donne aux Blancs beaucoup d'espace. Si les Noirs ne savent pas attaquer ce centre, ils étouffent ; s'ils l'attaquent trop tôt, ils perdent des [[temps]]. C'est une défense de joueur patient, qui aime les positions déséquilibrées.
 :::
 
 ::: position fen="rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6"
@@ -147,7 +147,7 @@ Dans l'attaque des quatre pions, le cavalier noir vient de prendre en e5. Regard
 :::
 
 ::: coup fen="r2qkb1r/ppp2ppp/1n2p3/4Pb2/1nPP4/2N1BN2/PP4PP/R2QKB1R w KQkq - 2 10" solution="a1c1"
-Le cavalier noir est venu en b4. Il menace de sauter en c2 pour une fourchette du roi et de la tour. Protège cette case.
+Le cavalier noir est venu en b4. Il menace de sauter en c2 pour une [[fourchette]] du roi et de la tour. Protège cette case.
 :::
 
 ::: coup fen="rnbqkb1r/pppppppp/8/4P3/4n3/3P4/PPP2PPP/RNBQKBNR b KQkq - 0 3" solution="e4c5"
@@ -223,7 +223,7 @@ Le roi noir s'est caché en g8. Le cavalier d5 est seul, et ta dame le voit avec
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 c7d6 b1c3 g7g6 c1e3 f8g7 a1c1" moteur="ouverture"
-Avec les Blancs, joue la variante d'échange : chasse le cavalier avec c4, échange en d6, puis développe-toi et place ta tour sur la colonne c.
+Avec les Blancs, joue la variante d'échange : chasse le cavalier avec c4, échange en d6, puis développe-toi et place ta tour sur la [[colonne]] c.
 :::
 
 ::: qcm reponse="a"
@@ -251,7 +251,7 @@ Dans la variante d'échange (5.exd6 cxd6), quel est le pion noir un peu passif ?
 :::
 
 ::: qcm reponse="a"
-Pourquoi 6…Fxe6 est-il une erreur après le sacrifice 6.e6 ?
+Pourquoi 6…Fxe6 est-il une erreur après le [[sacrifice]] 6.e6 ?
 - [a] À cause de la fourchette 7.d5
 - [b] Parce que le fou e6 est cloué
 - [c] Parce que la dame blanche prend le fou

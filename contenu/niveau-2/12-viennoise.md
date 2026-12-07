@@ -5,10 +5,10 @@ ordre: 12
 ---
 # Histoire
 
-Au milieu du XIXᵉ siècle, des joueurs viennois, dont **Carl Hamppe**, étudient une ouverture qui portera le nom de leur ville. Elle commence par un coup discret, 2.Cc3, qui ne menace rien. Mais ce cavalier prépare un vieux rêve : jouer f4 comme dans le Gambit du roi, avec cette fois e4 bien protégé.
+Au milieu du XIXᵉ siècle, des joueurs viennois, dont **Carl Hamppe**, étudient une [[ouverture]] qui portera le nom de leur ville. Elle commence par un coup discret, 2.Cc3, qui ne menace rien. Mais ce cavalier prépare un vieux rêve : jouer f4 comme dans le [[Gambit]] du roi, avec cette fois e4 bien protégé.
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2" fleches="c3e4,f2f4"
-La Viennoise attire les amateurs d'aventure. **Wilhelm Steinitz**, futur premier champion du monde, y invente même un gambit où le roi blanc part lui-même au combat, en e2, dès le cinquième coup. Plus tard, la défense noire la plus folle reçoit un surnom de film d'épouvante : la variante **Frankenstein-Dracula**, où les deux camps sacrifient du matériel dans tous les coins de l'échiquier.
+La Viennoise attire les amateurs d'aventure. **Wilhelm Steinitz**, futur premier champion du monde, y invente même un gambit où le roi blanc part lui-même au combat, en e2, dès le cinquième coup. Plus tard, la défense noire la plus folle reçoit un surnom de film d'épouvante : la [[variante]] **Frankenstein-Dracula**, où les deux camps sacrifient du matériel dans tous les coins de l'échiquier.
 :::
 
 ::: position fen="N1bk1b1r/p2pq2p/1pnn2p1/3Qpp2/8/1B6/PPPP1PPP/R1B1K1NR w KQ - 0 11"
@@ -30,15 +30,15 @@ Quel rêve prépare le coup discret 2.Cc3 de la Viennoise ?
 :::
 
 ::: position fen="rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4" fleches="d5e4"
-**Contre 3.f4 : frapper au centre.** Après 2…Cf6 3.f4, la meilleure réponse noire est **3…d5!** : au moment où le pion f s'éloigne du centre, le pion d attaque e4. Après 4.fxe5 Cxe4, le cavalier noir est très bien placé en e4, et les Noirs se développent librement.
+**Contre 3.f4 : frapper au [[centre]].** Après 2…Cf6 3.f4, la meilleure réponse noire est **3…d5!** : au moment où le pion f s'éloigne du centre, le pion d attaque e4. Après 4.fxe5 Cxe4, le cavalier noir est très bien placé en e4, et les Noirs se développent librement.
 :::
 
 ::: position fen="r1bqkb1r/pppp1ppp/2n2n2/8/3PP3/2N5/PPP3PP/R1BQKBNR w KQkq - 1 6" fleches="e4e5"
-**Ce qu'il ne faut pas faire.** Si les Noirs répondent mollement (3…Cc6?), les pions blancs avancent : 4.fxe5 Cxe5 5.d4 Cc6 6.e5, et le cavalier f6 doit retourner en g8. Les Blancs ont gagné une foule de temps et beaucoup d'espace. Contre un pion qui avance, il faut une réponse au centre.
+**Ce qu'il ne faut pas faire.** Si les Noirs répondent mollement (3…Cc6?), les pions blancs avancent : 4.fxe5 Cxe5 5.d4 Cc6 6.e5, et le cavalier f6 doit retourner en g8. Les Blancs ont gagné une foule de [[temps]] et beaucoup d'espace. Contre un pion qui avance, il faut une réponse au centre.
 :::
 
 ::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 3 3" fleches="f6e4"
-**Contre 3.Fc4 : le cavalier prend e4.** Le pion e4 semble protégé par le cavalier c3, mais **3…Cxe4!** est possible : après 4.Cxe4 d5, le pion fait une fourchette du fou et du cavalier, et les Noirs récupèrent leur pièce. Les Blancs répondent plutôt par 4.Dh5, qui menace f7.
+**Contre 3.Fc4 : le cavalier prend e4.** Le pion e4 semble protégé par le cavalier c3, mais **3…Cxe4!** est possible : après 4.Cxe4 d5, le pion fait une [[fourchette]] du fou et du cavalier, et les Noirs récupèrent leur pièce. Les Blancs répondent plutôt par 4.Dh5, qui menace f7.
 
 **La méthode**, avec les Noirs :
 1. contre 3.f4, frappe le centre avec …d5 ;
@@ -67,13 +67,13 @@ Toute la ligne, coup par coup, jusqu'au gambit viennois. Avance avec ▶ et lis 
 - Les Blancs prennent ; le pion chasse bientôt le cavalier f6.
 - Le cavalier prend e4 et s'installe au centre.
 - Les Blancs sortent une pièce et protègent e5.
-- Les Noirs préparent le roque.
+- Les Noirs préparent le [[roque]].
 - Le centre blanc se renforce.
 - Le roi noir est à l'abri ; chaque camp a ses atouts.
 :::
 
 ::: position fen="rnbq1rk1/ppp1bppp/8/3pP3/3Pn3/2N2N2/PPP3PP/R1BQKB1R w KQ - 1 7" eval="="
-**Le gambit viennois.** Après 3.f4 d5 4.fxe5 Cxe4 5.Cf3 Fe7 6.d4 O-O, chaque camp a un atout. Les Blancs ont le pion e5, qui prend de l'espace, et la colonne f à moitié ouverte. Les Noirs ont un cavalier e4 solidement installé et un développement rapide. La position est égale.
+**Le gambit viennois.** Après 3.f4 d5 4.fxe5 Cxe4 5.Cf3 Fe7 6.d4 O-O, chaque camp a un atout. Les Blancs ont le pion e5, qui prend de l'espace, et la [[colonne]] f à moitié ouverte. Les Noirs ont un cavalier e4 solidement installé et un [[développement]] rapide. La position est égale.
 :::
 
 ::: position fen="r1bqkb1r/pppp1ppp/2nn4/1N2p2Q/8/1B6/PPPP1PPP/R1B1K1NR b KQkq - 5 6" fleches="h5f7,b3f7,b5c7"
@@ -135,7 +135,7 @@ Les Noirs ont pris ton cavalier b5. Remercie-les.
 # Limites
 
 ::: position fen="r1b1kbnr/pppp1ppp/2n5/8/3PPp1q/2N5/PPP1K1PP/R1BQ1BNR b kq - 2 5" cases="e2"
-**Un roi au combat.** Dans le gambit Steinitz (2…Cc6 3.f4 exf4 4.d4), les Blancs laissent la dame noire donner échec en h4 et répondent par **5.Re2**. Le roi a perdu le roque, mais il est difficile à attaquer, et les Blancs ont un grand centre. C'est une position pour joueurs qui calculent bien : les règles générales (« roque tôt ») y servent peu.
+**Un roi au combat.** Dans le gambit Steinitz (2…Cc6 3.f4 exf4 4.d4), les Blancs laissent la dame noire donner [[échec]] en h4 et répondent par **5.Re2**. Le roi a perdu le roque, mais il est difficile à attaquer, et les Blancs ont un grand centre. C'est une position pour joueurs qui calculent bien : les règles générales (« roque tôt ») y servent peu.
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/4P3/5p2/2N2N2/PPPP2PP/R1BQKB1R b KQkq - 2 5"
@@ -266,7 +266,7 @@ Contre 3.f4 exf4, que font les Blancs ?
 
 ::: coup fen="rnbqkb1r/pppp1ppp/8/4P2n/5p2/2N5/PPPP2PP/R1BQKBNR w KQkq - 1 5" solution="d1h5"
 Le cavalier noir s'est réfugié au bord. Est-il vraiment à l'abri ?
-> Indice : Regarde la diagonale d1-h5.
+> Indice : Regarde la [[diagonale]] d1-h5.
 :::
 
 ::: qcm reponse="a"

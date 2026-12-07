@@ -5,7 +5,7 @@ ordre: 18
 ---
 # Histoire
 
-Dans les années 1920, une bande de jeunes maîtres bouscule les règles. Ils s'appellent les **hypermodernes** : Réti, Nimzowitsch, Breyer. Leur idée choque les classiques : on n'est pas obligé d'**occuper** le centre avec des pions ; on peut le **contrôler à distance**, avec des pièces, puis l'attaquer quand l'adversaire s'y est installé.
+Dans les années 1920, une bande de jeunes maîtres bouscule les règles. Ils s'appellent les **[[hypermodernes]]** : Réti, Nimzowitsch, Breyer. Leur idée choque les classiques : on n'est pas obligé d'**occuper** le [[centre]] avec des pions ; on peut le **contrôler à distance**, avec des pièces, puis l'attaquer quand l'adversaire s'y est installé.
 
 ::: position fen="rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3" fleches="g7d4"
 La défense **Moderne** (1…g6) pousse cette idée très loin : les Noirs laissent les Blancs construire le centre qu'ils veulent, et visent d4 avec leur fou g7. La défense **Pirc** (1…d6 et 2…Cf6) porte le nom de **Vasja Pirc**, un maître slovène (yougoslave) qui l'étudie à partir des années 1930.
@@ -26,7 +26,7 @@ Quelle est l'idée des hypermodernes ?
 # Théorie
 
 ::: position fen="rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4" fleches="f8g7"
-**La Pirc : un fou en embuscade.** Après 1.e4 d6 2.d4 Cf6 3.Cc3 g6, les Noirs préparent …Fg7 et le petit roque. Le pion d6 freine e4-e5, le cavalier f6 attaque e4 ; bientôt, le fou g7 visera d4 et toute la grande diagonale.
+**La Pirc : un fou en embuscade.** Après 1.e4 d6 2.d4 Cf6 3.Cc3 g6, les Noirs préparent …Fg7 et le petit [[roque]]. Le pion d6 freine e4-e5, le cavalier f6 attaque e4 ; bientôt, le fou g7 visera d4 et toute la grande [[diagonale]].
 :::
 
 ::: position fen="rnbqk1nr/2p1ppbp/p2p2p1/1p6/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 0 6" eval="+="
@@ -109,7 +109,7 @@ Pourquoi la Moderne est-elle plus souple que la Pirc ?
 - [a] Les Noirs retardent même …Cf6
 - [b] Les Noirs ne roquent jamais
 - [c] Les Noirs échangent les dames tout de suite
-> La souplesse se paie en espace.
+> La souplesse se paie en [[espace]].
 :::
 
 # Pièges
@@ -125,7 +125,7 @@ Les Noirs ont joué …g6 avant de développer leur cavalier g8. Le point f7 n'e
 # Limites
 
 ::: position fen="rn1Nk2r/pp2p2p/3p2p1/1bp5/5Pn1/2N1b3/PPP3PP/R1BQK2R b kq - 4 13" fleches="e3f2"
-**Quand le calcul remplace la stratégie.** Dans l'attaque autrichienne, après 5…c5 6.Fb5+ Fd7 7.e5 Cg4 8.e6 fxe6 9.Cg5 Fxb5 10.Cxe6 Fxd4 11.Cxd8 Ff2+ 12.Rd2 Fe3+ 13.Re1, les deux camps ont tout sacrifié. Les Noirs peuvent donner échec en f2 et en e3 pour toujours : c'est un **échec perpétuel**. Une seule erreur dans ce désordre, et la partie bascule.
+**Quand le calcul remplace la stratégie.** Dans l'attaque autrichienne, après 5…c5 6.Fb5+ Fd7 7.e5 Cg4 8.e6 fxe6 9.Cg5 Fxb5 10.Cxe6 Fxd4 11.Cxd8 Ff2+ 12.Rd2 Fe3+ 13.Re1, les deux camps ont tout sacrifié. Les Noirs peuvent donner [[échec]] en f2 et en e3 pour toujours : c'est un **[[échec perpétuel]]**. Une seule erreur dans ce désordre, et la partie bascule.
 :::
 
 ::: position fen="rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQ - 3 6"

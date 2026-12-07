@@ -153,6 +153,16 @@ describe('contenu réel', () => {
     expect(sansLigne).toEqual([]);
   });
 
+  it('niveau 2 : chaque module renvoie au glossaire (au moins 5 termes)', () => {
+    const termes = (blocs: Bloc[]) =>
+      new Set(JSON.stringify(blocs).match(/data-terme=\\"[^\\"]+/g) ?? []).size;
+    const fautifs = niveau(2)!.modules
+      .map((m) => ({ id: m.id, n: termes([...m.etapes.flatMap((e) => e.blocs), ...m.bonus]) }))
+      .filter((x) => x.n < 5)
+      .map((x) => `${x.id} : ${x.n}`);
+    expect(fautifs).toEqual([]);
+  });
+
   it('QCM : la bonne réponse n’est pas trahie par sa longueur', () => {
     for (const n of catalogue.niveaux) {
       const blocs = [...n.modules.flatMap(tousLesBlocs), ...(n.examen?.blocs ?? [])];

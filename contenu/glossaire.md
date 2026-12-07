@@ -225,3 +225,47 @@ Deux pions adverses qui se touchent en diagonale et peuvent se prendre l'un l'au
 ## Gambit
 
 Ouverture où l'on donne du matériel, le plus souvent un pion, pour gagner du [[temps]] ou de l'activité. Le Gambit danois, le Gambit du roi et le Gambit dame en sont des exemples.
+
+## Contre-gambit
+
+Réponse à un [[gambit]] par un autre gambit : au lieu de prendre le pion offert, on en offre un à son tour. Le contre-gambit Falkbeer (1.e4 e5 2.f4 d5) et le contre-gambit Albin (1.d4 d5 2.c4 e5) en sont des exemples.
+
+## Attaque à la découverte
+
+Une pièce se déplace et démasque l'attaque d'une autre pièce, placée derrière elle sur la même ligne. Si la pièce démasquée donne échec, on parle d'échec à la découverte : la pièce qui bouge peut alors attaquer ce qu'elle veut, l'adversaire doit d'abord parer l'échec.
+
+## Échec perpétuel
+
+Suite d'échecs que l'adversaire ne peut pas éviter. La partie est alors [[nulle]] : c'est souvent la planche de salut du camp qui a moins de matériel.
+
+## Sacrifice
+
+Don volontaire de matériel pour obtenir autre chose : un mat, une attaque, du [[temps]] ou une meilleure position. Un sacrifice est correct si ce qu'il rapporte vaut plus que ce qu'il coûte.
+
+## Sacrifice grec
+
+[[Sacrifice]] du fou en h7 (ou en h2 pour les Noirs) contre le roi roqué : Fxh7+ Rxh7, puis Cg5+ et la dame vers h5. Il réussit quand aucune pièce noire ne défend h7, que le cavalier peut venir en g5 et que la dame peut rejoindre h5.
+
+## Pion empoisonné
+
+Pion qui semble offert, mais qu'il est dangereux de prendre : la pièce qui le prend se retrouve enfermée, ou en retard de développement. L'exemple le plus connu est le pion b2, quand la dame noire va le prendre loin de son roi.
+
+## Colonne à moitié ouverte
+
+[[Colonne]] où il ne reste qu'un pion, celui de l'adversaire. Une tour placée sur cette colonne fait pression sur ce pion. Dans la Sicilienne, la colonne c est à moitié ouverte pour les Noirs.
+
+## Espace
+
+Partie de l'échiquier que l'on contrôle. Des pions avancés donnent de l'espace : les pièces ont plus de cases derrière eux, l'adversaire moins. Mais un pion trop avancé devient une cible.
+
+## Structure de pions
+
+Disposition des pions des deux camps. Elle change lentement, car un pion ne recule jamais : c'est elle qui indique les plans, les bonnes cases des pièces et les faiblesses de chaque camp.
+
+## Variante
+
+Suite de coups qui s'écarte d'une ligne principale. Une ouverture se divise en variantes, souvent nommées d'après un joueur ou une ville : variante d'échange, variante Winawer, variante du Dragon.
+
+## Théorie
+
+Ensemble des [[variante|variantes]] d'ouverture déjà analysées par les joueurs et les ordinateurs. La connaître évite les pièges ; la comprendre permet de jouer quand on en sort.

@@ -5,14 +5,14 @@ ordre: 8
 ---
 # Histoire
 
-Quand les Blancs posent leur fou en c4, les Noirs ont le choix. Ils peuvent copier le geste avec 3…Fc5 : c'est l'Italienne, sage et symétrique. Ou ils peuvent sortir leur second cavalier, 3…Cf6, et attaquer tout de suite le pion e4. Cette réponse s'appelle la **défense des Deux cavaliers**. Elle a un défaut, plus discret qu'il n'y paraît : le cavalier f6 bouche la diagonale de la dame vers g5. Le cavalier blanc peut alors venir en g5 attaquer f7 sans être pris.
+Quand les Blancs posent leur fou en c4, les Noirs ont le choix. Ils peuvent copier le geste avec 3…Fc5 : c'est l'Italienne, sage et symétrique. Ou ils peuvent sortir leur second cavalier, 3…Cf6, et attaquer tout de suite le pion e4. Cette réponse s'appelle la **défense des Deux cavaliers**. Elle a un défaut, plus discret qu'il n'y paraît : le cavalier f6 bouche la [[diagonale]] de la dame vers g5. Le cavalier blanc peut alors venir en g5 attaquer f7 sans être pris.
 
 ::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="f6e4,c4f7"
 À la fin du XVIᵉ siècle, l'Italien **Giulio Cesare Polerio** analyse déjà l'assaut 4.Cg5 et la riposte qui porte aujourd'hui son nom : rendre un pion, puis chasser le fou de sa diagonale. Trois siècles plus tard, en 1890, un prêtre tchèque, **Karel Traxler**, répond à 4.Cg5 par un coup qui ignore f7 tout entier et frappe f2. Ici, la défense a toujours eu le goût du risque.
 :::
 
 ::: position fen="r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8"
-L'esprit de cette défense tient en une phrase : les Noirs acceptent de perdre un pion, voire de laisser leur roi en danger, pour gagner du temps et attaquer à leur tour. Entre deux joueurs prudents, c'est une bataille de calcul. Entre deux joueurs imprudents, la partie dure rarement trente coups.
+L'esprit de cette défense tient en une phrase : les Noirs acceptent de perdre un pion, voire de laisser leur roi en danger, pour gagner du [[temps]] et attaquer à leur tour. Entre deux joueurs prudents, c'est une bataille de calcul. Entre deux joueurs imprudents, la partie dure rarement trente coups.
 :::
 
 ::: qcm reponse="c"
@@ -28,7 +28,7 @@ Qu'est-ce qui distingue la défense des Deux cavaliers de l'Italienne ?
 ::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="f6e4"
 **Trois réponses blanches.** Après 3…Cf6, le pion e4 est attaqué. Les Blancs ont trois grands plans :
 1. **4.Cg5**, qui attaque f7 avec le cavalier et le fou ;
-2. **4.d4**, qui ouvre le centre pendant que le roi noir n'a pas roqué ;
+2. **4.d4**, qui ouvre le [[centre]] pendant que le roi noir n'a pas [[roqué]] ;
 3. **4.d3**, qui protège e4 et mène à un jeu lent, proche du *Giuoco Pianissimo*.
 :::
 
@@ -37,7 +37,7 @@ Qu'est-ce qui distingue la défense des Deux cavaliers de l'Italienne ?
 :::
 
 ::: position fen="r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7" fleches="e1e4,e4e8"
-**Contre 4.d4 : le cavalier en e4 est cloué.** Après 4…exd4 5.O-O Cxe4 6.Te1 d5, le cavalier e4 se trouve sur la colonne e, entre la tour blanche e1 et le roi noir e8. Il est cloué : s'il bouge, le roi est en échec. Le pion d5 le défend, mais les Blancs vont s'en prendre à ce défenseur. Ici, **7.Fxd5!** rend le fou pour attirer la dame en d5, où un cavalier pourra l'attaquer.
+**Contre 4.d4 : le cavalier en e4 est cloué.** Après 4…exd4 5.O-O Cxe4 6.Te1 d5, le cavalier e4 se trouve sur la [[colonne]] e, entre la tour blanche e1 et le roi noir e8. Il est cloué : s'il bouge, le roi est en échec. Le pion d5 le défend, mais les Blancs vont s'en prendre à ce défenseur. Ici, **7.Fxd5!** rend le fou pour attirer la dame en d5, où un cavalier pourra l'attaquer.
 
 **La méthode**, avec les Noirs :
 1. contre Cg5, coupe la diagonale avec …d5, puis chasse le fou avec …Ca5 ;
@@ -78,7 +78,7 @@ Toute la ligne, du premier coup jusqu'au bilan. Avance avec ▶ et lis chaque co
 :::
 
 ::: position fen="r1bqk2r/p4pp1/2pb1n1p/n3N3/4p3/8/PPPPBPPP/RNBQK2R w KQkq - 2 11" cases="e5,e4" eval="="
-Puis **8.Fe2 h6 9.Cf3 e4 10.Ce5 Fd6** : chaque coup noir chasse une pièce blanche. Le cavalier g5 a dû reculer en f3, puis en e5 ; le pion e4 prend de l'espace et gêne le développement blanc. Les Noirs ont donné un pion, mais leurs pièces sont actives et leur roi va roquer. La position est égale.
+Puis **8.Fe2 h6 9.Cf3 e4 10.Ce5 Fd6** : chaque coup noir chasse une pièce blanche. Le cavalier g5 a dû reculer en f3, puis en e5 ; le pion e4 prend de l'espace et gêne le [[développement]] blanc. Les Noirs ont donné un pion, mais leurs pièces sont actives et leur roi va roquer. La position est égale.
 :::
 
 ::: position fen="r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/2N2N2/PPP2PPP/R1BQR1K1 b kq - 1 8" fleches="c3d5,c3e4,e1e4"
@@ -159,7 +159,7 @@ Tu as les Noirs. Dans la ligne principale, les Blancs ont mis leur fou en a4 au 
 :::
 
 ::: coup fen="r1bqkb1r/p1p2ppp/8/1p1np1N1/3P4/8/PP1P1PPP/RNBQKB1R b KQkq - 0 8" solution="d8g5"
-Tu as les Noirs. Dans la variante Fritz (4.Cg5 d5 5.exd5 Cd4), ton cavalier s'est avancé en d4 et les Blancs viennent de le prendre avec le pion c. Avant de pleurer ta pièce, regarde ce qui est resté sans défense.
+Tu as les Noirs. Dans la [[variante]] Fritz (4.Cg5 d5 5.exd5 Cd4), ton cavalier s'est avancé en d4 et les Blancs viennent de le prendre avec le pion c. Avant de pleurer ta pièce, regarde ce qui est resté sans défense.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5" moteur="ouverture"

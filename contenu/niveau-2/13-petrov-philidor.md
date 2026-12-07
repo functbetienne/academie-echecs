@@ -30,15 +30,15 @@ Quelle idée de Philidor sa défense 2…d6 met-elle en pratique ?
 :::
 
 ::: position fen="rnbqkb1r/ppp2ppp/8/3p4/3Pn3/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 6" eval="="
-**La ligne principale.** Après 5.d4 d5 6.Fd3, le cavalier noir e4 est bien installé, appuyé par le pion d5. Les Noirs développent leur fou (…Fe7 ou …Fd6), roquent, et la position reste équilibrée. Les Blancs ont seulement un léger avantage de trait.
+**La ligne principale.** Après 5.d4 d5 6.Fd3, le cavalier noir e4 est bien installé, appuyé par le pion d5. Les Noirs développent leur fou (…Fe7 ou …Fd6), [[roque|roquent]], et la position reste équilibrée. Les Blancs ont seulement un léger avantage de trait.
 :::
 
 ::: position fen="rnbqkb1r/ppp2ppp/3p1n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 2 4" fleches="d6e5"
-**La Philidor : le pion d6.** Après 2…d6 3.d4, les Noirs ont deux plans. Ils peuvent céder le centre (3…exd4) et jouer avec leurs pièces. Ou ils peuvent **tenir e5** avec …Cf6, …Cbd7, …Fe7 et …c6 : c'est la **position du Lion**, solide mais un peu étroite.
+**La Philidor : le pion d6.** Après 2…d6 3.d4, les Noirs ont deux plans. Ils peuvent céder le [[centre]] (3…exd4) et jouer avec leurs pièces. Ou ils peuvent **tenir e5** avec …Cf6, …Cbd7, …Fe7 et …c6 : c'est la **position du Lion**, solide mais un peu étroite.
 :::
 
 ::: position fen="r1bqkb1r/pppn1ppp/3p1n2/4P3/2B1P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5" fleches="d1d8"
-**Le danger de la Philidor : la colonne d.** Si le pion d6 disparaît par un échange (dxe5, puis …dxe5), la colonne d s'ouvre entre les deux dames. Une pièce qui donne échec peut alors faire tomber la dame noire. Il faut regarder la colonne d à chaque échange.
+**Le danger de la Philidor : la [[colonne]] d.** Si le pion d6 disparaît par un échange (dxe5, puis …dxe5), la colonne d s'ouvre entre les deux dames. Une pièce qui donne [[échec]] peut alors faire tomber la dame noire. Il faut regarder la colonne d à chaque échange.
 
 **La méthode**, avec les Noirs :
 1. dans la Petrov, chasse le cavalier e5 avec …d6 avant de prendre e4 ;
@@ -65,7 +65,7 @@ La ligne qui suit montre ce qu'il ne faut pas faire avec les Noirs. Avance avec 
 - Les Blancs prennent le pion.
 - La copie de trop. Le bon coup est 3…d6, qui chasse d'abord le cavalier.
 - La dame attaque le cavalier e4, sur la colonne du roi noir.
-- Les Noirs défendent ; 4…Cf6?? perdrait la dame après 5.Cc6+, un échec à la découverte.
+- Les Noirs défendent ; 4…Cf6?? perdrait la dame après 5.Cc6+, un [[attaque-a-la-decouverte|échec à la découverte]].
 - Les Blancs reprennent le pion.
 - Le cavalier e5, coincé entre les deux dames, est attaqué.
 - Les Blancs le protègent.
@@ -78,7 +78,7 @@ La ligne qui suit montre ce qu'il ne faut pas faire avec les Noirs. Avance avec 
 :::
 
 ::: position fen="rnbq1rk1/ppp1bppp/3p1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 b - - 6 7" fleches="f6e4" eval="="
-**Céder le centre.** Dans la Philidor avec 3…exd4 4.Cxd4 Cf6 5.Cc3 Fe7 6.Fc4 O-O 7.O-O, les Blancs ont plus d'espace, mais les Noirs ont une petite astuce : 7…Cxe4! 8.Cxe4 d5, et la fourchette de pion regagne la pièce. La position est égale.
+**Céder le centre.** Dans la Philidor avec 3…exd4 4.Cxd4 Cf6 5.Cc3 Fe7 6.Fc4 O-O 7.O-O, les Blancs ont plus d'espace, mais les Noirs ont une petite astuce : 7…Cxe4! 8.Cxe4 d5, et la [[fourchette]] de pion regagne la pièce. La position est égale.
 :::
 
 ::: position fen="r1bq1rk1/pp1nbppp/2pp1n2/4p3/P1BPP3/2N2N2/1PP2PPP/R1BQR1K1 b - - 0 8" eval="="
@@ -130,7 +130,7 @@ Le cavalier noir est cloué. Attaque-le.
 :::
 
 ::: position fen="r1bqk2r/ppp2ppp/2p2n2/2b5/4P3/3P4/PPP2PPP/RNBQKB1R w KQkq - 1 6" fleches="c5f2"
-**Le gambit Stafford.** Certains joueurs noirs aiment le piège : 3.Cxe5 Cc6!? 4.Cxc6 dxc6 sacrifie un pion pour l'activité. Après 5.d3 Fc5 6.Fg5??, les Blancs croient clouer le cavalier f6. Mais le cavalier saute quand même en e4 : si le fou prend la dame, les Noirs prennent en f2 avec échec, et le roi blanc tombe dans un filet.
+**Le [[gambit]] Stafford.** Certains joueurs noirs aiment le piège : 3.Cxe5 Cc6!? 4.Cxc6 dxc6 sacrifie un pion pour l'activité. Après 5.d3 Fc5 6.Fg5??, les Blancs croient clouer le cavalier f6. Mais le cavalier saute quand même en e4 : si le fou prend la dame, les Noirs prennent en f2 avec échec, et le roi blanc tombe dans un filet.
 :::
 
 ::: qcm reponse="b"
@@ -138,7 +138,7 @@ Dans le gambit Stafford, après 5.d3 Fc5, pourquoi 6.Fg5?? est-il une erreur ?
 - [a] Parce que le fou g5 est attaqué par un pion
 - [b] Le cavalier f6 n'est pas vraiment cloué
 - [c] Parce que les Blancs perdent le droit de roquer des deux côtés
-> Un clouage sur la dame n'est pas un clouage sur le roi.
+> Un [[clouage]] sur la dame n'est pas un clouage sur le roi.
 :::
 
 # Limites
@@ -148,7 +148,7 @@ Dans le gambit Stafford, après 5.d3 Fc5, pourquoi 6.Fg5?? est-il une erreur ?
 :::
 
 ::: position fen="rnbqkbnr/ppp3pp/4P3/3p2N1/4p3/8/PPP2PPP/RNBQKB1R b KQkq - 0 6"
-**La Philidor n'aime pas l'aventure.** Les Noirs qui veulent la rendre agressive avec 3…f5 (le contre-gambit Philidor) affaiblissent leur roi : après 4.dxe5 fxe4 5.Cg5 d5 6.e6, le pion blanc s'enfonce dans le camp noir, et les Blancs ont un net avantage. Une défense solide ne se transforme pas en attaque par la seule volonté.
+**La Philidor n'aime pas l'aventure.** Les Noirs qui veulent la rendre agressive avec 3…f5 (le [[contre-gambit]] Philidor) affaiblissent leur roi : après 4.dxe5 fxe4 5.Cg5 d5 6.e6, le pion blanc s'enfonce dans le camp noir, et les Blancs ont un net avantage. Une défense solide ne se transforme pas en attaque par la seule volonté.
 :::
 
 ::: qcm reponse="c"

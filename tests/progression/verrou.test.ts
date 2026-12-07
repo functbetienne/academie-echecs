@@ -127,6 +127,20 @@ describe('verrou', () => {
     p = enregistrerTentative(p, { niveau: 1 }, 1, T);
     expect(prochaineEtape(c, p)).toBeNull();
   });
+
+  it('niveau en construction (sans examen) : le parcours s\'arrête après son dernier module', () => {
+    const c = catalogue();
+    delete c.niveaux[1].examen;
+    c.niveaux[1].enConstruction = true;
+    let p = valider(progressionVide(), 'A', 'evaluation');
+    p = valider(p, 'B', 'evaluation');
+    p = enregistrerTentative(p, { niveau: 0 }, 1, T);
+    expect(prochaineEtape(c, p)).toEqual({ moduleId: 'C', etape: 'theorie' });
+    p = valider(p, 'C', 'evaluation');
+    expect(prochaineEtape(c, p)).toBeNull();
+    expect(etatNiveau(c, p, 1)).toBe('ouvert');
+    expect(etatExamen(c, p, 1)).toBe('verrouille');
+  });
 });
 
 describe('résultats par exercice et rappels vus', () => {

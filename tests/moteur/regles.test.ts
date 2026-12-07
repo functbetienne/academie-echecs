@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enCentipions, pointDeVueBlancs, verifierCoupsAttendus, verifierEval, type Ligne, type Score } from '../../scripts/moteur/regles';
+import { enCentipions, pointDeVueBlancs, verifierCoupsAttendus, verifierCoupsOuverture, verifierEval, type Ligne, type Score } from '../../scripts/moteur/regles';
 
 const cp = (n: number): Score => ({ cp: n });
 const mat = (n: number): Score => ({ mat: n });
@@ -59,6 +59,17 @@ describe('verifierCoupsAttendus', () => {
     const p = verifierCoupsAttendus([L('h5f7', mat(1)), L('d1h5', mat(1))], attendus(['h5f7', mat(1)]));
     expect(p.length).toBe(1);
     expect(p[0]).toContain('d1h5');
+  });
+});
+
+describe('verifierCoupsOuverture', () => {
+  const m = [{ coup: 'e2e4', score: { cp: 40 } }, { coup: 'd2d4', score: { cp: 35 } }, { coup: 'g1f3', score: { cp: 30 } }];
+  it('coup sain à 60 cp : accepté ; à 61 cp : refusé', () => {
+    expect(verifierCoupsOuverture(m, new Map([['f2f4', { cp: -20 }]]))).toEqual([]);
+    expect(verifierCoupsOuverture(m, new Map([['f2f4', { cp: -21 }]]))).toHaveLength(1);
+  });
+  it('les autres bons coups ne sont pas exigés', () => {
+    expect(verifierCoupsOuverture(m, new Map([['g1f3', { cp: 30 }]]))).toEqual([]);
   });
 });
 

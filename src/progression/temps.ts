@@ -56,3 +56,25 @@ export function minuteurEtude(surTic: (secondes: number) => void): () => void {
     if (cumul > 0) surTic(cumul);
   };
 }
+
+/** Les `n` derniers jours jusqu'à `aujourdhui` inclus, du plus ancien au plus récent (0 s les jours vides). */
+export function derniersJours(p: Progression, aujourdhui: Date, n: number): { jour: string; secondes: number }[] {
+  const jours: { jour: string; secondes: number }[] = [];
+  const d = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate() - (n - 1), 12);
+  for (let i = 0; i < n; i++) {
+    const k = cleJour(d);
+    jours.push({ jour: k, secondes: p.tempsParJour[k] ?? 0 });
+    d.setDate(d.getDate() + 1);
+  }
+  return jours;
+}
+
+/** Temps des 7 derniers jours (aujourd'hui compris), total et meilleure journée, en secondes. */
+export function bilanTemps(p: Progression, aujourdhui: Date): { semaine: number; total: number; record: number } {
+  const valeurs = Object.values(p.tempsParJour);
+  return {
+    semaine: derniersJours(p, aujourdhui, 7).reduce((s, j) => s + j.secondes, 0),
+    total: valeurs.reduce((s, v) => s + v, 0),
+    record: Math.max(0, ...valeurs),
+  };
+}

@@ -64,7 +64,7 @@ describe('contenu réel', () => {
     for (const [n, ids] of Object.entries(ATTENDUS)) {
       const num = Number(n);
       if (ids.length < NB_MODULES[num]) continue;
-      expect(exercices(niveau(num)!.examen.blocs).length, `examen ${n}`).toBeGreaterThanOrEqual(EXAMEN_MIN[num]);
+      expect(exercices(niveau(num)!.examen?.blocs ?? []).length, `examen ${n}`).toBeGreaterThanOrEqual(EXAMEN_MIN[num]);
     }
   });
 
@@ -73,11 +73,11 @@ describe('contenu réel', () => {
       expect(qcmSansExplication(m.etapes.find((e) => e.id === 'evaluation')!.blocs).length, `${m.id} › evaluation`).toBe(0);
       expect(qcmSansExplication(m.bonus).length, `${m.id} › bonus`).toBe(0);
     }
-    for (const n of catalogue.niveaux) expect(qcmSansExplication(n.examen.blocs).length, `examen ${n.numero}`).toBe(0);
+    for (const n of catalogue.niveaux) expect(qcmSansExplication(n.examen?.blocs ?? []).length, `examen ${n.numero}`).toBe(0);
   });
 
   it('chaque QCM propose 3 ou 4 choix', () => {
-    const tous = [...modules().flatMap((m) => [...m.etapes.flatMap((e) => e.blocs), ...m.bonus]), ...catalogue.niveaux.flatMap((n) => n.examen.blocs)];
+    const tous = [...modules().flatMap((m) => [...m.etapes.flatMap((e) => e.blocs), ...m.bonus]), ...catalogue.niveaux.flatMap((n) => n.examen?.blocs ?? [])];
     const fautifs = tous.filter((b) => b.type === 'qcm' && (b.choix.length < 3 || b.choix.length > 4)).map((b) => (b as { id: string }).id);
     expect(fautifs).toEqual([]);
   });
@@ -99,7 +99,7 @@ describe('contenu réel', () => {
     }
     for (const n of catalogue.niveaux) {
       const vues = new Set(n.modules.flatMap((m) => [...m.etapes.flatMap((e) => fens(e.blocs)), ...fens(m.bonus)]).map(cle));
-      for (const b of coups(n.examen.blocs)) if (vues.has(cle(b.fen))) fautifs.push(`examen ${n.numero} : ${b.fen}`);
+      for (const b of coups(n.examen?.blocs ?? [])) if (vues.has(cle(b.fen))) fautifs.push(`examen ${n.numero} : ${b.fen}`);
     }
     expect(fautifs).toEqual([]);
   });

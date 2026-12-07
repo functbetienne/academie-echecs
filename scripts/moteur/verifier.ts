@@ -4,7 +4,7 @@
  */
 import { Chess } from 'chess.js';
 import type { Bloc, Catalogue, ExerciceCoup, Position } from '../../src/contenu/types';
-import { enCentipions, verifierCoupsAttendus, verifierEval, type Ligne, type Score } from './regles';
+import { enCentipions, verifierCoupsAttendus, verifierCoupsOuverture, verifierEval, type Ligne, type Score } from './regles';
 
 export type Analyseur = (
   fen: string,
@@ -79,7 +79,8 @@ export async function verifierCatalogue(
       }
       // Une recherche restreinte peut, à profondeur égale, trouver mieux que le MultiPV : on trie l'ensemble.
       const toutes = [...meilleures, ...dediees].sort((a, b) => enCentipions(b.score) - enCentipions(a.score));
-      for (const raison of verifierCoupsAttendus(toutes, attendus)) problemes.push({ ou, id: ex.id, fen, raison });
+      const regle = ex.moteur === 'ouverture' ? verifierCoupsOuverture : verifierCoupsAttendus;
+      for (const raison of regle(toutes, attendus)) problemes.push({ ou, id: ex.id, fen, raison });
     }
   };
 
@@ -105,7 +106,7 @@ export async function verifierCatalogue(
       await verifierBlocs(`${m.id} › bonus`, m.bonus);
       await verifierBlocs(`${m.id} › a-retenir`, m.aRetenir ?? []);
     }
-    await verifierBlocs(`examen ${n.numero}`, n.examen.blocs);
+    if (n.examen) await verifierBlocs(`examen ${n.numero}`, n.examen.blocs);
   }
 
   // Une analyse vide n'est jamais attendue (positions sans coup légal non analysées) : on ne la garde pas.

@@ -1,7 +1,7 @@
 import type { Route } from '../app/routeur';
 import type { Catalogue } from '../contenu/types';
 import type { EtatSauvegarde } from '../progression/stockage';
-import { serieDeJours, tempsDuJour } from '../progression/temps';
+import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progression/temps';
 import type { Etat, Progression } from '../progression/types';
 import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
 import { modulePrecedent } from '../rappel/rappel';
@@ -55,6 +55,35 @@ function formaterDuree(secondes: number): string {
   return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
 }
 
+const OBJECTIF_JOUR_S = 3600;
+
+/** Histogramme des 30 derniers jours, ligne d'objectif à 1 h, puis le bilan. */
+function evolutionDuTemps(p: Progression, maintenant: Date): HTMLElement {
+  const jours = derniersJours(p, maintenant, 30);
+  const haut = Math.max(OBJECTIF_JOUR_S, ...jours.map((j) => j.secondes));
+  const section = el('section', 'evolution-temps');
+  section.setAttribute('aria-label', 'Temps d’étude des 30 derniers jours');
+  const barres = el('div', 'barres-temps');
+  barres.style.setProperty('--objectif', `${(OBJECTIF_JOUR_S / haut) * 100}%`);
+  jours.forEach((j, i) => {
+    const colonne = el('div', i === jours.length - 1 ? 'colonne-temps aujourdhui' : 'colonne-temps');
+    const date = new Date(`${j.jour}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+    colonne.title = `${date} : ${formaterDuree(j.secondes)}`;
+    const barre = el('div', 'barre-temps');
+    barre.style.height = `${(j.secondes / haut) * 100}%`;
+    colonne.appendChild(barre);
+    barres.appendChild(colonne);
+  });
+  const { semaine, total, record } = bilanTemps(p, maintenant);
+  const legende = el('p', 'legende-temps');
+  legende.append(
+    el('span', '', '30 derniers jours · pointillés : 1 h'),
+    el('span', '', `7 derniers jours : ${formaterDuree(semaine)} · Depuis le début : ${formaterDuree(total)} · Record : ${formaterDuree(record)}`),
+  );
+  section.append(barres, legende);
+  return section;
+}
+
 export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   const { catalogue: c, progression: p } = o;
   racine.replaceChildren();
@@ -94,6 +123,7 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   stat(`${serie} ${serie > 1 ? 'jours' : 'jour'}`, 'de suite');
   stat(`${validees} / ${total}`, 'étapes validées');
   carte.appendChild(stats);
+  carte.appendChild(evolutionDuTemps(p, maintenant));
 
   // ——— Continuer ———
   const prochaine = libelleProchaine(c, p);
@@ -160,6 +190,11 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
       section.appendChild(bloc);
     }
 
+    if (!n.examen) {
+      section.appendChild(el('p', 'niveau-en-construction', 'Niveau en construction : la suite arrive.'));
+      carte.appendChild(section);
+      continue;
+    }
     const ex = etatExamen(c, p, n.numero);
     const examen = el('button', `examen ${ex}`);
     examen.type = 'button';

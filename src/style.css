@@ -630,6 +630,67 @@ kbd {
   color: var(--texte-2);
 }
 
+.evolution-temps {
+  margin: -8px 0 24px;
+  padding: 14px 16px 10px;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  border: 1px solid var(--bord);
+}
+
+.barres-temps {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  height: 72px;
+}
+
+/* Ligne d'objectif : 1 h par jour. */
+.barres-temps::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--objectif);
+  border-top: 1px dashed var(--texte-2);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.colonne-temps {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 3px;
+}
+
+.colonne-temps:hover {
+  background: var(--surface-2);
+}
+
+.barre-temps {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent-doux);
+}
+
+.colonne-temps.aujourdhui .barre-temps {
+  background: var(--accent);
+}
+
+.legende-temps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--texte-2);
+  font-variant-numeric: tabular-nums;
+}
+
 .continuer {
   display: flex;
   align-items: center;
@@ -784,6 +845,15 @@ kbd {
   border-style: solid;
   background: var(--accent-doux);
   border-color: transparent;
+}
+
+.niveau-en-construction {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--bord);
+  border-radius: var(--rayon);
+  color: var(--texte-2);
+  font-style: italic;
 }
 
 .examen-aide {

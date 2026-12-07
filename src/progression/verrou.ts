@@ -44,6 +44,7 @@ export function etatNiveau(c: Catalogue, p: Progression, niveau: number): Etat {
 
 export function etatExamen(c: Catalogue, p: Progression, niveau: number): Etat {
   if (examenValide(p, niveau)) return 'valide';
+  if (!c.niveaux.find((n) => n.numero === niveau)?.examen) return 'verrouille';
   return etatNiveau(c, p, niveau) === 'verrouille' ? 'verrouille' : 'ouvert';
 }
 
@@ -108,6 +109,7 @@ export function prochaineEtape(
         if (etatEtape(c, p, m.id, e.id) === 'ouvert') return { moduleId: m.id, etape: e.id };
       }
     }
+    if (!niveau.examen) return null;
     return { examen: niveau.numero };
   }
   return null;

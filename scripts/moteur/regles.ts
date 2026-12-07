@@ -71,6 +71,21 @@ export function verifierCoupsAttendus(meilleures: Ligne[], attendus: Map<string,
   return problemes;
 }
 
+/** En ouverture, un coup est sain s'il ne perd pas plus de 0,60 pion ; d'autres bons coups peuvent exister. */
+export const ECART_OUVERTURE = 60;
+
+export function verifierCoupsOuverture(meilleures: Ligne[], attendus: Map<string, Score>): string[] {
+  const premier = meilleures[0];
+  const meilleur = enCentipions(premier.score);
+  const problemes: string[] = [];
+  for (const [coup, score] of attendus)
+    if (meilleur - enCentipions(score) > ECART_OUVERTURE)
+      problemes.push(
+        `Le coup d'ouverture ${coup} perd ${pions(meilleur - enCentipions(score))} pion par rapport au meilleur coup ${premier.coup} (${decrire(score)} contre ${decrire(premier.score)}).`,
+      );
+  return problemes;
+}
+
 const FOURCHETTES: Record<Exclude<Eval, '#'>, (cp: number) => boolean> = {
   '=': (cp) => cp >= -50 && cp <= 50,
   '+=': (cp) => cp > 50 && cp <= 200,

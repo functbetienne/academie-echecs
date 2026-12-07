@@ -31,7 +31,9 @@
  *   Consigne. Les coups impairs sont ceux de l'élève, les pairs ceux de l'app ;
  *   « | » sépare les lignes acceptées. Chaque coup de l'élève est vérifié par
  *   Stockfish (meilleur coup et seul bon coup), sauf avec moteur="libre"
- *   (exercice de notation, sans enjeu de calcul).
+ *   (exercice de notation, sans enjeu de calcul), et avec moteur="ouverture" :
+ *   ligne d'ouverture, chaque coup de l'élève doit seulement être sain (≤ 0,60 pion
+ *   du meilleur) ; les coups de l'app ne sont pas vérifiés.
  *   > Indice : texte de l'indice
  *   :::
  *
@@ -221,8 +223,9 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
       };
       if (citations) ex.indiceHtml = rendre(citations.replace(/^Indice\s*:\s*/i, ''), ctx, true);
       if (attrs.moteur !== undefined) {
-        if (attrs.moteur !== 'libre') throw new ErreurContenu(`${ctx.source} : moteur="${attrs.moteur}" inconnu (seule valeur : libre)`);
-        ex.moteur = 'libre';
+        if (attrs.moteur !== 'libre' && attrs.moteur !== 'ouverture')
+          throw new ErreurContenu(`${ctx.source} : moteur="${attrs.moteur}" inconnu (valeurs : libre, ouverture)`);
+        ex.moteur = attrs.moteur;
       }
       blocs.push(ex);
     } else if (type === 'qcm') {

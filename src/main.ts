@@ -128,13 +128,14 @@ async function demarrer() {
 
     if (route.vue === 'examen') {
       const niveau = catalogue.niveaux.find((n) => n.numero === route.niveau);
-      if (!niveau) return aller({ vue: 'carte' });
+      if (!niveau?.examen) return aller({ vue: 'carte' });
+      const examen = niveau.examen;
       if (etatExamen(catalogue, progression, niveau.numero) === 'verrouille') return refuser();
-      document.title = niveau.examen.titre;
+      document.title = examen.titre;
       nettoyer = afficherSequence(racine, {
-        titre: niveau.examen.titre,
+        titre: examen.titre,
         filAriane: `Niveau ${niveau.numero} · ${niveau.titre} › Examen de passage`,
-        blocs: niveau.examen.blocs,
+        blocs: examen.blocs,
         mode: 'examen',
         surTermine: (score) => enregistrer(enregistrerTentative(progression, { niveau: niveau.numero }, score, new Date())),
         surQuitter: () => aller({ vue: 'carte' }),

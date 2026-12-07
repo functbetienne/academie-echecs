@@ -5,14 +5,14 @@ ordre: 14
 ---
 # Histoire
 
-Contre 1.e4, la plupart des défenses du niveau précédent répondaient par 1…e5 : un pion face à un pion, au [[centre]]. La Sicilienne refuse ce face-à-face. Avec **1…c5**, les Noirs surveillent d4 de côté, depuis l'aile dame.
+Contre 1.e4, toutes les ouvertures vues jusqu'ici répondaient par 1…e5 : un pion face à un pion, au [[centre]]. La Sicilienne refuse ce face-à-face. Avec **1…c5**, les Noirs surveillent d4 de côté, depuis l'aile dame.
 
 ::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="c5d4"
 L'idée est ancienne : des auteurs italiens la décrivent dès la fin du XVIᵉ siècle, et son nom rappelle les joueurs de Sicile. Pendant longtemps, on la juge pourtant un peu bizarre. Il faut attendre le XXᵉ siècle pour qu'elle devienne la réponse la plus jouée à 1.e4 au haut niveau. **Bobby Fischer** et **Garry Kasparov** en font leur arme favorite avec les Noirs.
 :::
 
 ::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" fleches="a6b5"
-Sa [[variante]] la plus célèbre porte le nom de **Miguel Najdorf**, un maître polonais resté en Argentine après l'Olympiade de 1939. Son petit coup 5…a6 semble timide ; il cache un ressort tendu. Dans la Sicilienne, rien n'est symétrique, et c'est justement ce que cherchent ceux qui veulent gagner avec les Noirs.
+Sa [[variante]] la plus célèbre porte le nom de **Miguel Najdorf**, un maître polonais resté en Argentine après l'Olympiade de 1939. Son petit coup de pion en a6, que tu vois sur l'échiquier, semble timide ; il prépare …b5 et cache un ressort tendu. Dans la Sicilienne, rien n'est symétrique, et c'est justement ce que cherchent ceux qui veulent gagner avec les Noirs.
 :::
 
 ::: qcm reponse="b"
@@ -122,7 +122,7 @@ Pourquoi les Blancs jouent-ils 2.c3 dans l'Alapin ?
 # Pièges
 
 ::: position fen="rnbq1rk1/pp2ppbp/3p1np1/8/3NP3/1BN5/PPP2PPP/R1BQ1RK1 b - - 5 8" fleches="f6e4,d6d5"
-**La [[fourchette]] qui n'existe pas.** Dans le Dragon, les Noirs connaissent le petit truc du niveau précédent : …Cxe4, Cxe4 et …d5, une fourchette de pion qui regagne la pièce. Mais ici, le fou blanc est en **b3**, pas en c4. Si les Noirs jouent 8…Cxe4?, leur pion d5 ne fera fourchette que dans leur imagination.
+**La [[fourchette]] qui n'existe pas.** Dans le Dragon, les Noirs connaissent le petit truc vu dans la leçon sur le centre : …Cxe4, Cxe4 et …d5, une fourchette de pion qui regagne la pièce. Mais ici, le fou blanc est en **b3**, pas en c4. Si les Noirs jouent 8…Cxe4?, leur pion d5 ne fera fourchette que dans leur imagination.
 :::
 
 ::: coup fen="rnbq1rk1/pp2ppbp/3p2p1/8/3Nn3/1BN5/PPP2PPP/R1BQ1RK1 w - - 0 9" solution="c3e4"

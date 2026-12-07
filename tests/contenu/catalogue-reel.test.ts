@@ -163,6 +163,15 @@ describe('contenu réel', () => {
     expect(fautifs).toEqual([]);
   });
 
+  it('niveau 2 : l’Histoire ne cite pas de coup que l’élève n’a pas encore vu (au-delà du 3ᵉ coup)', () => {
+    const texte = (blocs: Bloc[]) => JSON.stringify(blocs).replace(/<[^>]+>/g, '');
+    const coupProfond = /(?<![\d,])(?:[4-9]|\d{2,})(?:\.|…)\s?[RDTFC]?[a-h]?x?[a-h][1-8]/g;
+    const fautifs = niveau(2)!.modules.flatMap((m) =>
+      (texte(m.etapes.find((e) => e.id === 'histoire')!.blocs).match(coupProfond) ?? []).map((c) => `${m.id} : ${c}`),
+    );
+    expect(fautifs).toEqual([]);
+  });
+
   it('QCM : la bonne réponse n’est pas trahie par sa longueur', () => {
     for (const n of catalogue.niveaux) {
       const blocs = [...n.modules.flatMap(tousLesBlocs), ...(n.examen?.blocs ?? [])];

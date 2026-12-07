@@ -8,7 +8,7 @@ ordre: 8
 Quand les Blancs posent leur fou en c4, les Noirs ont le choix. Ils peuvent copier le geste avec 3…Fc5 : c'est l'Italienne, sage et symétrique. Ou ils peuvent sortir leur second cavalier, 3…Cf6, et attaquer tout de suite le pion e4. Cette réponse s'appelle la **défense des Deux cavaliers**. Elle a un défaut, plus discret qu'il n'y paraît : le cavalier f6 bouche la [[diagonale]] de la dame vers g5. Le cavalier blanc peut alors venir en g5 attaquer f7 sans être pris.
 
 ::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="f6e4,c4f7"
-À la fin du XVIᵉ siècle, l'Italien **Giulio Cesare Polerio** analyse déjà l'assaut 4.Cg5 et la riposte qui porte aujourd'hui son nom : rendre un pion, puis chasser le fou de sa diagonale. Trois siècles plus tard, en 1890, un prêtre tchèque, **Karel Traxler**, répond à 4.Cg5 par un coup qui ignore f7 tout entier et frappe f2. Ici, la défense a toujours eu le goût du risque.
+À la fin du XVIᵉ siècle, l'Italien **Giulio Cesare Polerio** analyse déjà cet assaut du cavalier vers g5 et la riposte qui porte aujourd'hui son nom : rendre un pion, puis chasser le fou de sa diagonale. Trois siècles plus tard, en 1890, un prêtre tchèque, **Karel Traxler**, répond au même assaut par un coup qui ignore f7 tout entier et frappe f2. Ici, la défense a toujours eu le goût du risque.
 :::
 
 ::: position fen="r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8"

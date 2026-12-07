@@ -12,6 +12,8 @@ export interface OptionsCarte {
   etatSauvegarde: EtatSauvegarde;
   message?: string;
   surOuvrir: (r: Route) => void;
+  /** Ajoute une ouverture au répertoire de l'élève, ou l'en retire. */
+  surRepertoire?: (moduleId: string) => void;
 }
 
 const ICONES: Record<Etat, string> = { verrouille: '🔒', ouvert: '●', valide: '✓' };
@@ -154,8 +156,20 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
       titre.append(el('span', 'etat-icone', ICONES[em]), document.createTextNode(m.titre));
       const precedent = modulePrecedent(c, m.id);
       const avecRappel = em !== 'verrouille' && !!precedent?.aRetenir.length;
-      if (em !== 'verrouille' && (m.bonus.length || avecRappel)) {
+      const avecRepertoire = em !== 'verrouille' && !!m.repertoire && !!o.surRepertoire;
+      if (em !== 'verrouille' && (m.bonus.length || avecRappel || avecRepertoire)) {
         const actions = el('span', 'module-actions');
+        if (avecRepertoire) {
+          const marque = (p.repertoire ?? []).includes(m.id);
+          const etoile = el('button', marque ? 'bouton bouton-discret repertoire marque' : 'bouton bouton-discret repertoire', marque ? '★ Mon répertoire' : '☆ Répertoire');
+          etoile.type = 'button';
+          etoile.setAttribute('aria-pressed', String(marque));
+          etoile.title = marque
+            ? 'Retirer cette ouverture de ton répertoire'
+            : 'Ajouter cette ouverture à ton répertoire : le Rappel te la fera réviser en priorité';
+          etoile.addEventListener('click', () => o.surRepertoire!(m.id));
+          actions.appendChild(etoile);
+        }
         if (avecRappel) {
           const rappel = el('button', 'bouton bouton-discret', 'Rappel');
           rappel.type = 'button';

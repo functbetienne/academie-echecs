@@ -7,6 +7,7 @@
  *   id: n0-echiquier          identifiant stable (sert de clé de progression)
  *   titre: L'échiquier
  *   ordre: 1                  position dans le niveau
+ *   repertoire: true          facultatif : ouverture que l'élève peut mettre dans son répertoire
  *   application:              facultatif : partie d'application
  *     fen: "…"
  *     objectif: Gagner
@@ -367,6 +368,7 @@ export function analyserModule(source: string, niveau: number, glossaire: Set<st
     throw new ErreurContenu(`${ctx.source} : l'évaluation ne contient aucun exercice`);
 
   const module: Module = { id, niveau, ordre, titre, etapes, bonus, aRetenir };
+  if (entete.repertoire === true) module.repertoire = true;
   if (entete.application) {
     const a = entete.application as Record<string, unknown>;
     if (typeof a.fen !== 'string' || typeof a.objectif !== 'string' || typeof a.adversaire !== 'string' || typeof a.niveau !== 'number')

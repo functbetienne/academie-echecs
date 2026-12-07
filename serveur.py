@@ -59,8 +59,8 @@ def _fusionner_resultat(a, b):
 def fusionner(ancien, nouveau):
     """Fusionne deux progressions sans jamais rien perdre : une étape validée le reste,
     on garde les meilleurs scores, le plus grand nombre de tentatives et, pour chaque jour,
-    le plus grand temps d'étude, l'union des rappels vus et le résultat d'exercice le plus
-    récent. Les autres champs viennent du nouveau document."""
+    le plus grand temps d'étude, l'union des rappels vus, le résultat d'exercice le plus
+    récent et le répertoire de la copie la plus récente. Les autres champs viennent du nouveau document."""
     if not isinstance(ancien, dict):
         return nouveau
     resultat = dict(nouveau)
@@ -86,6 +86,13 @@ def fusionner(ancien, nouveau):
             if k not in ex or date(v) > date(ex[k]):
                 ex[k] = v
         resultat["exercices"] = ex
+    # Le répertoire se modifie dans les deux sens : la copie la plus récente fait foi.
+    recent, autre = (nouveau, ancien) if str(nouveau.get("majLe", "")) >= str(ancien.get("majLe", "")) else (ancien, nouveau)
+    repertoire = recent.get("repertoire") if isinstance(recent.get("repertoire"), list) else None
+    if repertoire is None and isinstance(autre.get("repertoire"), list):
+        repertoire = autre["repertoire"]
+    if repertoire is not None:
+        resultat["repertoire"] = repertoire
     if "majLe" in ancien or "majLe" in nouveau:
         resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
     return resultat

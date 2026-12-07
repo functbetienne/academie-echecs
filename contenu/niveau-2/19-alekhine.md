@@ -2,6 +2,7 @@
 id: n2-alekhine
 titre: L'Alekhine
 ordre: 19
+repertoire: true
 ---
 # Histoire
 

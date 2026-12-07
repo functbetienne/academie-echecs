@@ -37,6 +37,19 @@ describe('fusionner', () => {
     expect(fusionner(a, b).exercices).toEqual(a.exercices);
   });
 
+  it('le répertoire vient de la copie la plus récente : un retrait n’est pas annulé', () => {
+    const recente = { ...progressionVide(), majLe: '2026-12-06', repertoire: ['x'] };
+    const ancienne = { ...progressionVide(), majLe: '2026-12-05', repertoire: ['x', 'y'] };
+    expect(fusionner(recente, ancienne).repertoire).toEqual(['x']);
+    expect(fusionner(ancienne, recente).repertoire).toEqual(['x']);
+  });
+
+  it('garde le répertoire si la copie la plus récente n’en a pas encore', () => {
+    const recente = { ...progressionVide(), majLe: '2026-12-06' };
+    const ancienne = { ...progressionVide(), majLe: '2026-12-05', repertoire: ['y'] };
+    expect(fusionner(recente, ancienne).repertoire).toEqual(['y']);
+  });
+
   it('fusionne une progression sans les nouveaux champs', () => {
     const ancienne = { version: 1 as const, majLe: '2026-12-01', etapes: {}, examens: {}, tempsParJour: {} };
     const neuve = { ...progressionVide(), rappelsVus: ['m'], exercices: { x: { reussi: true, derniere: '2026-12-06' } } };

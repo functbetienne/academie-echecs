@@ -2,6 +2,7 @@
 id: n2-scandinave
 titre: La Scandinave
 ordre: 17
+repertoire: true
 ---
 # Histoire
 

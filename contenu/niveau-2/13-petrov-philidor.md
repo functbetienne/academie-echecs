@@ -2,6 +2,7 @@
 id: n2-petrov-philidor
 titre: Petrov et Philidor
 ordre: 13
+repertoire: true
 ---
 # Histoire
 

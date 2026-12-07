@@ -20,7 +20,7 @@ function fusionnerTable(a: Record<string, Resultat>, b: Record<string, Resultat>
 /**
  * Réunit deux progressions sans rien perdre (même règle que serveur.py) : une étape validée
  * le reste, meilleurs scores et tentatives au maximum, temps d'étude maximal par jour,
- * union des rappels vus, résultat d'exercice le plus récent.
+ * union des rappels vus, résultat d'exercice le plus récent, répertoire de la copie la plus récente.
  */
 export function fusionner(a: Progression, b: Progression): Progression {
   const temps: Record<string, number> = { ...a.tempsParJour };
@@ -38,5 +38,9 @@ export function fusionner(a: Progression, b: Progression): Progression {
     for (const [k, v] of Object.entries(b.exercices ?? {})) if (!ex[k] || v.derniere > ex[k].derniere) ex[k] = v;
     r.exercices = ex;
   }
+  // Le répertoire se modifie dans les deux sens (ajout, retrait) : la copie la plus récente fait foi.
+  const [recente, autre] = a.majLe >= b.majLe ? [a, b] : [b, a];
+  const repertoire = recente.repertoire ?? autre.repertoire;
+  if (repertoire) r.repertoire = repertoire;
   return r;
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Bloc, BlocExercice, Catalogue, IdEtape, Module } from '../../src/contenu/types';
 import { enregistrerExercice, enregistrerTentative, marquerRappelVu, progressionVide } from '../../src/progression/verrou';
-import { choisirExercices, destinationApresRappel, modulePrecedent, rappelAutomatique } from '../../src/rappel/rappel';
+import { choisirExercices, destinationApresRappel, exercicesDuRappel, modulePrecedent, rappelAutomatique } from '../../src/rappel/rappel';
 
 const T = new Date('2026-12-06T10:00:00Z');
 const qcm = (id: string): BlocExercice => ({ type: 'qcm', id, questionHtml: '', choix: [], reponse: 'a' });
@@ -107,4 +107,34 @@ describe('destinationApresRappel', () => {
   it('module validé, étape demandée : elle', () =>
     expect(destinationApresRappel(c, valider(pB, 'B'), 'B', 'exercices')).toEqual({ vue: 'etape', moduleId: 'B', etape: 'exercices' }));
   it('module verrouillé : la carte', () => expect(destinationApresRappel(c, progressionVide(), 'B')).toEqual({ vue: 'carte' }));
+});
+
+describe('exercicesDuRappel : le répertoire d’abord', () => {
+  const coup = (id: string): BlocExercice => ({ type: 'exercice-coup', id, fen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1', lignes: [['e1e2']], consigneHtml: '', moteur: 'ouverture' });
+  const ouverture = mod('O', 0, 1, { bonus: [coup('O/bonus/0'), coup('O/bonus/1'), coup('O/bonus/2'), qcm('O/bonus/3')] });
+  const c = catalogue([ouverture, mod('A', 0, 2), mod('B', 0, 3)]);
+  const B = c.niveaux[0].modules[2];
+  const hasard = () => 0.5;
+
+  it('sans répertoire : seulement les exercices du module précédent', () => {
+    expect(exercicesDuRappel(c, B, progressionVide(), hasard).map((b) => b.id)).toEqual(choisirExercices(B, progressionVide(), hasard).map((b) => b.id));
+  });
+
+  it('avec un répertoire : deux exercices sur l’échiquier de ces ouvertures, puis le module précédent', () => {
+    const p = { ...progressionVide(), repertoire: ['O'] };
+    const r = exercicesDuRappel(c, B, p, hasard);
+    expect(r.slice(0, 2).every((b) => b.id.startsWith('O/') && b.type === 'exercice-coup')).toBe(true);
+    expect(r.slice(2).every((b) => b.id.startsWith('B/'))).toBe(true);
+  });
+
+  it('d’abord les exercices ratés du répertoire', () => {
+    const p = enregistrerExercice({ ...progressionVide(), repertoire: ['O'] }, 'O/bonus/2', false, T);
+    expect(exercicesDuRappel(c, B, p, hasard)[0].id).toBe('O/bonus/2');
+  });
+
+  it('pas de doublon si le module précédent est lui-même au répertoire', () => {
+    const p = { ...progressionVide(), repertoire: ['B'] };
+    const ids = exercicesDuRappel(c, B, p, hasard).map((b) => b.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 });

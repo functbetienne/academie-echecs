@@ -2,6 +2,7 @@
 id: n2-caro-kann
 titre: La Caro-Kann
 ordre: 16
+repertoire: true
 ---
 # Histoire
 

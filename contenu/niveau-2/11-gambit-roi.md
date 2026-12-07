@@ -2,6 +2,7 @@
 id: n2-gambit-roi
 titre: Le Gambit du roi
 ordre: 11
+repertoire: true
 ---
 # Histoire
 

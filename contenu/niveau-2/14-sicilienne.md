@@ -2,6 +2,7 @@
 id: n2-sicilienne
 titre: La Sicilienne
 ordre: 14
+repertoire: true
 ---
 # Histoire
 

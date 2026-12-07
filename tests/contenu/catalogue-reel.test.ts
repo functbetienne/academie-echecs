@@ -12,7 +12,9 @@ const ATTENDUS: Record<number, string[]> = {
   // Livré par parties (spec 2026-12-07) : partie A, les principes ; partie B, les ouvertures ouvertes ; partie C, les semi-ouvertes.
   2: ['n2-centre', 'n2-developpement', 'n2-pions-ouverture', 'n2-pieces-mineures', 'n2-dame-tours', 'n2-roi-f7',
     'n2-italienne', 'n2-deux-cavaliers', 'n2-espagnole', 'n2-ecossaise', 'n2-gambit-roi', 'n2-viennoise', 'n2-petrov-philidor',
-    'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine'],
+    'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine',
+    // Avancé de la partie G : choisir ses ouvertures et les marquer (révisées en priorité dans le Rappel).
+    'n2-repertoire'],
 };
 const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24 };
@@ -145,8 +147,9 @@ describe('contenu réel', () => {
     expect(fautifs).toEqual([]);
   });
   it('ouvertures nommées : la Démonstration contient une ligne commentée coup par coup', () => {
-    // Les modules d'ouverture (à partir de l'Italienne) font parcourir la ligne depuis le premier coup.
-    const ouvertures = niveau(2)!.modules.filter((m) => m.ordre >= 7);
+    // Les ouvertures nommées (celles que l'élève peut mettre dans son répertoire) font parcourir la ligne depuis le premier coup.
+    const ouvertures = niveau(2)!.modules.filter((m) => m.repertoire);
+    expect(ouvertures.length).toBeGreaterThanOrEqual(13);
     const sansLigne = ouvertures
       .filter((m) => !m.etapes.find((e) => e.id === 'demonstration')?.blocs.some((b) => b.type === 'ligne'))
       .map((m) => m.id);

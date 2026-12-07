@@ -1067,3 +1067,9 @@ kbd {
     animation: none;
   }
 }
+
+/* Ouverture mise au répertoire de l'élève. */
+.bouton.repertoire.marque {
+  color: var(--or);
+  border-color: var(--or);
+}

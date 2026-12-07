@@ -2,6 +2,7 @@
 id: n2-italienne
 titre: L'Italienne
 ordre: 7
+repertoire: true
 ---
 # Histoire
 

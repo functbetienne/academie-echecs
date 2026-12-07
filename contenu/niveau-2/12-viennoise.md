@@ -2,6 +2,7 @@
 id: n2-viennoise
 titre: La Viennoise
 ordre: 12
+repertoire: true
 ---
 # Histoire
 

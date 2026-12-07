@@ -126,3 +126,9 @@ export function marquerRappelVu(p: Progression, moduleId: string, maintenant: Da
   const vus = p.rappelsVus ?? [];
   return { ...p, majLe: maintenant.toISOString(), rappelsVus: vus.includes(moduleId) ? vus : [...vus, moduleId] };
 }
+
+/** Ajoute l'ouverture au répertoire, ou l'en retire. */
+export function basculerRepertoire(p: Progression, moduleId: string, maintenant: Date): Progression {
+  const r = p.repertoire ?? [];
+  return { ...p, majLe: maintenant.toISOString(), repertoire: r.includes(moduleId) ? r.filter((x) => x !== moduleId) : [...r, moduleId] };
+}

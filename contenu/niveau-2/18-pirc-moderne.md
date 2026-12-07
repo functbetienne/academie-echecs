@@ -2,6 +2,7 @@
 id: n2-pirc-moderne
 titre: Pirc et Moderne
 ordre: 18
+repertoire: true
 ---
 # Histoire
 

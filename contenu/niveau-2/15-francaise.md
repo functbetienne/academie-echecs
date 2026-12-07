@@ -2,6 +2,7 @@
 id: n2-francaise
 titre: La Française
 ordre: 15
+repertoire: true
 ---
 # Histoire
 

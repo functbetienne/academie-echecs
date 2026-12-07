@@ -2,6 +2,7 @@
 id: n2-espagnole
 titre: L'Espagnole
 ordre: 9
+repertoire: true
 ---
 # Histoire
 

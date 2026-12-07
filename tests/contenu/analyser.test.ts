@@ -107,6 +107,11 @@ describe('analyserModule', () => {
     ).toThrow(/choix de QCM/);
   });
 
+  it('lit le drapeau « repertoire » de l’en-tête (ouverture que l’élève peut marquer)', () => {
+    expect(analyserModule(module(EVAL, 'id: m\ntitre: Test\nordre: 1\nrepertoire: true'), 2, GLOSSAIRE).repertoire).toBe(true);
+    expect(analyserModule(module(EVAL), 2, GLOSSAIRE).repertoire).toBeUndefined();
+  });
+
   it('rend un terme du glossaire cliquable', () => {
     const m = analyserModule(module(`# Histoire\nLe [[chaturanga]] puis [[chaturanga|le jeu indien]].\n${EVAL}`), 0, GLOSSAIRE);
     const b = m.etapes[0].blocs[0];

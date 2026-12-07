@@ -2,6 +2,7 @@
 id: n2-ecossaise
 titre: L'Écossaise
 ordre: 10
+repertoire: true
 ---
 # Histoire
 

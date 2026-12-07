@@ -2,6 +2,7 @@
 id: n2-deux-cavaliers
 titre: La défense des Deux cavaliers
 ordre: 8
+repertoire: true
 ---
 # Histoire
 

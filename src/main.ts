@@ -9,8 +9,16 @@ import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parc
 import { creerStockage } from './progression/stockage';
 import { ajouterTemps, minuteurEtude } from './progression/temps';
 import type { Progression } from './progression/types';
-import { enregistrerExercice, enregistrerTentative, etatEtape, etatExamen, etatModule, marquerRappelVu } from './progression/verrou';
-import { choisirExercices, destinationApresRappel, modulePrecedent, rappelAutomatique } from './rappel/rappel';
+import {
+  basculerRepertoire,
+  enregistrerExercice,
+  enregistrerTentative,
+  etatEtape,
+  etatExamen,
+  etatModule,
+  marquerRappelVu,
+} from './progression/verrou';
+import { destinationApresRappel, exercicesDuRappel, modulePrecedent, rappelAutomatique } from './rappel/rappel';
 
 const racine = document.getElementById('app')!;
 
@@ -91,6 +99,12 @@ async function demarrer() {
         etatSauvegarde: stockage.etat(),
         message,
         surOuvrir: aller,
+        surRepertoire: (moduleId) => {
+          const y = window.scrollY;
+          enregistrer(basculerRepertoire(progression, moduleId, new Date()));
+          afficher();
+          window.scrollTo(0, y);
+        },
       });
       message = undefined;
       window.scrollTo(0, 0);
@@ -179,7 +193,7 @@ async function demarrer() {
       nettoyer = afficherSequence(racine, {
         titre: `Rappel — ${precedent.titre}`,
         filAriane: `Niveau ${t.niveau.numero} · ${t.niveau.titre} › ${t.module.titre} › Rappel`,
-        blocs: [...precedent.aRetenir, ...choisirExercices(precedent, progression)],
+        blocs: [...precedent.aRetenir, ...exercicesDuRappel(catalogue, precedent, progression)],
         mode: 'rappel',
         surTermine: () => {},
         surQuitter: () => aller({ vue: 'carte' }),

@@ -11,6 +11,7 @@ import {
   prochaineEtape,
   progressionVide,
 } from '../../src/progression/verrou';
+import { basculerRepertoire } from '../../src/progression/verrou';
 
 const T = new Date('2026-12-05T10:00:00Z');
 const qcm = { type: 'qcm' as const, id: 'x', questionHtml: '', choix: [], reponse: 'a' };
@@ -169,5 +170,15 @@ describe('résultats par exercice et rappels vus', () => {
   it('les deux fonctions acceptent une progression sans ces champs', () => {
     expect(enregistrerExercice(ancienne(), 'x', true, T).exercices).toEqual({ x: { reussi: true, derniere: T.toISOString() } });
     expect(marquerRappelVu(ancienne(), 'm', T).rappelsVus).toEqual(['m']);
+  });
+});
+
+describe('basculerRepertoire', () => {
+  const T = new Date('2026-12-07T10:00:00Z');
+  it('ajoute puis retire une ouverture, et date la modification', () => {
+    const avec = basculerRepertoire(progressionVide(), 'n2-italienne', T);
+    expect(avec.repertoire).toEqual(['n2-italienne']);
+    expect(avec.majLe).toBe(T.toISOString());
+    expect(basculerRepertoire(avec, 'n2-italienne', T).repertoire).toEqual([]);
   });
 });

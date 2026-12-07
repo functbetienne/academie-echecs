@@ -101,6 +101,8 @@ export interface Module {
   /** Fiche « À retenir » : 3 à 5 idées clés, montrée en rappel au début du module suivant. */
   aRetenir: Bloc[];
   application?: Application;
+  /** Ouverture nommée que l'élève peut ajouter à son répertoire (révisée en priorité dans le Rappel). */
+  repertoire?: boolean;
 }
 
 export interface Examen {

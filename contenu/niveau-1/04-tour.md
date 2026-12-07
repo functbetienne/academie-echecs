@@ -13,8 +13,8 @@ En vieux français, on l'appelait le **roc**, du persan *rukh*. Le mot vit encor
 
 ::: qcm reponse="a"
 D'où vient le mot « roque » ?
-- [a] De « roc », l'ancien nom de la tour, venu du persan *rukh*
-- [b] Du roi, qui « roque » en se cachant
+- [a] De « roc », l'ancien nom de la tour
+- [b] Du roi, qui « roque » en se cachant derrière ses pions
 - [c] D'une règle inventée au XXᵉ siècle
 > La tour s'appelait le roc ; le roque est le coup du roc.
 :::
@@ -158,8 +158,8 @@ Où placer une tour pour soutenir un pion passé ?
 
 ::: qcm reponse="b"
 Qu'est-ce qu'une luft ?
-- [a] Une tour sur la 7ᵉ rangée
-- [b] Une case de fuite créée pour le roi en avançant un pion
+- [a] Une tour installée sur la 7ᵉ rangée, chez l'adversaire
+- [b] Une case de fuite pour le roi
 - [c] Une colonne ouverte
 > Elle évite le mat du couloir.
 :::
@@ -168,7 +168,7 @@ Qu'est-ce qu'une luft ?
 Pourquoi la 7ᵉ rangée est-elle si forte pour une tour ?
 - [a] Parce qu'on y fait une dame
 - [b] Parce qu'elle y est protégée
-- [c] Parce qu'elle attaque les pions de départ et enferme le roi
+- [c] Elle attaque les pions et enferme le roi
 > Les pions de la 7ᵉ ne se protègent pas entre eux de côté.
 :::
 
@@ -238,8 +238,8 @@ Enfilade.
 
 ::: qcm reponse="b"
 Que veut dire « doubler les tours » ?
-- [a] Avoir deux tours de plus
-- [b] Placer ses deux tours l'une derrière l'autre sur une même colonne
+- [a] Avoir deux tours de plus que l'adversaire après des échanges
+- [b] Mettre ses deux tours sur une même colonne
 - [c] Échanger les deux tours
 > Doublées sur une colonne ouverte, elles exercent une pression énorme.
 :::
@@ -255,8 +255,8 @@ Qu'est-ce qu'une colonne semi-ouverte ?
 ::: qcm reponse="c"
 Comment « relie »-t-on ses tours ?
 - [a] En les échangeant
-- [b] En les mettant sur la 7ᵉ rangée
-- [c] En développant les autres pièces et en roquant, pour libérer la première rangée
+- [b] En les mettant tout de suite sur la 7ᵉ rangée, par les colonnes a et h
+- [c] En développant les pièces et en roquant
 > Une fois reliées, elles se protègent mutuellement.
 :::
 
@@ -270,9 +270,9 @@ Ta8+ est-il mat ici ?
 
 ::: qcm reponse="a"
 Qu'appelle-t-on « gagner la qualité » ?
-- [a] Gagner une tour contre un fou ou un cavalier
+- [a] Gagner une tour contre une pièce mineure
 - [b] Gagner un pion
-- [c] Promouvoir un pion
+- [c] Promouvoir un pion en tour plutôt qu'en dame
 > Tour (5) contre pièce mineure (3) : un gain de 2.
 :::
 

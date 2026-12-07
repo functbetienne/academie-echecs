@@ -132,7 +132,7 @@ Tu as les Noirs. Perce !
 ::: qcm reponse="b" fen="4k3/p7/8/3P4/8/8/P7/4K3 w - - 0 1"
 Le pion d5 est-il passé ?
 - [a] Non, il y a un pion noir en a7
-- [b] Oui, aucun pion noir sur les colonnes c, d et e
+- [b] Oui, aucun pion noir en c, d ou e
 - [c] Non, un pion passé doit être sur la 7ᵉ rangée
 > Seuls comptent les pions adverses devant lui, sur sa colonne et les deux colonnes voisines.
 :::
@@ -178,7 +178,7 @@ Les Blancs jouent a4. Le roi noir rattrape-t-il le pion ?
 
 ::: qcm reponse="b"
 Qu'est-ce qu'un pion passé ?
-- [a] Un pion qui a déjà fait son double pas
+- [a] Un pion qui a déjà fait son double pas et dépassé le centre
 - [b] Un pion qu'aucun pion adverse ne peut arrêter
 - [c] Un pion qui a été pris en passant
 > Aucun pion adverse devant lui ni sur les colonnes voisines : il peut aller à dame.
@@ -186,8 +186,8 @@ Qu'est-ce qu'un pion passé ?
 
 ::: qcm reponse="a"
 Qu'est-ce qu'un pion isolé ?
-- [a] Un pion sans pion de son camp sur les colonnes voisines
-- [b] Un pion sans pièce pour le protéger
+- [a] Sans pion ami sur les colonnes voisines
+- [b] Un pion qu'aucune pièce de son camp ne protège
 - [c] Un pion entouré de pions adverses
 > Aucun pion ne pourra jamais le protéger.
 :::
@@ -202,7 +202,7 @@ Où attaque-t-on une chaîne de pions ?
 
 ::: qcm reponse="b"
 À quoi sert la règle du carré ?
-- [a] À savoir si un roi est en échec
+- [a] À savoir si un roi peut aller sur une case sans être en échec
 - [b] À savoir si un roi rattrape un pion passé
 - [c] À compter les cases du centre
 > Si le roi entre dans le carré du pion, il le rattrape.
@@ -287,7 +287,7 @@ Comment s'appellent ces deux pions ?
 ::: qcm reponse="c" fen="4k3/8/8/2p1p3/2P1P3/3P4/8/4K3 w - - 0 1"
 Comment appelle-t-on le pion d3 ?
 - [a] Un pion passé
-- [b] Un pion isolé
+- [b] Un pion isolé, sans voisin
 - [c] Un pion arriéré
 > Resté derrière ses voisins, il ne peut pas avancer sans être pris.
 :::
@@ -303,8 +303,8 @@ Que vaut cette position ?
 ::: qcm reponse="b"
 Dans le shatranj, en quoi un pion arrivé au bout se transformait-il ?
 - [a] En dame
-- [b] En conseiller, l'une des pièces les plus faibles
-- [c] En tour
+- [b] En conseiller, une pièce faible
+- [c] En tour, comme aujourd'hui
 > La promotion en dame n'existe qu'avec les échecs modernes européens.
 :::
 
@@ -319,7 +319,7 @@ Dans la percée à trois pions contre trois, quel pion pousse-t-on en premier ?
 ::: qcm reponse="c"
 Pourquoi les pièces craignent-elles les pions ?
 - [a] Parce que les pions sautent
-- [b] Parce que les pions reculent pour les prendre
-- [c] Parce qu'une pièce chassée par un pion perd du temps, et qu'un échange pièce contre pion est mauvais
+- [b] Parce que les pions reculent pour prendre les pièces qui les dépassent
+- [c] Une pièce chassée par un pion perd du temps
 > Un pion vaut 1 : une pièce a rarement intérêt à se laisser prendre par lui.
 :::

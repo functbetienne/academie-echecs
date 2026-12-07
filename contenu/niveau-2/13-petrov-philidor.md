@@ -17,8 +17,8 @@ Au siècle suivant, le Russe **Alexandre Petrov** analyse une réponse plus inso
 
 ::: qcm reponse="b"
 Quelle idée de Philidor sa défense 2…d6 met-elle en pratique ?
-- [a] Attaquer le roi blanc au plus vite
-- [b] Les pions sont l'âme des échecs : un pion solide protège e5
+- [a] Attaquer le roi blanc au plus vite avec les pièces
+- [b] Les pions sont l'âme des échecs
 - [c] Échanger toutes les pièces
 > Philidor était aussi compositeur d'opéras.
 :::
@@ -48,8 +48,8 @@ Quelle idée de Philidor sa défense 2…d6 met-elle en pratique ?
 
 ::: qcm reponse="a"
 Dans la Petrov, pourquoi les Noirs jouent-ils 3…d6 avant de prendre e4 ?
-- [a] Pour chasser le cavalier e5 et éviter les ennuis sur la colonne e
-- [b] Pour préparer le grand roque
+- [a] Pour chasser le cavalier e5
+- [b] Pour préparer le grand roque, plus sûr dans cette ouverture
 - [c] Pour gagner un pion
 > Le cavalier recule en f3, puis …Cxe4 rétablit l'égalité matérielle.
 :::
@@ -71,8 +71,8 @@ Dans la Petrov, pourquoi les Noirs jouent-ils 3…d6 avant de prendre e4 ?
 ::: qcm reponse="c" fen="rnbq1rk1/ppp1bppp/3p1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 b - - 6 7"
 Pourquoi 7…Cxe4 ne perd-il pas une pièce ?
 - [a] Parce que le cavalier c3 est cloué
-- [b] Parce que le pion e4 n'était pas protégé
-- [c] Parce qu'après 8.Cxe4 d5, le pion attaque le fou c4 et le cavalier e4
+- [b] Parce que le pion e4 n'était protégé par aucune pièce
+- [c] À cause de la fourchette …d5
 > La fourchette de pion regagne la pièce.
 :::
 
@@ -96,8 +96,8 @@ Dans la Philidor, que s'appelle la position où les Noirs tiennent e5 avec …Cb
 
 ::: qcm reponse="a"
 Dans la Petrov, que font les Blancs après 3…Cxe4?! trop pressé ?
-- [a] 4.De2, qui menace le cavalier sur la colonne e
-- [b] 4.Cxf7, qui gagne la tour
+- [a] 4.De2
+- [b] 4.Cxf7, qui gagne la tour h8
 - [c] 4.Fc4, qui menace le mat
 > La colonne e devient dangereuse pour les Noirs.
 :::
@@ -119,8 +119,8 @@ Le cavalier noir est cloué. Attaque-le.
 ::: qcm reponse="b"
 Dans le gambit Stafford, après 5.d3 Fc5, pourquoi 6.Fg5?? est-il une erreur ?
 - [a] Parce que le fou g5 est attaqué par un pion
-- [b] Parce que le cavalier f6 n'est pas vraiment cloué : il peut sauter en e4, même si la dame est prise
-- [c] Parce que les Blancs perdent le roque
+- [b] Le cavalier f6 n'est pas vraiment cloué
+- [c] Parce que les Blancs perdent le droit de roquer des deux côtés
 > Un clouage sur la dame n'est pas un clouage sur le roi.
 :::
 
@@ -137,8 +137,8 @@ Dans le gambit Stafford, après 5.d3 Fc5, pourquoi 6.Fg5?? est-il une erreur ?
 ::: qcm reponse="c"
 Dans le gambit Cochrane, que reçoivent les Blancs contre leur cavalier ?
 - [a] Une tour
-- [b] Rien du tout
-- [c] Deux pions et un roi noir découvert
+- [b] Rien du tout, c'est une simple erreur de calcul
+- [c] Deux pions et un roi exposé
 > Le moteur préfère les Noirs, mais la défense demande du sang-froid.
 :::
 
@@ -150,9 +150,9 @@ Les Noirs ont défendu e5 avec …Cd7 et …c6, mais ton cavalier g5 et ton fou 
 
 ::: qcm reponse="a" fen="rnbqkb1r/ppp2ppp/3p4/3QP3/4n3/5N2/PPP2PPP/RNB1KB1R b KQkq - 1 5"
 Tu as les Noirs. La dame blanche attaque ton cavalier e4. Quel coup le sauve le mieux ?
-- [a] 5…Cc5, qui met le cavalier à l'abri
+- [a] 5…Cc5
 - [b] 5…Cxf2, qui gagne un pion
-- [c] 5…Ff5, qui protège le cavalier
+- [c] 5…Ff5, qui protège le cavalier e4
 > Après 5…Cxf2?, le cavalier ne revient pas ; après 5…Ff5?, 6.Fc4 menace le mat en f7.
 :::
 
@@ -167,32 +167,32 @@ Tu as les Noirs, dans le gambit Stafford. Le fou blanc cloue ton cavalier sur ta
 ::: qcm reponse="b"
 Dans la Petrov, quel coup les Noirs jouent-ils avant de prendre le pion e4 ?
 - [a] 3…Fc5
-- [b] 3…d6, qui chasse le cavalier e5
+- [b] 3…d6
 - [c] 3…Cc6
 > Ensuite 4.Cf3 Cxe4, avec un matériel égal.
 :::
 
 ::: qcm reponse="a"
 Dans la Philidor, que doivent surveiller les Noirs après l'échange dxe5 dxe5 ?
-- [a] La colonne d ouverte entre les deux dames
-- [b] Le petit roque blanc
+- [a] La colonne d ouverte
+- [b] Le petit roque blanc, déjà joué
 - [c] La case a8
 > Un échec peut faire tomber la dame noire.
 :::
 
 ::: qcm reponse="c"
 Qui était Philidor ?
-- [a] Un champion du monde russe du XXᵉ siècle
+- [a] Un champion du monde russe du XXᵉ siècle, élève de Botvinnik
 - [b] Un général de Napoléon
-- [c] Un compositeur d'opéras et le plus fort joueur du XVIIIᵉ siècle
+- [c] Un compositeur d'opéras du XVIIIᵉ siècle
 > Il jouait aussi plusieurs parties à la fois sans voir l'échiquier.
 :::
 
 ::: qcm reponse="b"
 Pourquoi la Petrov est-elle appréciée au haut niveau ?
 - [a] Parce qu'elle gagne vite
-- [b] Parce qu'elle est très solide et sert souvent à annuler avec les Noirs
-- [c] Parce qu'elle sacrifie une pièce
+- [b] Elle est très solide
+- [c] Parce qu'elle sacrifie une pièce dès le troisième coup
 > Une défense symétrique et sûre.
 :::
 
@@ -234,7 +234,7 @@ Le cavalier noir e4 est cloué sur la colonne e. Un pion suffit.
 
 ::: qcm reponse="a"
 Dans le gambit Stafford, après 6.Fg5?? Cxe4 7.Fxd8, que jouent les Noirs ?
-- [a] 7…Fxf2+, et le roi blanc tombe dans un filet
+- [a] 7…Fxf2+
 - [b] 7…Rxd8
 - [c] 7…Cxd8
 > Le fou et le cavalier noirs travaillent ensemble autour du roi blanc.
@@ -243,7 +243,7 @@ Dans le gambit Stafford, après 6.Fg5?? Cxe4 7.Fxd8, que jouent les Noirs ?
 ::: qcm reponse="b"
 Dans la Philidor avec 3…exd4, que gagnent les Blancs ?
 - [a] Un pion
-- [b] De l'espace au centre
+- [b] De l'espace
 - [c] La paire de fous
 > Les Noirs, eux, gagnent une activité facile pour leurs pièces.
 :::
@@ -251,14 +251,14 @@ Dans la Philidor avec 3…exd4, que gagnent les Blancs ?
 ::: qcm reponse="c"
 Dans le contre-gambit Philidor (3…f5), pourquoi les Noirs souffrent-ils ?
 - [a] Parce qu'ils perdent leur dame
-- [b] Parce qu'ils ne peuvent plus roquer
-- [c] Parce que leur roi est affaibli, et que le pion blanc s'enfonce jusqu'en e6
+- [b] Parce qu'ils ne peuvent plus roquer après l'échec en b5
+- [c] Leur roi est affaibli
 > Une défense solide ne devient pas une attaque par la seule volonté.
 :::
 
 ::: qcm reponse="a"
 Pourquoi la Petrov s'appelle-t-elle aussi partie russe ?
-- [a] Parce que le Russe Alexandre Petrov l'a analysée
+- [a] À cause d'Alexandre Petrov
 - [b] Parce qu'elle a été inventée à Moscou en 2000
 - [c] Parce qu'elle se joue avec des pièces russes
 > Petrov a étudié la défense au XIXᵉ siècle.
@@ -267,8 +267,8 @@ Pourquoi la Petrov s'appelle-t-elle aussi partie russe ?
 ::: qcm reponse="b"
 Dans la Petrov, pourquoi 3…Cxe4 trop tôt est-il risqué ?
 - [a] Parce que le cavalier e4 n'a plus de case
-- [b] Parce que la dame blanche en e2 menace le cavalier sur la colonne e, devant le roi
-- [c] Parce que les Blancs font le grand roque
+- [b] Le cavalier est cloué sur la colonne e
+- [c] Parce que les Blancs font le grand roque avec échec
 > Le cavalier noir et le roi noir partagent la colonne e.
 :::
 
@@ -276,13 +276,13 @@ Dans la Petrov, pourquoi 3…Cxe4 trop tôt est-il risqué ?
 Dans le gambit Cochrane, que sacrifient les Blancs ?
 - [a] Leur dame
 - [b] Leur tour h1
-- [c] Un cavalier, en f7
+- [c] Un cavalier
 > Contre deux pions et un roi noir découvert.
 :::
 
 ::: qcm reponse="a"
 Dans la position du Lion, à quoi sert le pion c6 ?
-- [a] Il prépare …b5 ou …Dc7 et contrôle d5
+- [a] Il prépare …b5
 - [b] Il attaque le fou c4 tout de suite
 - [c] Il prépare le grand roque
 > Une forteresse patiente, avec des projets.
@@ -291,7 +291,7 @@ Dans la position du Lion, à quoi sert le pion c6 ?
 ::: qcm reponse="b"
 Dans la Philidor, que doit faire le joueur noir à chaque échange au centre ?
 - [a] Proposer la nulle
-- [b] Vérifier la colonne d entre les deux dames
+- [b] Vérifier la colonne d
 - [c] Avancer le pion h
 > Un échec suffit parfois à faire tomber la dame.
 :::

@@ -16,7 +16,7 @@ Qui avait raison ? Les deux, bien sûr, et c'est tout l'art de l'ouverture : sav
 ::: qcm reponse="a"
 Quelle pièce Steinitz défendait-il avec le plus d'ardeur ?
 - [a] La paire de fous
-- [b] Le cavalier
+- [b] Le cavalier, plus agile au centre
 - [c] La dame
 > Pour Steinitz, deux fous finissent par percer n'importe quelle défense ; Tchigorine, lui, préférait les cavaliers.
 :::
@@ -49,7 +49,7 @@ Quelle pièce Steinitz défendait-il avec le plus d'ardeur ?
 Pourquoi un fou en d3 est-il mal placé quand le pion d est encore en d2 ?
 - [a] Il peut être pris par un pion
 - [b] Il bloque le pion d, et donc le fou c1
-- [c] Il ne contrôle aucune case
+- [c] Il ne contrôle aucune case du centre, ni de l'aile roi
 > Le pion d2 ne peut plus avancer, et le fou c1 reste enfermé.
 :::
 
@@ -71,7 +71,7 @@ Voici le **mat de Légal**, du nom d'un joueur français du XVIIIᵉ siècle, ma
 Pourquoi 5.Cxe5 est-il possible alors que le cavalier f3 est cloué ?
 - [a] Parce que le fou g4 ne cloue rien
 - [b] Parce que le cavalier peut sauter par-dessus le clouage
-- [c] Parce que le clouage est relatif : le cavalier a le droit de bouger, et le mat suit si les Noirs prennent la dame
+- [c] Le clouage était relatif : le cavalier pouvait bouger
 > Un clouage sur la dame est relatif ; quitter la case est légal, et ici c'est même gagnant.
 :::
 
@@ -98,8 +98,8 @@ Les Noirs ont pris ta dame avec une satisfaction bien compréhensible. Félicite
 
 ::: qcm reponse="a"
 Dans les ouvertures avec 1.d4, pourquoi joue-t-on souvent c4 avant Cc3 ?
-- [a] Pour que le cavalier ne bloque pas le pion c, qui doit frapper d5
-- [b] Parce que Cc3 est illégal avant c4
+- [a] Pour libérer le pion c
+- [b] Parce que Cc3 est illégal tant que le pion c n'a pas avancé
 - [c] Pour protéger le roi
 > Le pion c frappe le centre ; le cavalier vient ensuite derrière lui.
 :::
@@ -108,7 +108,7 @@ Dans les ouvertures avec 1.d4, pourquoi joue-t-on souvent c4 avant Cc3 ?
 Quelle est la différence entre un clouage absolu et un clouage relatif ?
 - [a] Aucune
 - [b] Le clouage absolu ne dure qu'un coup
-- [c] Absolu : sur le roi, la pièce ne peut pas bouger ; relatif : sur une autre pièce, elle peut bouger mais la laisse prendre
+- [c] Absolu : sur le roi, la pièce ne peut pas bouger
 > Le relatif peut être rompu, parfois avec profit, comme dans le mat de Légal.
 :::
 
@@ -140,8 +140,8 @@ Dans la Nimzo-indienne, les Noirs sont même **prêts** à donner leur fou b4 co
 ::: qcm reponse="b"
 Pourquoi les Blancs peuvent-ils jouer 4.Fxc6 dans l'Espagnole ?
 - [a] Pour gagner un pion tout de suite
-- [b] Parce que les pions noirs doublés seront une faiblesse durable
-- [c] Parce que le fou ne pouvait pas reculer
+- [b] Pour doubler les pions noirs
+- [c] Parce que le fou ne pouvait plus reculer sur une case sûre
 > On rend la paire de fous contre une structure de pions abîmée.
 :::
 
@@ -171,23 +171,23 @@ Où le cavalier g1 est-il le mieux placé dans la plupart des ouvertures ?
 ::: qcm reponse="c"
 Comment les Noirs répondent-ils simplement au clouage 4.Fg5 dans le Gambit dame ?
 - [a] Par …Dd7
-- [b] Par …g5
-- [c] Par …Fe7, qui s'interpose et prépare le roque
+- [b] Par …g5, qui chasse aussitôt le fou
+- [c] Par …Fe7
 > Le fou défait le clouage tout en se développant.
 :::
 
 ::: qcm reponse="b"
 Dans le piège de l'Éléphant, pourquoi 6.Cxd5?? perd-il une pièce ?
 - [a] Parce que le cavalier d5 est pris par un pion
-- [b] Parce que 6…Cxd5 7.Fxd8 Fb4+ rattrape la dame et les Noirs gardent une pièce de plus
+- [b] À cause de 6…Cxd5 7.Fxd8 Fb4+
 - [c] Parce que le roi blanc est mat
 > Le clouage était relatif : la dame se rend, l'échec du fou la reprend.
 :::
 
 ::: qcm reponse="a"
 Pourquoi sort-on souvent les cavaliers avant les fous ?
-- [a] Parce que les cases des cavaliers sont évidentes, alors que la meilleure diagonale d'un fou dépend des pions
-- [b] Parce que les fous ne peuvent pas sortir avant le roque
+- [a] La bonne case d'un fou dépend des pions
+- [b] Parce que les fous ne peuvent pas sortir avant le roque, d'après la règle
 - [c] Parce que les cavaliers valent plus
 > On garde le choix des fous pour plus tard, quand la structure se dessine.
 :::
@@ -267,8 +267,8 @@ Quelle case vise le fou blanc en c4, dans l'Italienne ?
 ::: qcm reponse="c"
 Pourquoi un cavalier en h3 est-il souvent mal placé ?
 - [a] Il est en prise
-- [b] Il bloque la tour
-- [c] Au bord, il contrôle moins de cases et ne vise pas le centre
+- [b] Il bloque la tour sur la première rangée
+- [c] Au bord, il contrôle moins de cases
 > Cavalier au bord : moins de cases, et loin du centre.
 :::
 
@@ -291,7 +291,7 @@ Quel fou est enfermé si le fou f1 se place en d3 devant le pion d2 ?
 ::: qcm reponse="c"
 Que fait le fou g5 après 1.d4 d5 2.c4 e6 3.Cc3 Cf6 4.Fg5 ?
 - [a] Il menace le mat
-- [b] Il attaque le pion d5 directement
-- [c] Il cloue le cavalier f6, qui défend d5, sur la dame d8
+- [b] Il attaque le pion d5 directement, en le prenant au coup suivant
+- [c] Il cloue le cavalier f6 sur la dame
 > Clouage relatif : le cavalier défend moins bien d5.
 :::

@@ -18,7 +18,7 @@ Ces défenses ont la réputation d'être risquées, et un peu insolentes : elles
 ::: qcm reponse="b"
 Quelle est l'idée des hypermodernes ?
 - [a] Occuper le centre avec le plus de pions possible
-- [b] Contrôler le centre à distance avec des pièces, puis l'attaquer
+- [b] Contrôler le centre à distance
 - [c] Ne jamais roquer
 > Réti, Nimzowitsch et Breyer bousculent les classiques.
 :::
@@ -66,9 +66,9 @@ Dans la Pirc, avec quels coups de pion les Noirs frappent-ils le centre ?
 
 ::: qcm reponse="a" fen="rnbqk2r/pp2ppbp/2pp1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 0 6"
 Dans l'attaque 150, pourquoi les Blancs veulent-ils jouer Fh6 ?
-- [a] Pour échanger le fou g7, le gardien du roque noir
+- [a] Pour échanger le fou g7
 - [b] Pour gagner le pion h7
-- [c] Pour préparer le petit roque
+- [c] Pour préparer le petit roque, plus sûr que le grand
 > Ensuite viennent h4-h5 contre le roque.
 :::
 
@@ -92,7 +92,7 @@ Dans l'attaque autrichienne, quels pions forment le centre blanc ?
 
 ::: qcm reponse="a"
 Pourquoi la Moderne est-elle plus souple que la Pirc ?
-- [a] Les Noirs retardent même …Cf6 et peuvent jouer …a6 et …b5
+- [a] Les Noirs retardent même …Cf6
 - [b] Les Noirs ne roquent jamais
 - [c] Les Noirs échangent les dames tout de suite
 > La souplesse se paie en espace.
@@ -121,8 +121,8 @@ Les Noirs ont joué …g6 avant de développer leur cavalier g8. Le point f7 n'e
 ::: qcm reponse="c"
 Dans l'attaque autrichienne, comment se termine la ligne folle 8.e6 fxe6 9.Cg5 ?
 - [a] Par le mat du roi noir
-- [b] Par la promotion d'un pion blanc
-- [c] Par un échec perpétuel des Noirs, après de nombreux sacrifices
+- [b] Par la promotion d'un pion blanc sur la colonne h
+- [c] Par un échec perpétuel
 > Les fous noirs donnent échec en f2 et en e3.
 :::
 
@@ -142,7 +142,7 @@ Tu as les Noirs. Le cavalier e6 attaque ta dame et ton fou g7. Ne sauve pas ta d
 
 ::: qcm reponse="a"
 Qui a donné son nom à la défense Pirc ?
-- [a] Vasja Pirc, un maître yougoslave
+- [a] Vasja Pirc
 - [b] Aaron Nimzowitsch
 - [c] Richard Réti
 > Il l'a étudiée à partir des années 1930.
@@ -160,13 +160,13 @@ Dans la Pirc, à quoi sert le fou g7 ?
 Dans le piège de f7 (Fxf7+ puis Cg5+), pourquoi la dame noire est-elle prise au piège après Ce6 ?
 - [a] Parce qu'elle est clouée
 - [b] Parce que le cavalier e6 la cloue sur le roi
-- [c] Parce qu'elle n'a aucune case libre, et que le cavalier e6 l'attaque
+- [c] Elle n'a plus aucune case
 > Ses propres pièces l'entourent.
 :::
 
 ::: qcm reponse="a"
 D'où viendrait le nom de l'attaque 150 ?
-- [a] De joueurs de club anglais classés autour de 150, un bon niveau de club
+- [a] De joueurs de club classés 150
 - [b] Du 150ᵉ coup d'une partie célèbre
 - [c] D'un tournoi de 150 joueurs
 > Un plan à la portée de tous, et pourtant dangereux.
@@ -175,7 +175,7 @@ D'où viendrait le nom de l'attaque 150 ?
 ::: qcm reponse="b"
 Quel est le principal danger pour les Noirs dans la Pirc ?
 - [a] Perdre leur fou g7 au troisième coup
-- [b] Laisser le centre blanc grandir sans réponse
+- [b] Laisser le centre blanc grandir
 - [c] Être mat dans le coin
 > Il faut frapper avec …e5 ou …c5.
 :::
@@ -214,7 +214,7 @@ Le cavalier noir d7 laisse le roi sans refuge. Commence le piège de f7.
 
 ::: qcm reponse="a"
 Pourquoi les hypermodernes laissent-ils l'adversaire occuper le centre ?
-- [a] Pour l'attaquer ensuite, quand il s'y est installé
+- [a] Pour l'attaquer ensuite
 - [b] Parce qu'ils ne savent pas jouer au centre
 - [c] Pour gagner du temps à la pendule
 > Un centre trop grand devient une cible.
@@ -238,7 +238,7 @@ Dans l'attaque autrichienne, que menace le coup e5 ?
 
 ::: qcm reponse="a"
 Dans l'attaque 150, que préparent les Blancs après Fh6 ?
-- [a] h4-h5, pour ouvrir la colonne h contre le roque
+- [a] h4-h5
 - [b] Le petit roque
 - [c] L'échange des dames
 > Une attaque simple et directe.
@@ -248,14 +248,14 @@ Dans l'attaque 150, que préparent les Blancs après Fh6 ?
 Pourquoi 9…Fxb5 est-il nécessaire dans la ligne 8.e6 fxe6 9.Cg5 ?
 - [a] Pour gagner une pièce de plus
 - [b] Pour préparer le roque
-- [c] Pour enlever le fou b5, avant que Cxe6 ne frappe le roi
+- [c] Pour enlever le fou b5
 > Une pièce de moins dans l'attaque blanche.
 :::
 
 ::: qcm reponse="b"
 Dans la ligne folle, pourquoi 10…Fxd4 plutôt que sauver la dame ?
 - [a] Parce que la dame est protégée
-- [b] Parce que le fou menace f2, et que les Noirs obtiennent au moins un échec perpétuel
+- [b] Au moins un échec perpétuel
 - [c] Parce que les Noirs veulent perdre
 > Une contre-attaque vaut parfois mieux qu'une défense.
 :::
@@ -272,14 +272,14 @@ Quelle défense retarde même …Cf6 ?
 Dans la ligne classique (4.Cf3 et 5.Fe2), quel est le style des Blancs ?
 - [a] Une attaque immédiate contre le roi
 - [b] Un gambit
-- [c] Un développement calme, sans ambition excessive
+- [c] Un développement calme
 > La partie se jouera au milieu de jeu.
 :::
 
 ::: qcm reponse="b"
 Quels joueurs appelle-t-on les hypermodernes ?
 - [a] Des joueurs du XXIᵉ siècle qui utilisent les ordinateurs
-- [b] Réti, Nimzowitsch, Breyer et leurs amis, dans les années 1920
+- [b] Réti et Nimzowitsch, vers 1920
 - [c] Les champions du monde soviétiques
 > Ils contrôlent le centre à distance.
 :::

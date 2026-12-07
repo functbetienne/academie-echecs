@@ -13,7 +13,7 @@ Au Moyen Âge, en Europe, on lui accorde pourtant un privilège : un **saut** à
 
 ::: qcm reponse="c"
 Quel est l'ancêtre du roque ?
-- [a] Le double pas du pion
+- [a] Le double pas du pion, ajouté à la même époque
 - [b] La promotion
 - [c] Le saut du roi à son premier coup
 > Le roi médiéval pouvait sauter à son premier coup ; le roque en est la forme codifiée.
@@ -41,7 +41,7 @@ Le roi n'a pas de valeur en points : le perdre, c'est perdre la partie. Il mène
 
 ::: qcm reponse="b"
 Quel est le rôle du roi en finale ?
-- [a] Rester caché dans un coin
+- [a] Rester caché dans un coin jusqu'à la fin de la partie
 - [b] Devenir actif et soutenir ses pions
 - [c] Aucun, il ne peut plus bouger
 > Sans dames, le danger de mat diminue et le roi devient une pièce d'attaque.
@@ -153,14 +153,14 @@ Le roi blanc peut-il aller en d4 ?
 Qu'est-ce que l'opposition ?
 - [a] Deux rois en échec en même temps
 - [b] Deux rois sur la même diagonale
-- [c] Deux rois face à face, une case entre eux
+- [c] Deux rois face à face
 > Celui qui n'a pas le trait garde l'opposition.
 :::
 
 ::: qcm reponse="a"
 Quand faut-il roquer ?
-- [a] Tôt, avant que les colonnes centrales s'ouvrent
-- [b] Le plus tard possible
+- [a] Tôt, avant l'ouverture du centre
+- [b] Le plus tard possible, pour garder le choix du côté
 - [c] Seulement en finale
 > Un roi au centre devient une cible dès que les lignes s'ouvrent.
 :::
@@ -269,7 +269,7 @@ Que pouvait faire le roi au Moyen Âge, à son premier coup ?
 Pourquoi cette position est-elle nulle ?
 - [a] Parce que le pion est bloqué par un pion
 - [b] Parce que les Blancs ont trop de matériel
-- [c] Parce que le roi noir tient l'opposition devant le pion
+- [c] Le roi noir tient l'opposition
 > Le roi blanc ne peut pas passer : il manque un temps.
 :::
 
@@ -283,16 +283,16 @@ Que doit avoir un roi pour être en sécurité ?
 
 ::: qcm reponse="a"
 Le déplacement du roi a-t-il changé depuis le chaturanga ?
-- [a] Non, toujours une case dans toutes les directions
+- [a] Non, toujours une seule case
 - [b] Oui, il allait plus loin
-- [c] Oui, il sautait comme le cavalier
+- [c] Oui, il se déplaçait comme la dame d'aujourd'hui
 > Son pas est le même ; seuls le saut médiéval, puis le roque, lui ont ajouté un coup spécial.
 :::
 
 ::: qcm reponse="c"
 Où doit se placer le roi qui défend une finale roi et pion contre roi ?
 - [a] S'éloigner du pion
-- [b] Attaquer le pion par derrière
+- [b] Attaquer le pion par derrière, pour le prendre avant qu'il n'avance
 - [c] Se placer devant le pion, en opposition
 > Devant le pion, en opposition, le défenseur tient la nulle.
 :::

@@ -2,7 +2,7 @@ import type { Bloc, ExerciceCoup, Position, Qcm } from '../contenu/types';
 import { estExercice } from '../contenu/types';
 import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/echiquier';
 import { evaluerCoup } from '../exercices/coup';
-import { evaluerQcm } from '../exercices/qcm';
+import { evaluerQcm, ordreDesChoix } from '../exercices/qcm';
 import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
 import type { ContexteBloc } from '../retours/vue-retour';
 import { blocALire, DELAI_AVANT_SUIVANT } from './lecture';
@@ -230,7 +230,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     s.append(el('div', 'bloc-etiquette', 'Question'), el('span', 'statut-exercice'), el('div', '', b.questionHtml));
     const choix = el('div', 'qcm-choix');
     const explication = el('div', 'explication bloc-masque', b.explicationHtml ?? '');
-    for (const c of b.choix) {
+    for (const c of ordreDesChoix(b.choix)) {
       const bouton = el('button', '', c.html);
       bouton.type = 'button';
       bouton.dataset.choix = c.id;

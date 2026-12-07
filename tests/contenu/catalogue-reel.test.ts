@@ -29,6 +29,19 @@ const fens = (blocs: Bloc[]) =>
   blocs.flatMap((b) => (b.type === 'exercice-coup' ? [b.fen] : b.type === 'texte' ? (b.position ? [b.position.fen] : []) : b.position ? [b.position.fen] : []));
 const qcmSansExplication = (blocs: Bloc[]) => blocs.filter((b) => b.type === 'qcm' && !b.explicationHtml);
 
+/** Longueur visible d'un choix de QCM (sans balises ni entités). */
+const longueur = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, 'x').trim().length;
+/** Les QCM dont la bonne réponse est, seule, le choix le plus long : un indice que l'élève apprend vite à exploiter. */
+const reponsesLesPlusLongues = (blocs: Bloc[]) => {
+  const q = blocs.filter((b): b is Extract<Bloc, { type: 'qcm' }> => b.type === 'qcm');
+  const juste = (b: (typeof q)[number]) => longueur(b.choix.find((c) => c.id === b.reponse)!.html);
+  const trahis = q.filter((b) => b.choix.every((c) => c.id === b.reponse || longueur(c.html) < juste(b)));
+  // L'excès inverse (la bonne réponse toujours la plus courte) serait un indice tout aussi exploitable.
+  const courtes = q.filter((b) => b.choix.every((c) => c.id === b.reponse || longueur(c.html) > juste(b)));
+  return { total: q.length, trahis: trahis.length, courtes: courtes.length };
+};
+const tousLesBlocs = (m: { etapes: { blocs: Bloc[] }[]; bonus: Bloc[] }) => [...m.etapes.flatMap((e) => e.blocs), ...m.bonus];
+
 describe('contenu réel', () => {
   it('les modules attendus existent, dans l\'ordre', () => {
     for (const [n, ids] of Object.entries(ATTENDUS)) {
@@ -119,5 +132,18 @@ describe('contenu réel', () => {
       }
     }
     expect(fautifs).toEqual([]);
+  });
+  it('QCM : la bonne réponse n’est pas trahie par sa longueur', () => {
+    for (const n of catalogue.niveaux) {
+      const blocs = [...n.modules.flatMap(tousLesBlocs), ...(n.examen?.blocs ?? [])];
+      const { total, trahis } = reponsesLesPlusLongues(blocs);
+      const { courtes } = reponsesLesPlusLongues(blocs);
+      expect(trahis / total, `niveau ${n.numero} : ${trahis}/${total} bonnes réponses sont le choix le plus long`).toBeLessThanOrEqual(0.4);
+      expect(courtes / total, `niveau ${n.numero} : ${courtes}/${total} bonnes réponses sont le choix le plus court`).toBeLessThanOrEqual(0.4);
+      for (const m of n.modules) {
+        const r = reponsesLesPlusLongues(tousLesBlocs(m));
+        if (r.total >= 6) expect(r.trahis / r.total, `${m.id} : ${r.trahis}/${r.total}`).toBeLessThanOrEqual(0.5);
+      }
+    }
   });
 });

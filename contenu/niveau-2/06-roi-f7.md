@@ -16,7 +16,7 @@ Sa leçon tient en deux phrases : mets ton roi à l'abri avant que le centre ne 
 ::: qcm reponse="b"
 Quel est le héros malheureux des parties de Greco ?
 - [a] Un cavalier enfermé dans un coin
-- [b] Un roi resté au centre, dont le pion f7 tombe
+- [b] Un roi resté au centre
 - [c] Une tour jamais développée
 > Le roi au centre et la case f7 : deux faiblesses du début de partie.
 :::
@@ -93,7 +93,7 @@ Tu as les Noirs. Développe ton fou et ton cavalier du côté du roi, puis roque
 ::: qcm reponse="b"
 Pourquoi le petit roque est-il le plus rapide ?
 - [a] Parce que le roi va plus loin
-- [b] Parce qu'il suffit de sortir le cavalier et le fou du côté du roi
+- [b] Il suffit de sortir deux pièces
 - [c] Parce qu'il est le seul autorisé avant le dixième coup
 > Deux pièces à sortir contre trois (dame, fou, cavalier) pour le grand roque.
 :::
@@ -102,7 +102,7 @@ Pourquoi le petit roque est-il le plus rapide ?
 Quelles pièces visent f7 dans les attaques les plus rapides ?
 - [a] Les tours
 - [b] Les pions a et b
-- [c] Le fou depuis c4, la dame depuis h5 ou f3, le cavalier depuis g5
+- [c] Le fou c4, la dame et le cavalier g5
 > Dès que deux d'entre elles visent f7, il faut réagir.
 :::
 
@@ -129,9 +129,9 @@ Et un roi peut rester au centre sans danger quand les dames ont disparu : dans l
 
 ::: qcm reponse="a"
 Quand les rois ont roqué sur des ailes opposées, que se passe-t-il souvent ?
-- [a] Chaque camp lance ses pions contre le roi adverse : c'est une course
+- [a] Une course d'attaques de pions
 - [b] La partie est nulle
-- [c] Les deux rois doivent revenir au centre
+- [c] Les deux rois doivent revenir au centre avant la finale
 > Pousser les pions vers le roi adverse n'affaiblit pas son propre roi, qui est de l'autre côté.
 :::
 
@@ -152,8 +152,8 @@ Les Noirs ont joué un coup de développement tout naturel, sans regarder leur p
 ::: qcm reponse="b"
 Quel est le premier but du roque ?
 - [a] Gagner un temps
-- [b] Mettre le roi à l'abri derrière ses pions, loin du centre
-- [c] Attaquer avec la tour
+- [b] Abriter le roi derrière ses pions
+- [c] Attaquer avec la tour sur la colonne f, déjà ouverte
 > Il range aussi une tour plus près du centre.
 :::
 
@@ -167,7 +167,7 @@ Après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Cf6 4.Cg5 d5 5.exd5, quel est le bon coup noir ?
 
 ::: qcm reponse="a"
 Ton roi a roqué. Faut-il pousser les pions f, g, h ?
-- [a] Seulement avec une raison concrète : ils forment l'abri du roi
+- [a] Seulement avec une raison concrète
 - [b] Oui, pour attaquer tout de suite
 - [c] Oui, pour donner de l'air au roi à chaque coup
 > Chaque pas de ces pions ouvre un chemin vers le roi.
@@ -235,9 +235,9 @@ Comment appelle-t-on l'attaque 6.Cxf7! dans les Deux cavaliers ?
 
 ::: qcm reponse="c"
 Dans le piège de la Budapest, pourquoi 5.fxe3?? perd-il ?
-- [a] Parce que le cavalier e3 fait une fourchette
+- [a] Parce que le cavalier e3 fait une fourchette sur le roi et la dame
 - [b] Parce que le pion e3 est cloué
-- [c] Parce que le pion f2 quitte sa case et ouvre la diagonale h4-e1
+- [c] Le pion f2 ouvre la diagonale du roi
 > …Dh4+ puis …Dxg3# : le roi blanc n'a plus de défenseur.
 :::
 
@@ -260,15 +260,15 @@ Dans le piège 7.Cxe5? Dh4! (colonne h ouverte devant le roi blanc), que menacen
 ::: qcm reponse="c"
 Pourquoi un roi peut-il rester au centre dans la Berlinoise ?
 - [a] Parce qu'il a déjà roqué
-- [b] Parce que les règles l'y obligent
-- [c] Parce que les dames sont échangées : il y a peu de danger d'attaque
+- [b] Parce que les règles l'y obligent après l'échange des dames
+- [c] Les dames sont échangées
 > Sans dames, le centre devient une bonne case pour le roi.
 :::
 
 ::: qcm reponse="b"
 Le Traxler (5…Fxf2+) est une contre-attaque. Quel principe illustre-t-il ?
-- [a] Défendre f7 à tout prix
-- [b] Répondre à une attaque sur f7 en frappant f2, le même point faible chez l'adversaire
+- [a] Défendre f7 à tout prix, même avec la dame
+- [b] Frapper f2 en retour
 - [c] Échanger les dames
 > Le roi blanc n'a pas roqué : f2 n'est défendu que par lui.
 :::
@@ -284,7 +284,7 @@ Quels pions forment l'abri du roi après le petit roque blanc ?
 ::: qcm reponse="c"
 Dans le Foie frit, que doivent jouer les Blancs après 7…Re6 ?
 - [a] Reprendre leur cavalier
-- [b] Roquer et attendre
-- [c] Continuer l'attaque, par exemple 8.Cc3, pour viser le roi au centre
+- [b] Roquer et attendre que les Noirs se développent
+- [c] Continuer l'attaque, par exemple 8.Cc3
 > Le cavalier est sacrifié ; seule l'attaque le rembourse.
 :::

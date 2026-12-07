@@ -48,8 +48,8 @@ Une particularité : le cavalier **change de couleur de case à chaque saut**. U
 ::: qcm reponse="b"
 Combien de cases contrôle un cavalier au bord de l'échiquier (pas dans le coin) ?
 - [a] 2
-- [b] 4 au maximum
-- [c] 8
+- [b] 4 au plus
+- [c] 8, comme au centre
 > Au bord, la moitié de ses sauts sortent de l'échiquier.
 :::
 
@@ -128,8 +128,8 @@ Et seul, il ne peut pas mater : roi et cavalier contre roi, c'est nulle. Le cava
 
 ::: qcm reponse="b" fen="7K/8/8/4k3/8/p7/8/7N w - - 0 1"
 Le cavalier h1 peut-il arrêter le pion a3 ?
-- [a] Oui, en deux sauts
-- [b] Non, il est trop lent pour traverser l'échiquier
+- [a] Oui, en deux sauts, en passant par c4
+- [b] Non, il est trop lent
 - [c] Oui, en un seul saut vers b3
 > Il lui faudrait trois sauts pour contrôler a1 ou a2 : le pion va plus vite.
 :::
@@ -146,9 +146,9 @@ Que dit le proverbe sur le cavalier ?
 
 ::: qcm reponse="c"
 Qu'est-ce qu'un avant-poste ?
-- [a] La case de départ d'un cavalier
+- [a] La case de départ d'un cavalier, qu'il ne faut pas quitter
 - [b] Une case du bord
-- [c] Une case avancée, protégée par un pion, d'où aucun pion adverse ne peut chasser la pièce
+- [c] Une case avancée qu'aucun pion adverse ne peut attaquer
 > C'est la case idéale d'un cavalier.
 :::
 
@@ -242,15 +242,15 @@ Combien de cases contrôle ce cavalier ?
 
 ::: qcm reponse="b" fen="4k3/pp4pp/2p5/3pN3/3P4/8/PP3PPP/4K3 w - - 0 1"
 Pourquoi le cavalier e5 est-il si bien placé ?
-- [a] Il donne échec
-- [b] Il est protégé par d4 et aucun pion noir ne peut le chasser
+- [a] Il donne échec au roi noir et le force à bouger
+- [b] Protégé par d4, hors de portée des pions
 - [c] Il est au bord
 > C'est la définition d'un avant-poste.
 :::
 
 ::: qcm reponse="c"
 Laquelle de ces pièces se déplace encore comme dans le chaturanga ?
-- [a] La dame
+- [a] La dame, la plus forte
 - [b] Le fou
 - [c] Le cavalier
 > La dame et le fou ont changé à la fin du XVᵉ siècle ; le cavalier jamais.
@@ -258,24 +258,24 @@ Laquelle de ces pièces se déplace encore comme dans le chaturanga ?
 
 ::: qcm reponse="b" fen="r3k3/5ppp/8/1N6/8/8/5PPP/4K3 w - - 0 1"
 Après Cc7+ et Cxa8, quel est le bilan ?
-- [a] Les Blancs ont gagné une tour entière
-- [b] Le cavalier, enfermé en a8, sera perdu : c'est un échange cavalier contre tour
+- [a] Les Blancs ont gagné une tour entière, sans rien rendre
+- [b] Le cavalier a8 est perdu : cavalier contre tour
 - [c] Les Noirs font mat
 > Avant de prendre, regarde comment ton cavalier ressortira.
 :::
 
 ::: qcm reponse="a"
 Un cavalier peut-il revenir sur sa case de départ en trois coups ?
-- [a] Non : il change de couleur à chaque saut, il lui faut toujours un nombre pair de coups
+- [a] Non : il change de couleur à chaque saut
 - [b] Oui, comme toutes les pièces
-- [c] Oui, mais seulement depuis le centre
+- [c] Oui, mais seulement depuis une case du centre
 > Après un nombre impair de sauts, il est forcément sur l'autre couleur. On dit que le cavalier ne peut pas « perdre un temps ».
 :::
 
 ::: qcm reponse="c"
 Contre quoi le cavalier est-il le plus faible ?
 - [a] Contre un roi au centre
-- [b] Dans les positions fermées
+- [b] Dans les positions fermées, où il saute par-dessus les pions
 - [c] Contre un pion passé loin de lui
 > Sa lenteur l'empêche de rattraper un pion à l'autre bout de l'échiquier.
 :::
@@ -284,6 +284,6 @@ Contre quoi le cavalier est-il le plus faible ?
 Où ne faut-il pas placer son roi et sa dame face à un cavalier adverse ?
 - [a] Sur la même colonne
 - [b] À un saut de cavalier d'une même case libre
-- [c] Sur des cases de couleurs différentes
+- [c] Sur des cases de couleurs différentes, pour couvrir tout l'échiquier
 > Une case d'où le cavalier attaque les deux, c'est une fourchette offerte.
 :::

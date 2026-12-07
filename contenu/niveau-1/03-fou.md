@@ -14,7 +14,7 @@ Puis vient la révolution. À la fin du XVᵉ siècle, en Europe du Sud, la dame
 ::: qcm reponse="c"
 Comment se déplaçait l'ancêtre du fou dans le shatranj ?
 - [a] Comme le fou moderne
-- [b] D'une case en diagonale
+- [b] D'une seule case en diagonale, comme le conseiller
 - [c] En sautant de deux cases en diagonale
 > L'alfil sautait exactement deux cases ; la longue portée date de la réforme de la fin du XVᵉ siècle.
 :::
@@ -88,7 +88,7 @@ Gagne du matériel.
 
 ::: qcm reponse="a" fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1"
 Les deux fous peuvent-ils un jour se prendre ?
-- [a] Non : l'un est sur les cases claires, l'autre sur les foncées
+- [a] Non, ils n'ont pas la même couleur
 - [b] Oui, s'ils se rapprochent
 - [c] Oui, mais seulement en finale
 > Des fous de couleurs opposées ne se rencontrent jamais.
@@ -132,7 +132,7 @@ Et un fou seul ne peut pas mater.
 Pourquoi les finales de fous de couleurs opposées sont-elles souvent nulles ?
 - [a] Parce que les fous sont faibles
 - [b] Parce qu'il n'y a plus de pions
-- [c] Parce que chaque fou bloque les cases de sa couleur, que l'autre ne peut jamais attaquer
+- [c] Chaque fou défend des cases que l'autre n'atteint pas
 > Le défenseur bloque les pions sur la couleur de son fou, et l'attaquant ne peut rien y faire.
 :::
 
@@ -140,16 +140,16 @@ Pourquoi les finales de fous de couleurs opposées sont-elles souvent nulles ?
 
 ::: qcm reponse="b"
 Qu'est-ce qu'une enfilade ?
-- [a] Deux pièces attaquées par un cavalier
-- [b] Une attaque sur une pièce de valeur, qui doit s'écarter et découvre une pièce derrière elle
+- [a] Deux pièces attaquées en même temps par un seul cavalier, en fourchette
+- [b] Une pièce de valeur attaquée qui, en s'écartant, découvre celle de derrière
 - [c] Une pièce clouée sur sa dame
 > C'est le clouage inversé : la pièce la plus précieuse est devant.
 :::
 
 ::: qcm reponse="a"
 Qu'est-ce que le fianchetto ?
-- [a] Placer le fou sur la grande diagonale, en b2 ou g2 (b7 ou g7)
-- [b] Échanger son fou contre un cavalier
+- [a] Placer le fou sur la grande diagonale
+- [b] Échanger son fou contre un cavalier pour gagner du temps au centre
 - [c] Un clouage sur la dame
 > Après g3 (ou b3), le fou se place en g2 (ou b2) et vise la grande diagonale.
 :::
@@ -157,8 +157,8 @@ Qu'est-ce que le fianchetto ?
 ::: qcm reponse="c"
 Qu'est-ce qu'un mauvais fou ?
 - [a] Un fou qui a été pris
-- [b] Un fou de cases claires
-- [c] Un fou gêné par ses propres pions placés sur sa couleur
+- [b] Un fou de cases claires, toujours moins bon que l'autre
+- [c] Un fou gêné par ses propres pions
 > Ses pions lui bouchent les diagonales.
 :::
 
@@ -252,7 +252,7 @@ Sur quelles cases placer tes pions si ton fou est de cases claires ?
 
 ::: qcm reponse="b"
 Que vaut la paire de fous dans une position ouverte ?
-- [a] Moins qu'un fou et un cavalier
+- [a] Moins qu'un fou et un cavalier, car elle sort tard
 - [b] Souvent un peu plus qu'un fou et un cavalier
 - [c] Autant qu'une dame
 > Les deux fous couvrent les deux couleurs et dominent quand les diagonales sont ouvertes.
@@ -270,7 +270,7 @@ Où joue-t-on le fou en fianchetto côté roi, pour les Blancs ?
 D'où vient le plus ancien texte connu avec la dame et le fou modernes ?
 - [a] D'Espagne (Valence), vers 1475
 - [b] De Perse, vers l'an 800
-- [c] D'Angleterre, vers 1700
+- [c] D'Angleterre, au début du XVIIIᵉ siècle
 > La réforme est née en Europe du Sud à la fin du XVᵉ siècle.
 :::
 

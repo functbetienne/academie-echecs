@@ -13,8 +13,8 @@ Aujourd'hui, la règle est plus exigeante : il faut **mater**. Avec une dame ou 
 
 ::: qcm reponse="a"
 Dans le shatranj, comment pouvait-on gagner sans mater ?
-- [a] En prenant toutes les pièces adverses sauf le roi
-- [b] En atteignant le centre avec son roi
+- [a] En prenant toutes les pièces sauf le roi
+- [b] En amenant son roi au centre, à côté du roi adverse
 - [c] En promouvant trois pions
 > C'était la règle du « roi dépouillé ». Aujourd'hui, seuls le mat, l'abandon ou le temps écoulé à la pendule donnent la victoire.
 :::
@@ -49,8 +49,8 @@ Quand le roi adverse est au bord, on amène **son propre roi** en face de lui. I
 
 ::: qcm reponse="b"
 Quelle est l'idée commune à tous les mats élémentaires ?
-- [a] Donner échec à chaque coup
-- [b] Enfermer le roi dans une boîte et la rétrécir jusqu'au bord
+- [a] Donner échec à chaque coup, pour ne jamais laisser respirer le roi
+- [b] Enfermer le roi dans une boîte qui rétrécit
 - [c] Échanger toutes les pièces
 > Les échecs inutiles laissent le roi fuir ; la boîte, elle, le pousse au bord.
 :::
@@ -136,7 +136,7 @@ Plus surprenant : **roi et deux cavaliers** ne peuvent pas forcer le mat. Le dé
 
 ::: qcm reponse="c"
 Avec laquelle de ces pièces (plus le roi) ne peut-on pas mater un roi seul ?
-- [a] Une dame
+- [a] Une dame seule
 - [b] Une tour
 - [c] Un cavalier
 > Un cavalier seul (ou un fou seul) ne suffit pas : la partie est nulle.
@@ -146,17 +146,17 @@ Avec laquelle de ces pièces (plus le roi) ne peut-on pas mater un roi seul ?
 
 ::: qcm reponse="a"
 Pourquoi la dame se place-t-elle à un saut de cavalier du roi adverse ?
-- [a] Pour le serrer sans pouvoir être prise
+- [a] Pour le serrer sans être prise
 - [b] Pour lui donner échec
-- [c] Pour le laisser revenir au centre
+- [c] Pour le laisser revenir au centre et l'y attendre
 > À un saut de cavalier, elle lui retire un maximum de cases sans être à sa portée.
 :::
 
 ::: qcm reponse="b"
 Dans le mat tour et roi, que cherche-t-on avec son roi ?
 - [a] À rester loin pour ne pas gêner
-- [b] L'opposition : les rois face à face, une case entre eux
-- [c] À protéger la tour en permanence
+- [b] L'opposition : les rois face à face
+- [c] À protéger la tour en permanence, pour qu'elle ne soit jamais prise
 > Avec l'opposition, l'échec de la tour sur le bord devient mat.
 :::
 

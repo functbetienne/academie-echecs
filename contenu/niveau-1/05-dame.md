@@ -35,8 +35,8 @@ Mais sa valeur est aussi sa faiblesse : trop précieuse pour s'échanger contre 
 
 ::: qcm reponse="a"
 Pourquoi ne sort-on pas la dame trop tôt ?
-- [a] Parce que les pièces adverses l'attaquent en se développant, et gagnent du temps
-- [b] Parce que c'est interdit avant le roque
+- [a] Les pièces adverses l'attaquent en se développant
+- [b] Parce que c'est interdit par les règles avant le roque
 - [c] Parce qu'elle ne peut pas revenir
 > Chaque fois qu'elle doit fuir, l'adversaire sort une pièce de plus.
 :::
@@ -59,7 +59,7 @@ Comment s'en défendre ? Ici, la dame et le fou menacent déjà **Dxf7#**. La me
 
 ::: qcm reponse="b" fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
 Les Noirs ont le trait. Quelle est la meilleure défense ?
-- [a] …Cf6, qui développe une pièce
+- [a] …Cf6, qui développe une pièce et défend la case h7
 - [b] …g6, qui pare le mat et chasse la dame
 - [c] …d6, qui ouvre le fou c8
 > …Cf6?? et …d6?? permettent Dxf7#. …g6 bloque la diagonale h5-f7 et attaque la dame, qui doit reculer.
@@ -121,8 +121,8 @@ Et elle a besoin de son roi pour mater : seule, elle peut donner mille échecs s
 
 ::: qcm reponse="b" fen="2r3k1/2p2ppp/3bn3/8/8/7P/P4PP1/3Q2K1 w - - 0 1"
 Qui est le mieux ici ?
-- [a] Les Blancs : la dame est la pièce la plus forte
-- [b] Les Noirs : tour, fou et cavalier valent plus que la dame
+- [a] Les Blancs, car la dame est la pièce la plus forte
+- [b] Les Noirs : 11 points contre 9
 - [c] Personne : 9 contre 9, c'est égal
 > 5 + 3 + 3 = 11 contre 9, et les pièces se protègent entre elles.
 :::
@@ -132,7 +132,7 @@ Qui est le mieux ici ?
 ::: qcm reponse="a"
 Qu'est-ce qu'une attaque double ?
 - [a] Un coup qui crée deux menaces à la fois
-- [b] Deux pièces qui attaquent la même case
+- [b] Deux pièces qui attaquent la même case, l'une derrière l'autre
 - [c] Un échec donné deux fois de suite
 > L'adversaire ne peut parer qu'une menace : l'autre réussit.
 :::
@@ -140,7 +140,7 @@ Qu'est-ce qu'une attaque double ?
 ::: qcm reponse="c"
 Quand la dame est-elle devenue la pièce la plus forte ?
 - [a] Dans le chaturanga
-- [b] Au XIXᵉ siècle
+- [b] Au XIXᵉ siècle, avec les premiers tournois
 - [c] À la fin du XVᵉ siècle, en Europe
 > Les « échecs de la dame enragée » marquent la naissance du jeu moderne.
 :::
@@ -157,7 +157,7 @@ Quelle case vise le mat du berger ?
 Que faut-il sortir en premier dans l'ouverture ?
 - [a] Les cavaliers et les fous
 - [b] La dame
-- [c] Les tours
+- [c] Les tours, sur les colonnes ouvertes
 > Les pièces mineures d'abord ; la dame et les tours ensuite.
 :::
 
@@ -235,8 +235,8 @@ Dans le mat du lion, quels coups blancs ouvrent la diagonale du roi ?
 
 ::: qcm reponse="a"
 Pourquoi dit-on que la dame « gagne des temps » à l'adversaire quand elle sort trop tôt ?
-- [a] Chaque attaque contre elle développe une pièce adverse
-- [b] Elle fait perdre du temps à la pendule
+- [a] Chaque attaque contre elle aide l'adversaire
+- [b] Elle fait perdre du temps à la pendule, car il faut beaucoup calculer
 - [c] Elle doit rester à côté du roi
 > Elle doit fuir à chaque attaque : l'adversaire, lui, avance.
 :::
@@ -252,8 +252,8 @@ Quelles pièces la dame combine-t-elle ?
 ::: qcm reponse="b"
 Comment appelait-on l'ancêtre de la dame dans le shatranj ?
 - [a] L'alfil
-- [b] Le fers (ou firzan), le conseiller
-- [c] Le rukh
+- [b] Le fers, le conseiller
+- [c] Le rukh, ancêtre de la tour
 > L'alfil est l'ancêtre du fou, le rukh celui de la tour.
 :::
 
@@ -261,7 +261,7 @@ Comment appelait-on l'ancêtre de la dame dans le shatranj ?
 Pourquoi …g6 est-elle la défense la plus active ?
 - [a] Elle pare le mat et attaque la dame
 - [b] Elle développe une pièce
-- [c] Elle prépare le roque côté dame
+- [c] Elle prépare le grand roque et ouvre la colonne b
 > La dame blanche doit fuir : les Noirs gagnent un temps.
 :::
 

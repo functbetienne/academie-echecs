@@ -17,8 +17,8 @@ La Française a un défaut célèbre : son fou c8 reste souvent enfermé derriè
 
 ::: qcm reponse="a"
 D'où vient le nom de la défense Française ?
-- [a] D'un match par correspondance entre Londres et Paris, à partir de 1834
-- [b] D'un roi de France qui jouait aux échecs
+- [a] D'un match Londres-Paris, en 1834
+- [b] D'un roi de France qui jouait aux échecs à Versailles, chaque soir
 - [c] D'un tournoi joué à Paris en 1900
 > Les joueurs parisiens y ont répondu 1…e6.
 :::
@@ -67,8 +67,8 @@ Dans l'avance (3.e5), où les Noirs attaquent-ils d'abord la chaîne de pions bl
 ::: qcm reponse="b" fen="rnbqk2r/pp2nppp/4p3/2ppP3/3P2Q1/P1P5/2P2PPP/R1B1KBNR b KQkq - 2 7"
 Dans la Winawer, que menace la dame blanche en g4 ?
 - [a] Le mat en f7
-- [b] Le pion g7, et derrière lui la tour h8
-- [c] Le cavalier e7
+- [b] Le pion g7, puis la tour h8
+- [c] Le cavalier e7, sans défense
 > Le fou f8, parti en b4 puis échangé en c3, ne défend plus g7.
 :::
 
@@ -84,9 +84,9 @@ Joue l'avance avec les Blancs : construis ta chaîne de pions, protège d4 avec 
 
 ::: qcm reponse="a"
 Pourquoi parle-t-on du « mauvais fou » de la Française ?
-- [a] Parce que le fou c8 reste enfermé derrière le pion e6
+- [a] Le fou c8 reste enfermé
 - [b] Parce que le fou f8 ne peut jamais bouger
-- [c] Parce que les Noirs perdent toujours ce fou
+- [c] Parce que les Noirs perdent toujours ce fou contre un cavalier
 > Les Noirs cherchent à le libérer par …b6 et …Fa6, ou par un échange de pions.
 :::
 
@@ -107,8 +107,8 @@ Avec quel coup les Noirs attaquent-ils la tête de la chaîne blanche, en e5 ?
 ::: qcm reponse="c"
 Après 7…Cxd4? 8.Cxd4 Dxd4, comment les Blancs gagnent-ils la dame ?
 - [a] Par Dxd4
-- [b] Par Fe3, qui attaque la dame
-- [c] Par Fb5+, qui donne échec et découvre l'attaque de la dame d1 sur d4
+- [b] Par Fe3, qui attaque la dame et développe le fou
+- [c] Par Fb5+, à la découverte
 > Le fou d3 s'écarte en donnant échec : la dame d1 voit alors d4.
 :::
 
@@ -125,7 +125,7 @@ Après 7…Cxd4? 8.Cxd4 Dxd4, comment les Blancs gagnent-ils la dame ?
 ::: qcm reponse="b"
 Dans la Française, pourquoi le roque noir est-il souvent exposé au sacrifice grec ?
 - [a] Parce que les Noirs ne roquent jamais
-- [b] Parce que le pion e5 chasse le cavalier f6, et que le fou d3 vise h7
+- [b] Le pion e5 chasse le défenseur de h7
 - [c] Parce que la dame noire est en h8
 > Sans le cavalier f6, h7 n'est défendu que par le roi.
 :::
@@ -156,23 +156,23 @@ Quelles sont les trois façons de traiter le pion e4 après 1…e6 2.d4 d5 ?
 Dans la Winawer, que donnent les Noirs pour doubler les pions blancs ?
 - [a] Leur dame
 - [b] Un pion
-- [c] Leur fou de cases noires, contre le cavalier c3
+- [c] Leur fou de cases noires
 > Les Blancs ont la paire de fous et des cases noires affaiblies chez l'adversaire.
 :::
 
 ::: qcm reponse="b"
 Quel est l'atout d'un pion isolé en d5 dans la Tarrasch ?
 - [a] Il ne peut jamais être attaqué
-- [b] Il donne de l'espace et des cases actives aux pièces noires
-- [c] Il se transformera bientôt en dame
+- [b] Il donne de l'espace aux pièces noires
+- [c] Il se transformera bientôt en dame, faute de bloqueur
 > Une faiblesse à long terme, un atout à court terme.
 :::
 
 ::: qcm reponse="a"
 Pourquoi 3.Cd2 (la Tarrasch) plutôt que 3.Cc3 ?
-- [a] Pour éviter la Winawer : contre …Fb4, le pion c pourra venir en c3
+- [a] Pour éviter le clouage de la Winawer
 - [b] Pour préparer le grand roque
-- [c] Pour attaquer d5 tout de suite
+- [c] Pour attaquer d5 tout de suite avec le cavalier
 > Avec le cavalier en d2, le pion c peut venir en c3 et chasser le fou b4 : pas de Winawer.
 :::
 
@@ -180,7 +180,7 @@ Pourquoi 3.Cd2 (la Tarrasch) plutôt que 3.Cc3 ?
 Quels champions ont fait de la Française une forteresse ?
 - [a] Paul Morphy et Adolf Anderssen
 - [b] Bobby Fischer et Garry Kasparov
-- [c] Mikhaïl Botvinnik et Viktor Kortchnoï
+- [c] Botvinnik et Kortchnoï
 > Des joueurs patients, redoutables en contre-attaque.
 :::
 
@@ -219,16 +219,16 @@ La dame noire a mordu au pion d4. Fais-lui payer l'addition.
 ::: qcm reponse="b"
 Dans le sacrifice grec Fxh7+, que font ensuite le cavalier et la dame blancs ?
 - [a] Le cavalier va en e5 et la dame en a4
-- [b] Le cavalier saute en g5 avec échec, et la dame rejoint h5
-- [c] Ils restent à leur place
+- [b] Cg5+, puis la dame en h5
+- [c] Ils restent à leur place pour défendre le roi
 > Trois pièces blanches arrivent ensemble devant le roi noir.
 :::
 
 ::: qcm reponse="a"
 Dans la Winawer, pourquoi les pions doublés c2-c3 ne sont-ils pas qu'une faiblesse ?
-- [a] Parce qu'ils renforcent le centre et que les Blancs ont la paire de fous
+- [a] Ils renforcent le centre
 - [b] Parce qu'ils vont tous deux à dame
-- [c] Parce qu'ils protègent le roi blanc
+- [c] Parce qu'ils protègent le roi blanc contre les échecs
 > Une faiblesse peut avoir un revers utile.
 :::
 
@@ -236,21 +236,21 @@ Dans la Winawer, pourquoi les pions doublés c2-c3 ne sont-ils pas qu'une faible
 Dans l'avance, pourquoi les Blancs jouent-ils c3 ?
 - [a] Pour préparer Db3
 - [b] Pour attaquer le pion c5
-- [c] Pour protéger d4, le pied de leur chaîne
+- [c] Pour protéger d4
 > Trois pièces noires visent d4 : il faut le défendre.
 :::
 
 ::: qcm reponse="b"
 Dans la Rubinstein (3…dxe4), que cèdent les Noirs ?
 - [a] Un pion
-- [b] Le centre, pour une position solide et sans faiblesse
+- [b] Le centre
 - [c] Leur droit au roque
 > Les Blancs gardent un peu plus d'espace.
 :::
 
 ::: qcm reponse="a"
 Dans l'échange (3.exd5 exd5), quel fou noir est libéré ?
-- [a] Le fou c8, qui n'est plus enfermé derrière e6
+- [a] Le fou c8
 - [b] Le fou f8
 - [c] Aucun
 > La structure devient symétrique.
@@ -259,22 +259,22 @@ Dans l'échange (3.exd5 exd5), quel fou noir est libéré ?
 ::: qcm reponse="c"
 Pourquoi les Blancs jouent-ils souvent b4 dans l'avance ?
 - [a] Pour attaquer le roi noir
-- [b] Pour ouvrir la colonne h
-- [c] Pour gagner de l'espace à l'aile dame et gêner …c5
+- [b] Pour ouvrir la colonne h à la tour blanche
+- [c] Pour gêner …c5
 > Le pion a3 soutient b4 et empêche …Fb4+.
 :::
 
 ::: qcm reponse="b"
 Dans la Française, quel coup noir suit souvent …c5 contre la chaîne de pions ?
 - [a] …h6
-- [b] …Cc6 et …Db6, pour viser d4 à trois
+- [b] …Cc6 et …Db6
 - [c] …Fb4+
 > Trois pièces contre le pied de la chaîne, d4.
 :::
 
 ::: qcm reponse="a"
 Quand les Noirs jouent-ils …f6 contre la tête de la chaîne ?
-- [a] Quand leurs pièces sont prêtes à profiter de l'ouverture du jeu
+- [a] Quand leurs pièces sont prêtes
 - [b] Dès le troisième coup
 - [c] Jamais
 > Un coup trop tôt affaiblit le roi noir.

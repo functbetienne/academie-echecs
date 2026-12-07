@@ -16,8 +16,8 @@ Puis le siècle tourne, et les joueurs apprennent à compter. Un pion qui avance
 ::: qcm reponse="b"
 Pourquoi les joueurs ont-ils appris à se méfier des coups de pion ?
 - [a] Parce que les pions sont faibles
-- [b] Parce qu'un pion ne recule jamais : il laisse derrière lui des cases que plus aucun pion ne gardera
-- [c] Parce que les règles limitent leur nombre
+- [b] Un pion ne recule jamais
+- [c] Parce que les règles limitent le nombre de coups de pion en ouverture
 > Chaque coup de pion est définitif : c'est sa force et son danger.
 :::
 
@@ -75,9 +75,9 @@ Enfin, voici comment un pion bien préparé change tout. Dans l'Italienne, 4.c3 
 
 ::: qcm reponse="c" fen="rnbq1rk1/ppp2pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQK2R b KQ - 0 7"
 Le centre est fermé. Où les Noirs doivent-ils chercher leur jeu ?
-- [a] Au centre, en poussant …d5
+- [a] Au centre, en poussant …d5 pour ouvrir la position
 - [b] À l'aile dame, avec …b5
-- [c] À l'aile roi, avec …f5, du côté où pointe leur chaîne
+- [c] À l'aile roi, avec …f5
 > La chaîne noire d6-e5 pointe vers l'aile roi : c'est là que les Noirs attaquent.
 :::
 
@@ -103,8 +103,8 @@ Les Noirs ont poussé tous les pions devant leur roi, avec un enthousiasme qui f
 
 ::: qcm reponse="b"
 Pourquoi le coup c3 est-il utile dans l'Italienne ?
-- [a] Il développe une pièce
-- [b] Il prépare d4, pour prendre le centre avec deux pions
+- [a] Il développe une pièce en libérant la dame
+- [b] Il prépare d4
 - [c] Il protège le roi
 > c3 soutient la poussée d4 : si les Noirs prennent en d4, le pion c3 reprend.
 :::
@@ -140,9 +140,9 @@ Et les gambits du pion f vivent toujours : le Gambit du roi reste jouable, et le
 
 ::: qcm reponse="a"
 Dans la Najdorf (5…a6), pourquoi le coup de bord est-il bon ?
-- [a] Il interdit b5 aux pièces blanches et prépare …e5 ou …b5
+- [a] Il interdit b5 et prépare …b5
 - [b] Il développe la tour a8
-- [c] Il menace le roi blanc
+- [c] Il menace le roi blanc en ouvrant la colonne a
 > Un coup de pion de bord est bon quand il a une raison précise.
 :::
 
@@ -172,14 +172,14 @@ Que libère le coup e4 ?
 ::: qcm reponse="c"
 Dans une structure fermée, où attaque-t-on ?
 - [a] Toujours au centre
-- [b] Toujours à l'aile dame
-- [c] Du côté où pointe sa chaîne de pions
+- [b] Toujours à l'aile dame, loin des pions adverses
+- [c] Du côté où pointe sa chaîne
 > La chaîne indique la direction de l'attaque.
 :::
 
 ::: qcm reponse="a"
 Quand un pion de bord (a ou h) est-il un bon coup dans l'ouverture ?
-- [a] Quand il chasse une pièce, lui interdit une case ou fait respirer le roi
+- [a] Quand il a une vraie raison
 - [b] Toujours
 - [c] Jamais
 > Sans raison précise, c'est un temps perdu ; avec une raison, c'est souvent excellent.
@@ -188,16 +188,16 @@ Quand un pion de bord (a ou h) est-il un bon coup dans l'ouverture ?
 ::: qcm reponse="b"
 Dans la Sicilienne ouverte, qu'ont obtenu les Noirs en échangeant …cxd4 ?
 - [a] Un pion de plus
-- [b] Deux pions centraux contre un, et une colonne c à demi ouverte
-- [c] Le roque immédiat
+- [b] Un pion central de plus et la colonne c
+- [c] Le roque immédiat, grâce à la diagonale ouverte
 > Ils ont échangé un pion de côté contre un pion central.
 :::
 
 ::: qcm reponse="c"
 Pourquoi faut-il réfléchir avant chaque coup de pion ?
 - [a] Parce qu'un pion peut être promu
-- [b] Parce que les pions valent beaucoup
-- [c] Parce qu'un pion ne recule jamais : les cases qu'il abandonne le sont pour toujours
+- [b] Parce que les pions valent plus que les pièces en ouverture
+- [c] Un pion ne recule jamais
 > Chaque coup de pion modifie la structure pour le reste de la partie.
 :::
 
@@ -256,8 +256,8 @@ Dans le piège 1.e4 e5 2.f4 Fc5 3.fxe5?? Dh4+ 4.g3, que fait la dame noire ?
 ::: qcm reponse="c"
 Dans un centre ouvert, qui est favorisé ?
 - [a] Le camp qui a le plus de pions
-- [b] Le camp qui n'a pas roqué
-- [c] Le camp aux pièces les plus actives et le mieux développé
+- [b] Le camp qui n'a pas roqué et garde son roi au centre
+- [c] Le camp aux pièces les plus actives
 > Les lignes libres donnent tout leur pouvoir aux pièces.
 :::
 

@@ -18,7 +18,7 @@ Sa variante la plus célèbre porte le nom de **Miguel Najdorf**, un maître pol
 ::: qcm reponse="b"
 Que fait le coup 1…c5 de la Sicilienne ?
 - [a] Il attaque le pion e4
-- [b] Il surveille la case d4 de côté, depuis l'aile dame
+- [b] Il surveille d4 de côté
 - [c] Il prépare le petit roque
 > Les Noirs refusent le face-à-face 1…e5.
 :::
@@ -45,8 +45,8 @@ Que fait le coup 1…c5 de la Sicilienne ?
 ::: qcm reponse="c"
 Après 3…cxd4 4.Cxd4, quel atout les Noirs ont-ils gagné ?
 - [a] Un pion de plus
-- [b] Le roque plus rapide
-- [c] Un pion central de plus et la colonne c à moitié ouverte
+- [b] Le roque plus rapide des deux côtés
+- [c] Un pion central de plus
 > Les Blancs, eux, ont l'avance de développement.
 :::
 
@@ -85,7 +85,7 @@ Joue l'attaque yougoslave avec les Blancs : ouvre le jeu avec d4, développe-toi
 ::: qcm reponse="b"
 Pourquoi parle-t-on de « course » dans la Sicilienne ?
 - [a] Parce que les parties sont jouées en blitz
-- [b] Parce que chaque camp attaque le roi adverse sur une aile différente
+- [b] Les roques sont opposés
 - [c] Parce que les pions avancent tous en même temps
 > Le premier arrivé gagne souvent.
 :::
@@ -93,8 +93,8 @@ Pourquoi parle-t-on de « course » dans la Sicilienne ?
 ::: qcm reponse="c"
 Pourquoi les Blancs jouent-ils 2.c3 dans l'Alapin ?
 - [a] Pour attaquer le pion c5
-- [b] Pour préparer Db3
-- [c] Pour reprendre en d4 avec un pion, et garder un centre
+- [b] Pour préparer Db3 contre le pion b7
+- [c] Pour reprendre en d4 avec un pion
 > Une voie plus tranquille que la Sicilienne ouverte.
 :::
 
@@ -120,9 +120,9 @@ Les Noirs viennent de prendre e4 avec leur cavalier. Ton fou n'est pas en c4. Fa
 
 ::: qcm reponse="a"
 Dans le Dragon, pourquoi le truc …Cxe4 puis …d5 ne marche-t-il pas avec le fou blanc en b3 ?
-- [a] Parce que le pion d5 n'attaque alors que le cavalier e4, et pas le fou
+- [a] Le pion d5 n'y fait plus de fourchette
 - [b] Parce que le cavalier e4 est cloué
-- [c] Parce que les Noirs ne peuvent pas jouer …d5
+- [c] Parce que les Noirs ne peuvent plus jouer …d5 sans perdre un pion
 > Une fourchette a besoin de deux cibles, et le fou b3 vise même d5.
 :::
 
@@ -142,16 +142,16 @@ Tu as les Noirs, dans le gambit Morra. Les Blancs ont chassé ton cavalier g4 av
 
 ::: qcm reponse="b"
 Dans la Sicilienne ouverte, sur quelle aile les Noirs contre-attaquent-ils souvent ?
-- [a] À l'aile roi, avec …h5
-- [b] À l'aile dame, avec …a6, …b5 et la colonne c
+- [a] À l'aile roi, avec …h5 et …h4 contre le roque
+- [b] À l'aile dame
 - [c] Au centre, avec …e5 dès le début
 > La colonne c à moitié ouverte est leur autoroute.
 :::
 
 ::: qcm reponse="a"
 Pourquoi le Dragon s'appelle-t-il ainsi ?
-- [a] Parce que les pions noirs de d6 à h7 rappellent la constellation du Dragon
-- [b] Parce qu'il a été inventé en Chine
+- [a] À cause de la constellation du Dragon
+- [b] Parce qu'il a été inventé en Chine, puis importé en Europe
 - [c] Parce que les Noirs crachent le feu dès le premier coup
 > Un nom donné vers 1901 par le maître russe Dus-Chotimirsky.
 :::
@@ -167,16 +167,16 @@ Qui a donné son nom à la variante 5…a6 ?
 ::: qcm reponse="b"
 Dans l'attaque yougoslave, que cherchent les Blancs avec Fh6 ?
 - [a] Gagner un pion
-- [b] Échanger le fou g7, gardien du roi noir
-- [c] Préparer le petit roque
+- [b] Échanger le fou g7
+- [c] Préparer le petit roque, plus prudent face au Dragon
 > Sans son fou g7, le roi noir perd son meilleur défenseur.
 :::
 
 ::: qcm reponse="a"
 Dans le gambit Morra, que reçoivent les Blancs contre leur pion ?
-- [a] Un développement rapide et des colonnes ouvertes
+- [a] Un développement rapide
 - [b] La paire de fous
-- [c] Un roi noir découvert
+- [c] Un roi noir découvert, coincé au centre
 > Les Noirs doivent jouer avec précision.
 :::
 
@@ -222,8 +222,8 @@ Dans la Sicilienne, combien de pions centraux les Noirs gardent-ils après …cx
 
 ::: qcm reponse="a"
 Que menacent les Noirs avec …Cd4 dans le piège du gambit Morra ?
-- [a] De prendre la dame e2, et si le cavalier est pris, Dh2 est mat
-- [b] De prendre la tour a1
+- [a] De prendre la dame e2
+- [b] De prendre la tour a1 avec le cavalier, en fourchette
 - [c] De gagner le pion e4
 > La dame et le cavalier g4 visaient déjà h2.
 :::
@@ -231,8 +231,8 @@ Que menacent les Noirs avec …Cd4 dans le piège du gambit Morra ?
 ::: qcm reponse="b"
 Dans le Dragon, pourquoi 6…Cg4? est-il une erreur ?
 - [a] Parce que le fou e3 peut le prendre
-- [b] Parce que Fb5+ donne échec, puis la dame prend le cavalier g4
-- [c] Parce que le cavalier est cloué
+- [b] À cause de l'échec Fb5+
+- [c] Parce que le cavalier est cloué sur la dame par le fou e3
 > Un cavalier sans protection n'aime pas les échecs au roi.
 :::
 
@@ -246,31 +246,31 @@ Quel champion du monde a fait de la Sicilienne son arme favorite ?
 
 ::: qcm reponse="a"
 Dans la Najdorf, à quoi sert 5…a6 ?
-- [a] Il prépare …b5 et interdit au cavalier ou au fou blanc la case b5
+- [a] Il prépare …b5
 - [b] Il prépare le grand roque
-- [c] Il attaque le cavalier d4
+- [c] Il attaque le cavalier d4 en ouvrant la diagonale de la dame
 > Un coup timide qui cache un ressort tendu.
 :::
 
 ::: qcm reponse="b"
 Après 8.e5 dxe5? dans la Sicilienne, pourquoi Fxf7+ gagne-t-il ?
 - [a] Parce que le roi noir est mat
-- [b] Parce qu'après Rxf7, Dxd8 prend la dame noire sur la colonne d
-- [c] Parce que le fou prend la tour h8
+- [b] Dxd8 prend alors la dame noire
+- [c] Parce que le fou prend la tour h8 en traversant le centre
 > La colonne d s'est ouverte entre les deux dames.
 :::
 
 ::: qcm reponse="c"
 Dans la Sicilienne ouverte, quel avantage ont les Blancs ?
 - [a] Un pion de plus
-- [b] Un roi déjà roqué
-- [c] De l'avance de développement et de l'espace
+- [b] Un roi déjà roqué du côté de la dame
+- [c] De l'avance de développement
 > Ils doivent s'en servir vite, avant que les Noirs ne rattrapent leur retard.
 :::
 
 ::: qcm reponse="a"
 Que fait souvent le joueur de club face à une Sicilienne qu'il connaît mal ?
-- [a] Il joue une voie plus tranquille, comme l'Alapin (2.c3)
+- [a] Il joue une voie plus tranquille
 - [b] Il abandonne
 - [c] Il joue 2.Dh5
 > Comprendre une ligne tranquille vaut mieux que réciter une ligne folle.
@@ -279,7 +279,7 @@ Que fait souvent le joueur de club face à une Sicilienne qu'il connaît mal ?
 ::: qcm reponse="b"
 Dans le Dragon, quelle diagonale le fou g7 surveille-t-il ?
 - [a] La diagonale h6-c1
-- [b] La grande diagonale h8-a1, jusqu'à b2
+- [b] La grande diagonale h8-a1
 - [c] La diagonale f8-a3
 > Il vise d4, c3 et b2.
 :::

@@ -18,8 +18,8 @@ L'esprit de cette défense tient en une phrase : les Noirs acceptent de perdre u
 ::: qcm reponse="c"
 Qu'est-ce qui distingue la défense des Deux cavaliers de l'Italienne ?
 - [a] Les Noirs jouent 3…Fc5
-- [b] Les Blancs jouent 3.Fb5
-- [c] Les Noirs jouent 3…Cf6 et attaquent tout de suite e4
+- [b] Les Blancs jouent 3.Fb5 et quittent l'Italienne
+- [c] Les Noirs jouent 3…Cf6
 > Le second cavalier remplace le fou : e4 est attaqué, mais la case g5 n'est plus surveillée par la dame.
 :::
 
@@ -47,7 +47,7 @@ Qu'est-ce qui distingue la défense des Deux cavaliers de l'Italienne ?
 
 ::: qcm reponse="a"
 Après 4.d4 exd4 5.O-O Cxe4 6.Te1, pourquoi le cavalier e4 est-il en danger ?
-- [a] Il est cloué sur la colonne e, entre la tour e1 et le roi e8
+- [a] Il est cloué sur la colonne e
 - [b] Il n'a aucun défenseur possible
 - [c] Il est attaqué par un pion
 > S'il bouge, le roi noir est en échec : il ne peut que compter sur ses défenseurs.
@@ -70,7 +70,7 @@ Puis **8.Fe2 h6 9.Cf3 e4 10.Ce5 Fd6** : chaque coup noir chasse une pièce blanc
 ::: qcm reponse="b" fen="r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8"
 Dans la ligne principale, que reçoivent les Noirs en échange du pion ?
 - [a] Une pièce de plus
-- [b] Des temps : leurs pions et leurs pièces chassent les pièces blanches
+- [b] Des temps
 - [c] Le droit de roquer deux fois
 > …h6 chasse le cavalier, …e4 le chasse encore, …Fd6 se développe : les Blancs reculent.
 :::
@@ -89,15 +89,15 @@ Avec les Blancs, ouvre le centre par 4.d4, roque, cloue le cavalier e4 et fais t
 Après 4.Cg5 d5 5.exd5, pourquoi les Noirs jouent-ils 5…Ca5 plutôt que 5…Cxd5 ?
 - [a] Parce que 5…Cxd5 est illégal
 - [b] Parce que le cavalier est plus fort au bord
-- [c] Parce que 5…Cxd5 permet 6.Cxf7, et que 5…Ca5 chasse le fou de la diagonale de f7
+- [c] À cause de 6.Cxf7 après 5…Cxd5
 > Le Foie frit guette ; …Ca5 enlève au fou sa diagonale en gagnant un temps.
 :::
 
 ::: qcm reponse="a"
 Que veut dire « le cavalier e4 est cloué » quand la tour blanche est en e1 et le roi noir en e8 ?
-- [a] S'il quitte la colonne e, le roi noir est en échec : il ne peut pas bouger
+- [a] Il ne peut pas bouger
 - [b] Il ne peut plus jamais bouger de la partie
-- [c] Il est protégé par la tour
+- [c] Il est protégé par la tour et peut avancer librement
 > Un [[clouage]] absolu : la pièce clouée protège son roi d'un échec.
 :::
 
@@ -124,7 +124,7 @@ Tu as les Noirs. Les Blancs ont repris ton pion e4 avec le pion d3. Remercie-les
 ::: qcm reponse="b"
 Pourquoi la défense des Deux cavaliers est-elle moins tranchante contre 4.d3 ?
 - [a] Parce que les Noirs ne peuvent plus roquer
-- [b] Parce que e4 est protégé et que f7 n'est pas attaqué : il n'y a plus de combat immédiat
+- [b] Plus de combat immédiat
 - [c] Parce que les Blancs ont un pion de plus
 > Sans cible immédiate, les deux camps se développent et manœuvrent.
 :::
@@ -151,16 +151,16 @@ Tu as les Noirs. Choisis la défense des Deux cavaliers, puis défends f7 contre
 ::: qcm reponse="b"
 Dans la ligne principale (…Ca5, …c6, …h6, …e4), quel est le bilan pour les Noirs ?
 - [a] Ils ont un pion de plus
-- [b] Ils ont un pion de moins, mais du temps et des pièces actives
-- [c] Ils ont perdu le droit de roquer
+- [b] Un pion de moins, du temps en plus
+- [c] Ils ont perdu le droit de roquer, après l'échec en b5
 > Le pion rendu a acheté une série de coups qui chassent les pièces blanches.
 :::
 
 ::: qcm reponse="c"
 Contre 4.d4 exd4 5.O-O Cxe4 6.Te1 d5, pourquoi 7.Fxd5! ?
 - [a] Pour gagner un pion
-- [b] Pour échanger les fous
-- [c] Pour attirer la dame en d5, où 8.Cc3 l'attaquera avec le cavalier e4 cloué
+- [b] Pour échanger les fous de cases blanches
+- [c] Pour attirer la dame en d5
 > Le fou est rendu ; il revient dès le coup suivant.
 :::
 
@@ -176,7 +176,7 @@ Qui a analysé, à la fin du XVIᵉ siècle, la riposte …Ca5 contre 4.Cg5 ?
 Dans la ligne 6.d3 h6 7.Cf3 e4, pourquoi 8.dxe4? est-il une erreur ?
 - [a] Parce qu'il ouvre la colonne d pour la dame noire
 - [b] Parce qu'il perd le pion e4 tout de suite
-- [c] Parce que le pion d3 ne protège plus le fou c4, que le cavalier a5 prend
+- [c] Le fou c4 n'est plus protégé
 > Un pion qui défend une pièce ne peut pas quitter son poste sans conséquence.
 :::
 
@@ -222,9 +222,9 @@ Qui a joué en 1890 la contre-attaque 4…Fc5 contre 4.Cg5 ?
 
 ::: qcm reponse="a"
 Pourquoi les Noirs jouent-ils …h6 dans la ligne principale ?
-- [a] Pour chasser le cavalier g5 en gagnant un temps
+- [a] Pour chasser le cavalier g5
 - [b] Pour préparer le roque
-- [c] Pour protéger le pion g7
+- [c] Pour protéger le pion g7 contre la dame blanche
 > Le cavalier doit reculer : chaque recul blanc est un coup de développement pour les Noirs.
 :::
 
@@ -232,21 +232,21 @@ Pourquoi les Noirs jouent-ils …h6 dans la ligne principale ?
 Dans la ligne principale, à quoi sert le pion noir e4 ?
 - [a] À protéger le roi noir
 - [b] À préparer …f5
-- [c] À prendre de l'espace et à chasser le cavalier f3
+- [c] À chasser le cavalier f3
 > Le cavalier blanc doit repartir, cette fois en e5.
 :::
 
 ::: qcm reponse="b"
 Après 8.Fa4?! h6 9.Cf3 e4 10.Ce5, quelle est l'idée de 10…Dd4 ?
-- [a] Mater en f2 tout de suite
-- [b] Attaquer à la fois le fou a4 et le cavalier e5
+- [a] Mater en f2 tout de suite avec la dame et le fou
+- [b] Attaquer le fou a4 et le cavalier e5
 - [c] Échanger les dames
 > La dame centrale vise deux pièces que rien ne protège.
 :::
 
 ::: qcm reponse="a"
 Pourquoi, contre 4.d4, les Noirs prennent-ils en e4 avec le cavalier ?
-- [a] Pour regagner du matériel et frapper le centre, à condition de surveiller le clouage
+- [a] Pour regagner du matériel
 - [b] Pour roquer plus vite
 - [c] Parce que c'est le seul coup légal
 > 4…exd4 5.O-O Cxe4 est la ligne principale : le cavalier tient, à condition de surveiller le clouage sur la colonne e.
@@ -263,16 +263,16 @@ Que menace le pion f6 dans l'attaque Max Lange ?
 ::: qcm reponse="b"
 Dans la ligne 4.d4, quelle colonne rend le cavalier e4 vulnérable ?
 - [a] La colonne d
-- [b] La colonne e, où la tour e1 regarde le roi e8
+- [b] La colonne e
 - [c] La colonne f
 > Tant que le roi noir n'a pas roqué, la colonne e est un couloir.
 :::
 
 ::: qcm reponse="a"
 Pourquoi 4.d3 mène-t-il à un jeu lent ?
-- [a] Le pion e4 est solide et personne n'attaque tout de suite
+- [a] Le pion e4 est solide
 - [b] Les dames sont échangées
-- [c] Les deux rois restent au centre
+- [c] Les deux rois restent au centre jusqu'à la finale
 > Comme dans le *Giuoco Pianissimo*, la bataille se gagne coup par coup.
 :::
 

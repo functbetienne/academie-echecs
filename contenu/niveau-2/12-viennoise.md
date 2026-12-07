@@ -17,8 +17,8 @@ Aujourd'hui, la Viennoise reste une arme appréciée des joueurs de club : elle 
 
 ::: qcm reponse="a"
 Quel rêve prépare le coup discret 2.Cc3 de la Viennoise ?
-- [a] Jouer f4 comme dans le Gambit du roi, avec e4 protégé par le cavalier
-- [b] Faire le grand roque au troisième coup
+- [a] Jouer f4 avec un cavalier en c3
+- [b] Faire le grand roque au troisième coup, avant tout le reste
 - [c] Échanger les dames tout de suite
 > Le cavalier c3 protège e4 : la poussée f4 devient moins risquée.
 :::
@@ -49,8 +49,8 @@ Quel rêve prépare le coup discret 2.Cc3 de la Viennoise ?
 ::: qcm reponse="b"
 Contre 2…Cf6 3.f4, pourquoi 3…d5 est-il la meilleure réponse ?
 - [a] Il défend e5
-- [b] Il frappe e4 au moment où le pion f s'éloigne du centre
-- [c] Il prépare le grand roque
+- [b] Il frappe e4 au bon moment
+- [c] Il prépare le grand roque en libérant d7
 > Après 4.fxe5 Cxe4, le cavalier noir est très actif.
 :::
 
@@ -71,8 +71,8 @@ Après 7.Df3 f5 8.Dd5 De7 9.Cxc7+ Rd8 10.Cxa8 b6, les Blancs ont gagné une tour
 ::: qcm reponse="c" fen="r1bqkb1r/pppp1ppp/2nn4/1N2p2Q/8/1B6/PPPP1PPP/R1B1K1NR b KQkq - 5 6"
 Pourquoi le cavalier d6 ne peut-il pas prendre le cavalier b5 ?
 - [a] Parce que le cavalier b5 est protégé
-- [b] Parce que le cavalier d6 est cloué
-- [c] Parce qu'il défend f7 : après …Cxb5, Dxf7 est mat
+- [b] Parce que le cavalier d6 est cloué sur la dame par le fou
+- [c] Il défend f7 contre le mat
 > La dame h5 et le fou b3 visent f7 ensemble.
 :::
 
@@ -92,17 +92,17 @@ Après 3.f4 exf4 4.e5, le cavalier noir chassé est allé au bord, en h5. Regard
 
 ::: qcm reponse="a"
 Pourquoi 3…Cxe4 est-il possible contre 3.Fc4, malgré le cavalier c3 ?
-- [a] Parce qu'après 4.Cxe4 d5, le pion d5 attaque le fou c4 et le cavalier e4
+- [a] À cause de la fourchette …d5
 - [b] Parce que le cavalier c3 est cloué
-- [c] Parce que le pion e4 n'est pas protégé
+- [c] Parce que le pion e4 n'est protégé par aucune pièce blanche
 > Une fourchette de pion regagne la pièce.
 :::
 
 ::: qcm reponse="c"
 Contre 3.f4, pourquoi 3…Cc6? est-il trop mou ?
 - [a] Parce que le cavalier c6 est attaqué
-- [b] Parce que les Noirs perdent leur dame
-- [c] Parce que les pions blancs avancent (fxe5, d4, e5) et chassent le cavalier f6
+- [b] Parce que les Noirs perdent leur dame sur la colonne d
+- [c] Les pions blancs chassent le cavalier
 > Contre un pion qui avance, il faut une réponse au centre.
 :::
 
@@ -129,8 +129,8 @@ Et la Viennoise ne force rien : après 2…Cf6 3.f4, si les Noirs prennent (3…
 ::: qcm reponse="b"
 Dans le gambit Steinitz, pourquoi le roi blanc en e2 n'est-il pas forcément perdu ?
 - [a] Parce qu'il peut encore roquer
-- [b] Parce qu'il est difficile à attaquer, et que les Blancs ont un grand centre
-- [c] Parce que la dame noire est enfermée
+- [b] Il est difficile à attaquer
+- [c] Parce que la dame noire est enfermée sur l'aile roi
 > Les règles générales cèdent la place au calcul.
 :::
 
@@ -156,23 +156,23 @@ Tu as les Noirs. Contre 3.Fc4, prends e4 avec le cavalier ; quand la dame blanch
 Quel est le rôle du cavalier c3 dans la Viennoise ?
 - [a] Attaquer e5 tout de suite
 - [b] Préparer le grand roque
-- [c] Protéger e4 et préparer la poussée f4
+- [c] Protéger e4 et préparer f4
 > Un gambit du roi retardé, avec e4 bien gardé.
 :::
 
 ::: qcm reponse="a"
 Dans le gambit viennois (3.f4 d5 4.fxe5 Cxe4), où est le meilleur atout des Noirs ?
-- [a] Le cavalier e4, solidement installé au centre
+- [a] Le cavalier e4, bien installé
 - [b] Un pion de plus
-- [c] Le roi déjà roqué
+- [c] Le roi déjà roqué du côté de la dame
 > Le cavalier e4 gêne le développement blanc et soutient …f6 ou …c5 plus tard.
 :::
 
 ::: qcm reponse="b"
 Dans la variante Frankenstein-Dracula, que font les Noirs après 10.Cxa8 ?
 - [a] Ils reprennent le cavalier tout de suite
-- [b] Ils l'enferment avec …b6, puis le prendront avec …Fb7
-- [c] Ils abandonnent
+- [b] Ils l'enferment avec …b6
+- [c] Ils abandonnent la partie, faute de défense
 > Le cavalier a8 n'a plus de sortie ; il tombera tôt ou tard.
 :::
 
@@ -180,7 +180,7 @@ Dans la variante Frankenstein-Dracula, que font les Noirs après 10.Cxa8 ?
 Qui a inventé un gambit de la Viennoise où le roi blanc va en e2 dès le cinquième coup ?
 - [a] Carl Hamppe
 - [b] Paul Morphy
-- [c] Wilhelm Steinitz
+- [c] Steinitz
 > Le futur premier champion du monde aimait les défis.
 :::
 
@@ -218,7 +218,7 @@ Tu as les Noirs. Contre 3.Fc4, prends e4 ; si les Blancs reprennent avec le cava
 
 ::: qcm reponse="a"
 Dans la ligne 4.Dh5 Cd6 5.Fb3, que menace la dame blanche ?
-- [a] La prise du pion e5 avec échec
+- [a] Dxe5+, avec échec
 - [b] La prise du cavalier d6
 - [c] Le mat en h7
 > Le cavalier d6 garde f7 ; c'est e5 qui est en prise.
@@ -227,7 +227,7 @@ Dans la ligne 4.Dh5 Cd6 5.Fb3, que menace la dame blanche ?
 ::: qcm reponse="b"
 Pourquoi les Noirs jouent-ils …g6 contre 6.Cb5 ?
 - [a] Pour préparer le petit roque
-- [b] Pour chasser la dame h5, qui vise f7
+- [b] Pour chasser la dame h5
 - [c] Pour protéger le pion h7
 > La dame doit partir, et le mat en f7 disparaît.
 :::
@@ -236,14 +236,14 @@ Pourquoi les Noirs jouent-ils …g6 contre 6.Cb5 ?
 Pourquoi la variante s'appelle-t-elle Frankenstein-Dracula ?
 - [a] Parce qu'elle a été jouée pour la première fois à Halloween
 - [b] Parce qu'elle se joue la nuit
-- [c] Parce qu'elle est si folle qu'on lui a donné un surnom de film d'épouvante
+- [c] Pour son côté effrayant
 > Les deux camps sacrifient du matériel dans tous les coins de l'échiquier.
 :::
 
 ::: qcm reponse="a"
 Dans la Viennoise, d'où vient le nom de l'ouverture ?
-- [a] Des joueurs viennois qui l'ont étudiée au XIXᵉ siècle
-- [b] D'un tournoi joué à Vienne en 2000
+- [a] Des joueurs viennois du XIXᵉ siècle
+- [b] D'un tournoi joué à Vienne en 2000, gagné par un Autrichien
 - [c] D'un roi d'Autriche
 > Carl Hamppe et ses compatriotes l'ont analysée.
 :::
@@ -258,25 +258,25 @@ Contre 3.f4 exf4, que font les Blancs ?
 
 ::: qcm reponse="c"
 Après 3.f4 exf4 4.e5, pourquoi 4…Ch5?? perd-il une pièce ?
-- [a] Parce que le cavalier h5 est cloué
+- [a] Parce que le cavalier h5 est cloué sur la dame noire
 - [b] Parce que le pion g2 l'attaque
-- [c] Parce que la dame d1 le prend en h5, par la diagonale libre d1-h5
+- [c] La dame d1 le prend en h5
 > Un cavalier au bord, sans défenseur, sur une diagonale ouverte.
 :::
 
 ::: qcm reponse="a"
 Dans la variante Frankenstein-Dracula, pourquoi les Blancs restent-ils un peu mieux ?
-- [a] Ils ont pris une tour, même si leur cavalier a8 finira par tomber
+- [a] Ils ont pris une tour
 - [b] Ils ont mat en deux coups
-- [c] Les Noirs ont perdu leur dame
+- [c] Les Noirs ont perdu leur dame, prise par le cavalier
 > Une tour contre un cavalier : les Blancs gardent un peu de matériel.
 :::
 
 ::: qcm reponse="b"
 Dans le gambit Steinitz, pourquoi le roi blanc en e2 est-il difficile à attaquer ?
 - [a] Parce qu'il a roqué
-- [b] Parce que le centre blanc et les pièces voisines le protègent
-- [c] Parce que la dame noire a été échangée
+- [b] Le centre blanc le protège
+- [c] Parce que la dame noire a été échangée contre un cavalier
 > Un roi au centre n'est en danger que si les lignes s'ouvrent vers lui.
 :::
 
@@ -284,6 +284,6 @@ Dans le gambit Steinitz, pourquoi le roi blanc en e2 est-il difficile à attaque
 Dans la Viennoise, pourquoi 3.f4 est-il moins risqué que 2.f4 (le Gambit du roi) ?
 - [a] Parce que le roi blanc a déjà roqué
 - [b] Parce que la dame blanche protège f4
-- [c] Parce que le cavalier c3 protège déjà e4
+- [c] Le cavalier c3 protège déjà e4
 > Le cavalier c3 garde e4 et surveille d5.
 :::

@@ -19,7 +19,7 @@ Puis la défense apprend à compter, et l'Italienne passe de mode : au XXᵉ si�
 Que veut dire *Giuoco Piano* ?
 - [a] Le jeu rapide
 - [b] Le jeu tranquille
-- [c] Le jeu du fou
+- [c] Le jeu du fou italien
 > Un nom bien sage pour une ouverture où les fous visent f7 et f2 dès le troisième coup.
 :::
 
@@ -48,9 +48,9 @@ Que veut dire *Giuoco Piano* ?
 
 ::: qcm reponse="c"
 Pourquoi les Blancs jouent-ils 4.c3 dans l'Italienne ?
-- [a] Pour développer le cavalier b1 en c3
+- [a] Pour développer le cavalier b1 en c3 plus tard
 - [b] Pour attaquer le fou c5
-- [c] Pour préparer d4 et reprendre ensuite avec le pion c
+- [c] Pour préparer d4
 > Avec c3, l'échange en d4 laisse aux Blancs deux pions au centre.
 :::
 
@@ -70,7 +70,7 @@ Après **11.O-O O-O**, voici le bilan. Le pion d4 blanc est un [[pion-isole|pion
 
 ::: qcm reponse="a" fen="r1bqk2r/ppp2ppp/2n2n2/3p4/2BPP3/5N2/PP1N1PPP/R2QK2R w KQkq - 0 9"
 Pourquoi 8…d5 est-il le coup clé des Noirs ?
-- [a] Il frappe e4 et c4 avant que les pions blancs n'avancent
+- [a] Il frappe e4 sans attendre
 - [b] Il prépare le grand roque
 - [c] Il gagne un pion tout de suite
 > Sans …d5, les Blancs pousseraient e5 ou d5 et chasseraient les cavaliers noirs.
@@ -94,8 +94,8 @@ Tu as les Noirs. Après 5.d4 exd4, les Blancs n'ont pas repris : ils ont poussé
 ::: qcm reponse="b"
 Après 5.d4 exd4 6.cxd4, pourquoi 6…Fb4+ plutôt que 6…Fb6 ?
 - [a] Parce que le fou est plus fort en b4
-- [b] Parce que l'échec fait perdre un temps aux Blancs pendant que le fou s'échappe
-- [c] Parce que 6…Fb6 est illégal
+- [b] L'échec gagne un temps
+- [c] Parce que 6…Fb6 est illégal, le pion d4 barrant la diagonale
 > Après 6…Fb6, les pions e4 et d4 avancent et chassent les cavaliers.
 :::
 
@@ -130,7 +130,7 @@ L'échec 6…Fb4+ a aussi son piège. Si les Blancs répondent **7.Cc3** et lais
 
 ::: qcm reponse="a"
 Dans le gambit Evans, que gagnent les Blancs en échange du pion b ?
-- [a] Du temps : c3 et d4 arrivent en attaquant le fou noir
+- [a] Du temps
 - [b] Une pièce
 - [c] Le droit de roquer deux fois
 > Le fou doit encore se déplacer, pendant que les pions blancs prennent le centre.
@@ -166,9 +166,9 @@ Dans l'Italienne, quel point chaque fou vise-t-il dès le troisième coup ?
 
 ::: qcm reponse="a"
 Pourquoi les Noirs jouent-ils 4…Cf6 contre 4.c3 ?
-- [a] Pour attaquer e4, qu'aucun pion ne pourra plus défendre une fois d4 joué
+- [a] Pour attaquer e4
 - [b] Pour préparer …Cg4
-- [c] Pour protéger le fou c5
+- [c] Pour protéger le fou c5 contre la poussée d4
 > Le pion d ira de d2 en d4 : il ne pourra jamais protéger e4 depuis d3.
 :::
 
@@ -226,8 +226,8 @@ Les Blancs ont donné leur fou en f7 pour tirer le roi noir au centre. Il faut m
 
 ::: qcm reponse="b"
 Que fait le pion d4 aux pièces noires après 5.d4 ?
-- [a] Il attaque le cavalier f6
-- [b] Il attaque e5 et, après l'échange, chasse le fou c5
+- [a] Il attaque le cavalier f6 en ouvrant la diagonale c1-h6
+- [b] Il attaque e5 et le fou, après l'échange
 - [c] Il protège le fou c4
 > Le centre blanc avance en gagnant des temps sur les pièces noires.
 :::
@@ -243,8 +243,8 @@ Dans le piège 5…Fb6 6.dxe5 Cxe4?, que menace 7.Dd5 ?
 ::: qcm reponse="c"
 Pourquoi, dans le *Pianissimo*, le fou blanc va-t-il de c4 en b3 ?
 - [a] Pour attaquer le pion b7
-- [b] Pour laisser passer le pion c
-- [c] Pour ne pas être chassé par …d5, qui l'attaquerait en c4
+- [b] Pour laisser passer le pion c vers c4
+- [c] Pour éviter …d5
 > Le fou garde sa diagonale vers f7 ; si …Ca5 l'attaque, il recule en c2.
 :::
 
@@ -258,7 +258,7 @@ Où va le cavalier b1 dans le *Giuoco Pianissimo* ?
 
 ::: qcm reponse="a"
 Pourquoi le pion d4 isolé est-il à la fois une force et une faiblesse ?
-- [a] Il donne de l'espace et des cases, mais aucun pion ne peut le défendre
+- [a] De l'espace, mais aucun pion pour le soutenir
 - [b] Il peut se transformer en dame tout de suite
 - [c] Il bloque le fou c4
 > Force au milieu de partie, cible en finale.
@@ -266,9 +266,9 @@ Pourquoi le pion d4 isolé est-il à la fois une force et une faiblesse ?
 
 ::: qcm reponse="c"
 Dans l'attaque 7.Cc3 Cxe4 8.O-O Cxc3 9.bxc3, quel est le bon coup noir ?
-- [a] 9…Fxc3, qui gagne un deuxième pion
+- [a] 9…Fxc3, qui gagne un deuxième pion et la paire de fous
 - [b] 9…O-O, qui met le roi à l'abri
-- [c] 9…d5, qui rend du matériel pour fermer la diagonale de f7
+- [c] 9…d5, qui rend du matériel
 > La gourmandise laisse le roi au centre ; …d5 coupe le fou c4.
 :::
 

@@ -18,7 +18,7 @@ Son charme est sa franchise : dès le premier coup, les Noirs posent la question
 ::: qcm reponse="a"
 Que fait le coup 1…d5 de la Scandinave ?
 - [a] Il attaque e4 tout de suite
-- [b] Il prépare …c5
+- [b] Il prépare …c5 pour un gambit sur l'aile dame
 - [c] Il protège le pion e7
 > Les Noirs posent la question du centre dès le premier coup.
 :::
@@ -46,7 +46,7 @@ Que fait le coup 1…d5 de la Scandinave ?
 Pourquoi la dame noire recule-t-elle dès le troisième coup ?
 - [a] Parce qu'elle est clouée
 - [b] Parce qu'elle protège le roi
-- [c] Parce que 3.Cc3 l'attaque avec gain de temps
+- [c] 3.Cc3 la chasse
 > C'est le prix à payer pour une sortie si rapide.
 :::
 
@@ -121,7 +121,7 @@ Tu as les Noirs. Le cavalier blanc vient de sauter en d5, et le fou blanc d2 att
 ::: qcm reponse="b"
 Quel est le prix principal de la Scandinave avec 2…Dxd5 ?
 - [a] Un pion
-- [b] Un temps : la dame bouge deux fois
+- [b] Un temps
 - [c] Le droit au roque
 > Les Blancs ont une petite avance de développement.
 :::
@@ -152,21 +152,21 @@ Quelle est la plus ancienne partie connue avec la Scandinave ?
 Pourquoi la dame noire est-elle bien en a5 ?
 - [a] Parce qu'elle attaque le roi blanc
 - [b] Parce qu'elle ne peut plus être attaquée
-- [c] Parce qu'elle est loin des pièces blanches, cloue parfois le cavalier c3 et surveille e5
+- [c] Elle y est à l'abri des pièces blanches
 > Mais attention aux pièces qui se démasquent sur la diagonale a5-e1.
 :::
 
 ::: qcm reponse="b"
 Dans la Scandinave, quand les Noirs sortent-ils leur fou c8 ?
 - [a] Après …e6
-- [b] Avant …e6, en f5 ou en g4
+- [b] Avant …e6
 - [c] Jamais
 > Comme dans la Caro-Kann.
 :::
 
 ::: qcm reponse="a"
 Avec 2…Cf6, que proposent les Noirs ?
-- [a] De reprendre en d5 avec le cavalier, plus tard
+- [a] De reprendre en d5 plus tard
 - [b] De sacrifier leur dame
 - [c] De jouer …e5 tout de suite
 > La dame reste à la maison.
@@ -218,7 +218,7 @@ Après 8.Cd5, pourquoi les Noirs ne peuvent-ils pas prendre le cavalier avec la 
 
 ::: qcm reponse="a"
 Pourquoi 3…Dd6 a-t-il gagné en popularité ?
-- [a] La dame est près du centre et ne craint pas les découvertes sur la diagonale a5-e1
+- [a] Aucune découverte ne la menace
 - [b] La dame y attaque le roi blanc
 - [c] La dame y est protégée par deux pions
 > Mais attention au saut Cb5, qui l'attaque.
@@ -228,7 +228,7 @@ Pourquoi 3…Dd6 a-t-il gagné en popularité ?
 Dans la position où le cavalier blanc saute en b5 contre la dame d6, pourquoi le pion c6 peut-il le prendre ?
 - [a] Parce que la dame protège b5
 - [b] Parce que le cavalier est cloué
-- [c] Parce que le cavalier n'est défendu que par le fou f1 : après …cxb5 Fxb5+, les Noirs ont gagné un cavalier contre un pion
+- [c] Il n'est défendu que par le fou f1
 > Un pion contre un cavalier, l'échange est vite fait.
 :::
 
@@ -242,7 +242,7 @@ Dans la Scandinave, quand le pion blanc arrive en d5 contre un cavalier c6, que 
 
 ::: qcm reponse="a"
 Pourquoi les Blancs jouent-ils 3.Cc3 dans la Scandinave ?
-- [a] Pour développer une pièce en attaquant la dame
+- [a] Pour attaquer la dame
 - [b] Pour préparer le grand roque
 - [c] Pour protéger e4
 > Un développement avec gain de temps.
@@ -250,9 +250,9 @@ Pourquoi les Blancs jouent-ils 3.Cc3 dans la Scandinave ?
 
 ::: qcm reponse="c"
 Dans la ligne 5…Fg4 6.h3, que peuvent faire les Noirs ?
-- [a] Seulement reculer le fou en c8
+- [a] Seulement reculer le fou en c8, sur sa case de départ
 - [b] Prendre le pion h3
-- [c] Échanger le fou en f3 ou le garder avec …Fh5
+- [c] Échanger en f3 ou reculer en h5
 > Deux plans, deux styles.
 :::
 
@@ -266,7 +266,7 @@ Quel joueur norvégien joue aussi la Scandinave ?
 
 ::: qcm reponse="a"
 Pourquoi parle-t-on de « franchise » à propos de la Scandinave ?
-- [a] Parce que les Noirs posent la question du centre dès le premier coup
+- [a] Les Noirs défient le centre aussitôt
 - [b] Parce que les Noirs annoncent leurs coups à l'avance
 - [c] Parce qu'elle ne comporte aucun piège
 > La partie prend tout de suite une forme connue.
@@ -274,7 +274,7 @@ Pourquoi parle-t-on de « franchise » à propos de la Scandinave ?
 
 ::: qcm reponse="a"
 Dans la Scandinave, que doivent vérifier les Noirs avant de laisser leur dame en a5 ?
-- [a] Qu'aucune pièce blanche ne peut se démasquer sur la diagonale a5-e1
+- [a] Que la diagonale a5-e1 est sûre
 - [b] Que le roi blanc a roqué
 - [c] Que le pion h7 est protégé
 > Un cavalier qui saute peut ouvrir la ligne d'un fou.

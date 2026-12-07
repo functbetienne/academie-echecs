@@ -44,7 +44,7 @@ On n'ouvre pas le bal avec la dame. Après 1.e4 e5 2.Dh5, la dame blanche menace
 ::: qcm reponse="b"
 Où la dame est-elle bien placée après le développement des pièces mineures ?
 - [a] En h5 ou en a4, le plus loin possible
-- [b] Sur une case modeste et sûre, comme e2, c2 ou d2
+- [b] Sur une case modeste et sûre
 - [c] Toujours en d1
 > Une case modeste : elle n'y est pas chassée, et la première rangée se libère pour les tours.
 :::
@@ -65,9 +65,9 @@ Et voici les tours au travail. Les Blancs ont roqué, joué c3 et d3, puis **Te1
 
 ::: qcm reponse="a" fen="r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5"
 Après 2.Dh5 Cc6 3.Fc4 g6 4.Df3 Cf6, qu'ont gagné les Noirs ?
-- [a] Des temps : deux cavaliers sortis pendant que la dame blanche se déplaçait
+- [a] Des temps de développement
 - [b] Un pion
-- [c] La dame blanche
+- [c] La dame blanche, prise par un cavalier
 > Chaque coup noir a paré une menace en développant une pièce.
 :::
 
@@ -96,16 +96,16 @@ Joue une Italienne tranquille jusqu'au bout : développement, roque, c3 et d3, p
 ::: qcm reponse="c"
 Pourquoi les tours entrent-elles en jeu en dernier ?
 - [a] Parce qu'elles sont faibles
-- [b] Parce que les règles l'imposent
-- [c] Parce qu'il leur faut des colonnes ouvertes, encore fermées par les pions au début
+- [b] Parce que les règles l'imposent avant le roque
+- [c] Il leur faut des colonnes ouvertes
 > On les relie, puis on les place sur les colonnes qui vont s'ouvrir.
 :::
 
 ::: qcm reponse="a"
 Dans la Scandinave, pourquoi la dame noire va-t-elle en a5 après 3.Cc3 ?
-- [a] C'est une case sûre, d'où aucune pièce mineure ne la chasse facilement
+- [a] C'est une case sûre
 - [b] Pour menacer le mat
-- [c] Pour protéger le roi
+- [c] Pour protéger le roi contre un échec en h4
 > Sortie par nécessité, la dame se met à l'abri pour laisser les autres pièces se développer.
 :::
 
@@ -136,7 +136,7 @@ Et la Scandinave montre qu'une dame peut sortir tôt si elle trouve aussitôt un
 ::: qcm reponse="b"
 Dans la Berlinoise, pourquoi les Noirs acceptent-ils de perdre le roque ?
 - [a] Parce que le roque est interdit après un échange de dames
-- [b] Parce que, sans dames, leur roi ne craint presque plus d'attaque, et ils ont la paire de fous
+- [b] Sans dames, leur roi ne craint plus rien
 - [c] Parce qu'ils gagnent un pion
 > Sans dames, le roi peut rester au centre ; c'est même une bonne case en finale.
 :::
@@ -167,7 +167,7 @@ Lequel de ces coups de dame est le plus sain dans l'ouverture ?
 
 ::: qcm reponse="a"
 Que veut dire « relier les tours » ?
-- [a] Libérer la première rangée pour que les tours se protègent l'une l'autre
+- [a] Libérer la rangée pour que les tours se protègent
 - [b] Mettre les deux tours sur la même diagonale
 - [c] Échanger une tour contre une pièce mineure
 > Roque, puis dame déplacée : plus rien ne sépare les tours.
@@ -175,8 +175,8 @@ Que veut dire « relier les tours » ?
 
 ::: qcm reponse="b"
 Où placer une tour dans l'ouverture, avant que le centre ne s'ouvre ?
-- [a] Sur la colonne a, toujours
-- [b] Sur une colonne du centre qui va s'ouvrir, comme e1 ou d1
+- [a] Sur la colonne a, toujours, pour soutenir le pion
+- [b] Sur une colonne centrale qui va s'ouvrir
 - [c] Devant ses propres pions
 > Elle attend au bon endroit le moment où la colonne s'ouvrira.
 :::
@@ -191,9 +191,9 @@ Combien d'années Lasker a-t-il gardé le titre de champion du monde ?
 
 ::: qcm reponse="a"
 Pourquoi une dame sortie trop tôt fait-elle perdre du temps ?
-- [a] Les pièces adverses l'attaquent en se développant, et elle doit fuir
+- [a] Les pièces adverses la chassent
 - [b] Elle bloque le roque
-- [c] Elle ne peut plus revenir en d1
+- [c] Elle ne peut plus revenir en d1 à cause des pions
 > Chaque attaque contre elle est un temps gagné par l'adversaire.
 :::
 
@@ -265,14 +265,14 @@ Dans le piège du Londres (…Dxb2), quelle fourchette menace 5.Cxd5 ?
 ::: qcm reponse="b"
 Dans la Nimzo-indienne, que fait 4.Dc2 ?
 - [a] Il menace le mat
-- [b] Il protège le cavalier c3 et contrôle e4, sur une case modeste
-- [c] Il attaque le fou b4
+- [b] Il protège le cavalier c3
+- [c] Il attaque le fou b4 en passant par la diagonale
 > Si …Fxc3, la dame reprend sans doubler les pions.
 :::
 
 ::: qcm reponse="a"
 Dans le gambit Englund (1.d4 e5), quel est le danger pour les Blancs ?
-- [a] La dame noire entre en b2 et menace des pièges sur la première rangée
+- [a] La dame noire entre en b2
 - [b] Le pion e5 fait dame
 - [c] Les Blancs ne peuvent plus roquer
 > Le fou c3 cloué puis pris, et la dame mate en c1 : un piège à connaître.
@@ -282,22 +282,22 @@ Dans le gambit Englund (1.d4 e5), quel est le danger pour les Blancs ?
 Quand une dame peut-elle sortir tôt sans faute ?
 - [a] Jamais
 - [b] Toujours
-- [c] Quand elle doit reprendre du matériel et trouve aussitôt une case sûre
+- [c] Quand elle reprend du matériel en sécurité
 > Comme dans la Scandinave avec …Da5.
 :::
 
 ::: qcm reponse="b"
 Dans la Cambridge Springs, que vise la dame noire en a5 ?
 - [a] Le roi blanc
-- [b] Le cavalier c3, cloué, et le fou g5 dès que le pion d5 quitte la rangée
+- [b] Le cavalier c3, cloué, et le fou g5
 - [c] Le pion h2
 > Elle cloue le cavalier c3 et regarde le fou g5 : deux cibles.
 :::
 
 ::: qcm reponse="a"
 Dans l'Italienne, pourquoi Te1 avant d4 ?
-- [a] Pour que la tour soit déjà sur la colonne e quand elle s'ouvrira
-- [b] Pour préparer le grand roque
+- [a] Pour placer la tour sur la future colonne ouverte
+- [b] Pour préparer le grand roque, interdit avec la tour en f1
 - [c] Pour attaquer le pion a7
 > La tour attend sur la colonne qui va s'ouvrir.
 :::

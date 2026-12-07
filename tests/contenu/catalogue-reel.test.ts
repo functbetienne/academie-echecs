@@ -9,9 +9,10 @@ import { estExercice, ORDRE_ETAPES, type Bloc } from '../../src/contenu/types';
 const ATTENDUS: Record<number, string[]> = {
   0: ['n0-echiquier', 'n0-deplacements', 'n0-regles-speciales', 'n0-echec-mat', 'n0-mats-elementaires'],
   1: ['n1-pion', 'n1-cavalier', 'n1-fou', 'n1-tour', 'n1-dame', 'n1-roi'],
-  // Livré par parties (spec 2026-12-07) : partie A, les principes ; partie B, les ouvertures ouvertes.
+  // Livré par parties (spec 2026-12-07) : partie A, les principes ; partie B, les ouvertures ouvertes ; partie C, les semi-ouvertes.
   2: ['n2-centre', 'n2-developpement', 'n2-pions-ouverture', 'n2-pieces-mineures', 'n2-dame-tours', 'n2-roi-f7',
-    'n2-italienne', 'n2-deux-cavaliers', 'n2-espagnole', 'n2-ecossaise', 'n2-gambit-roi', 'n2-viennoise', 'n2-petrov-philidor'],
+    'n2-italienne', 'n2-deux-cavaliers', 'n2-espagnole', 'n2-ecossaise', 'n2-gambit-roi', 'n2-viennoise', 'n2-petrov-philidor',
+    'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine'],
 };
 const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24 };

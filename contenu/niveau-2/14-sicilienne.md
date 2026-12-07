@@ -1,0 +1,285 @@
+---
+id: n2-sicilienne
+titre: La Sicilienne
+ordre: 14
+---
+# Histoire
+
+Contre 1.e4, la plupart des défenses du niveau précédent répondaient par 1…e5 : un pion face à un pion, au centre. La Sicilienne refuse ce face-à-face. Avec **1…c5**, les Noirs surveillent d4 de côté, depuis l'aile dame.
+
+::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="c5d4"
+L'idée est ancienne : des auteurs italiens la décrivent dès la fin du XVIᵉ siècle, et son nom rappelle les joueurs de Sicile. Pendant longtemps, on la juge pourtant un peu bizarre. Il faut attendre le XXᵉ siècle pour qu'elle devienne la réponse la plus jouée à 1.e4 au haut niveau. **Bobby Fischer** et **Garry Kasparov** en font leur arme favorite avec les Noirs.
+:::
+
+::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" fleches="a6b5"
+Sa variante la plus célèbre porte le nom de **Miguel Najdorf**, un maître polonais resté en Argentine après l'Olympiade de 1939. Son petit coup 5…a6 semble timide ; il cache un ressort tendu. Dans la Sicilienne, rien n'est symétrique, et c'est justement ce que cherchent ceux qui veulent gagner avec les Noirs.
+:::
+
+::: qcm reponse="b"
+Que fait le coup 1…c5 de la Sicilienne ?
+- [a] Il attaque le pion e4
+- [b] Il surveille la case d4 de côté, depuis l'aile dame
+- [c] Il prépare le petit roque
+> Les Noirs refusent le face-à-face 1…e5.
+:::
+
+# Théorie
+
+::: position fen="rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4"
+**L'échange qui décide de tout.** Dans la Sicilienne ouverte, après 2.Cf3 d6 3.d4 cxd4 4.Cxd4, les Noirs ont échangé leur pion c contre le pion d blanc. Le bilan est simple : les Noirs ont **un pion central de plus** (d et e contre e seul), et une **colonne c à moitié ouverte**. Les Blancs ont **de l'avance de développement** et plus d'espace.
+:::
+
+::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" eval="="
+**Les plans des deux camps.** Les Blancs attaquent souvent l'aile roi noire, parfois après avoir fait le grand roque. Les Noirs contre-attaquent à l'aile dame, sur la colonne c, avec …b5 et …Tc8. Les deux armées courent chacune vers un roi différent : c'est une course, et le premier arrivé gagne souvent.
+:::
+
+::: position fen="rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" fleches="f8g7"
+**Le Dragon.** Avec 5…g6, les Noirs placent leur fou en g7, d'où il regarde toute la grande diagonale jusqu'à b2. La silhouette des pions noirs, de d6 à h7, rappelle, dit-on, la constellation du Dragon. C'est l'arme la plus pointue de la Sicilienne.
+
+**La méthode**, avec les Noirs :
+1. échange ton pion c contre le pion d blanc ;
+2. développe tes cavaliers vers f6 et c6 (ou d7), et pose ton fou sur une grande diagonale ;
+3. contre-attaque à l'aile dame : …a6, …b5, la colonne c.
+:::
+
+::: qcm reponse="c"
+Après 3…cxd4 4.Cxd4, quel atout les Noirs ont-ils gagné ?
+- [a] Un pion de plus
+- [b] Le roque plus rapide
+- [c] Un pion central de plus et la colonne c à moitié ouverte
+> Les Blancs, eux, ont l'avance de développement.
+:::
+
+# Démonstration
+
+::: position fen="r1bq1rk1/pp2ppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/R3K2R b KQ - 4 9" eval="+="
+**L'attaque yougoslave.** Contre le Dragon, les Blancs jouent 6.Fe3 Fg7 7.f3 O-O 8.Dd2 Cc6 9.Fc4. Le pion f3 protège e4 et empêche …Cg4. Le plan est clair : grand roque, puis h4-h5 pour ouvrir la colonne h et échanger le fou g7 par Fh6. Les Noirs répondent par …Fd7, …Tc8 et …Ce5, vers le roi blanc.
+:::
+
+::: position fen="rnbqkb1r/pp1ppppp/8/3nP3/3p4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 5"
+**La voie tranquille : l'Alapin.** Ceux qui n'aiment pas les courses jouent 2.c3, pour reprendre en d4 avec un pion. Après 2…Cf6 3.e5 Cd5 4.d4 cxd4 5.Cf3, les Blancs gardent un pion au centre, mais les Noirs se développent sans souci. La Sicilienne laisse peu de chemins sans embûches.
+:::
+
+::: position fen="rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4"
+**Le gambit Morra.** Avec 2.d4 cxd4 3.c3 dxc3 4.Cxc3, les Blancs donnent un pion pour un développement éclair. Les colonnes c et d s'ouvrent, et les Noirs doivent jouer avec précision. Le moteur rend le pion aux Noirs, mais la pratique rend souvent la partie aux Blancs.
+:::
+
+::: qcm reponse="a"
+Dans l'attaque yougoslave, à quoi sert le pion f3 ?
+- [a] Il protège e4 et empêche …Cg4
+- [b] Il prépare le petit roque
+- [c] Il attaque le cavalier f6
+> Ensuite viennent le grand roque, h4-h5 et Fh6.
+:::
+
+# Exercices
+
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6" moteur="ouverture"
+Tu as les Noirs. Joue la Najdorf : surveille d4 de côté, échange ton pion c, développe ton cavalier, puis le petit coup de pion qui prépare …b5.
+:::
+
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3" moteur="ouverture"
+Joue l'attaque yougoslave avec les Blancs : ouvre le jeu avec d4, développe-toi, puis protège e4 avec ton pion f.
+:::
+
+::: qcm reponse="b"
+Pourquoi parle-t-on de « course » dans la Sicilienne ?
+- [a] Parce que les parties sont jouées en blitz
+- [b] Parce que chaque camp attaque le roi adverse sur une aile différente
+- [c] Parce que les pions avancent tous en même temps
+> Le premier arrivé gagne souvent.
+:::
+
+::: qcm reponse="c"
+Pourquoi les Blancs jouent-ils 2.c3 dans l'Alapin ?
+- [a] Pour attaquer le pion c5
+- [b] Pour préparer Db3
+- [c] Pour reprendre en d4 avec un pion, et garder un centre
+> Une voie plus tranquille que la Sicilienne ouverte.
+:::
+
+# Pièges
+
+::: position fen="rnbq1rk1/pp2ppbp/3p1np1/8/3NP3/1BN5/PPP2PPP/R1BQ1RK1 b - - 5 8" fleches="f6e4,d6d5"
+**La fourchette qui n'existe pas.** Dans le Dragon, les Noirs connaissent le petit truc du niveau précédent : …Cxe4, Cxe4 et …d5, une fourchette de pion qui regagne la pièce. Mais ici, le fou blanc est en **b3**, pas en c4. Si les Noirs jouent 8…Cxe4?, leur pion d5 ne fera fourchette que dans leur imagination.
+:::
+
+::: coup fen="rnbq1rk1/pp2ppbp/3p2p1/8/3Nn3/1BN5/PPP2PPP/R1BQ1RK1 w - - 0 9" solution="c3e4"
+Les Noirs viennent de prendre e4 avec leur cavalier. Ton fou n'est pas en c4. Fais confiance au matériel.
+:::
+
+# Limites
+
+::: position fen="r1b1kb1r/ppqp1ppp/2n1p3/8/2B1P1n1/2N2N2/PP2QPPP/R1B2RK1 w kq - 6 9" fleches="c7h2,g4h2"
+**Le Morra a ses pièges, dans les deux sens.** Dans cette position du gambit Morra, la dame noire et le cavalier g4 visent h2. Si les Blancs chassent le cavalier sans réfléchir, les Noirs trouvent une ressource étonnante. Un gambit ouvre les lignes pour les deux camps : celui qui attaque doit aussi regarder son propre roi.
+:::
+
+::: position fen="rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+**Une défense exigeante.** La Sicilienne demande beaucoup de connaissances. Dans le Dragon ou la Najdorf, un seul coup imprécis peut coûter la partie, car les deux camps attaquent. Pour un joueur de club, mieux vaut connaître les idées (la colonne c, la grande diagonale, …d5 au bon moment) que réciter vingt coups sans les comprendre.
+:::
+
+::: qcm reponse="a"
+Dans le Dragon, pourquoi le truc …Cxe4 puis …d5 ne marche-t-il pas avec le fou blanc en b3 ?
+- [a] Parce que le pion d5 n'attaque alors que le cavalier e4, et pas le fou
+- [b] Parce que le cavalier e4 est cloué
+- [c] Parce que les Noirs ne peuvent pas jouer …d5
+> Une fourchette a besoin de deux cibles, et le fou b3 vise même d5.
+:::
+
+# Évaluation
+
+::: coup fen="rnbqkb1r/pp2pp1p/3p2p1/8/3NP1n1/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7" solution="f1b5"
+Dans le Dragon, les Noirs ont joué 6…Cg4 pour chasser ton fou. Ce cavalier n'est protégé par rien. Donne un échec qui en profite.
+:::
+
+::: coup fen="r1bqkb1r/p3pp1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9" solution="c4f7"
+Après 8.e5 dxe5?, les Noirs ont ouvert la colonne d entre les deux dames. Ton fou c4 regarde f7.
+:::
+
+::: coup fen="r1b1kb1r/ppqp1ppp/2n1p3/8/2B1P1n1/2N2N1P/PP2QPP1/R1B2RK1 b kq - 0 9" solution="c6d4"
+Tu as les Noirs, dans le gambit Morra. Les Blancs ont chassé ton cavalier g4 avec 9.h3. Ne le recule pas : ta dame et ce cavalier visent déjà h2.
+:::
+
+::: qcm reponse="b"
+Dans la Sicilienne ouverte, sur quelle aile les Noirs contre-attaquent-ils souvent ?
+- [a] À l'aile roi, avec …h5
+- [b] À l'aile dame, avec …a6, …b5 et la colonne c
+- [c] Au centre, avec …e5 dès le début
+> La colonne c à moitié ouverte est leur autoroute.
+:::
+
+::: qcm reponse="a"
+Pourquoi le Dragon s'appelle-t-il ainsi ?
+- [a] Parce que les pions noirs de d6 à h7 rappellent la constellation du Dragon
+- [b] Parce qu'il a été inventé en Chine
+- [c] Parce que les Noirs crachent le feu dès le premier coup
+> Un nom donné vers 1901 par le maître russe Dus-Chotimirsky.
+:::
+
+::: qcm reponse="c"
+Qui a donné son nom à la variante 5…a6 ?
+- [a] Bobby Fischer
+- [b] Garry Kasparov
+- [c] Miguel Najdorf
+> Un maître polonais resté en Argentine après 1939.
+:::
+
+::: qcm reponse="b"
+Dans l'attaque yougoslave, que cherchent les Blancs avec Fh6 ?
+- [a] Gagner un pion
+- [b] Échanger le fou g7, gardien du roi noir
+- [c] Préparer le petit roque
+> Sans son fou g7, le roi noir perd son meilleur défenseur.
+:::
+
+::: qcm reponse="a"
+Dans le gambit Morra, que reçoivent les Blancs contre leur pion ?
+- [a] Un développement rapide et des colonnes ouvertes
+- [b] La paire de fous
+- [c] Un roi noir découvert
+> Les Noirs doivent jouer avec précision.
+:::
+
+# À retenir
+
+::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="c5d4"
+**La Sicilienne** : 1…c5 surveille d4 de côté et refuse le face-à-face de 1…e5.
+:::
+
+::: position fen="rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4"
+**Après cxd4** : les Noirs ont un pion central de plus et la colonne c ; les Blancs ont l'avance de développement.
+:::
+
+::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+**La course** : les Blancs attaquent l'aile roi, les Noirs l'aile dame. Le premier arrivé gagne souvent.
+:::
+
+::: position fen="rnbq1rk1/pp2ppbp/3p1np1/8/3NP3/1BN5/PPP2PPP/R1BQ1RK1 b - - 5 8" fleches="d6d5"
+**Une fourchette a besoin de deux cibles** : avant …Cxe4 et …d5, vérifie où est le fou blanc.
+:::
+
+# Bonus
+
+::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8" moteur="ouverture"
+Tu as les Noirs. Joue le Dragon : échange ton pion c, développe ton cavalier, pose ton fou en g7, puis mets ton roi à l'abri.
+:::
+
+::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 d2d4 c5d4 g1f3" moteur="ouverture"
+Joue l'Alapin avec les Blancs : prépare d4 avec ton pion c, chasse le cavalier, puis développe le tien.
+:::
+
+::: coup fen="rnbq1rk1/pp2ppbp/3p2p1/8/3Nn3/1BN5/PPP2PPP/R1BQ1RK1 w - - 0 9" solution="c3e4"
+Le cavalier noir a pris e4, mais ton fou est en b3. Reprends.
+:::
+
+::: qcm reponse="c"
+Dans la Sicilienne, combien de pions centraux les Noirs gardent-ils après …cxd4 et Cxd4 ?
+- [a] Aucun
+- [b] Un seul
+- [c] Deux : les pions d et e
+> Les Blancs n'ont plus que le pion e.
+:::
+
+::: qcm reponse="a"
+Que menacent les Noirs avec …Cd4 dans le piège du gambit Morra ?
+- [a] De prendre la dame e2, et si le cavalier est pris, Dh2 est mat
+- [b] De prendre la tour a1
+- [c] De gagner le pion e4
+> La dame et le cavalier g4 visaient déjà h2.
+:::
+
+::: qcm reponse="b"
+Dans le Dragon, pourquoi 6…Cg4? est-il une erreur ?
+- [a] Parce que le fou e3 peut le prendre
+- [b] Parce que Fb5+ donne échec, puis la dame prend le cavalier g4
+- [c] Parce que le cavalier est cloué
+> Un cavalier sans protection n'aime pas les échecs au roi.
+:::
+
+::: qcm reponse="c"
+Quel champion du monde a fait de la Sicilienne son arme favorite ?
+- [a] José Raúl Capablanca
+- [b] Wilhelm Steinitz
+- [c] Bobby Fischer
+> Garry Kasparov aussi.
+:::
+
+::: qcm reponse="a"
+Dans la Najdorf, à quoi sert 5…a6 ?
+- [a] Il prépare …b5 et interdit au cavalier ou au fou blanc la case b5
+- [b] Il prépare le grand roque
+- [c] Il attaque le cavalier d4
+> Un coup timide qui cache un ressort tendu.
+:::
+
+::: qcm reponse="b"
+Après 8.e5 dxe5? dans la Sicilienne, pourquoi Fxf7+ gagne-t-il ?
+- [a] Parce que le roi noir est mat
+- [b] Parce qu'après Rxf7, Dxd8 prend la dame noire sur la colonne d
+- [c] Parce que le fou prend la tour h8
+> La colonne d s'est ouverte entre les deux dames.
+:::
+
+::: qcm reponse="c"
+Dans la Sicilienne ouverte, quel avantage ont les Blancs ?
+- [a] Un pion de plus
+- [b] Un roi déjà roqué
+- [c] De l'avance de développement et de l'espace
+> Ils doivent s'en servir vite, avant que les Noirs ne rattrapent leur retard.
+:::
+
+::: qcm reponse="a"
+Que fait souvent le joueur de club face à une Sicilienne qu'il connaît mal ?
+- [a] Il joue une voie plus tranquille, comme l'Alapin (2.c3)
+- [b] Il abandonne
+- [c] Il joue 2.Dh5
+> Comprendre une ligne tranquille vaut mieux que réciter une ligne folle.
+:::
+
+::: qcm reponse="b"
+Dans le Dragon, quelle diagonale le fou g7 surveille-t-il ?
+- [a] La diagonale h6-c1
+- [b] La grande diagonale h8-a1, jusqu'à b2
+- [c] La diagonale f8-a3
+> Il vise d4, c3 et b2.
+:::

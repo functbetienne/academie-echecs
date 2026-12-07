@@ -52,6 +52,23 @@ Dans l'avance (3.e5), où les Noirs attaquent-ils d'abord la chaîne de pions bl
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 b2c3 g8e7 d1g4"
+Toute la ligne, coup par coup, jusqu'à la Winawer. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs préparent …d5.
+- Les Blancs prennent tout le centre.
+- Les Noirs attaquent e4.
+- Le cavalier défend e4.
+- Le fou cloue ce défenseur : c'est la Winawer.
+- Les Blancs ferment le centre et prennent de l'espace.
+- Les Noirs frappent aussitôt le pied de la [[chaine-de-pions|chaîne]], d4.
+- Les Blancs posent la question au fou.
+- Le fou s'échange contre le cavalier.
+- Les pions blancs sont doublés, mais ils renforcent d4.
+- Le cavalier se développe, à l'abri du pion e5.
+- La dame attaque g7, que le fou noir ne défend plus.
+:::
+
 ::: position fen="rnbqk2r/pp2nppp/4p3/2ppP3/3P2Q1/P1P5/2P2PPP/R1B1KBNR b KQkq - 2 7" eval="+="
 **La Winawer : un pari sur la structure.** Après 3.Cc3 Fb4 4.e5 c5 5.a3 Fxc3+ 6.bxc3 Ce7 7.Dg4, les Noirs ont donné leur bon fou contre un cavalier, et les pions blancs sont doublés. En échange, la dame blanche menace g7, et les Blancs ont la paire de fous. Chaque camp a misé sur un avantage différent ; les Blancs sont un peu mieux.
 :::

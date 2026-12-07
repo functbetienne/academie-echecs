@@ -52,6 +52,20 @@ Dans la Pirc, avec quels coups de pion les Noirs frappent-ils le centre ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 e8g8"
+Toute la ligne, coup par coup, jusqu'à l'attaque autrichienne. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs contrôlent e5 sans occuper le centre.
+- Les Blancs prennent deux cases centrales.
+- Le cavalier attaque e4.
+- Les Blancs le défendent.
+- Les Noirs préparent le [[fianchetto]].
+- Les Blancs bâtissent un centre de trois pions : c'est l'attaque autrichienne.
+- Le fou vise le centre de loin.
+- Les Blancs se développent et soutiennent la poussée e5.
+- Le roi noir est à l'abri ; il faut maintenant frapper ce centre, souvent par …c5.
+:::
+
 ::: position fen="rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQ - 3 6" eval="+="
 **L'attaque autrichienne.** Avec 4.f4, les Blancs construisent un centre de trois pions : d4, e4, f4. Ils menacent d'avancer e5 et de chasser le cavalier f6. Les Noirs doivent réagir vite, souvent avec …c5, pour attaquer ce centre avant qu'il ne les étouffe.
 :::

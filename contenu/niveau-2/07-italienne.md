@@ -56,6 +56,26 @@ Pourquoi les Blancs jouent-ils 4.c3 dans l'Italienne ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4 c1d2 b4d2 b1d2 d7d5"
+Toute la ligne, du premier coup jusqu'à la position clé. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le [[centre]] et ouvre la route du fou f1 et de la dame.
+- Les Noirs prennent leur part du centre.
+- Le cavalier se développe en attaquant e5.
+- Les Noirs défendent e5 en sortant une pièce.
+- Le fou vise f7, que seul le roi noir défend.
+- Les Noirs répondent en miroir : leur fou vise f2.
+- Coup de pion modeste, mais il prépare d4.
+- Les Noirs attaquent e4 et préparent le roque.
+- Les Blancs frappent au centre : e5 est attaqué deux fois.
+- Les Noirs prennent ; garder e5 coûterait trop de temps.
+- Les Blancs ont maintenant deux pions au centre, et le fou c5 est attaqué.
+- Le fou s'échappe avec échec, sans perdre de [[temps]].
+- Les Blancs s'interposent en développant une pièce.
+- Les Noirs échangent leur fou contre celui de c1.
+- Le cavalier reprend et protège e4.
+- Le coup clé : le pion frappe e4 et le fou c4 avant que les Blancs n'avancent.
+:::
+
 ::: position fen="r1bqk2r/ppp2ppp/2n2n2/3p4/2BPP3/5N2/PP1N1PPP/R2QK2R w KQkq - 0 9" fleches="d5e4,d5c4"
 **La ligne principale.** Après 6…Fb4+ 7.Fd2 Fxd2+ 8.Cbxd2, les Noirs ont échangé leur fou contre le fou c1. Ils frappent alors le centre : **8…d5!**. Le pion attaque e4 et le fou c4 en même temps. Sans ce coup, les Blancs joueraient e5 ou d5 et étoufferaient le camp noir.
 :::

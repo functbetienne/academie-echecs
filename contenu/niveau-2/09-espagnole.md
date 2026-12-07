@@ -56,6 +56,27 @@ Pourquoi 4.Fxc6 dxc6 5.Cxe5? ne gagne-t-il pas de pion ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3"
+Toute la ligne principale, coup par coup. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Le cavalier attaque e5.
+- Le cavalier noir le défend.
+- Le fou attaque le cavalier c6, le défenseur de e5.
+- Les Noirs posent aussitôt la question au fou.
+- Le fou garde le contact avec c6.
+- Les Noirs attaquent e4.
+- Le roi se met à l'abri ; si les Noirs prennent e4, une tour en e1 regagnera le pion.
+- Les Noirs préparent leur roque.
+- La tour protège e4. Maintenant, Fxc6 puis Cxe5 menace vraiment de gagner e5.
+- Les Noirs chassent le fou loin de c6.
+- Le fou recule, et depuis b3 il vise toujours f7.
+- Le pion protège e5 pour de bon.
+- Les Blancs préparent d4, et gardent la case c2 pour leur fou.
+- Le roi noir est à l'abri.
+- Coup discret : il interdit …Fg4, qui clouerait le cavalier f3 avant la poussée d4.
+:::
+
 ::: position fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9" eval="="
 **La ligne principale.** Après 3…a6 4.Fa4 Cf6 5.O-O Fe7 6.Te1, la menace sur e5 est réelle : **6…b5 7.Fb3 d6** chassent le fou puis défendent e5. **8.c3 O-O 9.h3** : les Blancs préparent d4 sans laisser venir le fou noir en g4. La position est égale. Elle est aussi très riche : on y joue depuis plus d'un siècle sans en avoir fait le tour.
 :::

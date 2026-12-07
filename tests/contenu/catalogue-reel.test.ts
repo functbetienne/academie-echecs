@@ -26,7 +26,9 @@ const coups = (blocs: Bloc[]) => blocs.filter((b): b is Extract<Bloc, { type: 'e
 /** Une position = placement des pièces + trait. */
 const cle = (fen: string) => fen.split(' ').slice(0, 2).join(' ');
 const fens = (blocs: Bloc[]) =>
-  blocs.flatMap((b) => (b.type === 'exercice-coup' ? [b.fen] : b.type === 'texte' ? (b.position ? [b.position.fen] : []) : b.position ? [b.position.fen] : []));
+  blocs.flatMap((b) =>
+    b.type === 'exercice-coup' ? [b.fen] : b.type === 'ligne' ? [b.fen, ...b.coups.map((c) => c.fenApres)] : b.position ? [b.position.fen] : [],
+  );
 const qcmSansExplication = (blocs: Bloc[]) => blocs.filter((b) => b.type === 'qcm' && !b.explicationHtml);
 
 /** Longueur visible d'un choix de QCM (sans balises ni entités). */
@@ -133,6 +135,15 @@ describe('contenu réel', () => {
     }
     expect(fautifs).toEqual([]);
   });
+  it('ouvertures nommées : la Démonstration contient une ligne commentée coup par coup', () => {
+    // Les modules d'ouverture (à partir de l'Italienne) font parcourir la ligne depuis le premier coup.
+    const ouvertures = niveau(2)!.modules.filter((m) => m.ordre >= 7);
+    const sansLigne = ouvertures
+      .filter((m) => !m.etapes.find((e) => e.id === 'demonstration')?.blocs.some((b) => b.type === 'ligne'))
+      .map((m) => m.id);
+    expect(sansLigne).toEqual([]);
+  });
+
   it('QCM : la bonne réponse n’est pas trahie par sa longueur', () => {
     for (const n of catalogue.niveaux) {
       const blocs = [...n.modules.flatMap(tousLesBlocs), ...(n.examen?.blocs ?? [])];

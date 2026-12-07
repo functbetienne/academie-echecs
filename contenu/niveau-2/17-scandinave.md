@@ -52,6 +52,21 @@ Pourquoi la dame noire recule-t-elle dès le troisième coup ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8g4 h2h3"
+Toute la ligne, coup par coup. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs attaquent e4 dès le premier coup.
+- Les Blancs prennent.
+- La dame reprend, au centre.
+- Le cavalier se développe en attaquant la dame : les Blancs gagnent un [[temps]].
+- La dame s'écarte vers une case sûre, loin des pièces blanches.
+- Les Blancs prennent le centre.
+- Les Noirs se développent.
+- Les Blancs aussi.
+- Le fou sort avant …e6, et cloue le cavalier f3 sur la dame.
+- Les Blancs posent la question au fou.
+:::
+
 ::: position fen="rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6" fleches="g4f3"
 **La ligne principale.** Après 3…Da5 4.d4 Cf6 5.Cf3 Fg4 6.h3, les Blancs posent la question au fou. Les Noirs peuvent l'échanger (…Fxf3) ou le garder (…Fh5). Les Blancs gardent un léger avantage d'espace, mais les Noirs sont solides.
 :::

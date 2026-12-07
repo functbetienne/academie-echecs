@@ -56,6 +56,23 @@ Dans la Petrov, pourquoi les Noirs jouent-ils 3…d6 avant de prendre e4 ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 g8f6 f3e5 f6e4 d1e2 d8e7 e2e4 d7d6 d2d4 d6e5 d4e5"
+La ligne qui suit montre ce qu'il ne faut pas faire avec les Noirs. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Le cavalier attaque e5.
+- Au lieu de défendre, les Noirs attaquent e4 : c'est la défense Petrov.
+- Les Blancs prennent le pion.
+- La copie de trop. Le bon coup est 3…d6, qui chasse d'abord le cavalier.
+- La dame attaque le cavalier e4, sur la colonne du roi noir.
+- Les Noirs défendent ; 4…Cf6?? perdrait la dame après 5.Cc6+, un échec à la découverte.
+- Les Blancs reprennent le pion.
+- Le cavalier e5, coincé entre les deux dames, est attaqué.
+- Les Blancs le protègent.
+- Les Noirs regagnent la pièce.
+- Les Blancs reprennent ; ils gardent un petit avantage.
+:::
+
 ::: position fen="rnb1kb1r/ppp1qppp/8/4P3/4Q3/8/PPP2PPP/RNB1KB1R b KQkq - 0 7" eval="+="
 **La symétrie ne pardonne pas.** Si les Noirs prennent trop tôt (3…Cxe4), la colonne e devient dangereuse : après 4.De2 De7 5.Dxe4 d6 6.d4 dxe5 7.dxe5, les Blancs ont gardé un petit avantage. Les Noirs doivent répondre précisément (…Cc6) pour limiter les dégâts.
 :::

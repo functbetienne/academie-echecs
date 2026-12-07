@@ -70,6 +70,37 @@ describe('analyserModule', () => {
     expect(q.id).toBe('m/evaluation/0');
   });
 
+  it('analyse une ligne commentée : un commentaire par coup, notation française', () => {
+    const m = analyserModule(
+      module(
+        `# Démonstration\n::: ligne fen="${DEPART}" coups="e2e4 e7e5 g1f3" camp="noirs"\nLa ligne principale.\n- Le pion prend le centre.\n- Les Noirs répondent au [[chaturanga]].\n- Le cavalier attaque e5.\n:::\n${EVAL}`,
+      ),
+      0,
+      GLOSSAIRE,
+    );
+    const b = m.etapes[0].blocs[0];
+    if (b.type !== 'ligne') throw new Error('type ' + b.type);
+    expect(b.fen).toBe(DEPART);
+    expect(b.orientation).toBe('black');
+    expect(b.introHtml).toContain('La ligne principale.');
+    expect(b.coups.map((c) => c.libelle)).toEqual(['1.e4', '1…e5', '2.Cf3']);
+    expect(b.coups.map((c) => c.uci)).toEqual(['e2e4', 'e7e5', 'g1f3']);
+    expect(b.coups[1].html).toContain('data-terme="chaturanga"');
+    expect(b.coups[2].fenApres.split(' ')[0]).toBe('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R');
+  });
+
+  it('refuse une ligne dont le nombre de commentaires ne correspond pas aux coups', () => {
+    expect(() =>
+      analyserModule(module(`# Démonstration\n::: ligne fen="${DEPART}" coups="e2e4 e7e5"\n- Un seul.\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(/2 coups, 1 commentaire/);
+  });
+
+  it('refuse une ligne avec un coup illégal', () => {
+    expect(() =>
+      analyserModule(module(`# Démonstration\n::: ligne fen="${DEPART}" coups="e2e5"\n- Faux.\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(ErreurContenu);
+  });
+
   it('rend un terme du glossaire cliquable', () => {
     const m = analyserModule(module(`# Histoire\nLe [[chaturanga]] puis [[chaturanga|le jeu indien]].\n${EVAL}`), 0, GLOSSAIRE);
     const b = m.etapes[0].blocs[0];

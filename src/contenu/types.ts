@@ -57,6 +57,14 @@ export type Bloc =
       moteur?: 'libre' | 'ouverture';
     }
   | {
+      /** Ligne commentée : l'élève la parcourt coup par coup, un commentaire par coup. */
+      type: 'ligne';
+      fen: string;
+      orientation: 'white' | 'black';
+      introHtml: string;
+      coups: { uci: string; libelle: string; html: string; fenApres: string }[];
+    }
+  | {
       type: 'qcm';
       id: string;
       questionHtml: string;

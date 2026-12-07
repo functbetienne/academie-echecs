@@ -52,6 +52,27 @@ Après 3…cxd4 4.Cxd4, quel atout les Noirs ont-ils gagné ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8 d1d2 b8c6 f1c4"
+Toute la ligne, coup par coup, jusqu'à l'attaque yougoslave contre le Dragon. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs contrôlent d4 de côté, sans copier les Blancs.
+- Le cavalier se développe et prépare d4.
+- Le pion contrôle e5 et libère le fou c8.
+- Les Blancs ouvrent le centre.
+- Les Noirs échangent leur pion c contre le pion d : ils auront un pion central de plus.
+- Le cavalier reprend, au centre.
+- Il attaque e4.
+- Les Blancs le défendent.
+- Les Noirs préparent le [[fianchetto]] : c'est le Dragon.
+- Le fou se développe et protège d4.
+- Le fou noir regarde toute la grande diagonale.
+- Le pion protège e4 et empêche …Cg4.
+- Le roi noir s'abrite derrière le fou g7.
+- La dame prépare le grand roque et Fh6, pour échanger le fou g7.
+- Les Noirs développent leur cavalier et attaquent d4.
+- Le fou contrôle d5 et vise f7 : c'est l'attaque yougoslave.
+:::
+
 ::: position fen="r1bq1rk1/pp2ppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/R3K2R b KQ - 4 9" eval="+="
 **L'attaque yougoslave.** Contre le Dragon, les Blancs jouent 6.Fe3 Fg7 7.f3 O-O 8.Dd2 Cc6 9.Fc4. Le pion f3 protège e4 et empêche …Cg4. Le plan est clair : grand roque, puis h4-h5 pour ouvrir la colonne h et échanger le fou g7 par Fh6. Les Noirs répondent par …Fd7, …Tc8 et …Ce5, vers le roi blanc.
 :::

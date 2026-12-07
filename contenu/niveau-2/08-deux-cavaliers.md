@@ -55,6 +55,24 @@ Après 4.d4 exd4 5.O-O Cxe4 6.Te1, pourquoi le cavalier e4 est-il en danger ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5 c4b5 c7c6 d5c6 b7c6"
+Toute la ligne, du premier coup jusqu'au bilan. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Le cavalier attaque e5.
+- Le cavalier noir le défend.
+- Le fou vise f7.
+- Au lieu de copier les Blancs, les Noirs attaquent e4 : c'est la défense des deux cavaliers.
+- Le cavalier attaque f7 une deuxième fois, avec l'aide du fou.
+- Les Noirs coupent la diagonale du fou c4 vers f7.
+- Les Blancs prennent, et menacent déjà de prendre en c6.
+- Le cavalier attaque le fou c4 ; reprendre en d5 aurait permis 6.Cxf7.
+- Le fou s'échappe avec [[echec|échec]].
+- Les Noirs s'interposent avec un pion qui attaque le fou.
+- Les Blancs prennent : ils ont un pion de plus.
+- Les Noirs reprennent ; leurs pièces vont sortir en chassant les pièces blanches.
+:::
+
 ::: position fen="r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8"
 **La ligne principale.** Après 5…Ca5, le fou s'échappe avec échec : **6.Fb5+ c6 7.dxc6 bxc6**. Les Blancs ont un pion de plus, mais regarde le bilan : les pions noirs c6 et e5 tiennent le centre, et les deux fous noirs vont sortir avec gain de temps.
 :::

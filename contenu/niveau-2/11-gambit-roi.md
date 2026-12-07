@@ -52,6 +52,19 @@ Pourquoi les Blancs jouent-ils 3.Cf3 après 2…exf4 ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 f2f4 e5f4 g1f3 g7g5 h2h4 g5g4 f3e5"
+Toute la ligne, coup par coup, jusqu'au gambit Kieseritzky. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Les Blancs offrent un pion pour ouvrir la colonne f et chasser le pion e5. Les moteurs le jugent un peu risqué, mais il est très riche.
+- Les Noirs acceptent le [[gambit]].
+- Le cavalier se développe et garde h4 : la dame noire ne pourra pas y donner échec.
+- Les Noirs protègent le pion f4 avec un second pion.
+- Les Blancs attaquent la chaîne g5-f4 par le côté.
+- Le pion avance en attaquant le cavalier.
+- Le cavalier saute au centre : c'est le gambit Kieseritzky. Il vise g4 et f7.
+:::
+
 ::: position fen="rnbqkbnr/pppp1p1p/8/4N3/4PppP/8/PPPP2P1/RNBQKB1R b KQkq - 1 5" fleches="e5g4,e5f7"
 **Garder le pion : 3…g5.** Les Noirs protègent f4 avec un second pion. Les Blancs attaquent cette chaîne par le côté : **4.h4 g4 5.Ce5**. C'est le gambit **Kieseritzky**. Le cavalier e5 vise g4 et f7, et les Blancs regagneront souvent un pion. Les Noirs ont des pions avancés et des cases faibles, mais un pion de plus pour l'instant.
 :::

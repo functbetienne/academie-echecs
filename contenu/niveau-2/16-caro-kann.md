@@ -52,6 +52,29 @@ Pourquoi les Noirs jouent-ils 4…Ff5 avant …e6 dans la Classique ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6 h2h4 h7h6 g1f3 b8d7 h4h5 g6h7 f1d3 h7d3 d1d3"
+Toute la ligne, coup par coup, jusqu'à la variante classique. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs préparent …d5 sans enfermer le fou c8.
+- Les Blancs prennent le centre.
+- Les Noirs attaquent e4.
+- Le cavalier le défend.
+- Les Noirs prennent.
+- Les Blancs reprennent avec le cavalier.
+- Le fou sort avant …e6 et attaque le cavalier : c'est la variante classique.
+- Le cavalier recule en attaquant le fou.
+- Le fou s'écarte sans quitter la diagonale.
+- Les Blancs menacent h5, qui enfermerait le fou.
+- Les Noirs préparent une case de retraite en h7.
+- Les Blancs se développent.
+- Le cavalier contrôle e5.
+- Le pion chasse le fou.
+- Le fou recule sur sa diagonale.
+- Les Blancs proposent l'échange des fous.
+- Les Noirs acceptent.
+- La dame reprend : les Blancs ont de l'espace, les Noirs aucune faiblesse.
+:::
+
 ::: position fen="r2qkbnr/pp1nppp1/2p4p/7P/3P4/3Q1NN1/PPP2PP1/R1B1K2R b KQkq - 0 10" eval="="
 **La Classique en action.** Après 4…Ff5 5.Cg3 Fg6 6.h4 h6 7.Cf3 Cd7 8.h5 Fh7 9.Fd3 Fxd3 10.Dxd3, les Blancs ont pris de l'espace à l'aile roi et forcé l'échange des fous. Les Noirs n'ont aucune faiblesse : …e6, …Cgf6, …Fe7 ou …Dc7, et souvent le grand roque. La partie sera longue.
 :::

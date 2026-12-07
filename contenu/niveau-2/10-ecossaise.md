@@ -56,6 +56,25 @@ Après 4.Cxd4, quel avantage ont les Blancs ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c2c4"
+Toute la ligne, coup par coup, jusqu'à la variante Mieses. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Le cavalier attaque e5.
+- Le cavalier noir le défend.
+- Les Blancs ouvrent le centre tout de suite.
+- Les Noirs prennent : garder e5 serait difficile.
+- Le cavalier reprend, au centre.
+- Les Noirs attaquent e4 en développant une pièce.
+- Les Blancs échangent les cavaliers : c'est la variante Mieses.
+- Les Noirs reprennent vers le centre.
+- Le pion chasse le cavalier f6.
+- La dame attaque e5 ; si le pion tombe, ce sera avec échec.
+- La dame blanche protège e5, face à la dame noire.
+- Le cavalier se réfugie au centre.
+- Le pion chasse encore le cavalier en gagnant de l'espace.
+:::
+
 ::: position fen="r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8" fleches="c4d5" eval="="
 **La variante Mieses.** Après 6.e5 De7 7.De2 Cd5 **8.c4**, le cavalier d5 est encore chassé. Il recule en b6, et les Noirs jouent ensuite …a5 et …Fa6 contre le pion c4. Bilan : les Blancs ont de l'espace et le pion e5 gêne les Noirs ; les Noirs ont deux fous actifs et des cibles. La position est égale.
 :::

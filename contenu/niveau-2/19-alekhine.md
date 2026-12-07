@@ -52,6 +52,20 @@ Pourquoi les Noirs jouent-ils …d6 dans l'Alekhine ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 c7d6"
+Toute la ligne, coup par coup, jusqu'à la variante d'échange. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Le cavalier attaque e4 et invite le pion à avancer.
+- Les Blancs acceptent l'invitation et chassent le cavalier.
+- Le cavalier se réfugie au centre.
+- Les Blancs bâtissent un centre.
+- Les Noirs attaquent aussitôt la pointe e5.
+- Le pion chasse encore le cavalier.
+- Le cavalier recule.
+- Les Blancs échangent leur pion e5 : c'est la variante d'échange.
+- Les Noirs reprennent vers le centre.
+:::
+
 ::: position fen="rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6" eval="+="
 **La variante d'échange.** Après 3.d4 d6 4.c4 Cb6 5.exd6 cxd6, les Blancs échangent leur pion e5. Leur centre est plus petit, mais solide ; les Noirs ont un pion d6 un peu passif. C'est une voie raisonnable pour les Blancs qui n'aiment pas les aventures.
 :::

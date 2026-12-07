@@ -56,6 +56,22 @@ Contre 2…Cf6 3.f4, pourquoi 3…d5 est-il la meilleure réponse ?
 
 # Démonstration
 
+::: ligne fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" coups="e2e4 e7e5 b1c3 g8f6 f2f4 d7d5 f4e5 f6e4 g1f3 f8e7 d2d4 e8g8"
+Toute la ligne, coup par coup, jusqu'au gambit viennois. Avance avec ▶ et lis chaque commentaire.
+- Le pion prend le centre.
+- Les Noirs répondent au centre.
+- Le cavalier défend e4 d'avance : les Blancs préparent f4.
+- Les Noirs attaquent e4 et se développent.
+- Le gambit viennois : le pion f frappe e5.
+- Les Noirs répondent au centre, au moment où le pion f s'éloigne.
+- Les Blancs prennent ; le pion chasse bientôt le cavalier f6.
+- Le cavalier prend e4 et s'installe au centre.
+- Les Blancs sortent une pièce et protègent e5.
+- Les Noirs préparent le roque.
+- Le centre blanc se renforce.
+- Le roi noir est à l'abri ; chaque camp a ses atouts.
+:::
+
 ::: position fen="rnbq1rk1/ppp1bppp/8/3pP3/3Pn3/2N2N2/PPP3PP/R1BQKB1R w KQ - 1 7" eval="="
 **Le gambit viennois.** Après 3.f4 d5 4.fxe5 Cxe4 5.Cf3 Fe7 6.d4 O-O, chaque camp a un atout. Les Blancs ont le pion e5, qui prend de l'espace, et la colonne f à moitié ouverte. Les Noirs ont un cavalier e4 solidement installé et un développement rapide. La position est égale.
 :::

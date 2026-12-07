@@ -6,6 +6,9 @@ import { evaluerQcm, ordreDesChoix } from '../exercices/qcm';
 import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
 import type { ContexteBloc } from '../retours/vue-retour';
 import { blocALire, DELAI_AVANT_SUIVANT } from './lecture';
+import { naviguer, type ActionLigne } from './ligne';
+
+type Ligne = Extract<Bloc, { type: 'ligne' }>;
 
 export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel';
 
@@ -201,7 +204,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     bouton.setAttribute('aria-label', 'Signaler ce passage');
     bouton.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      const fenBloc = b.type === 'exercice-coup' ? b.fen : b.position?.fen;
+      const fenBloc = b.type === 'exercice-coup' || b.type === 'ligne' ? b.fen : b.position?.fen;
       let exercice: string | undefined;
       if (estExercice(b)) {
         const etat = etats.get(b.id)!;
@@ -222,6 +225,81 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const rendreTexte = (b: Extract<Bloc, { type: 'texte' }>) => {
     const s = el('section', 'bloc bloc-texte', b.html);
     if (b.position) s.classList.add('bloc-avec-position');
+    return s;
+  };
+
+  // ——— Ligne commentée ———
+  const demiCoups = new Map<number, number>(); // bloc → demi-coup affiché
+
+  const montrerDemiCoup = (b: Ligne, i: number, cible: number) => {
+    const avant = demiCoups.get(i) ?? 0;
+    demiCoups.set(i, cible);
+    // Un pas en avant s'anime ; un saut réaffiche la position.
+    if (actif === i && cible === avant + 1 && cible > 0) echiquier.jouer(b.coups[cible - 1].uci);
+    else {
+      const fen = cible === 0 ? b.fen : b.coups[cible - 1].fenApres;
+      echiquier.afficher({ fen }, b.orientation);
+    }
+    const s = elements[i];
+    if (!s) return;
+    for (const [k, bouton] of s.querySelectorAll<HTMLButtonElement>('.ligne-coups button').entries()) {
+      bouton.classList.toggle('coup-courant', k === cible - 1);
+      bouton.setAttribute('aria-current', k === cible - 1 ? 'step' : 'false');
+    }
+    const commentaire = s.querySelector<HTMLElement>('.ligne-commentaire')!;
+    if (cible === 0) commentaire.innerHTML = '<span class="ligne-aide">Avance coup par coup avec ▶.</span>';
+    else commentaire.innerHTML = `<strong>${b.coups[cible - 1].libelle}</strong> ${b.coups[cible - 1].html}`;
+    s.querySelector<HTMLButtonElement>('[data-nav="precedent"]')!.disabled = cible === 0;
+    s.querySelector<HTMLButtonElement>('[data-nav="debut"]')!.disabled = cible === 0;
+    s.querySelector<HTMLButtonElement>('[data-nav="suivant"]')!.disabled = cible === b.coups.length;
+    s.querySelector<HTMLButtonElement>('[data-nav="fin"]')!.disabled = cible === b.coups.length;
+    legende.textContent = cible === 0 ? '' : b.coups[cible - 1].libelle;
+  };
+
+  const rendreLigne = (b: Ligne, i: number) => {
+    const s = el('section', 'bloc bloc-ligne');
+    s.append(el('div', 'bloc-etiquette', 'Ligne commentée'));
+    if (b.introHtml) s.append(el('div', '', b.introHtml));
+    const liste = el('div', 'ligne-coups');
+    b.coups.forEach((c, k) => {
+      const bouton = el('button', '', c.libelle);
+      bouton.type = 'button';
+      bouton.addEventListener('click', () => {
+        activer(i);
+        montrerDemiCoup(b, i, k + 1);
+      });
+      liste.appendChild(bouton);
+    });
+    const commentaire = el('div', 'ligne-commentaire');
+    commentaire.setAttribute('aria-live', 'polite');
+    const nav = el('div', 'bloc-actions ligne-nav');
+    const boutons: [ActionLigne, string, string][] = [
+      ['debut', '⏮', 'Début de la ligne'],
+      ['precedent', '◀', 'Coup précédent'],
+      ['suivant', '▶', 'Coup suivant'],
+      ['fin', '⏭', 'Fin de la ligne'],
+    ];
+    for (const [action, symbole, aide] of boutons) {
+      const bouton = el('button', action === 'suivant' ? 'bouton bouton-principal' : 'bouton', symbole);
+      bouton.type = 'button';
+      bouton.dataset.nav = action;
+      bouton.title = aide;
+      bouton.setAttribute('aria-label', aide);
+      bouton.addEventListener('click', () => {
+        activer(i);
+        montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length));
+      });
+      nav.appendChild(bouton);
+    }
+    // Flèches du clavier quand le focus est dans le bloc.
+    s.addEventListener('keydown', (ev) => {
+      const action = ({ ArrowLeft: 'precedent', ArrowRight: 'suivant', Home: 'debut', End: 'fin' } as Record<string, ActionLigne>)[ev.key];
+      if (!action) return;
+      ev.preventDefault();
+      activer(i);
+      montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length));
+    });
+    s.append(nav, commentaire, liste);
     return s;
   };
 
@@ -355,6 +433,10 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       return;
     }
     jeton++;
+    if (b.type === 'ligne') {
+      montrerDemiCoup(b, i, demiCoups.get(i) ?? 0);
+      return;
+    }
     if (b.type === 'texte' && b.position) {
       echiquier.afficher(b.position);
       legende.textContent = '';
@@ -365,7 +447,8 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   };
 
   opts.blocs.forEach((b, i) => {
-    const e = b.type === 'texte' ? rendreTexte(b) : b.type === 'qcm' ? rendreQcm(b, i) : rendreCoup(b, i);
+    const e =
+      b.type === 'texte' ? rendreTexte(b) : b.type === 'qcm' ? rendreQcm(b, i) : b.type === 'ligne' ? rendreLigne(b, i) : rendreCoup(b, i);
     e.dataset.index = String(i);
     if (opts.surSignaler) ajouterSignalement(e, b, i);
     elements.push(e);

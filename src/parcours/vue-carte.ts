@@ -161,7 +161,12 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
         const actions = el('span', 'module-actions');
         if (avecRepertoire) {
           const marque = (p.repertoire ?? []).includes(m.id);
-          const etoile = el('button', marque ? 'bouton bouton-discret repertoire marque' : 'bouton bouton-discret repertoire', marque ? '★ Mon répertoire' : '☆ Répertoire');
+          // Libellé fixe : seul l'état « enfoncé » change (la forme de l'étoile est cachée aux lecteurs d'écran).
+          const etoile = el('button', marque ? 'bouton bouton-discret repertoire marque' : 'bouton bouton-discret repertoire');
+          const symbole = el('span', '', marque ? '★ ' : '☆ ');
+          symbole.setAttribute('aria-hidden', 'true');
+          etoile.append(symbole, 'Répertoire');
+          etoile.dataset.repertoire = m.id;
           etoile.type = 'button';
           etoile.setAttribute('aria-pressed', String(marque));
           etoile.title = marque

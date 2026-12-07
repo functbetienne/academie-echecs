@@ -86,13 +86,20 @@ def fusionner(ancien, nouveau):
             if k not in ex or date(v) > date(ex[k]):
                 ex[k] = v
         resultat["exercices"] = ex
-    # Le répertoire se modifie dans les deux sens : la copie la plus récente fait foi.
-    recent, autre = (nouveau, ancien) if str(nouveau.get("majLe", "")) >= str(ancien.get("majLe", "")) else (ancien, nouveau)
-    repertoire = recent.get("repertoire") if isinstance(recent.get("repertoire"), list) else None
-    if repertoire is None and isinstance(autre.get("repertoire"), list):
-        repertoire = autre["repertoire"]
+    # Le répertoire se modifie dans les deux sens : la copie qui l'a modifié en dernier fait foi
+    # (sa propre date, pas majLe, qui change à chaque exercice). Même date : union. Même règle que fusion.ts.
+    liste = lambda d: d.get("repertoire") if isinstance(d.get("repertoire"), list) else None
+    da, dn = str(ancien.get("repertoireMajLe", "")), str(nouveau.get("repertoireMajLe", ""))
+    la, ln = liste(ancien), liste(nouveau)
+    if da == dn:
+        repertoire = sorted(set((la or []) + (ln or []))) if la is not None or ln is not None else None
+    else:
+        recent, autre = (la, ln) if da > dn else (ln, la)
+        repertoire = recent if recent is not None else autre
     if repertoire is not None:
         resultat["repertoire"] = repertoire
+    if da or dn:
+        resultat["repertoireMajLe"] = max(da, dn)
     if "majLe" in ancien or "majLe" in nouveau:
         resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
     return resultat

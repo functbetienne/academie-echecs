@@ -250,10 +250,16 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const commentaire = s.querySelector<HTMLElement>('.ligne-commentaire')!;
     if (cible === 0) commentaire.innerHTML = '<span class="ligne-aide">Avance coup par coup avec ▶.</span>';
     else commentaire.innerHTML = `<strong>${b.coups[cible - 1].libelle}</strong> ${b.coups[cible - 1].html}`;
+    const focusAvant = document.activeElement;
     s.querySelector<HTMLButtonElement>('[data-nav="precedent"]')!.disabled = cible === 0;
     s.querySelector<HTMLButtonElement>('[data-nav="debut"]')!.disabled = cible === 0;
     s.querySelector<HTMLButtonElement>('[data-nav="suivant"]')!.disabled = cible === b.coups.length;
     s.querySelector<HTMLButtonElement>('[data-nav="fin"]')!.disabled = cible === b.coups.length;
+    // Un bouton désactivé perd le focus : on le passe au bouton actif le plus proche, pour garder les flèches du clavier.
+    if (focusAvant instanceof HTMLButtonElement && focusAvant.disabled && s.contains(focusAvant)) {
+      const repli = cible === 0 ? '[data-nav="suivant"]' : '[data-nav="precedent"]';
+      s.querySelector<HTMLButtonElement>(repli)?.focus();
+    }
     legende.textContent = cible === 0 ? '' : b.coups[cible - 1].libelle;
   };
 
@@ -295,7 +301,8 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     // Flèches du clavier quand le focus est dans le bloc.
     s.addEventListener('keydown', (ev) => {
       const action = ({ ArrowLeft: 'precedent', ArrowRight: 'suivant', Home: 'debut', End: 'fin' } as Record<string, ActionLigne>)[ev.key];
-      if (!action) return;
+      // Alt+←, Cmd+← … restent aux raccourcis du navigateur.
+      if (!action || ev.altKey || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
       ev.preventDefault();
       activer(i);
       montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length));

@@ -104,6 +104,8 @@ async function demarrer() {
           enregistrer(basculerRepertoire(progression, moduleId, new Date()));
           afficher();
           window.scrollTo(0, y);
+          // La carte est reconstruite : le focus revient sur le même bouton.
+          document.querySelector<HTMLElement>(`[data-repertoire="${moduleId}"]`)?.focus({ preventScroll: true });
         },
       });
       message = undefined;

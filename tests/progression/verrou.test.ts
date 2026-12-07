@@ -179,6 +179,7 @@ describe('basculerRepertoire', () => {
     const avec = basculerRepertoire(progressionVide(), 'n2-italienne', T);
     expect(avec.repertoire).toEqual(['n2-italienne']);
     expect(avec.majLe).toBe(T.toISOString());
+    expect(avec.repertoireMajLe).toBe(T.toISOString());
     expect(basculerRepertoire(avec, 'n2-italienne', T).repertoire).toEqual([]);
   });
 });

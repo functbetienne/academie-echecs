@@ -37,17 +37,27 @@ describe('fusionner', () => {
     expect(fusionner(a, b).exercices).toEqual(a.exercices);
   });
 
-  it('le répertoire vient de la copie la plus récente : un retrait n’est pas annulé', () => {
-    const recente = { ...progressionVide(), majLe: '2026-12-06', repertoire: ['x'] };
-    const ancienne = { ...progressionVide(), majLe: '2026-12-05', repertoire: ['x', 'y'] };
+  it('le répertoire vient de la copie modifiée le plus récemment : un retrait n’est pas annulé', () => {
+    const recente = { ...progressionVide(), majLe: '2026-12-06', repertoireMajLe: '2026-12-06', repertoire: ['x'] };
+    const ancienne = { ...progressionVide(), majLe: '2026-12-05', repertoireMajLe: '2026-12-05', repertoire: ['x', 'y'] };
     expect(fusionner(recente, ancienne).repertoire).toEqual(['x']);
     expect(fusionner(ancienne, recente).repertoire).toEqual(['x']);
+    expect(fusionner(ancienne, recente).repertoireMajLe).toBe('2026-12-06');
   });
 
-  it('garde le répertoire si la copie la plus récente n’en a pas encore', () => {
-    const recente = { ...progressionVide(), majLe: '2026-12-06' };
-    const ancienne = { ...progressionVide(), majLe: '2026-12-05', repertoire: ['y'] };
-    expect(fusionner(recente, ancienne).repertoire).toEqual(['y']);
+  it('un exercice fait ailleurs plus tard ne fait pas revenir un ancien répertoire', () => {
+    // Onglet A : ajoute x à 10 h. Onglet B, chargé avant, valide un exercice à 11 h.
+    const a = { ...progressionVide(), majLe: '2026-12-07T10:00', repertoireMajLe: '2026-12-07T10:00', repertoire: ['x'] };
+    const b = { ...progressionVide(), majLe: '2026-12-07T11:00', repertoire: [] };
+    expect(fusionner(a, b).repertoire).toEqual(['x']);
+    expect(fusionner(b, a).repertoire).toEqual(['x']);
+  });
+
+  it('même date de modification : union, quel que soit l’ordre', () => {
+    const a = { ...progressionVide(), repertoireMajLe: '2026-12-07', repertoire: ['y'] };
+    const b = { ...progressionVide(), repertoireMajLe: '2026-12-07', repertoire: ['x'] };
+    expect(fusionner(a, b).repertoire).toEqual(['x', 'y']);
+    expect(fusionner(b, a).repertoire).toEqual(['x', 'y']);
   });
 
   it('fusionne une progression sans les nouveaux champs', () => {

@@ -32,6 +32,8 @@ export function lireCoupMoteur(ligne: string): string | null | undefined {
 export interface Adversaire {
   /** Coup choisi par le moteur (UCI), ou null s'il n'a aucun coup légal. */
   choisir(fen: string, n: Niveau): Promise<string | null>;
+  /** Arrête la recherche en cours (UCI « stop »). */
+  annuler(): void;
   terminer(): void;
 }
 
@@ -70,6 +72,10 @@ export function creerAdversaire(): Adversaire {
       });
       file = tache.catch(() => undefined);
       return tache;
+    },
+    annuler() {
+      // Écourte la recherche en cours : son coup sera ignoré, et la suivante n'attend plus.
+      worker.postMessage('stop');
     },
     terminer() {
       ecouteur = null;

@@ -40,7 +40,7 @@ Si tu préfères les positions fermées, où l'on manœuvre longtemps derrière 
 
 **Troisième critère : la cohérence.** Si tes ouvertures, avec les Blancs et avec les Noirs, mènent à des structures voisines, tes plans servent deux fois.
 
-**Marquer ton répertoire.** Sur le parcours, chaque ouverture porte un bouton **☆ Répertoire**. Choisis-en une avec les Blancs et une contre 1.e4. Au début de chaque module, le **Rappel** te fera d'abord rejouer une ligne de ces ouvertures.
+**Marquer ton répertoire.** Sur le parcours, chaque ouverture porte un bouton **☆ Répertoire**. Choisis-en une avec les Blancs et une contre 1.e4. Le **Rappel** te fera alors rejouer d'abord une ligne de ces ouvertures : il s'ouvre de lui-même au début d'un nouveau module, et à tout moment par le bouton « Rappel » du parcours.
 
 ::: qcm reponse="c"
 Tu aimes les positions calmes et tu n'as pas envie d'apprendre beaucoup de théorie. Quelle défense contre 1.e4 te convient le mieux ?
@@ -105,7 +105,7 @@ Tu joues l'Italienne. Ton adversaire répond à 2.Cf3 par 2…Cf6 au lieu de 2�
 ::: qcm reponse="a" fen="r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4"
 Les Blancs viennent de prendre 4.Cxe5?. Quel coup noir attaque deux cibles à la fois ?
 - [a] 4…Dg5
-- [b] 4…Ce6, qui protège f7
+- [b] 4…Ce6, qui ferme la diagonale du fou
 - [c] 4…Cf6, qui attaque e4
 > La dame vise e5 et g2. Si le cavalier prend f7, …Dxg2 frappe le premier.
 :::
@@ -133,7 +133,7 @@ Le piège de l'arche de Noé. Tu as les Noirs dans l'Espagnole, et la dame blanc
 
 ::: coup fen="r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5" solution="g5g2"
 Le piège Blackburne. Tu as les Noirs : les Blancs ont pris e5, puis f7, en fourchette. Laisse ta tour et trouve le coup qui lance l'attaque contre le roi blanc.
-> Indice : la dame et le cavalier d4 visent ensemble la case f3. Qu'est-ce qui la protège encore ?
+> Indice : ta dame en g5 regarde un pion blanc que plus rien ne protège. Après sa prise, la tour h1 est attaquée.
 :::
 
 ::: coup fen="r1b1kbnr/pppp1ppp/2n5/4P3/8/2B2N2/PqP1PPPP/RN1QKB1R b KQkq - 1 6" solution="f8b4"

@@ -106,7 +106,10 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation): void 
           adversaire ??= creerAdversaire();
           uci = await adversaire.choisir(jeu.fen(), NIVEAUX[Number(choixNiveau.value)]);
         } catch {
-          if (moi === generation) statut.textContent = 'Le moteur n’a pas pu démarrer. Recharge la page puis réessaie.';
+          // Un moteur en panne n'est pas réutilisé : « Recommencer » en relancera un neuf.
+          adversaire?.terminer();
+          adversaire = null;
+          if (moi === generation) statut.textContent = 'Le moteur n’a pas pu démarrer. Clique sur « Recommencer » pour réessayer.';
           return;
         }
         if (moi !== generation || !uci) return;
@@ -118,6 +121,7 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation): void 
 
   const relancer = () => {
     generation++;
+    adversaire?.annuler();
     echiquier.afficher({ fen: jeu.fen() }, orientation);
     void boucle(generation);
   };
@@ -134,22 +138,40 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation): void 
   });
   choixNiveau.addEventListener('change', () => localStorage.setItem(CLE_NIVEAU, choixNiveau.value));
 
+  // Fenêtre modale : le reste de la page devient inerte (ni Tab, ni clic, ni lecteur d'écran).
+  const fond = [...document.body.children].filter((e): e is HTMLElement => e !== voile && e instanceof HTMLElement && !e.inert);
+  for (const e of fond) e.inert = true;
+
   const fermerPartie = () => {
     generation++;
     echiquier.detruire();
     adversaire?.terminer();
     voile.remove();
-    document.removeEventListener('keydown', surTouche);
+    for (const e of fond) e.inert = false;
+    document.removeEventListener('keydown', surTouche, true);
+    window.removeEventListener('hashchange', fermerPartie);
     retourFocus?.focus();
   };
+  // En phase de capture : les raccourcis de la page (glossaire « d »…) ne passent pas sous la fenêtre.
   const surTouche = (ev: KeyboardEvent) => {
-    if (ev.key === 'Escape') fermerPartie();
+    if (ev.key === 'Escape') {
+      ev.stopPropagation();
+      // Échap pendant le choix d'une promotion ne ferme que ce choix.
+      const promotion = voile.querySelector('.echiquier-promotion');
+      // Le coup en attente est abandonné : l'élève rejoue depuis la même position.
+      if (promotion) relancer();
+      else fermerPartie();
+      return;
+    }
+    if (!(ev.target instanceof HTMLSelectElement)) ev.stopPropagation();
   };
   fermer.addEventListener('click', fermerPartie);
   voile.addEventListener('click', (ev) => {
     if (ev.target === voile) fermerPartie();
   });
-  document.addEventListener('keydown', surTouche);
+  document.addEventListener('keydown', surTouche, true);
+  // Changement de page (bouton Précédent…) : la partie se ferme avec la leçon.
+  window.addEventListener('hashchange', fermerPartie);
 
   fermer.focus();
   relancer();

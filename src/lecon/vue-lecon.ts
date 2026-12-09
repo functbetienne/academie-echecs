@@ -1,4 +1,4 @@
-import type { Bloc, ExerciceCoup, Position, Qcm } from '../contenu/types';
+import type { Bloc, ExerciceCoup, Position, Qcm, Reperage } from '../contenu/types';
 import { estExercice } from '../contenu/types';
 import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/echiquier';
 import { evaluerCoup } from '../exercices/coup';
@@ -7,6 +7,8 @@ import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
 import type { ContexteBloc } from '../retours/vue-retour';
 import { blocALire, DELAI_AVANT_SUIVANT } from './lecture';
 import { naviguer, type ActionLigne } from './ligne';
+import { reperageReussi } from '../exercices/reperage';
+import { monterSerie } from '../exercices/vue-reperage';
 import { ouvrirPartie } from '../jeu/vue-partie';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
@@ -163,7 +165,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   };
 
   const resoudre = (i: number) => {
-    const b = opts.blocs[i] as Qcm | ExerciceCoup;
+    const b = opts.blocs[i] as Qcm | ExerciceCoup | Reperage;
     const etatResolu = etats.get(b.id)!;
     if (!etatResolu.resolu) opts.surExercice?.(b.id, etatResolu.reussi);
     etatResolu.resolu = true;
@@ -205,7 +207,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     bouton.setAttribute('aria-label', 'Signaler ce passage');
     bouton.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      const fenBloc = b.type === 'exercice-coup' || b.type === 'ligne' ? b.fen : b.position?.fen;
+      const fenBloc = b.type === 'exercice-coup' || b.type === 'ligne' ? b.fen : b.type === 'texte' || b.type === 'qcm' ? b.position?.fen : undefined;
       let exercice: string | undefined;
       if (estExercice(b)) {
         const etat = etats.get(b.id)!;
@@ -434,12 +436,85 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     resoudre(i);
   }
 
+  // ——— Repérage ———
+  let serie: { arreter: () => void } | null = null;
+  let indexSerie = -1;
+  /** Arrête la série en cours et remet son bouton de départ. */
+  const arreterSerie = () => {
+    serie?.arreter();
+    serie = null;
+    const b = opts.blocs[indexSerie];
+    const zone = elements[indexSerie]?.querySelector<HTMLElement>('.reperage-zone');
+    if (!zone || b?.type !== 'reperage') return;
+    const reprendre = el('button', 'bouton bouton-principal', `Recommencer (${b.nombre} cases)`);
+    reprendre.type = 'button';
+    const i = indexSerie;
+    reprendre.addEventListener('click', () => {
+      activer(i);
+      lancerReperage(b, i);
+    });
+    zone.replaceChildren(reprendre);
+  };
+  const rendreReperage = (b: Reperage, i: number) => {
+    const s = el('section', 'bloc bloc-exercice bloc-reperage');
+    s.append(el('div', 'bloc-etiquette', 'Repérage'), el('span', 'statut-exercice'), el('div', '', b.consigneHtml));
+    const zone = el('div', 'reperage-zone');
+    const commencer = el('button', 'bouton bouton-principal', `Commencer (${b.nombre} cases)`);
+    commencer.type = 'button';
+    commencer.dataset.role = 'commencer';
+    commencer.addEventListener('click', () => {
+      activer(i);
+      lancerReperage(b, i);
+    });
+    zone.appendChild(commencer);
+    s.appendChild(zone);
+    return s;
+  };
+
+  function lancerReperage(b: Reperage, i: number) {
+    jeton++;
+    serie?.arreter();
+    indexSerie = i;
+    const etat = etats.get(b.id)!;
+    const zone = elements[i].querySelector<HTMLElement>('.reperage-zone')!;
+    legende.textContent = b.orientation === 'white' ? 'Vu des Blancs.' : 'Vu des Noirs.';
+    serie = monterSerie(zone, echiquier, {
+      mode: b.mode,
+      orientation: b.orientation,
+      coordonnees: b.coordonnees,
+      cases: b.cases,
+      nombre: b.nombre,
+      surFin: (erreurs) => {
+        serie = null;
+        echiquier.apparence({ coordonnees: true });
+        const reussi = reperageReussi(erreurs);
+        const recommencer = el('button', 'bouton', reussi ? 'Refaire une série' : 'Réessayer');
+        recommencer.type = 'button';
+        recommencer.addEventListener('click', () => lancerReperage(b, i));
+        zone.appendChild(recommencer);
+        if (etat.resolu) return; // une nouvelle série pour s'entraîner ne change pas le résultat
+        etat.reussi = reussi;
+        etat.erreurs = erreurs;
+        resoudre(i);
+      },
+    });
+  }
+
   const activer = (i: number) => {
     if (i === actif) return;
     elements[actif]?.classList.remove('bloc-actif');
     actif = i;
     elements[i].classList.add('bloc-actif');
     const b = opts.blocs[i];
+    // Une série de repérage en cours s'arrête dès qu'on passe à un autre bloc.
+    if (serie) arreterSerie();
+    echiquier.apparence({ coordonnees: true });
+    if (b.type === 'reperage') {
+      jeton++;
+      echiquier.afficher({ fen: '8/8/8/8/8/8/8/8 w - - 0 1' }, b.orientation);
+      legende.textContent = '';
+      return;
+    }
     if (b.type === 'exercice-coup') {
       void lancerCoup(b, i);
       return;
@@ -460,7 +535,15 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
 
   opts.blocs.forEach((b, i) => {
     const e =
-      b.type === 'texte' ? rendreTexte(b) : b.type === 'qcm' ? rendreQcm(b, i) : b.type === 'ligne' ? rendreLigne(b, i) : rendreCoup(b, i);
+      b.type === 'texte'
+        ? rendreTexte(b)
+        : b.type === 'qcm'
+          ? rendreQcm(b, i)
+          : b.type === 'ligne'
+            ? rendreLigne(b, i)
+            : b.type === 'reperage'
+              ? rendreReperage(b, i)
+              : rendreCoup(b, i);
     e.dataset.index = String(i);
     if (opts.surSignaler) ajouterSignalement(e, b, i);
     elements.push(e);
@@ -539,7 +622,8 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const observateur = new IntersectionObserver(
     (entrees) => {
       for (const entree of entrees) {
-        if (!entree.isIntersecting) continue;
+        // Une série de repérage en cours ne s'interrompt pas parce qu'on fait défiler la page.
+        if (!entree.isIntersecting || serie) continue;
         const i = Number((entree.target as HTMLElement).dataset.index);
         if (activable(i)) activer(blocALire(window.scrollY, i, premier));
       }

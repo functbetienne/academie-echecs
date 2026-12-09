@@ -103,3 +103,32 @@
   display: block;
   flex: 0 0 auto;
 }
+
+/* Exercices de repérage. */
+.echiquier.sans-coordonnees coords {
+  display: none;
+}
+
+.echiquier.echiquier-uni cg-board {
+  background: #c9b38f;
+}
+
+.echiquier cg-board square.reperage-cible {
+  background: rgba(63, 125, 88, 0.55);
+  box-shadow: inset 0 0 0 3px rgba(32, 80, 52, 0.9);
+}
+
+.echiquier cg-board square.reperage-juste {
+  background: rgba(63, 125, 88, 0.7);
+}
+
+.echiquier cg-board square.reperage-faux {
+  background: rgba(181, 68, 63, 0.7);
+}
+
+/* Coordonnées plus lisibles : l'élève apprend le nom des cases. */
+.echiquier coords {
+  font-size: clamp(10px, 1.6vw, 13px);
+  font-weight: 600;
+  text-transform: lowercase; /* la notation s'écrit en minuscules : e4, pas E4 */
+}

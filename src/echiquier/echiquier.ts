@@ -20,6 +20,12 @@ export interface Echiquier {
   jouer(uci: string): void;
   /** Retour visuel ; « faux » annule le dernier coup de l'élève. */
   signaler(type: 'juste' | 'faux'): void;
+  /** Attend un clic sur une case (exercices de repérage) ; résout son nom (« e4 »). */
+  attendreCase(): Promise<string>;
+  /** Colore des cases : « cible » (à trouver), « juste » ou « faux ». */
+  marquer(cases: Partial<Record<string, 'cible' | 'juste' | 'faux'>>): void;
+  /** Coordonnées (a–h, 1–8) sur les bords, et cases claires/foncées ; « uni » cache les couleurs des cases. */
+  apparence(o: { coordonnees: boolean; uni?: boolean }): void;
   /** FEN de la position affichée. */
   fen(): string;
   detruire(): void;
@@ -105,7 +111,8 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
   return {
     afficher(pos, orientation) {
       nouvelleGeneration();
-      jeu = new Chess(pos.fen);
+      // Les positions sans roi (échiquier vide des exercices de repérage) sont permises.
+      jeu = new Chess(pos.fen, { skipValidation: true });
       fenAvantCoup = null;
       cg.set({
         fen: pos.fen,
@@ -178,6 +185,38 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
         }, 350);
         fenAvantCoup = null;
       }
+    },
+
+    attendreCase() {
+      nouvelleGeneration();
+      const moi = generation;
+      return new Promise<string>((resoudre) => {
+        cg.set({
+          movable: { color: undefined, dests: new Map() },
+          events: {
+            select: (k: Key) => {
+              if (moi !== generation) return;
+              cg.set({ events: { select: undefined } });
+              cg.selectSquare(null);
+              annulerAttente = null;
+              resoudre(k);
+            },
+          },
+        });
+        annulerAttente = () => {
+          cg.set({ events: { select: undefined } });
+          annulerAttente = null;
+        };
+      });
+    },
+
+    marquer(cases) {
+      cg.set({ highlight: { custom: new Map(Object.entries(cases).map(([c, t]) => [c as Key, `reperage-${t}`])) } });
+    },
+
+    apparence({ coordonnees, uni = false }) {
+      conteneur.classList.toggle('sans-coordonnees', !coordonnees);
+      conteneur.classList.toggle('echiquier-uni', uni);
     },
 
     fen: () => jeu.fen(),

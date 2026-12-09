@@ -26,4 +26,8 @@ describe('analyserRoute', () => {
   });
   it('rappel avec étape inconnue → rappel sans étape', () =>
     expect(analyserRoute('#/rappel/x/inconnue')).toEqual({ vue: 'rappel', moduleId: 'x' }));
+  it('entraînement aux cases', () => {
+    expect(analyserRoute('#/entrainement')).toEqual({ vue: 'entrainement' });
+    expect(versHash({ vue: 'entrainement' })).toBe('#/entrainement');
+  });
 });

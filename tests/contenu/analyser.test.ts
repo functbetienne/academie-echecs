@@ -89,6 +89,34 @@ describe('analyserModule', () => {
     expect(b.coups[2].fenApres.split(' ')[0]).toBe('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R');
   });
 
+  it('analyse un exercice de repérage : mode, nombre, camp, coordonnées, zone', () => {
+    const m = analyserModule(
+      module(`# Exercices\n::: reperage mode="nommer" nombre="12" camp="noirs" coordonnees="non" zone="centre"\nNomme chaque case.\n:::\n${EVAL}`),
+      0,
+      GLOSSAIRE,
+    );
+    const b = m.etapes[0].blocs[0];
+    if (b.type !== 'reperage') throw new Error('type ' + b.type);
+    expect(b).toMatchObject({ id: 'm/exercices/0', mode: 'nommer', nombre: 12, orientation: 'black', coordonnees: false, cases: ['d4', 'd5', 'e4', 'e5'] });
+    expect(b.consigneHtml).toContain('Nomme chaque case.');
+  });
+
+  it('repérage : valeurs par défaut (cliquer, 10 cases, Blancs, coordonnées visibles, tout l’échiquier)', () => {
+    const m = analyserModule(module(`# Exercices\n::: reperage\nTrouve les cases.\n:::\n${EVAL}`), 0, GLOSSAIRE);
+    const b = m.etapes[0].blocs[0];
+    if (b.type !== 'reperage') throw new Error('type ' + b.type);
+    expect(b).toMatchObject({ mode: 'cliquer', nombre: 10, orientation: 'white', coordonnees: true });
+    expect(b.cases).toBeUndefined();
+  });
+
+  it('refuse un repérage au mode, au nombre ou à la zone inconnus', () => {
+    const essai = (attrs: string) => () => analyserModule(module(`# Exercices\n::: reperage ${attrs}\nX\n:::\n${EVAL}`), 0, GLOSSAIRE);
+    expect(essai('mode="deviner"')).toThrow(/mode="deviner"/);
+    expect(essai('nombre="0"')).toThrow(/nombre/);
+    expect(essai('zone="lune"')).toThrow(/zone/);
+    expect(essai('coordonnees="peut-etre"')).toThrow(/coordonnees/);
+  });
+
   it('refuse une ligne dont le nombre de commentaires ne correspond pas aux coups', () => {
     expect(() =>
       analyserModule(module(`# Démonstration\n::: ligne fen="${DEPART}" coups="e2e4 e7e5"\n- Un seul.\n:::\n${EVAL}`), 0, GLOSSAIRE),

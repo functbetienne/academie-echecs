@@ -354,12 +354,14 @@ button {
   cursor: default;
 }
 
-.qcm-choix button.choix-juste {
+.qcm-choix button.choix-juste,
+.reperage-choix button.choix-juste {
   background: var(--accent-doux);
   border-color: var(--accent);
 }
 
-.qcm-choix button.choix-faux {
+.qcm-choix button.choix-faux,
+.reperage-choix button.choix-faux {
   background: var(--erreur-doux);
   border-color: var(--erreur);
 }
@@ -1159,4 +1161,95 @@ kbd {
   .partie-corps {
     grid-template-columns: 1fr;
   }
+}
+
+/* Repérage des cases (exercices et entraînement). */
+.reperage-zone,
+.entrainement-serie {
+  margin-top: 10px;
+}
+
+.reperage-avancement {
+  color: var(--texte-2);
+  font-size: 0.9rem;
+}
+
+.reperage-question {
+  margin: 8px 0;
+  font-size: 1.15rem;
+}
+
+.reperage-question strong {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.reperage-choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reperage-bouton {
+  min-width: 64px;
+  font-size: 1.05rem;
+}
+
+.reperage-retour {
+  min-height: 1.5em;
+  margin-top: 8px;
+}
+
+.reperage-zone > .bouton + .bouton,
+.reperage-zone > div + .bouton {
+  margin-top: 10px;
+}
+
+.entrainement-lien {
+  margin-top: 12px;
+}
+
+.entrainement-reglages {
+  display: grid;
+  gap: 10px;
+}
+
+.entrainement-reglage {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.entrainement-reglage-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.entrainement-reglage-titre {
+  min-width: 110px;
+  color: var(--texte-2);
+}
+
+.entrainement-reglage .bouton[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+  color: var(--accent);
+}
+
+.entrainement-record {
+  color: var(--texte-2);
+}
+
+.entrainement-chrono {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: 2rem;
+}
+
+.entrainement-score {
+  margin-top: 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
 }

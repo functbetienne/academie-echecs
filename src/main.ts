@@ -5,6 +5,7 @@ import { analyserRoute, versHash, type Route } from './app/routeur';
 import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/types';
 import { installerGlossaire } from './lecon/glossaire';
 import { afficherSequence } from './lecon/vue-lecon';
+import { afficherEntrainement } from './exercices/vue-entrainement';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
 import { ajouterTemps, minuteurEtude } from './progression/temps';
@@ -110,6 +111,11 @@ async function demarrer() {
       });
       message = undefined;
       window.scrollTo(0, 0);
+      return;
+    }
+
+    if (route.vue === 'entrainement') {
+      nettoyer = afficherEntrainement(racine, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
     }
 

@@ -79,6 +79,7 @@ import {
   type Position,
   estExercice,
 } from '../../src/contenu/types';
+import { casesDeZone } from '../../src/exercices/reperage';
 
 export class ErreurContenu extends Error {
   constructor(message: string) {
@@ -227,6 +228,37 @@ function separerCorps(lignes: string[]) {
   return { texte: texte.join('\n').trim(), choix, citations: citations.join('\n').trim() };
 }
 
+/** ::: reperage mode="cliquer|nommer|couleur" nombre="10" camp="blancs|noirs" coordonnees="oui|non" zone="tout|centre|…" */
+function analyserReperage(attrs: Record<string, string>, texte: string, id: string, ctx: Contexte): Bloc {
+  const mode = attrs.mode ?? 'cliquer';
+  if (mode !== 'cliquer' && mode !== 'nommer' && mode !== 'couleur')
+    throw new ErreurContenu(`${ctx.source} : mode="${mode}" inconnu (valeurs : cliquer, nommer, couleur)`);
+  const nombre = Number(attrs.nombre ?? 10);
+  if (!Number.isInteger(nombre) || nombre < 1 || nombre > 64)
+    throw new ErreurContenu(`${ctx.source} : nombre="${attrs.nombre}" invalide (entier de 1 à 64)`);
+  if (attrs.camp !== undefined && attrs.camp !== 'blancs' && attrs.camp !== 'noirs')
+    throw new ErreurContenu(`${ctx.source} : camp="${attrs.camp}" inconnu (valeurs : blancs, noirs)`);
+  const coord = attrs.coordonnees ?? 'oui';
+  if (coord !== 'oui' && coord !== 'non') throw new ErreurContenu(`${ctx.source} : coordonnees="${coord}" invalide (oui ou non)`);
+  const b: Bloc = {
+    type: 'reperage',
+    id,
+    mode,
+    nombre,
+    orientation: attrs.camp === 'noirs' ? 'black' : 'white',
+    coordonnees: coord === 'oui',
+    consigneHtml: rendre(texte, ctx),
+  };
+  if (attrs.zone !== undefined && attrs.zone !== 'tout') {
+    try {
+      b.cases = casesDeZone(attrs.zone);
+    } catch {
+      throw new ErreurContenu(`${ctx.source} : zone="${attrs.zone}" inconnue (tout, centre, aile-roi, aile-dame, colonne-a…h, rangee-1…8)`);
+    }
+  }
+  return b;
+}
+
 /** Analyse une suite de lignes en blocs. `prefixeId` sert à numéroter les exercices. */
 function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc[] {
   const blocs: Bloc[] = [];
@@ -275,6 +307,8 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
         ex.moteur = attrs.moteur;
       }
       blocs.push(ex);
+    } else if (type === 'reperage') {
+      blocs.push(analyserReperage(attrs, texte, `${prefixeId}/${nbExercices++}`, ctx));
     } else if (type === 'ligne') {
       blocs.push(analyserLigne(attrs, corps, ctx));
     } else if (type === 'qcm') {

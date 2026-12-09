@@ -29,7 +29,7 @@ const coups = (blocs: Bloc[]) => blocs.filter((b): b is Extract<Bloc, { type: 'e
 const cle = (fen: string) => fen.split(' ').slice(0, 2).join(' ');
 const fens = (blocs: Bloc[]) =>
   blocs.flatMap((b) =>
-    b.type === 'exercice-coup' ? [b.fen] : b.type === 'ligne' ? [b.fen, ...b.coups.map((c) => c.fenApres)] : b.position ? [b.position.fen] : [],
+    b.type === 'exercice-coup' ? [b.fen] : b.type === 'ligne' ? [b.fen, ...b.coups.map((c) => c.fenApres)] : (b.type === 'texte' || b.type === 'qcm') && b.position ? [b.position.fen] : [],
   );
 const qcmSansExplication = (blocs: Bloc[]) => blocs.filter((b) => b.type === 'qcm' && !b.explicationHtml);
 

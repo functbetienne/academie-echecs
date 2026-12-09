@@ -36,6 +36,7 @@ export function creerIdRetour(d: Date, hasard: () => number = Math.random): stri
 export function decrireOu(c: Catalogue, r: Route): string {
   if (r.vue === 'carte') return 'Parcours';
   if (r.vue === 'examen') return `Niveau ${r.niveau} › Examen`;
+  if (r.vue === 'entrainement') return 'Entraînement aux cases';
   for (const n of c.niveaux) {
     const m = n.modules.find((x) => x.id === r.moduleId);
     if (!m) continue;

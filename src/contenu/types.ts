@@ -65,6 +65,18 @@ export type Bloc =
       coups: { uci: string; libelle: string; html: string; fenApres: string }[];
     }
   | {
+      /** Repérage : une série de cases tirées au hasard, à trouver, à nommer ou dont dire la couleur. */
+      type: 'reperage';
+      id: string;
+      mode: 'cliquer' | 'nommer' | 'couleur';
+      nombre: number;
+      orientation: 'white' | 'black';
+      coordonnees: boolean;
+      /** Cases possibles ; absent = les 64. */
+      cases?: string[];
+      consigneHtml: string;
+    }
+  | {
       type: 'qcm';
       id: string;
       questionHtml: string;
@@ -74,7 +86,8 @@ export type Bloc =
       position?: Position;
     };
 
-export type BlocExercice = Extract<Bloc, { type: 'exercice-coup' | 'qcm' }>;
+export type BlocExercice = Extract<Bloc, { type: 'exercice-coup' | 'qcm' | 'reperage' }>;
+export type Reperage = Extract<Bloc, { type: 'reperage' }>;
 export type ExerciceCoup = Extract<Bloc, { type: 'exercice-coup' }>;
 export type Qcm = Extract<Bloc, { type: 'qcm' }>;
 
@@ -126,5 +139,5 @@ export interface Catalogue {
 }
 
 export function estExercice(b: Bloc): b is BlocExercice {
-  return b.type === 'exercice-coup' || b.type === 'qcm';
+  return b.type === 'exercice-coup' || b.type === 'qcm' || b.type === 'reperage';
 }

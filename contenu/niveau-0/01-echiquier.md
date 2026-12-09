@@ -45,6 +45,20 @@ Les lignes obliques sont les [[diagonale|diagonales]], fidèles à leur couleur 
 Chaque case a donc un nom unique : sa colonne, puis sa rangée. La case surlignée est **e4**. C'est la [[notation-algebrique|notation algébrique]], la langue officielle des échecs : avec elle, on peut écrire, lire et rejouer n'importe quelle partie de l'histoire.
 :::
 
+**Apprendre les cases par cœur.** Un joueur ne compte pas les cases du doigt : il les *voit*. Ce n'est pas un don, c'est une habitude, et quelques repères suffisent pour la prendre.
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,b1,c1,d1,e1,f1,g1,h1"
+**Premier repère : les colonnes portent leurs pièces.** Sur la première rangée, de *a* à *h* : tour, cavalier, fou, dame, roi, fou, cavalier, tour. La colonne *e* est celle du roi, la *d* celle de la dame, la *c* et la *f* celles des fous. Pense « colonne du roi » plutôt que « cinquième lettre ».
+:::
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a4,b4,c4,d4,e4,f4,g4,h4,a5,b5,c5,d5,e5,f5,g5,h5"
+**Deuxième repère : les rangées racontent le camp.** Les rangées 1 et 2 sont celles des Blancs, 7 et 8 celles des Noirs. Les rangées 4 et 5 coupent l'échiquier en deux : la 4 est encore dans la moitié blanche, la 5 déjà dans la moitié noire.
+:::
+
+::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,b2,c3,d4,e5,f6,g7,h8"
+**Troisième repère : la couleur d'une case se calcule.** Numérote les colonnes (a = 1, b = 2… h = 8) et ajoute le chiffre de la rangée. Total pair : la case est **foncée**. Total impair : elle est **claire**. a1 donne 1 + 1 = 2 : foncée. e4 donne 5 + 4 = 9 : claire. Pas besoin de regarder l'échiquier.
+:::
+
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="d4,e4,d5,e5"
 Quatre cases jouent un rôle à part : d4, e4, d5 et e5 forment le [[centre]], le cœur du pays, que les deux camps se disputent. Une pièce placée là rayonne dans toutes les directions. Tu verras tout au long de l'académie que la lutte pour le centre commence dès le premier coup.
 :::
@@ -59,6 +73,10 @@ Quelle est la case surlignée ?
 - [b] b3
 - [c] b6
 > Colonne *b* (deuxième lettre), rangée *6*.
+:::
+
+::: reperage mode="cliquer" nombre="4" zone="centre"
+Un premier essai : clique sur les quatre cases du centre, dans l'ordre demandé.
 :::
 
 # Démonstration
@@ -127,6 +145,30 @@ Joue **2.Cf3** : le cavalier de g1 va en f3.
 > Indice : f3 est sur la colonne *f*, deux cases devant le fou f1.
 :::
 
+::: reperage mode="cliquer" nombre="8" zone="rangee-1"
+Les colonnes, par leurs pièces de départ : clique sur chaque case de la première rangée qu'on te demande.
+:::
+
+::: reperage mode="cliquer" nombre="10"
+Partout sur l'échiquier, avec les lettres et les chiffres sur les bords pour t'aider.
+:::
+
+::: reperage mode="nommer" nombre="10"
+À l'envers : une case est marquée, donne son nom.
+:::
+
+::: reperage mode="couleur" nombre="10"
+De tête : l'échiquier est uni, dis si la case est claire ou foncée. Pense au calcul : lettre + chiffre, pair ou impair.
+:::
+
+::: reperage mode="cliquer" nombre="10" camp="noirs"
+Tu joues les Noirs : l'échiquier est retourné, mais les noms des cases ne changent pas.
+:::
+
+::: reperage mode="cliquer" nombre="10" coordonnees="non"
+Sans les lettres ni les chiffres sur les bords. Appuie-toi sur tes repères : la colonne du roi, la rangée du milieu.
+:::
+
 # Pièges
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,h8"
@@ -147,6 +189,10 @@ Tu joues les Noirs. Comment s'appelle la case du coin en bas à gauche de ton po
 - [b] h8
 - [c] a8
 > Vu des Noirs, l'échiquier est retourné : en bas à gauche se trouve h8. Les noms des cases ne dépendent jamais du camp.
+:::
+
+::: reperage mode="nommer" nombre="8" camp="noirs"
+Vu des Noirs, nomme la case marquée. Attention au piège : ne la lis pas « depuis ton côté ».
 :::
 
 # Évaluation
@@ -199,6 +245,22 @@ Comment note-t-on un coup des Noirs ?
 > Les trois points distinguent le coup noir du coup blanc du même numéro.
 :::
 
+::: reperage mode="cliquer" nombre="12" coordonnees="non"
+Sans les coordonnées : trouve chaque case. Une erreur est permise.
+:::
+
+::: reperage mode="nommer" nombre="10" coordonnees="non"
+Sans les coordonnées : nomme chaque case marquée.
+:::
+
+::: reperage mode="couleur" nombre="10"
+De tête : claire ou foncée ?
+:::
+
+::: reperage mode="cliquer" nombre="10" camp="noirs"
+Vu des Noirs : trouve chaque case.
+:::
+
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="d2d4" moteur="libre"
 Joue le pion de **d2 en d4**.
 :::
@@ -210,7 +272,7 @@ Joue le pion de **d2 en d4**.
 :::
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="e4"
-**Chaque case a un nom : sa [[colonne]], puis sa [[rangee|rangée]].** Les colonnes vont de *a* à *h*, les rangées de 1 à 8 depuis le camp blanc. La case surlignée est donc **e4**. C'est la [[notation-algebrique|notation algébrique]] : elle permet d'écrire et de rejouer n'importe quelle partie.
+**Chaque case a un nom : sa [[colonne]], puis sa [[rangee|rangée]].** Les colonnes vont de *a* à *h*, les rangées de 1 à 8 depuis le camp blanc. La case surlignée est donc **e4**. C'est la [[notation-algebrique|notation algébrique]] : elle permet d'écrire et de rejouer n'importe quelle partie. Pour voir les cases sans compter : les colonnes portent leurs pièces de départ (*d* la dame, *e* le roi), et une case est foncée quand lettre + chiffre fait un nombre pair (a = 1… h = 8).
 :::
 
 ::: position fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="a1,b2,c3,d4,e5,f6,g7,h8"
@@ -226,6 +288,46 @@ Joue le pion de **d2 en d4**.
 :::
 
 # Bonus
+
+::: reperage mode="cliquer" nombre="16"
+Une longue série, avec les coordonnées.
+:::
+
+::: reperage mode="cliquer" nombre="16" coordonnees="non"
+Une longue série, sans les coordonnées.
+:::
+
+::: reperage mode="nommer" nombre="16" coordonnees="non"
+Nomme les cases, sans les coordonnées.
+:::
+
+::: reperage mode="couleur" nombre="16"
+Claire ou foncée, seize fois de suite.
+:::
+
+::: reperage mode="cliquer" nombre="12" camp="noirs" coordonnees="non"
+Vu des Noirs, sans les coordonnées : le plus difficile.
+:::
+
+::: reperage mode="nommer" nombre="12" camp="noirs" coordonnees="non"
+Vu des Noirs, sans les coordonnées : nomme les cases.
+:::
+
+::: reperage mode="cliquer" nombre="8" zone="colonne-e" coordonnees="non"
+La colonne du roi, de e1 à e8.
+:::
+
+::: reperage mode="cliquer" nombre="8" zone="colonne-d" coordonnees="non"
+La colonne de la dame, de d1 à d8.
+:::
+
+::: reperage mode="cliquer" nombre="12" zone="aile-roi" coordonnees="non"
+L'aile roi : les colonnes e à h.
+:::
+
+::: reperage mode="cliquer" nombre="12" zone="aile-dame" coordonnees="non"
+L'aile dame : les colonnes a à d.
+:::
 
 ::: qcm reponse="a" fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1" cases="c6"
 Quelle est la case surlignée ?

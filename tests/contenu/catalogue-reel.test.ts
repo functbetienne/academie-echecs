@@ -14,7 +14,7 @@ const ATTENDUS: Record<number, string[]> = {
     'n2-italienne', 'n2-deux-cavaliers', 'n2-espagnole', 'n2-ecossaise', 'n2-gambit-roi', 'n2-viennoise', 'n2-petrov-philidor',
     'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine',
     // Avancé de la partie G : choisir ses ouvertures et les marquer (révisées en priorité dans le Rappel).
-    'n2-repertoire', 'n2-gambit-dame-refuse', 'n2-gambit-dame-accepte', 'n2-slave', 'n2-londres', 'n2-nimzo-indienne', 'n2-est-indienne', 'n2-grunfeld', 'n2-hollandaise', 'n2-benoni'],
+    'n2-repertoire', 'n2-gambit-dame-refuse', 'n2-gambit-dame-accepte', 'n2-slave', 'n2-londres', 'n2-nimzo-indienne', 'n2-est-indienne', 'n2-grunfeld', 'n2-hollandaise', 'n2-benoni', 'n2-anglaise', 'n2-reti'],
 };
 const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24 };

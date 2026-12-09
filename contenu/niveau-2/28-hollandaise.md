@@ -80,9 +80,9 @@ La Leningrad, coup par coup. Avance avec ▶ et lis chaque commentaire.
 
 ::: qcm reponse="b" fen="rnbqkbnr/ppppp3/7p/5pp1/3PP2B/8/PPP2PPP/RN1QKBNR b KQkq - 0 4"
 Pourquoi 4…gxh4?? perd-il tout de suite ?
-- [a] Parce que le pion h4 est ensuite pris par le cavalier
+- [a] Le pion h4 est ensuite pris par le cavalier
 - [b] À cause de Dh5, mat
-- [c] Parce que le roi ne peut plus roquer
+- [c] Le roi ne peut plus roquer
 > Avec les pions f, g et h avancés, rien ne peut boucher la diagonale h5-e8.
 :::
 
@@ -121,7 +121,7 @@ Dans le gambit Staunton, les Blancs ont repris en e4 avec leur cavalier, puis re
 # Limites
 
 ::: position fen="rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 0 7" fleches="f3e5,c8e6"
-**Chaque structure a son revers.** Le Stonewall laisse la case e5 et enferme le fou c8. La Leningrad laisse des cases faibles en e6 et g6. La Hollandaise donne du jeu, mais elle ne pardonne pas les approximations autour du roi.
+**Chaque structure a son revers.** Le Stonewall laisse la case e5 et enferme le fou c8. La Leningrad laisse la case e6 faible et la diagonale a2-g8 ouverte. La Hollandaise donne du jeu, mais elle ne pardonne pas les approximations autour du roi.
 :::
 
 ::: position fen="rnbqkb1r/pppp2pp/4pn2/5pB1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq - 0 4" fleches="e4e5,g5f6"
@@ -130,8 +130,8 @@ Dans le gambit Staunton, les Blancs ont repris en e4 avec leur cavalier, puis re
 
 ::: qcm reponse="c"
 Pourquoi le fou c8 est-il gêné dans le Stonewall ?
-- [a] Parce qu'il est cloué par la dame blanche
-- [b] Parce qu'il ne peut aller qu'en b7
+- [a] Il est cloué par la dame blanche
+- [b] Il ne peut aller qu'en b7
 - [c] Le pion e6 lui ferme sa diagonale
 > C'est le même problème que dans le Gambit dame refusé ; on le sort parfois par …b6 et …Fb7, ou par …Fd7-e8-h5.
 :::

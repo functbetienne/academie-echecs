@@ -30,11 +30,11 @@ Que prônaient les hypermodernes comme Nimzowitsch ?
 **Le clouage du cavalier c3.** Les Blancs voulaient jouer e4 avec l'aide du cavalier c3. Le fou b4 le cloue sur le roi : tant que le [[clouage]] dure, le cavalier ne contrôle plus vraiment e4. Le cavalier f6, lui, surveille e4 directement.
 :::
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" fleches="c4c3"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5"
 **Le grand échange : fou contre cavalier.** Les Noirs prennent souvent en c3 (…Fxc3+, bxc3). Les Blancs ont alors des [[pions doublés]] sur la colonne c, une cible pour toute la partie. En échange, ils gagnent la [[paire de fous]] et un pion de plus au centre. C'est le marché de la Nimzo-indienne : structure contre fous.
 :::
 
-::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/2PP4/P1Q5/1P2PPPP/R1B1KBNR b KQ - 0 6" fleches="d1c2"
+::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/2PP4/P1Q5/1P2PPPP/R1B1KBNR b KQ - 0 6" fleches="c3e5"
 **4.Dc2, la réponse classique.** Pour éviter les pions doublés, les Blancs jouent 4.Dc2 : si …Fxc3, la dame reprend. Le prix : la dame a bougé, et les Blancs perdent un peu de [[temps]] de développement.
 
 **La méthode**, avec les Noirs :
@@ -76,7 +76,7 @@ La variante Rubinstein, la plus jouée. Avance avec ▶ et lis chaque commentair
 :::
 
 ::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N5/1PQ1PPPP/R1B1KBNR b KQ - 0 5" fleches="a3b4,b4c3"
-**Le fou attaqué doit se décider.** Contre a3, le fou b4 n'a qu'une bonne réponse : prendre en c3. S'il recule en a5, b4 l'enferme ; s'il reste, il est pris. Un fou qui cloue est fort ; un fou qui hésite est perdu.
+**Le fou attaqué doit se décider.** Contre a3, la réponse principale du fou b4 est de prendre en c3. S'il recule en a5, b4 l'enferme ; s'il reste, il est pris. Un fou qui cloue est fort ; un fou qui hésite est perdu.
 :::
 
 ::: qcm reponse="a" fen="rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N5/1PQ1PPPP/R1B1KBNR b KQ - 0 5"
@@ -103,8 +103,8 @@ Les Noirs ont joué …d5 sans s'occuper de leur fou b4.
 
 ::: qcm reponse="c"
 Pourquoi le fou b4 contrôle-t-il e4 ?
-- [a] Parce qu'il est sur la diagonale b4-e4
-- [b] Parce qu'il protège le pion e6
+- [a] Il est sur la diagonale b4-e4
+- [b] Il protège le pion e6
 - [c] Il cloue le cavalier c3, qui défendait e4
 > Un cavalier cloué ne peut pas bouger ; il ne défend plus vraiment e4.
 :::
@@ -112,7 +112,7 @@ Pourquoi le fou b4 contrôle-t-il e4 ?
 # Pièges
 
 ::: position fen="rnbq1rk1/pppp1ppp/4pn2/b7/2PP4/P1N5/1PQ1PPPP/R1B1KBNR w KQ - 1 6" fleches="b2b4"
-**Le fou enfermé.** Contre 5.a3, les Noirs reculent parfois leur fou en a5, pour garder le clouage. Erreur : **6.b4!** et le fou n'a plus aucune case. Les pions de l'aile dame se referment sur lui comme une porte.
+**Le fou enfermé.** Contre 5.a3, les Noirs reculent parfois leur fou en a5, pour garder le clouage. Erreur : **6.b4!** Fb6 7.c5, et le fou n'a plus aucune case. Les pions de l'aile dame se referment sur lui comme une porte.
 :::
 
 ::: coup fen="rnbq1rk1/pppp1ppp/4pn2/b7/2PP4/P1N5/1PQ1PPPP/R1B1KBNR w KQ - 1 6" solution="b2b4"
@@ -121,12 +121,12 @@ Les Noirs ont reculé leur fou en a5 pour garder le clouage. Ferme la porte.
 
 # Limites
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" fleches="c1a3,f1d3"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" fleches="c1g5,f1d3"
 **Les pions doublés ne sont pas une faiblesse automatique.** Si la position s'ouvre, la paire de fous blanche devient redoutable. Les Noirs doivent garder la position **fermée** et viser c4, le pion doublé le plus exposé. Un fou contre un cavalier, c'est un pari ; il faut le jouer jusqu'au bout.
 :::
 
 ::: position fen="r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/P1NBPN2/1P3PPP/R1BQ1RK1 b - - 0 8" fleches="a3b4,d8a5"
-**Le clouage n'est pas éternel.** Ici, a3 attaque le fou b4. Si les Noirs le soutiennent par …Da5, le cavalier c3 s'échappe en a2 en attaquant le fou, et a3xb4 suit. Un clouage tient tant que le roi est derrière ; ici, c'était une dame, et elle n'était pas en sécurité.
+**Le clouage n'est pas éternel.** Ici, a3 attaque le fou b4. Si les Noirs le soutiennent par …Da5, le cavalier c3 s'échappe en a2 en attaquant le fou, et a3xb4 suit. Une fois les Blancs roqués, le clouage a disparu : Ca2 puis axb4 attrape le fou, qui n'a plus de case.
 :::
 
 ::: qcm reponse="b"
@@ -140,7 +140,7 @@ Contre les pions doublés c3-c4, les Noirs doivent-ils ouvrir la position ?
 # Évaluation
 
 ::: coup fen="r1b2rk1/pp3ppp/2n1pn2/q1pp4/1bPP4/P1NBPN2/1P3PPP/R1BQ1RK1 w - - 1 9" solution="c3a2"
-Les Noirs ont mis leur dame en a5 pour garder le fou b4. Ton cavalier cloué a une échappée.
+Les Noirs ont mis leur dame en a5 pour garder le fou b4. Ton cavalier c3 peut attaquer le fou une deuxième fois.
 :::
 
 ::: coup fen="r1b2rk1/pp2qppp/2n1pn2/2pp4/1bPP4/P1NBPN2/1P3PPP/R1BQ1RK1 w - - 1 9" solution="a3b4"
@@ -176,7 +176,7 @@ Pourquoi les Blancs jouent-ils 4.Dc2 ?
 :::
 
 ::: qcm reponse="a"
-Dans la Nimzo-indienne, quel livre Nimzowitsch a-t-il écrit en 1925 ?
+Quel livre Nimzowitsch a-t-il publié en 1925 ?
 - [a] Mon système
 - [b] L'Analyse du jeu des échecs
 - [c] Le Livre des échecs amoureux
@@ -197,7 +197,7 @@ Si les Noirs prennent en c3 et que les Blancs reprennent avec le pion b, quelle 
 **La Nimzo-indienne** : 1.d4 Cf6 2.c4 e6 3.Cc3 Fb4. Le fou cloue le cavalier c3 ; e4 est contrôlée sans pion.
 :::
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" fleches="c4c3"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5"
 **…Fxc3+ bxc3** : pions doublés contre paire de fous. Les Noirs gardent la position fermée et visent c4.
 :::
 
@@ -224,7 +224,7 @@ Le fou a5 croit être en sécurité. Détrompe-le.
 :::
 
 ::: coup fen="r1b2rk1/pp3ppp/2n1pn2/q1pp4/1bPP4/P1NBPN2/1P3PPP/R1BQ1RK1 w - - 1 9" solution="c3a2"
-Le cavalier c3 est cloué… sur une dame. Profite-en.
+Le cavalier c3 n'est plus cloué, et le fou b4 n'a plus de case. Profite-en.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1" solution="g8f6 c2c4 e7e6 b1c3 f8b4 a2a3 b4c3 b2c3 c7c5" moteur="ouverture"
@@ -237,9 +237,9 @@ Le fou b4 n'a pas bougé. Il y a des oublis qui coûtent une pièce.
 
 ::: qcm reponse="b"
 Pourquoi parle-t-on de défense « indienne » ?
-- [a] Parce qu'elle vient d'un manuscrit indien
+- [a] Elle vient d'un manuscrit indien
 - [b] Pour les défenses en 1…Cf6 contre 1.d4
-- [c] Parce qu'elle ne se joue qu'avec les Blancs
+- [c] Elle ne se joue qu'avec les Blancs
 > Le nom vient des fianchettos, chers aux joueurs indiens du XIXᵉ siècle, et désigne aujourd'hui les défenses en 1…Cf6.
 :::
 
@@ -277,8 +277,8 @@ Dans la variante Rubinstein, quel coup blanc ouvre la diagonale du fou f1 ?
 
 ::: qcm reponse="c"
 Pourquoi les Noirs ne poussent-ils pas tout de suite …d5 dans la Nimzo-indienne ?
-- [a] Parce que ce coup est interdit avant le roque
-- [b] Parce que le pion d5 serait pris par le cavalier f3
+- [a] Ce coup est interdit avant le roque
+- [b] Le pion d5 serait pris par le cavalier f3
 - [c] Ils clouent et roquent d'abord
 > Les Noirs ne sont pas pressés : …d5 viendra au bon moment.
 :::

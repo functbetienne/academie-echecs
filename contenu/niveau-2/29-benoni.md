@@ -8,7 +8,7 @@ repertoire: true
 
 En 1825, un auteur allemand, Aaron Reinganum, publie un livre sur les défenses contre les gambits. Il l'intitule *Ben-Oni*, d'après un mot hébreu que l'on traduit par « fils de ma douleur ». Le nom est resté à une défense qui, longtemps, a fait souffrir… surtout ceux qui la jouaient.
 
-::: position fen="rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 6" fleches="c5c4,d5d6"
+::: position fen="rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 6" fleches="c5c4,e2e4"
 La **Benoni moderne** naît au XXᵉ siècle : 1.d4 Cf6 2.c4 c5 3.d5 e6. Les Noirs déséquilibrent tout de suite la [[structure de pions]]. Chaque camp reçoit une [[majorité de pions]] sur une aile différente : les Blancs au centre, les Noirs à l'[[aile dame]].
 :::
 
@@ -75,7 +75,7 @@ La Benoni moderne, coup par coup. Avance avec ▶ et lis chaque commentaire.
 :::
 
 ::: position fen="rnbqk2r/pp3pbp/3p1np1/1BpP4/4PP2/2N5/PP4PP/R1BQK1NR b KQkq - 2 8" fleches="b5e8,f4f5"
-**L'attaque Taimanov.** Avec f4 et Fb5+, les Blancs jouent agressivement. L'échec gêne beaucoup : le cavalier b8 ne peut pas s'interposer en c6, où d5 le prendrait. Les Noirs répondent par …Cfd7, …Cbd7 ou …Fd7, mais leur position devient délicate.
+**L'attaque Taimanov.** Avec f4 et Fb5+, les Blancs jouent agressivement. L'échec gêne beaucoup : le cavalier b8 ne peut pas s'interposer en c6, où d5 le prendrait. Les Noirs répondent par …Cfd7 (le plus sûr) ou …Fd7 ; …Cbd7? se heurte à e5. Dans tous les cas, leur position devient délicate.
 :::
 
 ::: position fen="rnbq1rk1/p4pbp/3p1np1/1ppP4/4P3/2NB1N1P/PP3PP1/R1BQK2R w KQ - 0 10" fleches="b5b4,f6e4"
@@ -84,9 +84,9 @@ La Benoni moderne, coup par coup. Avance avec ▶ et lis chaque commentaire.
 
 ::: qcm reponse="b" fen="rnbqk2r/pp3pbp/3p1np1/1BpP4/4PP2/2N5/PP4PP/R1BQK1NR b KQkq - 2 8"
 Pourquoi les Noirs ne peuvent-ils pas répondre à Fb5+ par …Cc6 ?
-- [a] Parce que le cavalier c6 serait cloué sur la dame
-- [b] Parce que le pion d5 prendrait le cavalier
-- [c] Parce que la case c6 est occupée
+- [a] Le cavalier c6 serait cloué sur la dame
+- [b] Le pion d5 prendrait le cavalier
+- [c] La case c6 est occupée
 > Le pion d5 contrôle c6 : le cavalier y serait pris aussitôt.
 :::
 
@@ -125,7 +125,7 @@ Ton cavalier s'est sacrifié en e4, et les Blancs l'ont pris. Trouve l'échec qu
 # Limites
 
 ::: position fen="r1bqr1k1/p1n2pbp/1p1p1np1/2pP4/P3P3/2N2P2/1P1NB1PP/R1BQ1RK1 w - - 0 13" fleches="d2c4,c4d6"
-**Une défense active, mais une structure fragile.** Le pion d6 est une faiblesse permanente : il ne peut être défendu que par des pièces. Si les Blancs bloquent l'aile dame (a4, Cc4) sans laisser e5 se faire, les Noirs peuvent manquer de plan. La Benoni demande de l'activité ; passive, elle souffre.
+**Une défense active, mais une structure fragile.** Le pion d6 est une faiblesse permanente : il ne peut être défendu que par des pièces. Si les Blancs bloquent l'aile dame (a4, Cc4) tout en préparant e5, les Noirs peuvent manquer de plan. La Benoni demande de l'activité ; passive, elle souffre.
 :::
 
 ::: position fen="rnbqk2r/pp3pbp/3p1np1/1BpP4/4PP2/2N5/PP4PP/R1BQK1NR b KQkq - 2 8" fleches="e4e5"
@@ -266,8 +266,8 @@ Quel joueur d'attaque a souvent joué la Benoni ?
 Pourquoi les Blancs reprennent-ils en d5 avec le pion c ?
 - [a] Pour garder un pion avancé en d5
 - [b] Pour ouvrir la colonne e à leur tour
-- [c] Parce que la dame ne peut pas reprendre
-> Le pion d5 gêne les pièces noires et soutient la future poussée e5.
+- [c] La dame ne peut pas reprendre
+> Le pion d5 gêne les pièces noires (c6, e6) et donne de l'espace pour e4-e5.
 :::
 
 ::: qcm reponse="b"

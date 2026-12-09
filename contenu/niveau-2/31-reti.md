@@ -9,7 +9,7 @@ repertoire: true
 En 1924, au grand tournoi de New York, **José Raúl Capablanca** n'a pas perdu une seule partie depuis huit ans. Face à lui, le Tchécoslovaque **Richard Réti** ouvre par un coup discret : **1.Cf3**. À la fin de la partie, l'invincible a perdu.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1" fleches="f3d4,f3e5"
-Réti (1889-1929) est l'un des penseurs des [[hypermodernes]]. Dans son livre *Les Idées nouvelles aux échecs*, il défend une idée qui choque : ne pas occuper le centre tout de suite, mais le **viser**, avec des pièces et des pions de côté. L'ouverture qui porte son nom en est la démonstration.
+Réti (1889-1929) est l'un des penseurs des [[hypermodernes]]. Dans un livre sur les idées nouvelles aux échecs (1922), il défend une idée qui choque : ne pas occuper le centre tout de suite, mais le **viser**, avec des pièces et des pions de côté. L'ouverture qui porte son nom en est la démonstration.
 :::
 
 ::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2" fleches="c4d5"
@@ -76,7 +76,7 @@ La Réti avec double fianchetto. Avance avec ▶ et lis chaque commentaire.
 :::
 
 ::: position fen="r2q1rk1/pp1n1ppp/2pb1n2/3pp3/2P3b1/1P1P1NP1/PB1NPPBP/R2Q1RK1 w - - 0 10" fleches="c4d5"
-**Le système à la Réti.** Ici, les Noirs ont construit un grand centre (c6, d5, e5). Les Blancs le minent de côté avec cxd5 : après …cxd5, le fou g2 et la tour c1 trouveront des cibles. Il faut savoir reprendre au bon moment, des deux côtés.
+**Le système à la Réti.** Ici, les Noirs ont construit un grand centre (c6, d5, e5). Les Blancs le minent de côté avec cxd5 : après …cxd5, le fou g2 et une tour sur la colonne c trouveront des cibles. Il faut savoir reprendre au bon moment, des deux côtés.
 :::
 
 ::: position fen="rnbqkbnr/ppp1pppp/8/8/Q1p5/5N2/PP1PPPPP/RNB1KB1R b KQkq - 1 3" fleches="a4c4"
@@ -115,14 +115,14 @@ Que contrôle le cavalier f3 dès le premier coup ?
 
 # Pièges
 
-::: position fen="r1bqkbnr/ppp1pppp/2n5/8/2PP4/5N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4" fleches="d4d5,f6d4"
-**Le pion qui chasse.** Après 2…d4 3.e3 Cc6 4.exd4, le pion d4 blanc attaque déjà c6 de loin : s'il avance en d5, le cavalier doit fuir. Les Noirs reprennent donc **4…Cxd4** tout de suite. Tout autre coup permet d5, avec un pion de plus et un cavalier chassé.
+::: position fen="r1bqkbnr/ppp1pppp/2n5/8/2PP4/5N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4" fleches="d4d5,c6d4"
+**Le pion qui chasse.** Après 2…d4 3.e3 Cc6 4.exd4, le pion d4 blanc menace d'avancer en d5 et d'attaquer c6 : le cavalier devrait fuir. Les Noirs reprennent donc **4…Cxd4** tout de suite. Tout autre coup permet d5, avec un pion de plus et un cavalier chassé.
 :::
 
 ::: qcm reponse="c" fen="r1bqkbnr/ppp1pppp/2n5/8/2PP4/5N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4"
 Pourquoi les Noirs doivent-ils reprendre en d4 tout de suite ?
-- [a] Parce que le roi noir est en échec
-- [b] Parce que le fou c8 est attaqué
+- [a] Le roi noir est en échec
+- [b] Le fou c8 est attaqué
 - [c] Sinon, d5 chasse le cavalier avec un pion de plus
 > Le pion d4 blanc avancerait en d5 en gagnant un temps sur le cavalier c6.
 :::
@@ -253,8 +253,8 @@ En quelle année Réti a-t-il battu Capablanca à New York ?
 
 ::: qcm reponse="c"
 Pourquoi dit-on que la Réti est une ouverture « de patience » ?
-- [a] Parce qu'elle se joue en partie lente seulement
-- [b] Parce qu'elle oblige à attendre le 20ᵉ coup pour roquer
+- [a] Elle se joue en partie lente seulement
+- [b] Elle oblige à attendre le 20ᵉ coup pour roquer
 - [c] Sa force apparaît au milieu de partie
 > Les Blancs préparent leurs pièces avant d'ouvrir le jeu.
 :::

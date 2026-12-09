@@ -13,7 +13,7 @@ Elle doit son nom à l'Autrichien **Ernst Grünfeld**, qui l'introduit dans les 
 :::
 
 ::: position fen="rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7" fleches="g7d4"
-C'est l'enfant le plus audacieux des [[hypermodernes]]. Plus tard, **Bobby Fischer** et **Garry Kasparov** la jouent dans les plus grands matchs. Les Blancs ont un centre magnifique ; les Noirs ont un fou g7 qui le regarde fixement. La partie dira lequel des deux avait raison.
+C'est l'enfant le plus audacieux des [[hypermodernes]]. Plus tard, **Bobby Fischer** et **Garry Kasparov** la jouent au plus haut niveau. Les Blancs ont un centre magnifique ; les Noirs ont un fou g7 qui le regarde fixement. La partie dira lequel des deux avait raison.
 :::
 
 ::: qcm reponse="b"
@@ -83,8 +83,8 @@ La variante d'échange, coup par coup. Avance avec ▶ et lis chaque commentaire
 ::: qcm reponse="a" fen="r1b2rk1/pp2ppbp/2n2np1/2q5/5B2/1BN1PN2/PP3PPP/2RQ1RK1 b - - 3 11"
 Pourquoi la dame noire en c5 doit-elle se méfier du cavalier c3 ?
 - [a] Il cache la tour c1, qui viserait la dame s'il bougeait
-- [b] Parce qu'il peut la prendre directement
-- [c] Parce qu'il protège le roi blanc
+- [b] Il peut la prendre directement
+- [c] Il protège le roi blanc
 > C'est une attaque à la découverte en préparation.
 :::
 
@@ -181,7 +181,7 @@ Combien de pièces noires attaquent souvent d4 dans la variante d'échange ?
 - [a] Trois : fou g7, pion c5 et cavalier c6
 - [b] Une seule, le fou g7
 - [c] Aucune, les Noirs défendent
-> Parfois quatre, avec …Fg4 contre son défenseur ou …Dd8-a5.
+> Parfois quatre, avec la dame d8 sur la colonne d ou …Fg4 contre le cavalier e2.
 :::
 
 ::: qcm reponse="b"
@@ -253,7 +253,7 @@ Pourquoi les Noirs échangent-ils les cavaliers en c3 ?
 :::
 
 ::: qcm reponse="b"
-Où le fou blanc vise-t-il depuis c4 ?
+Que vise le fou blanc depuis c4 ?
 - [a] Le pion a7
 - [b] Le pion f7
 - [c] La case d5, pour la contrôler

@@ -13,9 +13,9 @@ Quelles sont les quatre cases du centre ?
 
 ::: qcm reponse="c"
 Pourquoi éviter de jouer deux fois la même pièce dans l'ouverture ?
-- [a] Parce que le règlement l'interdit avant le dixième coup
-- [b] Parce que la pièce s'use et perd de sa valeur
-- [c] Parce qu'on perd un temps de développement
+- [a] Le règlement l'interdit avant le dixième coup
+- [b] La pièce s'use et perd de sa valeur
+- [c] On perd un temps de développement
 > Chaque coup doit, si possible, sortir une nouvelle pièce.
 :::
 
@@ -26,24 +26,24 @@ Tu as les Noirs. Ton pion a6 attaque le fou b5 ; les Blancs ont poussé d4.
 ::: qcm reponse="a"
 Pourquoi sortir la dame trop tôt est-il risqué ?
 - [a] Les pièces adverses l'attaquent en se développant
-- [b] Parce qu'elle ne peut plus revenir en arrière
-- [c] Parce qu'elle bloque le roque
+- [b] Elle ne peut plus revenir en arrière une fois sortie
+- [c] Elle empêche le roi de roquer de ce côté
 > Chaque attaque contre la dame fait gagner un temps à l'adversaire.
 :::
 
 ::: qcm reponse="b"
-Quel pion est le point faible du roque noir au début de la partie ?
-- [a] Le pion h7, sur le bord
+Quel pion est le point faible du camp noir au début de la partie ?
+- [a] Le pion h7
 - [b] Le pion f7
-- [c] Le pion a7, loin de tout
+- [c] Le pion a7
 > Seul le roi le protège tant qu'il n'a pas roqué.
 :::
 
 ::: qcm reponse="d"
 Quelle pièce mineure est souvent plus forte dans une position ouverte ?
-- [a] Le cavalier, toujours
-- [b] Aucune, elles se valent toujours
-- [c] Le cavalier, s'il a un avant-poste
+- [a] Le cavalier
+- [b] Aucune des deux
+- [c] Ça dépend des pions doublés
 - [d] Le fou
 > Les diagonales ouvertes donnent au fou toute sa portée.
 :::
@@ -63,8 +63,8 @@ Où va le fou blanc dans l'Italienne ?
 ::: qcm reponse="a"
 Quel coup noir caractérise la défense des deux cavaliers ?
 - [a] 3…Cf6
-- [b] 3…Fc5, qui développe le fou
-- [c] 3…d6, qui protège e5
+- [b] 3…Fc5
+- [c] 3…d6
 > Les Noirs contre-attaquent e4 au lieu de développer le fou.
 :::
 
@@ -106,9 +106,9 @@ Que donnent les Blancs dans le Gambit du roi ?
 
 ::: qcm reponse="b"
 Quel est le coup typique de la Viennoise ?
-- [a] 2.Cf3, contre le pion e5
+- [a] 2.Cf3
 - [b] 2.Cc3
-- [c] 2.d4, qui ouvre le centre
+- [c] 2.d4
 > Le cavalier sort avant le pion f, qui avancera parfois en f4.
 :::
 
@@ -118,17 +118,17 @@ Tu as les Noirs. Le cavalier blanc vient de sauter en g5 pour attaquer f7. Ton f
 
 ::: qcm reponse="c"
 Dans la Petrov, pourquoi les Noirs ne reprennent-ils pas tout de suite le pion e4 après 3.Cxe5 ?
-- [a] Parce que le cavalier f6 est cloué
-- [b] Parce que le pion e4 est empoisonné par le fou c4
-- [c] Parce que la colonne e s'ouvrirait contre leur roi
+- [a] Le cavalier f6 est cloué
+- [b] Le pion e4 est empoisonné par le fou c4
+- [c] La colonne e s'ouvrirait contre leur roi
 > Ils jouent d'abord …d6 pour chasser le cavalier.
 :::
 
 ::: qcm reponse="b"
 Quel coup noir définit la défense Philidor ?
-- [a] 2…Cc6, qui développe une pièce
+- [a] 2…Cc6
 - [b] 2…d6
-- [c] 2…f6, qui soutient e5
+- [c] 2…f6
 > Le pion d6 protège e5, mais enferme le fou f8.
 :::
 
@@ -246,7 +246,7 @@ Dans le Gambit dame accepté, que font les Blancs du pion c4 ?
 - [a] Ils le récupèrent, souvent avec le fou
 - [b] Ils le laissent aux Noirs pour toujours
 - [c] Ils l'échangent contre le pion d5
-> Comme son nom l'indique, ce n'est pas vraiment un gambit.
+> Malgré son nom, ce n'est pas vraiment un gambit.
 :::
 
 ::: qcm reponse="b"
@@ -259,8 +259,8 @@ Pourquoi les Noirs jouent-ils 2…c6 dans la Slave ?
 
 ::: qcm reponse="c"
 Où va le fou c1 dans le Système de Londres ?
-- [a] En g5, contre le cavalier f6
-- [b] En b2, en fianchetto
+- [a] En g5
+- [b] En b2
 - [c] En f4
 > Le fou sort avant e3, qui l'aurait enfermé.
 :::
@@ -268,8 +268,8 @@ Où va le fou c1 dans le Système de Londres ?
 ::: qcm reponse="a"
 Quel coup du Système de Londres prépare une attaque contre h7 ?
 - [a] Fd3
-- [b] a3, qui prépare b4
-- [c] Cbd2, qui soutient e4
+- [b] a3
+- [c] Cbd2
 > Le fou d3 vise h7, avec la dame ou le cavalier en renfort.
 :::
 
@@ -307,9 +307,9 @@ Que conteste la Grünfeld dès le troisième coup ?
 
 ::: qcm reponse="b"
 Dans la Grünfeld, quelle case les Noirs assiègent-ils ?
-- [a] La case e4, avec le cavalier
+- [a] La case e4
 - [b] La case d4
-- [c] La case b2, avec la dame
+- [c] La case b2
 > Le fou g7, le pion c5 et le cavalier c6 visent d4.
 :::
 
@@ -393,7 +393,7 @@ Qu'est-ce qu'un piège ?
 Quel est le mat le plus rapide possible ?
 - [a] Le mat du berger
 - [b] Le mat de Légal
-- [c] Le mat du fou
+- [c] Le mat du lion
 > Après f3 (ou f4) et g4, Dh4 est mat au deuxième coup.
 :::
 

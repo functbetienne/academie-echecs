@@ -115,7 +115,7 @@ Où va le fou f1 dans l'Anglaise ?
 # Pièges
 
 ::: position fen="rnbqkb1r/ppp2ppp/5n2/3Np3/2P5/6P1/PP1PPP1P/R1BQKBNR b KQkq - 0 4" fleches="f6d5,c4d5"
-**Reprendre avec la bonne pièce.** Contre …d5, il faut reprendre avec le **pion** c4. Si le cavalier prend (Cxd5?), les Noirs reprennent avec leur cavalier, et après cxd5 Dxd5, leur dame est au centre et un pion de plus est à eux. Un échange mal choisi coûte un pion.
+**Reprendre avec la bonne pièce.** Contre …d5, il faut reprendre avec le **pion** c4. Si le cavalier prend (Cxd5?), les Noirs reprennent avec leur cavalier, et après cxd5 Dxd5, leur dame, centralisée, attaque la tour h1 et gagne du temps. Un échange mal choisi offre l'initiative.
 :::
 
 ::: coup fen="rnbqkb1r/ppp2ppp/5n2/3Np3/2P5/6P1/PP1PPP1P/R1BQKBNR b KQkq - 0 4" solution="f6d5"
@@ -167,7 +167,7 @@ Contre …d5 dans la Sicilienne inversée, avec quoi reprend-on en d5 ?
 - [a] Avec le cavalier c3
 - [b] Avec le pion c4
 - [c] Avec la dame
-> Le pion reprend ; le cavalier, lui, laisserait un pion aux Noirs.
+> Le pion reprend ; le cavalier, lui, laisserait la dame noire s'installer au centre avec gain de temps.
 :::
 
 ::: qcm reponse="c"
@@ -240,8 +240,8 @@ Tu as les Noirs. Le cavalier blanc s'est réfugié en e5. Est-ce vraiment un ref
 
 ::: qcm reponse="c"
 Pourquoi parle-t-on d'un « caméléon » pour l'Anglaise ?
-- [a] Parce qu'elle se joue avec les deux couleurs à la fois
-- [b] Parce qu'elle change de nom selon les pays
+- [a] Elle se joue avec les deux couleurs à la fois
+- [b] Elle change de nom selon les pays
 - [c] Elle peut transposer vers d'autres ouvertures
 > Selon les réponses noires, l'Anglaise rejoint parfois le Gambit dame ou les Indiennes.
 :::
@@ -271,10 +271,10 @@ Que doit faire le cavalier blanc f3 quand …e4 l'attaque ?
 :::
 
 ::: qcm reponse="a"
-Quel pion blanc reste souvent en d3 dans l'Anglaise ?
-- [a] Le pion d
-- [b] Le pion e
-- [c] Le pion c
+Où les Blancs placent-ils souvent leur pion d dans l'Anglaise ?
+- [a] En d3
+- [b] En d4
+- [c] En d5
 > Les Blancs ne poussent pas tout de suite d4 : ils contrôlent le centre de côté.
 :::
 

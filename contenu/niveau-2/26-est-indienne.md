@@ -9,7 +9,7 @@ repertoire: true
 Il existe des défenses qui attendent l'erreur, et d'autres qui la provoquent. L'Est-indienne appartient à la seconde famille. Les Noirs y laissent les Blancs bâtir un centre immense… pour mieux le prendre d'assaut ensuite.
 
 ::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5" fleches="g7d4"
-Après 1.d4 Cf6 2.c4 g6 3.Cc3 Fg7, le fou noir s'installe en [[fianchetto]] et vise le centre de loin. Les Blancs prennent tout : c4, d4, e4. Longtemps, on a jugé cette générosité suicidaire. Après 1945, une génération de joueurs soviétiques, dont **David Bronstein** et **Isaac Boleslavsky**, montre qu'elle cache une contre-attaque redoutable.
+Après 1.d4 Cf6 2.c4 g6 3.Cc3 Fg7, le fou noir s'installe en [[fianchetto]] et vise le centre de loin. Les Blancs prennent tout : c4, d4, e4. Longtemps, on a jugé cette générosité imprudente. Après 1945, une génération de joueurs soviétiques, dont **David Bronstein** et **Isaac Boleslavsky**, montre qu'elle cache une contre-attaque redoutable.
 :::
 
 ::: position fen="r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 w - - 0 11" fleches="f5f4,g6g5"
@@ -27,7 +27,7 @@ Quelle est l'idée de l'Est-indienne ?
 # Théorie
 
 ::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5" fleches="g7d4,e7e5"
-**Le fianchetto et le coup …d6.** Le fou g7 vise d4 sur la grande [[diagonale]]. Le pion d6 prépare **…e5**, le coup qui défie le centre blanc. Sans lui, les Noirs seraient simplement écrasés d'espace ; avec lui, le combat commence.
+**Le fianchetto et le coup …d6.** Le fou g7 vise d4 sur la grande [[diagonale]]. Le pion d6 prépare **…e5**, le coup qui défie le centre blanc. Sans lui, les Noirs seraient simplement étouffés par l'espace blanc ; avec lui, le combat commence.
 :::
 
 ::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" fleches="c4c5,f7f5"
@@ -71,7 +71,7 @@ La ligne classique, jusqu'au début de la course. Avance avec ▶ et lis chaque 
 - Le cavalier attaque d4 une deuxième fois.
 - Les Blancs ferment le centre et gagnent un temps sur le cavalier.
 - Le cavalier part vers l'aile roi.
-- Le cavalier prépare c5 depuis d3.
+- Le cavalier se dirige vers d3, d'où il soutiendra c5.
 - Le cavalier f6 libère la route du pion f.
 - Le cavalier arrive en d3 : c5 se prépare.
 - La course commence : …f5 attaque e4, …f4 et …g5 suivront.
@@ -137,10 +137,10 @@ Le cavalier noir est parti en a5 pour attaquer ton pion c4. Montre-lui qu'il n'y
 
 ::: qcm reponse="c"
 Pourquoi 8…Cxe4?! ne fonctionne-t-il pas contre 8.d5 ?
-- [a] Parce que le fou g7 est cloué
-- [b] Parce que la dame blanche prend le cavalier e4
+- [a] Le fou g7 est cloué
+- [b] La dame blanche prend le cavalier e4
 - [c] Le cavalier c6 reste attaqué par d5
-> Après 9.Cxe4, les Noirs ont deux pièces en prise et une seule réponse.
+> Après 9.Cxe4, les Noirs ont perdu un cavalier, et le second reste attaqué par d5.
 :::
 
 # Évaluation

@@ -5,7 +5,7 @@ ordre: 32
 ---
 # Histoire
 
-Au XVIIIᵉ siècle, au café de la Régence, à Paris, les joueurs se pressent autour des tables. Le maître des lieux s'appelle **Légal de Kermeur**, et il a un tour favori : il laisse prendre sa dame, puis il mate aussitôt avec ses pièces mineures. Le mat porte encore son nom.
+Au XVIIIᵉ siècle, au café de la Régence, à Paris, les joueurs se pressent autour des tables. Le meilleur joueur des lieux s'appelle **Légal de Kermeur**, et il a un tour favori : il laisse prendre sa dame, puis il mate aussitôt avec ses pièces mineures. Le mat porte encore son nom.
 
 ::: position fen="r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
 Depuis, chaque ouverture a ses pièges, et beaucoup portent un nom : le **piège de la canne à pêche**, le **piège sibérien**, le **piège Kieninger**, le **piège Mortimer**. On attribue ce dernier au journaliste James Mortimer, au XIXᵉ siècle. Certains ont attrapé des maîtres ; la plupart attrapent surtout ceux qui jouent vite.
@@ -43,7 +43,7 @@ Ici, dans la Caro-Kann, les Noirs viennent de jouer …Cgf6. Le pion e7 est clou
 2. **Pourquoi m'offre-t-il cela ?** Un cadeau trop beau cache souvent un fil.
 3. **Quels sont ses échecs, ses prises et ses menaces** après mon coup ?
 
-Ici, les Blancs ont avancé leurs pions f et g sans se poser ces questions. La diagonale h4-e1 est ouverte : Dh4 est mat. C'est le **mat du fou**, le plus rapide possible.
+Ici, les Blancs ont avancé leurs pions f et g sans se poser ces questions. La diagonale h4-e1 est ouverte : Dh4 est mat. C'est le [[mat du lion]], le plus rapide possible.
 :::
 
 ::: qcm reponse="b"
@@ -64,22 +64,22 @@ Le piège sibérien, dans le gambit Smith-Morra. Avance avec ▶ et lis chaque c
 - Les Noirs prennent.
 - Le gambit Smith-Morra : un deuxième pion offert.
 - Les Noirs prennent encore.
-- Les Blancs reprennent avec un cavalier : ils ont deux pièces sorties pour un pion.
+- Les Blancs reprennent avec un cavalier : en échange du pion, ils ont de l'avance de développement et des lignes ouvertes.
 - Développement.
 - Développement.
-- Le pion e6 ferme la diagonale du fou c4.
+- Le pion e6 ferme d'avance la diagonale a2-g8 au futur fou c4.
 - Le fou vise f7.
-- La dame vise c4 et, de loin, la case h2.
+- La dame vise, de loin, la case h2.
 - Les Blancs roquent.
 - Développement.
 - La dame protège le fou c4.
 - Le cavalier vise h2 avec la dame : l'appât est posé.
 - Les Blancs chassent le cavalier… et tombent dans le piège.
-- Le cavalier attaque la dame e2. Si Cxd4, Dh2 est mat ; si la dame fuit, Dh2 est mat aussi.
+- Le cavalier attaque la dame e2. Si Cxd4, …Dh2 est mat ; si la dame fuit, …Cxf3+ puis …Dh2 mat.
 :::
 
 ::: position fen="r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6" fleches="h3g4,h5h4"
-**La canne à pêche**, dans l'Espagnole. Les Noirs ont joué …Cg4 puis …h5 : le cavalier semble offert. Si hxg4? hxg4, le cavalier f3 est attaqué, et dès qu'il bouge, …Dh4 arrive par la colonne h, ouverte, avec mat. Mais si les Blancs ne mordent pas (c3 ou d4), les Noirs ont seulement perdu du temps.
+**La canne à pêche**, dans l'Espagnole. Les Noirs ont joué …Cg4 puis …h5 : le cavalier semble offert. Si hxg4? hxg4, le cavalier f3 est attaqué, et dès qu'il bouge, …Dh4 arrive par la colonne h, ouverte, et le mat suit. Mais si les Blancs ne mordent pas (c3 ou d4), les Noirs ont seulement perdu du temps.
 :::
 
 ::: position fen="r1bqkb1r/pp1pnppp/2p2n2/4N3/2B1P3/3P4/PPP2PPP/RNBQK2R b KQkq - 1 6" fleches="d8a5"
@@ -119,7 +119,7 @@ Quelle question faut-il se poser quand l'adversaire offre une pièce ?
 # Pièges
 
 ::: position fen="r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8" fleches="e5d3,e7e1"
-**Le piège Kieninger**, dans le gambit de Budapest. Les Blancs viennent de prendre le fou b4 avec leur pion a. Mais le pion e2 est cloué par la dame e7 sur la colonne e : il ne peut plus prendre en d3. Et le roi n'a aucune case de fuite.
+**Le piège Kieninger**, dans le gambit de Budapest. Les Blancs viennent de prendre le fou b4 avec leur pion a. Dès que le cavalier quitte e5, la dame e7 cloue le pion e2 sur la colonne e : il ne pourra pas prendre en d3. Et le roi n'a aucune case de fuite.
 :::
 
 ::: coup fen="r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8" solution="e5d3"
@@ -133,7 +133,7 @@ Tu as les Noirs. Le piège Mortimer : ton pion c6 a chassé le fou. Récupère t
 # Limites
 
 ::: position fen="r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6" fleches="c2c3,d2d4"
-**Un piège n'est pas un plan.** Si l'adversaire ne mord pas, celui qui l'a tendu a souvent une moins bonne position. Ici, après …h5, les Blancs jouent c3 ou d4 et ont un net avantage. Tendre des pièges en jouant de mauvais coups, c'est jouer « à l'espoir ».
+**Un piège n'est pas un plan.** Si l'adversaire ne mord pas, celui qui l'a tendu a souvent une moins bonne position. Ici, après …h5, les Blancs jouent c3 ou d4 et se retrouvent mieux. Tendre des pièges en jouant de mauvais coups, c'est jouer « à l'espoir ».
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
@@ -165,7 +165,7 @@ Tu as les Noirs. Ton pion c6 a chassé le fou blanc en a4. Le cavalier e5 n'est 
 :::
 
 ::: coup fen="rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5" solution="e5c6"
-Dans la Petrov, les Noirs ont pris en e4 trop tôt, puis ont reculé leur cavalier en f6. Ta dame et leur dame sont sur la même colonne.
+Dans la Petrov, les Noirs ont pris en e4 trop tôt, puis ont reculé leur cavalier en f6. Ta dame et leur roi sont sur la même colonne.
 :::
 
 ::: qcm reponse="c"
@@ -186,9 +186,9 @@ Dans le piège sibérien, quelle case le cavalier g4 et la dame c7 visent-ils ?
 
 ::: qcm reponse="b"
 Dans le piège Kieninger, pourquoi le pion e2 ne peut-il pas prendre le cavalier d3 ?
-- [a] Parce que le cavalier est protégé par la dame
+- [a] Le cavalier est protégé par la dame
 - [b] Il est cloué par la dame e7
-- [c] Parce qu'un pion ne prend jamais vers l'arrière
+- [c] Un pion ne prend jamais vers l'arrière
 > La dame noire, sur la colonne e, cloue le pion devant le roi.
 :::
 
@@ -249,11 +249,11 @@ De mémoire : le piège Kieninger.
 :::
 
 ::: qcm reponse="a"
-À quel animal compare-t-on souvent celui qui tombe dans un piège ?
-- [a] Un poisson qui mord à l'hameçon
-- [b] Un lion qui chasse en plein jour
-- [c] Un aigle qui plane au-dessus du plateau
-> L'appât cache le fil ; le poisson ne voit que l'appât.
+Dans le mat étouffé de la Caro-Kann, pourquoi le pion e7 ne peut-il pas prendre le cavalier d6 ?
+- [a] Il est cloué par la dame e2
+- [b] Il est bloqué par le fou f8
+- [c] Il a déjà joué son double pas
+> La dame e2, sur la colonne e, cloue le pion devant le roi.
 :::
 
 ::: qcm reponse="b"
@@ -274,7 +274,7 @@ Quelle idée tactique utilise le piège Mortimer ?
 
 ::: qcm reponse="a"
 Quel est le mat le plus rapide possible aux échecs ?
-- [a] Le mat du fou, en deux coups
+- [a] Le mat du lion, en deux coups
 - [b] Le mat du berger, en quatre coups
 - [c] Le mat de Légal, en sept coups
 > Après f3 (ou f4) et g4, Dh4 est mat.
@@ -291,7 +291,7 @@ Quelle pièce les Noirs choisissent-ils à la fin du piège de Lasker ?
 ::: qcm reponse="c"
 Dans le piège de l'éléphant, pourquoi les Noirs laissent-ils leur dame ?
 - [a] Pour obtenir une tour et deux fous en échange
-- [b] Parce que la dame était de toute façon perdue
+- [b] La dame était de toute façon perdue
 - [c] Pour gagner une pièce grâce à …Fb4+
 > Après …Fb4+, les Blancs doivent rendre la dame, et les Noirs restent avec une pièce de plus.
 :::

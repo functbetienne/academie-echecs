@@ -224,6 +224,10 @@ Les Noirs viennent de jouer e7-e5. Gagne la partie.
 
 # Bonus
 
+::: reperage mode="nommer" nombre="10" camp="noirs"
+Révision de l'échiquier : vu des Noirs, nomme chaque case marquée.
+:::
+
 ::: qcm reponse="b"
 Où va le roi blanc lors du grand roque ?
 - [a] b1

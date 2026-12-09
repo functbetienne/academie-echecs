@@ -120,6 +120,7 @@ Que prépare 4.h4 contre 3…g5 ?
 
 ::: coup fen="rnbqk1nr/pppp1ppp/8/2b1P3/4P3/8/PPPP2PP/RNBQKBNR b KQkq - 0 3" solution="d8h4"
 Tu as les Noirs. Les Blancs ont pris ton pion e5 au troisième coup. Montre-leur ce qu'ils ont ouvert.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 # Limites

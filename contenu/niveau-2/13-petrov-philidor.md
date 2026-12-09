@@ -128,6 +128,7 @@ Dans la Petrov, que font les Blancs après 3…Cxe4?! trop pressé ?
 
 ::: coup fen="rnbqkb1r/ppp2ppp/8/3p4/4n3/5N2/PPPPQPPP/RNB1KB1R w KQkq - 0 6" solution="d2d3"
 Le cavalier noir est cloué. Attaque-le.
+> Indice : c'est un pion qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: position fen="r1bqk2r/ppp2ppp/2p2n2/2b5/4P3/3P4/PPP2PPP/RNBQKB1R w KQkq - 1 6" fleches="c5f2"

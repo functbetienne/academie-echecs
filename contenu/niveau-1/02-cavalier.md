@@ -69,6 +69,7 @@ Le cavalier mate aussi là où les autres pièces échouent : le **[[mat-etouffe
 
 ::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"
 Gagne la tour noire.
+> Indice : c'est ton cavalier qui joue, et il donne échec.
 :::
 
 # Exercices
@@ -80,14 +81,17 @@ Gagne la dame noire.
 
 ::: coup fen="6k1/5ppp/8/8/3n4/8/5PPP/2R3K1 b - - 0 1" solution="d4e2"
 Tu as les Noirs. Gagne la tour blanche.
+> Indice : c'est ton cavalier qui joue, et il donne échec.
 :::
 
 ::: coup fen="6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1" solution="g5f7"
 Mat en 1.
+> Indice : c'est ton cavalier qui joue, et il donne échec.
 :::
 
 ::: coup fen="4k3/5ppp/8/4n3/8/8/3Q4/4K3 b - - 0 1" solution="e5f3"
 Tu as les Noirs. Gagne la dame blanche.
+> Indice : c'est ton cavalier qui joue, et il donne échec.
 :::
 
 ::: qcm reponse="c" fen="k7/8/8/8/3N4/8/8/7K w - - 0 1"
@@ -100,6 +104,7 @@ Le cavalier est sur d4, une case foncée. Sur quelle couleur sont toutes les cas
 
 ::: coup fen="2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1" solution="d5e7"
 Une fourchette gagne du matériel. Trouve-la.
+> Indice : c'est ton cavalier qui joue, et il donne échec.
 :::
 
 # Pièges
@@ -114,6 +119,7 @@ Côté défense : ne place jamais ton roi et ta dame (ou ta tour) à **un saut d
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
 Les Noirs ont eu l'excellente idée de placer leur roi et leur dame à un saut de cavalier d'une même case. Remercie-les.
+> Indice : c'est ton cavalier qui joue, et il donne échec.
 :::
 
 # Limites

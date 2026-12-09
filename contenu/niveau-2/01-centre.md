@@ -131,6 +131,7 @@ Et si les Blancs continuent leur festin ? 5.Cxf7 Dxg2 6.Tf1 Dxe4+ 7.Fe2 : le cav
 
 ::: coup fen="r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7" solution="d4f3"
 Tu as les Noirs. Les Blancs ont goûté au pion e5, puis à f7, sans un regard pour leur roi. Présente-leur l'addition : mat en 1.
+> Indice : c'est un cavalier qui joue, et il donne échec.
 :::
 
 # Limites

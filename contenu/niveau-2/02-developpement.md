@@ -85,6 +85,7 @@ Dans le Gambit danois, qu'ont obtenu les Blancs pour leurs deux pions ?
 
 ::: coup fen="rnbqkb1r/1ppp1pp1/p4n1p/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 2 5" solution="f3e5"
 Les Noirs ont préféré deux coups de pion (…a6 et …h6) à leur développement. Ramasse ce qu'ils ont oublié de protéger.
+> Indice : c'est un cavalier qui joue, et il prend.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" solution="e2e4 d7d5 e4d5 d8d5 b1c3" moteur="ouverture"

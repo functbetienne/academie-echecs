@@ -109,6 +109,7 @@ La dame noire est face à ta tour. Prends-la !
 
 ::: coup fen="k7/8/8/8/1r6/8/8/1Q5K w - - 0 1" solution="b1b4"
 La tour noire attaque ta dame. Prends-la plutôt que de fuir.
+> Indice : c'est ta dame qui joue, et elle prend.
 :::
 
 ::: qcm reponse="a" fen="k7/8/8/8/8/8/8/K6N w - - 0 1"
@@ -214,6 +215,10 @@ Ta dame est attaquée par la tour. Que joues-tu ?
 :::
 
 # Bonus
+
+::: reperage mode="cliquer" nombre="12" coordonnees="non"
+Révision de l'échiquier : trouve chaque case, sans les coordonnées.
+:::
 
 ::: qcm reponse="b" fen="k7/8/8/8/3R4/8/8/7K w - - 0 1"
 Combien de cases cette tour contrôle-t-elle ?

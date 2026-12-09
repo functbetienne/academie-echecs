@@ -13,7 +13,7 @@ import { ouvrirPartie } from '../jeu/vue-partie';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
 
-export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel';
+export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel' | 'revision';
 
 export interface OptionsSequence {
   titre: string;
@@ -109,6 +109,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     examen: `Examen de passage — ${Math.round(SEUIL_REUSSITE * 100)} % requis`,
     bonus: 'Exercices supplémentaires',
     rappel: 'Rappel du module précédent',
+    revision: 'Les exercices à reprendre, tous modules confondus',
   }[opts.mode];
   texte.append(titre, sousTitre);
 
@@ -593,6 +594,9 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     if (opts.mode === 'bonus') {
       fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
       bouton('Nouvelle série', recommencer, true);
+    } else if (opts.mode === 'revision') {
+      fin.append(el('h2', '', 'Révision terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
+      if (opts.surSuivante) bouton('Nouvelle révision', opts.surSuivante, true);
     } else if (opts.mode === 'rappel') {
       fin.append(el('h2', '', 'Rappel terminé'), el('p', '', 'Place à la nouvelle leçon.'));
       if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);

@@ -121,6 +121,7 @@ Dans la Scandinave, pourquoi la dame noire va-t-elle en a5 après 3.Cc3 ?
 
 ::: coup fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" solution="c3d5"
 La dame noire s'est offert le pion b2. Félicite-la : profite de son absence.
+> Indice : c'est un cavalier qui joue, et il prend.
 :::
 
 # Limites

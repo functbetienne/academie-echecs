@@ -78,32 +78,39 @@ Deux tours : l'une tient la 7ᵉ rangée, l'autre mate sur la 8ᵉ. **Tb8** et *
 
 ::: coup fen="4q3/8/8/4k3/8/8/5PPP/R5K1 w - - 0 1" solution="a1e1"
 Gagne la dame noire.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 # Exercices
 
 ::: coup fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" solution="a1a8"
 Mat en 1.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 ::: coup fen="r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1" solution="a8a1"
 Tu as les Noirs. Mat en 1.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 ::: coup fen="6k1/R4ppp/8/8/8/8/5PPP/1R4K1 w - - 0 1" solution="b1b8|a7a8"
 Mat en 1.
+> Indice : c'est une tour qui joue, et elle donne échec.
 :::
 
 ::: coup fen="r5k1/5ppp/8/8/4K3/8/8/4Q3 b - - 0 1" solution="a8e8"
 Tu as les Noirs. Gagne la dame.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 ::: coup fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" solution="e1e8"
 Mat en 1.
+> Indice : c'est une tour qui joue, et elle donne échec.
 :::
 
 ::: coup fen="6k1/1R3ppp/8/8/8/8/5PPP/6K1 w - - 0 1" solution="b7b8"
 Mat en 1.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 # Pièges
@@ -118,6 +125,7 @@ Le remède : une **[[luft]]**, une case de fuite pour le roi. Ici, le pion h6 do
 
 ::: coup fen="6k1/pp3ppp/8/8/8/8/1r3PPP/R3R1K1 w - - 0 1" solution="e1e8"
 Belle excursion de la tour noire jusqu'en b2. Montre-lui ce qu'elle a laissé derrière elle.
+> Indice : c'est une tour qui joue, et elle donne échec.
 :::
 
 # Limites

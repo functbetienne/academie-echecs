@@ -94,6 +94,7 @@ Tu as les Noirs. Le pion d4 attaque ton pion e5 et ton fou c5. Réponds tout de 
 
 ::: coup fen="rnbqkb1r/pp1ppppp/5n2/8/3N1B2/8/PPP1PPPP/RN1QKB1R b KQkq - 0 4" solution="e7e5"
 Tu as les Noirs. Les Blancs ont installé côte à côte un cavalier et un fou devant tes pions. Un seul pas suffit.
+> Indice : c'est un pion qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: coup fen="rnbqkbn1/ppppp3/7r/6pp/3P1p2/3BP1B1/PPP2PPP/RN1QK1NR w KQq - 2 7" solution="d1h5 h6h5 d3g6"

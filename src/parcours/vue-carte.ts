@@ -5,6 +5,7 @@ import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progres
 import type { Etat, Progression } from '../progression/types';
 import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
 import { modulePrecedent } from '../rappel/rappel';
+import { aReviser } from '../revision/revision';
 
 export interface OptionsCarte {
   catalogue: Catalogue;
@@ -146,6 +147,14 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   entrainement.title = 'Trouver, nommer ou colorer les cases en 30 secondes';
   entrainement.addEventListener('click', () => o.surOuvrir({ vue: 'entrainement' }));
   carte.appendChild(entrainement);
+  const nbARevoir = aReviser(c, p, maintenant);
+  if (nbARevoir > 0) {
+    const revision = el('button', 'bouton entrainement-lien', `↻ Révision (${nbARevoir} à reprendre)`);
+    revision.type = 'button';
+    revision.title = 'Les exercices ratés, puis ceux réussis il y a plus d’une semaine';
+    revision.addEventListener('click', () => o.surOuvrir({ vue: 'revision' }));
+    carte.appendChild(revision);
+  }
 
   // ——— Niveaux ———
   for (const n of c.niveaux) {

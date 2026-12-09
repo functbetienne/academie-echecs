@@ -128,6 +128,7 @@ Que veut dire « le cavalier e4 est cloué » quand la tour blanche est en e1 et
 
 ::: coup fen="r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 8" solution="a5c4"
 Tu as les Noirs. Les Blancs ont repris ton pion e4 avec le pion d3. Remercie-les.
+> Indice : c'est un cavalier qui joue, et il prend.
 :::
 
 # Limites

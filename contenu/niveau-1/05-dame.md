@@ -69,18 +69,22 @@ Les Noirs ont le trait. Quelle est la meilleure défense ?
 
 ::: coup fen="r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" solution="d1d5"
 Gagne la tour noire.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="3q2k1/5ppp/8/8/8/8/6PP/R5K1 b - - 0 1" solution="d8d4"
 Tu as les Noirs. Gagne la tour blanche.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="6k1/5ppp/8/2r3n1/8/8/5PPP/3Q2K1 w - - 0 1" solution="d1d8"
 Mat en 1.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" solution="h5f7"
 Mat en 1.
+> Indice : c'est ta dame qui joue, et elle prend en donnant échec.
 :::
 
 ::: qcm reponse="c"
@@ -93,6 +97,7 @@ Combien vaut la dame ?
 
 ::: coup fen="4k3/3q4/8/8/4N3/8/5PPP/4K3 w - - 0 1" solution="e4f6"
 La dame non plus n'est pas à l'abri d'une [[fourchette]]. Gagne-la.
+> Indice : c'est ton cavalier qui joue, et il donne échec.
 :::
 
 # Pièges
@@ -107,6 +112,7 @@ La **dame gourmande** : la dame noire est allée croquer un pion en a2, très lo
 
 ::: coup fen="6k1/5ppp/8/8/8/8/q4PPP/1R4K1 w - - 0 1" solution="b1b8"
 Félicite la dame gourmande pour son pion.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 # Limites

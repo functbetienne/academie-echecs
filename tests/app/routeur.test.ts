@@ -30,4 +30,8 @@ describe('analyserRoute', () => {
     expect(analyserRoute('#/entrainement')).toEqual({ vue: 'entrainement' });
     expect(versHash({ vue: 'entrainement' })).toBe('#/entrainement');
   });
+  it('révision', () => {
+    expect(analyserRoute('#/revision')).toEqual({ vue: 'revision' });
+    expect(versHash({ vue: 'revision' })).toBe('#/revision');
+  });
 });

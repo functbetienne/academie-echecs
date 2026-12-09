@@ -91,14 +91,17 @@ Mate en deux coups avec l'escalier.
 
 ::: coup fen="4k3/8/4K3/8/8/8/8/7Q w - - 0 1" solution="h1a8|h1h8"
 Mat en 1 avec la dame. (Deux coups matent : trouve-en un.)
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="5k2/8/5K2/8/8/8/8/1Q6 w - - 0 1" solution="b1b8"
 Mat en 1.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="1r4k1/r7/8/8/8/8/8/4K3 b - - 0 1" solution="b8b2 e1d1 a7a1|a7a2 e1f1 b8b1"
 Tu as les Noirs. Mate en deux coups avec tes tours.
+> Indice : c'est une tour qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: coup fen="4k3/8/3K4/8/8/8/8/R7 w - - 0 1" solution="a1f1 e8d8 f1f8"
@@ -108,6 +111,7 @@ Mate en deux coups avec la tour.
 
 ::: coup fen="k7/8/K7/8/8/8/8/7R w - - 0 1" solution="h1h8"
 Mat en 1.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 # Pièges
@@ -122,6 +126,7 @@ Le résultat : pat. Retiens le réflexe : **quand le roi adverse n'a plus qu'une
 
 ::: coup fen="7k/8/5K2/6Q1/8/8/8/8 w - - 0 1" solution="g5g7"
 Mate le roi noir en un coup, sans le pater.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 # Limites
@@ -207,6 +212,10 @@ Mat en 1.
 :::
 
 # Bonus
+
+::: reperage mode="cliquer" nombre="12" camp="noirs" coordonnees="non"
+Révision de l'échiquier : vu des Noirs et sans coordonnées, trouve chaque case.
+:::
 
 ::: coup fen="4k3/8/8/8/8/8/R7/1R4K1 w - - 0 1" solution="b1b7 e8d8 a2a8|a2a7 e8f8 b1b8"
 Mate en deux coups avec les tours.

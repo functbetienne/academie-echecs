@@ -122,6 +122,7 @@ Dans la Scandinave, à quelle défense la structure noire ressemble-t-elle souve
 
 ::: coup fen="rn2kb1r/pp3ppp/2p1pn2/q2N1b2/2BP4/5N2/PPPB1PPP/R2QK2R b KQkq - 1 8" solution="a5d8"
 Tu as les Noirs. Le cavalier blanc vient de sauter en d5, et le fou blanc d2 attaque ta dame. Trouve la seule retraite sûre.
+> Indice : c'est ta dame qui joue : un coup calme, sans prise ni échec.
 :::
 
 # Limites

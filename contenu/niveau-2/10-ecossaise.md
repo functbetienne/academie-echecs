@@ -135,6 +135,7 @@ Combien de défenseurs le cavalier d4 doit-il avoir ?
 
 ::: coup fen="r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 4 6" solution="c6d4"
 Tu as les Noirs. Les Blancs ont développé leur fou en d3. Remercie-les pour ce coup si naturel.
+> Indice : c'est un cavalier qui joue, et il prend.
 :::
 
 # Limites

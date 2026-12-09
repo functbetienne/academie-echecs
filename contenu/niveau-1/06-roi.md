@@ -101,6 +101,7 @@ Tu as les Noirs. Rattrape le pion blanc.
 
 ::: coup fen="r3k2r/ppp1bppp/8/8/8/8/PPP1QPPP/4R1K1 w kq - 0 1" solution="e2e7"
 Le roi noir a oublié de roquer. Rappelle-lui pourquoi c'était une bonne idée.
+> Indice : c'est ta dame qui joue, et elle prend en donnant échec.
 :::
 
 ::: qcm reponse="a"
@@ -113,6 +114,7 @@ Deux rois peuvent-ils se trouver sur des cases voisines ?
 
 ::: coup fen="4k3/8/4K3/4P3/8/8/8/8 w - - 0 1" solution="e6d6|e6f6"
 Gagne : ton roi est sur la 6ᵉ rangée, devant son pion.
+> Indice : c'est ton roi qui joue : un coup calme, sans prise ni échec.
 :::
 
 # Pièges
@@ -127,6 +129,7 @@ Mais un roi trop enfermé est aussi en danger : c'est le [[mat-du-couloir|mat du
 
 ::: coup fen="r3k2r/ppp1bppp/8/8/8/8/PPP1QPPP/4R1K1 w kq - 0 1" solution="e2e7"
 Mat en 1.
+> Indice : c'est ta dame qui joue, et elle prend en donnant échec.
 :::
 
 # Limites

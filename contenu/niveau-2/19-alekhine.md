@@ -121,6 +121,7 @@ Pourquoi le cavalier noir va-t-il souvent en b6 ?
 
 ::: coup fen="r1bq1b1r/pppnpk1p/6p1/3n3Q/3P4/8/PPP2PPP/RNB1KB1R w KQ - 0 8" solution="h5d5"
 Le roi noir a préféré bloquer l'échec avec 7…g6. Le cavalier d5 n'a plus de défenseur.
+> Indice : c'est ta dame qui joue, et elle prend en donnant échec.
 :::
 
 # Limites

@@ -95,10 +95,12 @@ Un dernier schéma à connaître dès maintenant : le **[[mat-du-couloir|mat du 
 
 ::: coup fen="4r1k1/8/8/8/8/1b6/3P1P2/4K3 w - - 0 1" solution="e1f1"
 Ton roi est en échec. Pare-le.
+> Indice : c'est ton roi qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/5PPP/3Rr1K1 w - - 0 1" solution="d1e1"
 Ton roi est en échec et ne peut pas bouger. Pare l'échec.
+> Indice : c'est ta tour qui joue, et elle prend.
 :::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/4BPPP/1r4K1 w - - 0 1" solution="e2f1"
@@ -108,10 +110,12 @@ Pare l'échec sans perdre de pièce.
 
 ::: coup fen="6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1" solution="e1e8"
 Mat en 1.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" solution="d1d8"
 Mat en 1.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="2k5/7R/8/8/8/8/8/R5K1 w - - 0 1" solution="a1a8"
@@ -121,6 +125,7 @@ Mat en 1 avec les deux tours.
 
 ::: coup fen="k7/8/1K6/8/8/8/7Q/8 w - - 0 1" solution="h2h8"
 Mat en 1.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" solution="h5f7"
@@ -135,6 +140,7 @@ Mat en 1 avec le cavalier.
 
 ::: coup fen="3r2k1/8/8/8/8/8/5PPP/6K1 b - - 0 1" solution="d8d1"
 Tu as les Noirs. Mat en 1.
+> Indice : c'est ta tour qui joue, et elle donne échec.
 :::
 
 # Pièges
@@ -243,6 +249,10 @@ Mat en 1 — attention au pat.
 :::
 
 # Bonus
+
+::: reperage mode="couleur" nombre="12"
+Révision de l'échiquier : claire ou foncée, de tête.
+:::
 
 ::: coup fen="6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1" solution="d1d8"
 Mat en 1.

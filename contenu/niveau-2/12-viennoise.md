@@ -105,6 +105,7 @@ Joue le gambit viennois avec les Blancs : cavalier en c3, pion f, puis prends le
 
 ::: coup fen="rnbqkb1r/pppp1ppp/8/4P2n/5p2/2N5/PPPP2PP/R1BQKBNR w KQkq - 1 5" solution="d1h5"
 Après 3.f4 exf4 4.e5, le cavalier noir chassé est allé au bord, en h5. Regarde ta dame.
+> Indice : c'est ta dame qui joue, et elle prend.
 :::
 
 ::: qcm reponse="a"
@@ -131,6 +132,7 @@ Contre 3.f4, pourquoi 3…Cc6? est-il trop mou ?
 
 ::: coup fen="r1bqkb1r/pppp1ppp/2n5/1n2p2Q/8/1B6/PPPP1PPP/R1B1K1NR w KQkq - 0 7" solution="h5f7"
 Les Noirs ont pris ton cavalier b5. Remercie-les.
+> Indice : c'est ta dame qui joue, et elle prend en donnant échec.
 :::
 
 # Limites

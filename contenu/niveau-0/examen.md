@@ -142,3 +142,11 @@ Dans le mat tour et roi, pourquoi joue-t-on parfois un coup d'attente ?
 - [c] Pour éviter la règle des 50 coups
 > Le coup d'attente oblige le roi adverse à céder : les rois se retrouvent face à face et l'échec sur le bord est mat.
 :::
+
+::: reperage mode="cliquer" nombre="10" coordonnees="non"
+Sans les coordonnées : trouve chaque case. Une erreur est permise.
+:::
+
+::: reperage mode="nommer" nombre="8" camp="noirs"
+Vu des Noirs : nomme chaque case marquée.
+:::

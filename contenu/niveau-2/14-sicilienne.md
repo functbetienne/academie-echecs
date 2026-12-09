@@ -128,6 +128,7 @@ Pourquoi les Blancs jouent-ils 2.c3 dans l'Alapin ?
 
 ::: coup fen="rnbq1rk1/pp2ppbp/3p2p1/8/3Nn3/1BN5/PPP2PPP/R1BQ1RK1 w - - 0 9" solution="c3e4"
 Les Noirs viennent de prendre e4 avec leur cavalier. Ton fou n'est pas en c4. Fais confiance au matériel.
+> Indice : c'est un cavalier qui joue, et il prend.
 :::
 
 # Limites

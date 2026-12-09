@@ -121,6 +121,7 @@ Pourquoi la Moderne est-elle plus souple que la Pirc ?
 
 ::: coup fen="r1bqkbnr/pppnpp1p/3p2p1/8/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" solution="c4f7"
 Les Noirs ont joué …g6 avant de développer leur cavalier g8. Le point f7 n'est défendu que par le roi.
+> Indice : c'est un fou qui joue, et il prend en donnant échec.
 :::
 
 # Limites

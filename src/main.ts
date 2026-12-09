@@ -6,6 +6,7 @@ import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/
 import { installerGlossaire } from './lecon/glossaire';
 import { afficherSequence } from './lecon/vue-lecon';
 import { afficherEntrainement } from './exercices/vue-entrainement';
+import { exercicesARevoir } from './revision/revision';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
 import { ajouterTemps, minuteurEtude } from './progression/temps';
@@ -111,6 +112,29 @@ async function demarrer() {
       });
       message = undefined;
       window.scrollTo(0, 0);
+      return;
+    }
+
+    if (route.vue === 'revision') {
+      const blocs = exercicesARevoir(catalogue, progression, new Date());
+      if (!blocs.length) {
+        message = 'Rien à réviser pour l’instant : les exercices ratés et les anciens réussis reviendront ici.';
+        return aller({ vue: 'carte' });
+      }
+      document.title = 'Révision';
+      nettoyer = afficherSequence(racine, {
+        titre: 'Révision',
+        filAriane: 'Révision',
+        blocs,
+        mode: 'revision',
+        surTermine: () => {},
+        surQuitter: () => aller({ vue: 'carte' }),
+        // Une nouvelle sélection, recalculée avec les résultats qu'on vient d'obtenir.
+        surSuivante: () => afficher(),
+        surExercice,
+        surSignaler: retours.ouvrir,
+        surEchiquier,
+      });
       return;
     }
 

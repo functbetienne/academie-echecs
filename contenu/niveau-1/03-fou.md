@@ -65,6 +65,7 @@ La grande diagonale au service de l'attaque : le fou b2 protège la case g7, et 
 
 ::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
 Gagne la tour avec un clouage.
+> Indice : c'est ton fou qui joue : un coup calme, sans prise ni échec.
 :::
 
 # Exercices
@@ -76,14 +77,17 @@ Gagne la tour noire.
 
 ::: coup fen="6k1/5p1p/6pQ/8/8/8/1B3PPP/6K1 w - - 0 1" solution="h6g7"
 Mat en 1.
+> Indice : c'est ta dame qui joue, et elle donne échec.
 :::
 
 ::: coup fen="6k1/5ppp/8/8/3K3b/8/8/R7 b - - 0 1" solution="h4f6"
 Tu as les Noirs. Gagne la tour blanche.
+> Indice : c'est ton fou qui joue, et il donne échec.
 :::
 
 ::: coup fen="6k1/6pp/8/3r4/8/8/4BPPP/6K1 w - - 0 1" solution="e2c4"
 Gagne du matériel.
+> Indice : c'est ton fou qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: qcm reponse="a" fen="8/5k2/8/2b5/8/3B4/5K2/8 w - - 0 1"
@@ -96,6 +100,7 @@ Les deux fous peuvent-ils un jour se prendre ?
 
 ::: coup fen="7r/8/8/B3k3/8/8/PPP5/1K6 w - - 0 1" solution="a5c3"
 Une enfilade gagne la partie. Trouve-la.
+> Indice : c'est ton fou qui joue, et il donne échec.
 :::
 
 # Pièges

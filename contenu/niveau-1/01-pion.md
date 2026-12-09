@@ -119,14 +119,17 @@ Perce le mur de pions noirs.
 
 ::: coup fen="6k1/5ppp/2n1n3/8/3P4/8/5PPP/R5K1 w - - 0 1" solution="d4d5"
 Gagne une pièce avec un pion.
+> Indice : c'est un pion qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: coup fen="8/8/8/1k6/6P1/8/8/K7 w - - 0 1" solution="g4g5"
 Le pion peut-il aller à dame ? Joue le coup gagnant.
+> Indice : c'est un pion qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: coup fen="7k/8/8/8/ppp5/8/PPP3K1/8 b - - 0 1" solution="b4b3 a2b3 c4c3|b4b3 c2b3 a4a3"
 Tu as les Noirs. Perce !
+> Indice : c'est un pion qui joue : un coup calme, sans prise ni échec.
 :::
 
 ::: qcm reponse="b" fen="4k3/p7/8/3P4/8/8/P7/4K3 w - - 0 1"
@@ -139,6 +142,7 @@ Le pion d5 est-il passé ?
 
 ::: coup fen="8/8/8/6k1/1P6/8/8/7K w - - 0 1" solution="b4b5"
 Joue le coup gagnant.
+> Indice : c'est un pion qui joue : un coup calme, sans prise ni échec.
 :::
 
 # Pièges

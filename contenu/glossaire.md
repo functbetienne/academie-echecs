@@ -269,3 +269,7 @@ Suite de coups qui s'écarte d'une ligne principale. Une ouverture se divise en 
 ## Théorie
 
 Ensemble des [[variante|variantes]] d'ouverture déjà analysées par les joueurs et les ordinateurs. La connaître évite les pièges ; la comprendre permet de jouer quand on en sort.
+
+## Attaque de minorité
+
+Plan où deux pions attaquent trois pions adverses sur la même aile, pour y créer une faiblesse. Exemple type : après l'échange du Gambit dame refusé, les Blancs poussent b4 puis b5 contre les pions noirs a7, b7 et c6.

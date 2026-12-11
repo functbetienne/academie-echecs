@@ -1253,3 +1253,53 @@ kbd {
   font-size: 1.15rem;
   font-weight: 600;
 }
+
+/* ——— Lecture à voix haute ——— */
+.voix-controles {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.voix-bouton[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.voix-panneau {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 10px;
+  width: 280px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  color: var(--texte);
+}
+.voix-panneau[hidden] {
+  display: none;
+}
+.voix-panneau label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--texte-2);
+}
+.voix-panneau select {
+  font: inherit;
+  color: var(--texte);
+  padding: 6px 8px;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  background: var(--fond);
+}
+.voix-astuce {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--texte-2);
+}

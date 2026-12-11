@@ -6,6 +6,7 @@ import type { Etat, Progression } from '../progression/types';
 import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
 import { modulePrecedent } from '../rappel/rappel';
 import { aReviser, prochaineRevision } from '../revision/revision';
+import { ouverturesProposees } from '../repertoire/repertoire';
 
 export interface OptionsCarte {
   catalogue: Catalogue;
@@ -147,6 +148,17 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   entrainement.title = 'Trouver, nommer ou colorer les cases en 30 secondes';
   entrainement.addEventListener('click', () => o.surOuvrir({ vue: 'entrainement' }));
   carte.appendChild(entrainement);
+  const nbOuvertures = ouverturesProposees(c, p, maintenant);
+  if (nbOuvertures.length) {
+    // Avec un répertoire ★, seules ses ouvertures comptent ; sinon, toutes celles déjà ouvertes.
+    const suivies = nbOuvertures.some((x) => x.marquee) ? nbOuvertures.filter((x) => x.marquee) : nbOuvertures;
+    const dues = suivies.filter((x) => x.due).length;
+    const rep = el('button', 'bouton entrainement-lien', `★ Mon répertoire${dues ? ` (${dues} à revoir)` : ''}`);
+    rep.type = 'button';
+    rep.title = 'Réciter tes ouvertures de mémoire, ou les jouer jusqu’à ce que l’adversaire en sorte';
+    rep.addEventListener('click', () => o.surOuvrir({ vue: 'repertoire' }));
+    carte.appendChild(rep);
+  }
   const aveugle = el('button', 'bouton entrainement-lien', '🙈 À l’aveugle');
   aveugle.type = 'button';
   aveugle.title = 'Questions de visualisation, puis partie sans échiquier contre Stockfish';

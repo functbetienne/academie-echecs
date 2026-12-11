@@ -1467,3 +1467,13 @@ kbd {
 .aveugle-zone [hidden] {
   display: none !important;
 }
+
+/* ——— Mon répertoire ——— */
+.repertoire-message {
+  font-weight: 600;
+  min-height: 1.4em;
+}
+
+.lecon-texte [hidden] {
+  display: none !important;
+}

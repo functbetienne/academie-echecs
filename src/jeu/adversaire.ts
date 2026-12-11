@@ -18,8 +18,23 @@ export const NIVEAUX: Niveau[] = [
   { nom: 'Maximum', habilete: 20, profondeur: 16 },
 ];
 
-export function commandesCoup(fen: string, n: Niveau): string[] {
-  return [`setoption name Skill Level value ${n.habilete}`, `position fen ${fen}`, `go depth ${n.profondeur}`];
+/** `parmi` : limite la recherche à ces coups (UCI « searchmoves »), pour forcer un écart. */
+export function commandesCoup(fen: string, n: Niveau, parmi?: string[]): string[] {
+  const go = `go depth ${n.profondeur}${parmi?.length ? ` searchmoves ${parmi.join(' ')}` : ''}`;
+  return [`setoption name Skill Level value ${n.habilete}`, `position fen ${fen}`, go];
+}
+
+/** Évaluation à pleine force (habileté 20), à la profondeur demandée. */
+export function commandesEvaluation(fen: string, profondeur: number): string[] {
+  return ['setoption name Skill Level value 20', `position fen ${fen}`, `go depth ${profondeur}`];
+}
+
+/** Score d'une ligne « info … score » en centipions, du point de vue du camp au trait ; un mat vaut ±10000. */
+export function lireScore(ligne: string): number | undefined {
+  const m = /\bscore (cp|mate) (-?\d+)/.exec(ligne);
+  if (!m) return undefined;
+  if (m[1] === 'cp') return Number(m[2]);
+  return Number(m[2]) > 0 ? 10000 : -10000;
 }
 
 /** Coup UCI d'une ligne « bestmove » ; null s'il n'y en a pas ; undefined pour toute autre ligne. */
@@ -30,8 +45,10 @@ export function lireCoupMoteur(ligne: string): string | null | undefined {
 }
 
 export interface Adversaire {
-  /** Coup choisi par le moteur (UCI), ou null s'il n'a aucun coup légal. */
-  choisir(fen: string, n: Niveau): Promise<string | null>;
+  /** Coup choisi par le moteur (UCI), ou null s'il n'a aucun coup légal ; `parmi` limite les coups cherchés. */
+  choisir(fen: string, n: Niveau, parmi?: string[]): Promise<string | null>;
+  /** Évaluation de la position en centipions, du point de vue du camp au trait. */
+  evaluer(fen: string, profondeur: number): Promise<number>;
   /** Arrête la recherche en cours (UCI « stop »). */
   annuler(): void;
   terminer(): void;
@@ -64,11 +81,25 @@ export function creerAdversaire(): Adversaire {
   // Une seule recherche à la fois : chaque demande attend la précédente.
   let file: Promise<unknown> = pret;
   return {
-    choisir(fen, n) {
+    choisir(fen, n, parmi) {
       const tache = file.then(async () => {
         const reponse = attendre((l) => lireCoupMoteur(l) !== undefined);
-        for (const c of commandesCoup(fen, n)) worker.postMessage(c);
+        for (const c of commandesCoup(fen, n, parmi)) worker.postMessage(c);
         return lireCoupMoteur(await reponse) ?? null;
+      });
+      file = tache.catch(() => undefined);
+      return tache;
+    },
+    evaluer(fen, profondeur) {
+      const tache = file.then(async () => {
+        let score = 0;
+        const fin = attendre((l) => {
+          score = lireScore(l) ?? score;
+          return lireCoupMoteur(l) !== undefined;
+        });
+        for (const c of commandesEvaluation(fen, profondeur)) worker.postMessage(c);
+        await fin;
+        return score;
       });
       file = tache.catch(() => undefined);
       return tache;

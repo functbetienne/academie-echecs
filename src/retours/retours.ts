@@ -40,6 +40,7 @@ export function decrireOu(c: Catalogue, r: Route): string {
   if (r.vue === 'revision') return 'Révision';
   if (r.vue === 'bilan') return 'Bilan';
   if (r.vue === 'aveugle') return 'À l’aveugle';
+  if (r.vue === 'repertoire') return 'Mon répertoire';
   if (r.vue === 'retravail') return 'module' in r.cible ? `Bilan › Retravailler ${r.cible.module}` : `Bilan › Thème ${r.cible.theme}`;
   for (const n of c.niveaux) {
     const m = n.modules.find((x) => x.id === r.moduleId);

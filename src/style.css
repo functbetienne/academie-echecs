@@ -1382,3 +1382,88 @@ kbd {
     grid-row: 2;
   }
 }
+
+/* ——— À l'aveugle ——— */
+.aveugle-onglets {
+  margin: 8px 0 20px;
+}
+
+.aveugle-onglets .bouton[aria-pressed='true'],
+.entrainement-reglage-options .bouton[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+}
+
+.aveugle-cache {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 24px;
+  border: 1px dashed var(--bord);
+  border-radius: var(--rayon);
+  color: var(--texte-2);
+  text-align: center;
+}
+
+.aveugle-cache[hidden] {
+  display: none;
+}
+
+.aveugle-choix {
+  display: grid;
+  gap: 8px;
+}
+
+.aveugle-choix .bouton {
+  text-align: left;
+}
+
+.aveugle-choix .bouton.juste {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+}
+
+.aveugle-choix .bouton.faux {
+  border-color: var(--erreur);
+  background: var(--erreur-doux);
+}
+
+.aveugle-retour,
+.aveugle-annonce {
+  font-weight: 600;
+}
+
+.aveugle-saisie {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.aveugle-saisie[hidden] {
+  display: none;
+}
+
+.aveugle-saisie input {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 1.05rem;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+}
+
+.aveugle-refus {
+  color: var(--erreur);
+  min-height: 1.4em;
+}
+
+.aveugle-aide,
+.aveugle-pieces {
+  color: var(--texte-2);
+  font-size: 0.92rem;
+}
+
+.aveugle-zone [hidden] {
+  display: none !important;
+}

@@ -37,6 +37,8 @@ describe('analyserRoute', () => {
 
   it('bilan et retravail', () => {
     expect(analyserRoute('#/bilan')).toEqual({ vue: 'bilan' });
+    expect(analyserRoute('#/aveugle')).toEqual({ vue: 'aveugle' });
+    expect(versHash({ vue: 'aveugle' })).toBe('#/aveugle');
     expect(analyserRoute('#/retravail/module/n1-fou')).toEqual({ vue: 'retravail', cible: { module: 'n1-fou' } });
     expect(analyserRoute('#/retravail/theme/clouage')).toEqual({ vue: 'retravail', cible: { theme: 'clouage' } });
     expect(analyserRoute('#/retravail/theme/inconnu')).toEqual({ vue: 'carte' });

@@ -34,7 +34,7 @@ function lireReglages(): Reglages {
 }
 
 /** Groupe de boutons exclusifs (aria-pressed), pour un réglage. */
-function groupe<T extends string>(titre: string, options: [T, string][], valeur: T, surChoix: (v: T) => void): HTMLElement {
+export function groupe<T extends string>(titre: string, options: [T, string][], valeur: T, surChoix: (v: T) => void): HTMLElement {
   const g = el('div', 'entrainement-reglage');
   g.setAttribute('role', 'group');
   g.setAttribute('aria-label', titre);

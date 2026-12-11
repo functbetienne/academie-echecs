@@ -3,9 +3,9 @@ import { creerEchiquier, type Orientation } from '../echiquier/echiquier';
 import { creerAdversaire, NIVEAUX, type Adversaire } from './adversaire';
 import { issuePartie, notationPartie } from './partie';
 
-const CLE_NIVEAU = 'academie-niveau-adversaire';
+export const CLE_NIVEAU = 'academie-niveau-adversaire';
 
-function lireNiveau(): number {
+export function lireNiveau(): number {
   const brut = localStorage.getItem(CLE_NIVEAU);
   if (brut === null) return 1;
   const n = Number(brut);

@@ -9,6 +9,7 @@ import { afficherEntrainement } from './exercices/vue-entrainement';
 import { exercicesARevoir } from './revision/revision';
 import { serieRetravail } from './bilan/bilan';
 import { afficherBilan } from './bilan/vue-bilan';
+import { afficherAveugle } from './aveugle/vue-aveugle';
 import { NOMS_THEMES } from './contenu/themes';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
@@ -174,6 +175,11 @@ async function demarrer() {
         surSignaler: retours.ouvrir,
         surEchiquier,
       });
+      return;
+    }
+
+    if (route.vue === 'aveugle') {
+      nettoyer = afficherAveugle(racine, catalogue, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
     }
 

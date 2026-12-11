@@ -11,6 +11,7 @@ export type Route =
   | { vue: 'entrainement' }
   | { vue: 'revision' }
   | { vue: 'bilan' }
+  | { vue: 'aveugle' }
   | { vue: 'retravail'; cible: CibleRetravail };
 
 export function analyserRoute(hash: string): Route {
@@ -20,6 +21,7 @@ export function analyserRoute(hash: string): Route {
   if (parts[0] === 'entrainement' && parts.length === 1) return { vue: 'entrainement' };
   if (parts[0] === 'revision' && parts.length === 1) return { vue: 'revision' };
   if (parts[0] === 'bilan' && parts.length === 1) return { vue: 'bilan' };
+  if (parts[0] === 'aveugle' && parts.length === 1) return { vue: 'aveugle' };
   if (parts[0] === 'retravail' && parts.length === 3 && parts[2]) {
     if (parts[1] === 'module') return { vue: 'retravail', cible: { module: parts[2] } };
     if (parts[1] === 'theme' && parts[2] in NOMS_THEMES) return { vue: 'retravail', cible: { theme: parts[2] as Theme } };
@@ -51,6 +53,8 @@ export function versHash(r: Route): string {
       return '#/revision';
     case 'bilan':
       return '#/bilan';
+    case 'aveugle':
+      return '#/aveugle';
     case 'retravail':
       return 'module' in r.cible ? `#/retravail/module/${encodeURIComponent(r.cible.module)}` : `#/retravail/theme/${r.cible.theme}`;
     case 'rappel':

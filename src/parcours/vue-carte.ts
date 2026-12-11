@@ -147,6 +147,11 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   entrainement.title = 'Trouver, nommer ou colorer les cases en 30 secondes';
   entrainement.addEventListener('click', () => o.surOuvrir({ vue: 'entrainement' }));
   carte.appendChild(entrainement);
+  const aveugle = el('button', 'bouton entrainement-lien', '🙈 À l’aveugle');
+  aveugle.type = 'button';
+  aveugle.title = 'Questions de visualisation, puis partie sans échiquier contre Stockfish';
+  aveugle.addEventListener('click', () => o.surOuvrir({ vue: 'aveugle' }));
+  carte.appendChild(aveugle);
   if (Object.keys(p.exercices ?? {}).length) {
     const bilan = el('button', 'bouton entrainement-lien', '📊 Bilan');
     bilan.type = 'button';

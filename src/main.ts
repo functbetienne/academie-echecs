@@ -118,7 +118,7 @@ async function demarrer() {
     if (route.vue === 'revision') {
       const blocs = exercicesARevoir(catalogue, progression, new Date());
       if (!blocs.length) {
-        message = 'Rien à réviser pour l’instant : les exercices ratés et les anciens réussis reviendront ici.';
+        message = 'Rien à réviser pour l’instant : chaque exercice revient ici à son échéance, de plus en plus espacée.';
         return aller({ vue: 'carte' });
       }
       document.title = 'Révision';

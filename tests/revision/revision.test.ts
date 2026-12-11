@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BlocExercice, Catalogue, Module } from '../../src/contenu/types';
-import { aReviser, exercicesARevoir } from '../../src/revision/revision';
+import { aReviser, exercicesARevoir, prochaineRevision } from '../../src/revision/revision';
 import { progressionVide } from '../../src/progression/verrou';
 
 const qcm = (id: string): BlocExercice => ({ type: 'qcm', id, questionHtml: 'Q', choix: [{ id: 'a', html: 'A' }, { id: 'b', html: 'B' }], reponse: 'a' });
@@ -28,7 +28,7 @@ describe('révision', () => {
     expect(exercicesARevoir(catalogue, progressionVide(), MAINTENANT)).toEqual([]);
   });
 
-  it('les ratés d’abord (du plus ancien au plus récent), puis les réussis de plus de 7 jours', () => {
+  it('les ratés d’abord (du plus ancien au plus récent), puis les réussis arrivés à échéance, les plus en retard d’abord', () => {
     const p = {
       ...progressionVide(),
       exercices: {
@@ -60,5 +60,30 @@ describe('révision', () => {
   it('les exercices d’histoire et ceux des examens ne sont pas révisés', () => {
     const p = { ...progressionVide(), exercices: { 'a/histoire/0': { reussi: false, derniere: jour(1) }, 'examen-0/3': { reussi: false, derniere: jour(1) } } };
     expect(exercicesARevoir(catalogue, p, MAINTENANT)).toEqual([]);
+  });
+
+  it('un palier plus haut revient plus tard', () => {
+    const p = {
+      ...progressionVide(),
+      exercices: {
+        'a/evaluation/0': { reussi: true, derniere: jour(5), palier: 2 }, // 7 jours : pas encore
+        'a/evaluation/1': { reussi: true, derniere: jour(8), palier: 2 }, // 7 jours : dû
+        'b/evaluation/0': { reussi: true, derniere: jour(30), palier: 4 }, // 60 jours : pas encore
+      },
+    };
+    expect(exercicesARevoir(catalogue, p, MAINTENANT).map((b) => b.id)).toEqual(['a/evaluation/1']);
+  });
+
+  it('prochaineRevision : la plus proche échéance à venir, ou null', () => {
+    expect(prochaineRevision(catalogue, progressionVide(), MAINTENANT)).toBeNull();
+    const p = {
+      ...progressionVide(),
+      exercices: {
+        'a/evaluation/0': { reussi: true, derniere: jour(5), palier: 2 }, // échéance dans 2 jours
+        'b/evaluation/0': { reussi: true, derniere: jour(1), palier: 1 }, // échéance dans 2 jours aussi
+        'b/bonus/0': { reussi: true, derniere: jour(0), palier: 1 }, // dans 3 jours
+      },
+    };
+    expect(prochaineRevision(catalogue, p, MAINTENANT)?.toISOString()).toBe(new Date(MAINTENANT.getTime() + 2 * 86_400_000).toISOString());
   });
 });

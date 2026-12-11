@@ -11,6 +11,7 @@
  * 7. Une tentative garde le meilleur score ; « validee » ne redevient jamais faux.
  */
 import type { Catalogue, IdEtape, Module, Niveau } from '../contenu/types';
+import { apresEssai } from './paliers';
 import { estReussi } from './score';
 import type { Etat, Progression, Resultat } from './types';
 
@@ -115,10 +116,11 @@ export function prochaineEtape(
   return null;
 }
 
-/** Note le dernier résultat d'un exercice (réussi du premier coup, sans indice). */
+/** Note un essai d'exercice (réussi du premier coup, sans indice) et met à jour son palier de révision. */
 export function enregistrerExercice(p: Progression, idExercice: string, reussi: boolean, maintenant: Date): Progression {
-  const quand = maintenant.toISOString();
-  return { ...p, majLe: quand, exercices: { ...(p.exercices ?? {}), [idExercice]: { reussi, derniere: quand } } };
+  const nouveau = apresEssai(p.exercices?.[idExercice], reussi, maintenant);
+  if (!nouveau) return p;
+  return { ...p, majLe: nouveau.derniere, exercices: { ...(p.exercices ?? {}), [idExercice]: nouveau } };
 }
 
 /** Note que le rappel d'un module a été montré. */

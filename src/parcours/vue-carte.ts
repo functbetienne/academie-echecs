@@ -5,7 +5,7 @@ import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progres
 import type { Etat, Progression } from '../progression/types';
 import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
 import { modulePrecedent } from '../rappel/rappel';
-import { aReviser } from '../revision/revision';
+import { aReviser, prochaineRevision } from '../revision/revision';
 
 export interface OptionsCarte {
   catalogue: Catalogue;
@@ -151,9 +151,19 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   if (nbARevoir > 0) {
     const revision = el('button', 'bouton entrainement-lien', `↻ Révision (${nbARevoir} à reprendre)`);
     revision.type = 'button';
-    revision.title = 'Les exercices ratés, puis ceux réussis il y a plus d’une semaine';
+    revision.title = 'Les exercices ratés, puis ceux arrivés à échéance : plus tu les réussis, plus ils reviennent tard';
     revision.addEventListener('click', () => o.surOuvrir({ vue: 'revision' }));
     carte.appendChild(revision);
+  } else {
+    const prochaine = prochaineRevision(c, p, maintenant);
+    if (prochaine) {
+      // Écart en jours de calendrier, à l'heure locale.
+      const minuit = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const jours = Math.round((minuit(prochaine) - minuit(maintenant)) / 86_400_000);
+      const quand = jours <= 0 ? 'plus tard aujourd’hui' : jours === 1 ? 'demain' : `dans ${jours} jours`;
+      const info = el('span', 'entrainement-info', `↻ Prochaine révision ${quand}`);
+      carte.appendChild(info);
+    }
   }
 
   // ——— Niveaux ———

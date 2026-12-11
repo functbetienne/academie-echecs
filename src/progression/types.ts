@@ -11,6 +11,8 @@ export interface ResultatExercice {
   reussi: boolean;
   /** ISO 8601 */
   derniere: string;
+  /** Palier de répétition espacée (voir paliers.ts) ; absent dans les anciennes progressions. */
+  palier?: number;
 }
 
 export interface Progression {

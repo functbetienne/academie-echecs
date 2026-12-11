@@ -1303,3 +1303,10 @@ kbd {
   font-size: 0.78rem;
   color: var(--texte-2);
 }
+
+.entrainement-info {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--texte-2);
+}

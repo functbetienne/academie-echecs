@@ -156,7 +156,7 @@ describe('résultats par exercice et rappels vus', () => {
   it('enregistrerExercice remplace le résultat précédent', () => {
     let p = enregistrerExercice(progressionVide(), 'm/evaluation/0', true, T);
     p = enregistrerExercice(p, 'm/evaluation/0', false, T2);
-    expect(p.exercices).toEqual({ 'm/evaluation/0': { reussi: false, derniere: T2.toISOString() } });
+    expect(p.exercices).toEqual({ 'm/evaluation/0': { reussi: false, derniere: T2.toISOString(), palier: 0 } });
     expect(p.majLe).toBe(T2.toISOString());
   });
 
@@ -168,7 +168,7 @@ describe('résultats par exercice et rappels vus', () => {
   });
 
   it('les deux fonctions acceptent une progression sans ces champs', () => {
-    expect(enregistrerExercice(ancienne(), 'x', true, T).exercices).toEqual({ x: { reussi: true, derniere: T.toISOString() } });
+    expect(enregistrerExercice(ancienne(), 'x', true, T).exercices).toEqual({ x: { reussi: true, derniere: T.toISOString(), palier: 1 } });
     expect(marquerRappelVu(ancienne(), 'm', T).rappelsVus).toEqual(['m']);
   });
 });
@@ -181,5 +181,43 @@ describe('basculerRepertoire', () => {
     expect(avec.majLe).toBe(T.toISOString());
     expect(avec.repertoireMajLe).toBe(T.toISOString());
     expect(basculerRepertoire(avec, 'n2-italienne', T).repertoire).toEqual([]);
+  });
+});
+
+describe('répétition espacée', () => {
+  const J = (j: number) => new Date(T.getTime() + j * 86_400_000);
+  const palier = (p: ReturnType<typeof progressionVide>) => p.exercices!.x.palier;
+
+  it('une réussite arrivée à échéance fait monter d’un palier', () => {
+    let p = enregistrerExercice(progressionVide(), 'x', true, T);
+    expect(palier(p)).toBe(1);
+    p = enregistrerExercice(p, 'x', true, J(3)); // palier 1 : 3 jours
+    expect(palier(p)).toBe(2);
+    p = enregistrerExercice(p, 'x', true, J(10)); // palier 2 : 7 jours
+    expect(palier(p)).toBe(3);
+  });
+
+  it('une réussite avant l’échéance ne change rien', () => {
+    const p = enregistrerExercice(progressionVide(), 'x', true, T);
+    const q = enregistrerExercice(p, 'x', true, J(1));
+    expect(q.exercices).toEqual(p.exercices);
+  });
+
+  it('un échec ramène au palier 0, puis une réussite au palier 1', () => {
+    let p = enregistrerExercice(progressionVide(), 'x', true, T);
+    p = enregistrerExercice(p, 'x', false, J(1));
+    expect(palier(p)).toBe(0);
+    p = enregistrerExercice(p, 'x', true, J(1));
+    expect(palier(p)).toBe(1);
+  });
+
+  it('un ancien résultat sans palier compte comme palier 1 (réussi) ou 0 (raté)', () => {
+    const p = { ...progressionVide(), exercices: { x: { reussi: true, derniere: T.toISOString() } } };
+    expect(palier(enregistrerExercice(p, 'x', true, J(4)))).toBe(2);
+  });
+
+  it('le palier plafonne à 5', () => {
+    const p = { ...progressionVide(), exercices: { x: { reussi: true, derniere: T.toISOString(), palier: 5 } } };
+    expect(palier(enregistrerExercice(p, 'x', true, J(200)))).toBe(5);
   });
 });

@@ -1,11 +1,10 @@
 /*
- * Révision : les exercices déjà faits qui méritent d'être repris, tous modules confondus.
- * D'abord les ratés (le plus ancien d'abord), puis les réussis dont le dernier essai date de plus de 7 jours.
+ * Révision par répétition espacée : les exercices déjà faits arrivés à échéance, tous modules confondus.
+ * D'abord les ratés (le plus ancien d'abord), puis les réussis, les plus en retard d'abord.
  */
 import { estExercice, type BlocExercice, type Catalogue } from '../contenu/types';
-import type { Progression } from '../progression/types';
-
-const DELAI_REUSSIS_MS = 7 * 86_400_000;
+import { echeance, palierDe } from '../progression/paliers';
+import type { Progression, ResultatExercice } from '../progression/types';
 
 /** Exercices révisables : ceux des étapes (sauf l'Histoire, simple question de lecture) et des Bonus. */
 function revisables(c: Catalogue): Map<string, BlocExercice> {
@@ -17,14 +16,17 @@ function revisables(c: Catalogue): Map<string, BlocExercice> {
   return r;
 }
 
-function candidats(c: Catalogue, p: Progression, maintenant: Date): BlocExercice[] {
+function faits(c: Catalogue, p: Progression): { blocs: Map<string, BlocExercice>; liste: [string, ResultatExercice][] } {
   const blocs = revisables(c);
-  const faits = Object.entries(p.exercices ?? {}).filter(([id]) => blocs.has(id));
-  const parDate = (a: [string, { derniere: string }], b: [string, { derniere: string }]) => a[1].derniere.localeCompare(b[1].derniere);
-  const rates = faits.filter(([, r]) => !r.reussi).sort(parDate);
-  const limite = new Date(maintenant.getTime() - DELAI_REUSSIS_MS).toISOString();
-  const anciens = faits.filter(([, r]) => r.reussi && r.derniere < limite).sort(parDate);
-  return [...rates, ...anciens].map(([id]) => blocs.get(id)!);
+  return { blocs, liste: Object.entries(p.exercices ?? {}).filter(([id]) => blocs.has(id)) };
+}
+
+function candidats(c: Catalogue, p: Progression, maintenant: Date): BlocExercice[] {
+  const { blocs, liste } = faits(c, p);
+  const dus = liste.filter(([, r]) => echeance(r).getTime() <= maintenant.getTime());
+  const rates = dus.filter(([, r]) => palierDe(r) === 0).sort((a, b) => a[1].derniere.localeCompare(b[1].derniere));
+  const autres = dus.filter(([, r]) => palierDe(r) > 0).sort((a, b) => echeance(a[1]).getTime() - echeance(b[1]).getTime());
+  return [...rates, ...autres].map(([id]) => blocs.get(id)!);
 }
 
 export function exercicesARevoir(c: Catalogue, p: Progression, maintenant: Date, n = 10): BlocExercice[] {
@@ -34,4 +36,12 @@ export function exercicesARevoir(c: Catalogue, p: Progression, maintenant: Date,
 /** Nombre d'exercices en attente de révision (affiché sur le parcours). */
 export function aReviser(c: Catalogue, p: Progression, maintenant: Date): number {
   return candidats(c, p, maintenant).length;
+}
+
+/** Date de la prochaine révision à venir, ou null s'il n'y a aucun exercice fait. */
+export function prochaineRevision(c: Catalogue, p: Progression, maintenant: Date): Date | null {
+  const a = faits(c, p)
+    .liste.map(([, r]) => echeance(r).getTime())
+    .filter((t) => t > maintenant.getTime());
+  return a.length ? new Date(Math.min(...a)) : null;
 }

@@ -1477,3 +1477,31 @@ kbd {
 .lecon-texte [hidden] {
   display: none !important;
 }
+
+/* ——— Apparence ——— */
+.apparence-choix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.apparence-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.apparence-option[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+}
+
+.apparence-vignette {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background-size: 112px 112px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}

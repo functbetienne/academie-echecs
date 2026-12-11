@@ -159,6 +159,10 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
     rep.addEventListener('click', () => o.surOuvrir({ vue: 'repertoire' }));
     carte.appendChild(rep);
   }
+  const apparence = el('button', 'bouton entrainement-lien', '🎨 Apparence');
+  apparence.type = 'button';
+  apparence.title = 'Choisir le damier et les pièces';
+  apparence.addEventListener('click', () => o.surOuvrir({ vue: 'apparence' }));
   const aveugle = el('button', 'bouton entrainement-lien', '🙈 À l’aveugle');
   aveugle.type = 'button';
   aveugle.title = 'Questions de visualisation, puis partie sans échiquier contre Stockfish';
@@ -189,6 +193,8 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
       carte.appendChild(info);
     }
   }
+
+  carte.appendChild(apparence);
 
   // ——— Niveaux ———
   for (const n of c.niveaux) {

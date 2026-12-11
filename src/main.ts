@@ -11,6 +11,7 @@ import { serieRetravail } from './bilan/bilan';
 import { afficherBilan } from './bilan/vue-bilan';
 import { afficherAveugle } from './aveugle/vue-aveugle';
 import { afficherRepertoire } from './repertoire/vue-repertoire';
+import { afficherApparence, appliquerApparence } from './apparence/vue-apparence';
 import { NOMS_THEMES } from './contenu/themes';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
@@ -28,6 +29,7 @@ import {
 import { destinationApresRappel, exercicesDuRappel, modulePrecedent, rappelAutomatique } from './rappel/rappel';
 
 const racine = document.getElementById('app')!;
+appliquerApparence();
 
 function melanger<T>(t: T[]): T[] {
   const r = [...t];
@@ -176,6 +178,11 @@ async function demarrer() {
         surSignaler: retours.ouvrir,
         surEchiquier,
       });
+      return;
+    }
+
+    if (route.vue === 'apparence') {
+      nettoyer = afficherApparence(racine, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
     }
 

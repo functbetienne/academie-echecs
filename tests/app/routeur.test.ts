@@ -41,6 +41,8 @@ describe('analyserRoute', () => {
     expect(versHash({ vue: 'aveugle' })).toBe('#/aveugle');
     expect(analyserRoute('#/repertoire')).toEqual({ vue: 'repertoire' });
     expect(versHash({ vue: 'repertoire' })).toBe('#/repertoire');
+    expect(analyserRoute('#/apparence')).toEqual({ vue: 'apparence' });
+    expect(versHash({ vue: 'apparence' })).toBe('#/apparence');
     expect(analyserRoute('#/retravail/module/n1-fou')).toEqual({ vue: 'retravail', cible: { module: 'n1-fou' } });
     expect(analyserRoute('#/retravail/theme/clouage')).toEqual({ vue: 'retravail', cible: { theme: 'clouage' } });
     expect(analyserRoute('#/retravail/theme/inconnu')).toEqual({ vue: 'carte' });

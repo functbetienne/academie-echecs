@@ -7,7 +7,7 @@ import { echeance, palierDe } from '../progression/paliers';
 import type { Progression, ResultatExercice } from '../progression/types';
 
 /** Exercices révisables : ceux des étapes (sauf l'Histoire, simple question de lecture) et des Bonus. */
-function revisables(c: Catalogue): Map<string, BlocExercice> {
+export function revisables(c: Catalogue): Map<string, BlocExercice> {
   const r = new Map<string, BlocExercice>();
   for (const m of c.niveaux.flatMap((n) => n.modules)) {
     for (const e of m.etapes) if (e.id !== 'histoire') for (const b of e.blocs.filter(estExercice)) r.set(b.id, b);

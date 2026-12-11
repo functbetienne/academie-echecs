@@ -7,6 +7,9 @@ import { installerGlossaire } from './lecon/glossaire';
 import { afficherSequence } from './lecon/vue-lecon';
 import { afficherEntrainement } from './exercices/vue-entrainement';
 import { exercicesARevoir } from './revision/revision';
+import { serieRetravail } from './bilan/bilan';
+import { afficherBilan } from './bilan/vue-bilan';
+import { NOMS_THEMES } from './contenu/themes';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
 import { ajouterTemps, minuteurEtude } from './progression/temps';
@@ -130,6 +133,42 @@ async function demarrer() {
         surTermine: () => {},
         surQuitter: () => aller({ vue: 'carte' }),
         // Une nouvelle sélection, recalculée avec les résultats qu'on vient d'obtenir.
+        surSuivante: () => afficher(),
+        surExercice,
+        surSignaler: retours.ouvrir,
+        surEchiquier,
+      });
+      return;
+    }
+
+    if (route.vue === 'bilan') {
+      document.title = 'Bilan';
+      nettoyer = afficherBilan(racine, catalogue, progression, {
+        surQuitter: () => aller({ vue: 'carte' }),
+        surRetravailler: (cible) => aller({ vue: 'retravail', cible }),
+      });
+      return;
+    }
+
+    if (route.vue === 'retravail') {
+      const cible = route.cible;
+      const blocs = serieRetravail(catalogue, progression, cible, new Date());
+      const titre =
+        'module' in cible
+          ? `Retravailler : ${catalogue.niveaux.flatMap((n) => n.modules).find((m) => m.id === cible.module)?.titre ?? cible.module}`
+          : `S’entraîner : ${NOMS_THEMES[cible.theme].toLowerCase()}`;
+      if (!blocs.length) {
+        message = 'Aucun exercice disponible pour cet entraînement.';
+        return aller({ vue: 'bilan' });
+      }
+      document.title = titre;
+      nettoyer = afficherSequence(racine, {
+        titre,
+        filAriane: 'Bilan',
+        blocs,
+        mode: 'revision',
+        surTermine: () => {},
+        surQuitter: () => aller({ vue: 'bilan' }),
         surSuivante: () => afficher(),
         surExercice,
         surSignaler: retours.ouvrir,

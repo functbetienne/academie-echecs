@@ -61,6 +61,7 @@
  * La clé d'un terme est son titre sans accents, en minuscules, espaces → tirets.
  */
 import { Chess } from 'chess.js';
+import { detecterThemes } from '../../src/contenu/themes';
 import MarkdownIt from 'markdown-it';
 import { parse as parseYaml } from 'yaml';
 import {
@@ -306,6 +307,7 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
           throw new ErreurContenu(`${ctx.source} : moteur="${attrs.moteur}" inconnu (valeurs : libre, ouverture)`);
         ex.moteur = attrs.moteur;
       }
+      ex.themes = detecterThemes(attrs.fen, lignesSolution[0], ex.moteur);
       blocs.push(ex);
     } else if (type === 'reperage') {
       blocs.push(analyserReperage(attrs, texte, `${prefixeId}/${nbExercices++}`, ctx));

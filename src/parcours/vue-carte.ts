@@ -147,6 +147,13 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   entrainement.title = 'Trouver, nommer ou colorer les cases en 30 secondes';
   entrainement.addEventListener('click', () => o.surOuvrir({ vue: 'entrainement' }));
   carte.appendChild(entrainement);
+  if (Object.keys(p.exercices ?? {}).length) {
+    const bilan = el('button', 'bouton entrainement-lien', '📊 Bilan');
+    bilan.type = 'button';
+    bilan.title = 'Tes points forts et tes points faibles, par thème tactique et par module';
+    bilan.addEventListener('click', () => o.surOuvrir({ vue: 'bilan' }));
+    carte.appendChild(bilan);
+  }
   const nbARevoir = aReviser(c, p, maintenant);
   if (nbARevoir > 0) {
     const revision = el('button', 'bouton entrainement-lien', `↻ Révision (${nbARevoir} à reprendre)`);

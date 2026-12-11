@@ -34,4 +34,13 @@ describe('analyserRoute', () => {
     expect(analyserRoute('#/revision')).toEqual({ vue: 'revision' });
     expect(versHash({ vue: 'revision' })).toBe('#/revision');
   });
+
+  it('bilan et retravail', () => {
+    expect(analyserRoute('#/bilan')).toEqual({ vue: 'bilan' });
+    expect(analyserRoute('#/retravail/module/n1-fou')).toEqual({ vue: 'retravail', cible: { module: 'n1-fou' } });
+    expect(analyserRoute('#/retravail/theme/clouage')).toEqual({ vue: 'retravail', cible: { theme: 'clouage' } });
+    expect(analyserRoute('#/retravail/theme/inconnu')).toEqual({ vue: 'carte' });
+    expect(versHash({ vue: 'retravail', cible: { theme: 'mat' } })).toBe('#/retravail/theme/mat');
+    expect(versHash({ vue: 'retravail', cible: { module: 'n1-fou' } })).toBe('#/retravail/module/n1-fou');
+  });
 });

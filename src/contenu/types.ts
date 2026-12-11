@@ -1,4 +1,5 @@
 // Types partagés du catalogue de contenu (produit par scripts/contenu, lu par l'app).
+import type { Theme } from './themes';
 
 export type IdEtape =
   | 'histoire'
@@ -55,6 +56,8 @@ export type Bloc =
        * « ouverture » : ligne d'ouverture ; chaque coup de l'élève doit être sain, pas forcément le seul bon.
        */
       moteur?: 'libre' | 'ouverture';
+      /** Thèmes tactiques détectés à la construction du catalogue (voir themes.ts). */
+      themes?: Theme[];
     }
   | {
       /** Ligne commentée : l'élève la parcourt coup par coup, un commentaire par coup. */

@@ -1310,3 +1310,75 @@ kbd {
   font-size: 0.88rem;
   color: var(--texte-2);
 }
+
+/* ——— Bilan ——— */
+.lecon-texte.bilan {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+.bilan-resume {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.bilan-chiffre {
+  display: grid;
+  gap: 2px;
+}
+
+.bilan-chiffre strong {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+}
+
+.bilan-chiffre span,
+.bilan-aide {
+  color: var(--texte-2);
+  font-size: 0.88rem;
+}
+
+.bilan-ligne {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.2fr) 2fr 48px 120px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.bilan-barre {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bilan-barre-rempli {
+  height: 100%;
+  background: var(--accent);
+}
+
+.bilan-ligne.faible .bilan-barre-rempli {
+  background: var(--or);
+}
+
+.bilan-chiffres {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-2);
+}
+
+@media (max-width: 600px) {
+  .bilan-resume {
+    grid-template-columns: 1fr;
+  }
+  .bilan-ligne {
+    grid-template-columns: 1fr 48px;
+  }
+  .bilan-barre {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

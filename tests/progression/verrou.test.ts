@@ -34,6 +34,21 @@ const valider = (p: ReturnType<typeof progressionVide>, moduleId: string, etape:
   enregistrerTentative(p, { moduleId, etape }, 1, T);
 
 describe('verrou', () => {
+  it('niveau en ordre libre : tous ses modules s’ouvrent avec le niveau, chacun garde son état', () => {
+    const c = catalogue();
+    c.niveaux[1] = { ...c.niveaux[1], ordreLibre: true, modules: [mod('C', 1, 1), mod('D', 1, 2), mod('E', 1, 3)] };
+    let p = progressionVide();
+    expect(etatModule(c, p, 'D')).toBe('verrouille'); // niveau 1 encore fermé
+    p = enregistrerTentative(p, { niveau: 0 }, 1, T);
+    expect(['C', 'D', 'E'].map((m) => etatModule(c, p, m))).toEqual(['ouvert', 'ouvert', 'ouvert']);
+    expect(etatEtape(c, p, 'E', 'theorie')).toBe('ouvert');
+    expect(etatEtape(c, p, 'E', 'exercices')).toBe('verrouille');
+    p = valider(p, 'D', 'evaluation');
+    expect(['C', 'D', 'E'].map((m) => etatModule(c, p, m))).toEqual(['ouvert', 'valide', 'ouvert']);
+    // Le niveau 0, sans ordre libre, garde l'ouverture un par un.
+    expect(etatModule(c, progressionVide(), 'B')).toBe('verrouille');
+  });
+
   it('au départ seul A/theorie est ouvert', () => {
     const c = catalogue();
     const p = progressionVide();

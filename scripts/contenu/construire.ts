@@ -22,7 +22,7 @@ export function construire(dossierContenu: string): Catalogue {
   const idsVus = new Set<string>();
   for (const { nom, numero } of dossiersNiveaux) {
     const dossier = join(dossierContenu, nom);
-    const meta = (parseYaml(readFileSync(join(dossier, 'niveau.yaml'), 'utf8')) ?? {}) as { titre?: string; enConstruction?: boolean };
+    const meta = (parseYaml(readFileSync(join(dossier, 'niveau.yaml'), 'utf8')) ?? {}) as { titre?: string; enConstruction?: boolean; ordreLibre?: boolean };
     if (!meta.titre) throw new ErreurContenu(`${nom}/niveau.yaml : titre manquant`);
     const modules = readdirSync(dossier)
       .filter((f) => f.endsWith('.md') && f !== 'examen.md')
@@ -36,12 +36,12 @@ export function construire(dossierContenu: string): Catalogue {
     if (meta.enConstruction === true) {
       // Livré par parties : pas d'examen tant que le niveau n'est pas complet.
       if (existsSync(fichierExamen)) throw new ErreurContenu(`${nom} : un niveau en construction n'a pas d'examen`);
-      niveaux.push({ numero, titre: meta.titre, modules, enConstruction: true });
+      niveaux.push({ numero, titre: meta.titre, modules, enConstruction: true, ...(meta.ordreLibre === true ? { ordreLibre: true } : {}) });
       continue;
     }
     if (!existsSync(fichierExamen)) throw new ErreurContenu(`${nom} : examen.md manquant`);
     const examen = analyserExamen(readFileSync(fichierExamen, 'utf8'), numero, cles, `${nom}/examen.md`);
-    niveaux.push({ numero, titre: meta.titre, modules, examen });
+    niveaux.push({ numero, titre: meta.titre, modules, examen, ...(meta.ordreLibre === true ? { ordreLibre: true } : {}) });
   }
   return { niveaux, glossaire };
 }

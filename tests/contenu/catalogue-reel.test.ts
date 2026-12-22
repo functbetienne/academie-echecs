@@ -54,6 +54,10 @@ describe('contenu réel', () => {
     }
   });
 
+  it('niveau 2 en ordre libre (toutes les ouvertures ouvertes avec le niveau), les autres non', () => {
+    expect(catalogue.niveaux.map((n) => [n.numero, n.ordreLibre === true])).toEqual([[0, false], [1, false], [2, true]]);
+  });
+
   it('chaque étape contient un contrôle final', () => {
     for (const m of modules())
       for (const e of m.etapes) {

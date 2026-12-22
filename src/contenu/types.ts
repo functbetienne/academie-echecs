@@ -134,6 +134,8 @@ export interface Niveau {
   /** Absent tant que le niveau est en construction (un examen partiel validerait tout le niveau). */
   examen?: Examen;
   enConstruction?: boolean;
+  /** Ordre libre : tous les modules s'ouvrent avec le niveau (les ouvertures se choisissent selon ce qu'on joue). */
+  ordreLibre?: boolean;
 }
 
 export interface Catalogue {

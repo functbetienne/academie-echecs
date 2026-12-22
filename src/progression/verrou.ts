@@ -3,6 +3,7 @@
  * 1. Niveau 0 ouvert ; niveau N+1 ouvert ssi l'examen N est validé. Niveau validé ssi son examen l'est.
  * 2. Module validé ssi son étape « evaluation » est validée, ou l'examen de son niveau l'est.
  * 3. Dans un niveau ouvert, le premier module est ouvert ; le suivant s'ouvre quand le précédent est validé.
+ *    Exception (ordre libre, niveau.yaml) : tous les modules d'un niveau ouvert sont ouverts.
  * 4. Dans un module ouvert, la première étape est ouverte ; une étape s'ouvre quand la précédente est validée.
  *    Exception (validation directe) : l'évaluation d'un module ouvert est toujours ouverte.
  * 5. L'examen d'un niveau ouvert est toujours ouvert (test d'entrée).
@@ -58,7 +59,7 @@ export function etatModule(c: Catalogue, p: Progression, moduleId: string): Etat
   if (!t) return 'verrouille';
   if (moduleValide(p, t.module)) return 'valide';
   if (etatNiveau(c, p, t.niveau.numero) === 'verrouille') return 'verrouille';
-  if (t.index === 0) return 'ouvert';
+  if (t.index === 0 || t.niveau.ordreLibre) return 'ouvert';
   return moduleValide(p, t.niveau.modules[t.index - 1]) ? 'ouvert' : 'verrouille';
 }
 

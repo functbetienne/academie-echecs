@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { libelleFin, slides } from '../../src/presentation/slides';
+
+describe('slides de présentation', () => {
+  it('en ligne : cinq slides, le pseudo en tête, le test de niveau annoncé', () => {
+    const s = slides({ enLigne: true, pseudo: 'Ada', testAFaire: true });
+    expect(s).toHaveLength(5);
+    expect(s[0].etiquette).toBe('Bienvenue, Ada');
+    expect(s[0].image).toBe(true);
+    expect(s[2].paragraphes.some((p) => p.includes('test de niveau'))).toBe(true);
+  });
+
+  it('le dernier bouton mène au test de niveau seulement s’il reste à faire', () => {
+    expect(libelleFin({ enLigne: true, testAFaire: true })).toBe('Passer au test de niveau →');
+    expect(libelleFin({ enLigne: true, testAFaire: false })).toBe('Commencer →');
+  });
+
+  it('en local : ni test de niveau ni testeur', () => {
+    const s = slides({ enLigne: false, testAFaire: false });
+    expect(s).toHaveLength(5);
+    expect(s[0].etiquette).toBe('Bienvenue');
+    const texte = JSON.stringify(s).toLowerCase();
+    expect(texte).not.toContain('test de niveau');
+    expect(texte).not.toContain('testeur');
+  });
+
+  it('on écrit « dame », jamais « reine »', () => {
+    for (const o of [{ enLigne: true, pseudo: 'Ada', testAFaire: true }, { enLigne: false, testAFaire: false }]) {
+      expect(JSON.stringify(slides(o)).toLowerCase()).not.toContain('reine');
+    }
+  });
+});

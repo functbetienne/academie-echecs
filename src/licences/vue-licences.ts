@@ -3,7 +3,7 @@
  */
 
 /** Dépôt public de l'Académie ; rempli à la mise en ligne (vide : le lien n'est pas affiché). */
-export const URL_CODE_SOURCE = '';
+export const URL_CODE_SOURCE = 'https://github.com/functbetienne/academie-echecs';
 
 interface Composant {
   nom: string;

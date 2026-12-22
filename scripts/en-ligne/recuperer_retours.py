@@ -30,7 +30,8 @@ def lire_configuration(chemin=CONFIGURATION):
 
 
 def telecharger(url, cle, chemin="/api/admin/retours"):
-    requete = urllib.request.Request(url + chemin, headers={"Authorization": "Bearer " + cle})
+    # Cloudflare refuse la signature par défaut de urllib (403) : on se présente sous un nom générique.
+    requete = urllib.request.Request(url + chemin, headers={"Authorization": "Bearer " + cle, "User-Agent": "academie-retours/1.0"})
     with urllib.request.urlopen(requete, timeout=30) as r:
         return json.load(r)
 

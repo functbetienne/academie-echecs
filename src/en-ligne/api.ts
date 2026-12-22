@@ -1,0 +1,193 @@
+/*
+ * Serveur de la version en ligne (spec docs/superpowers/specs/2026-12-22-version-en-ligne-design.md) :
+ * pseudos uniques, progression par testeur, retours, lecture réservée à l'administrateur.
+ * Logique pure sur un magasin clé-valeur ; l'adaptateur Cloudflare est dans functions/api/.
+ */
+import { fusionner } from '../progression/fusion';
+import type { Progression } from '../progression/types';
+
+export interface Magasin {
+  get(cle: string): Promise<string | null>;
+  put(cle: string, valeur: string): Promise<void>;
+  delete(cle: string): Promise<void>;
+  list(prefixe: string): Promise<string[]>;
+}
+
+export function magasinMemoire(): Magasin {
+  const m = new Map<string, string>();
+  return {
+    get: async (c) => m.get(c) ?? null,
+    put: async (c, v) => void m.set(c, v),
+    delete: async (c) => void m.delete(c),
+    list: async (p) => [...m.keys()].filter((k) => k.startsWith(p)).sort(),
+  };
+}
+
+interface FichePseudo {
+  pseudo: string;
+  jetonHache: string;
+  creeLe: string;
+}
+
+const TEXTE_MAX = 5000;
+const CHAMP_MAX = 500;
+const CORPS_MAX = 5 * 1024 * 1024;
+const RETOURS_PAR_MINUTE = 10;
+const ID_RETOUR = /^R-\d{8}-\d{6}-[a-z0-9]{4}$/;
+const CHAMPS_RETOUR = ['date', 'ou', 'route', 'bloc', 'extrait', 'fenBloc', 'fenEchiquier', 'exercice', 'fenetre'];
+
+/** Clé d'unicité : minuscules, sans accents (« Pàul » = « paul »). */
+export function cleDePseudo(pseudo: string): string {
+  return pseudo.trim().normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+export function pseudoValide(pseudo: string): boolean {
+  return /^[\p{L}\p{N}-]{3,20}$/u.test(pseudo.trim());
+}
+
+const json = (code: number, corps?: unknown) =>
+  new Response(corps === undefined ? null : JSON.stringify(corps), {
+    status: code,
+    headers: corps === undefined ? {} : { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+
+async function hacher(texte: string): Promise<string> {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+  return [...new Uint8Array(h)].map((o) => o.toString(16).padStart(2, '0')).join('');
+}
+
+function nouveauJeton(): string {
+  const o = crypto.getRandomValues(new Uint8Array(16));
+  return [...o].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+async function lireCorps(req: Request): Promise<unknown> {
+  const texte = await req.text();
+  if (texte.length > CORPS_MAX) throw new Error('trop grand');
+  return JSON.parse(texte);
+}
+
+async function lireFiche(m: Magasin, cle: string): Promise<FichePseudo | null> {
+  const brut = await m.get(`pseudo:${cle}`);
+  return brut ? (JSON.parse(brut) as FichePseudo) : null;
+}
+
+/** Clé du testeur authentifié par « Pseudo <pseudo>:<jeton> », ou null. */
+async function testeur(req: Request, m: Magasin): Promise<{ cle: string; fiche: FichePseudo } | null> {
+  const a = /^Pseudo (.+):([0-9a-f]{32})$/.exec(req.headers.get('Authorization') ?? '');
+  if (!a) return null;
+  const cle = cleDePseudo(a[1]);
+  const fiche = await lireFiche(m, cle);
+  if (!fiche || !fiche.jetonHache || !egal(fiche.jetonHache, await hacher(a[2]))) return null;
+  return { cle, fiche };
+}
+
+/** Comparaison en temps constant (la durée ne trahit pas le nombre de caractères justes). */
+function egal(a: string, b: string): boolean {
+  let d = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return d === 0;
+}
+
+function estAdmin(req: Request, cleAdmin: string): boolean {
+  return !!cleAdmin && egal(req.headers.get('Authorization') ?? '', `Bearer ${cleAdmin}`);
+}
+
+function retourValide(d: unknown): d is Record<string, string> {
+  if (!d || typeof d !== 'object') return false;
+  const r = d as Record<string, unknown>;
+  if (typeof r.id !== 'string' || !ID_RETOUR.test(r.id)) return false;
+  if (typeof r.texte !== 'string' || !r.texte.trim() || r.texte.trim().length > TEXTE_MAX) return false;
+  return CHAMPS_RETOUR.every((c) => r[c] === undefined || (typeof r[c] === 'string' && (r[c] as string).length <= CHAMP_MAX * 4));
+}
+
+function minute(d: Date): string {
+  return d.toISOString().slice(0, 16).replace(/[-T:]/g, '');
+}
+
+export async function traiter(
+  req: Request,
+  env: { magasin: Magasin; cleAdmin: string; maintenant?: () => Date },
+): Promise<Response> {
+  const m = env.magasin;
+  const maintenant = env.maintenant ?? (() => new Date());
+  const chemin = new URL(req.url).pathname.replace(/\/+$/, '');
+  const route = `${req.method} ${chemin}`;
+
+  try {
+    if (route === 'POST /api/pseudo') {
+      const d = (await lireCorps(req)) as { pseudo?: unknown };
+      if (typeof d?.pseudo !== 'string' || !pseudoValide(d.pseudo)) return json(400, { erreur: 'invalide' });
+      const pseudo = d.pseudo.trim();
+      const cle = cleDePseudo(pseudo);
+      const existante = await lireFiche(m, cle);
+      if (existante?.jetonHache) return json(409, { erreur: 'pris' });
+      const jeton = nouveauJeton();
+      const fiche: FichePseudo = { pseudo, jetonHache: await hacher(jeton), creeLe: existante?.creeLe ?? maintenant().toISOString() };
+      await m.put(`pseudo:${cle}`, JSON.stringify(fiche));
+      return json(201, { pseudo, jeton });
+    }
+
+    if (chemin === '/api/progression' || route === 'POST /api/retours') {
+      const t = await testeur(req, m);
+      if (!t) return json(401, { erreur: 'non-identifie' });
+
+      if (route === 'GET /api/progression') {
+        const p = await m.get(`progression:${t.cle}`);
+        return p ? new Response(p, { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }) : json(404);
+      }
+      if (route === 'PUT /api/progression') {
+        const recue = (await lireCorps(req)) as Progression;
+        if (!recue || typeof recue !== 'object' || recue.version !== 1 || typeof recue.majLe !== 'string') return json(400, { erreur: 'invalide' });
+        const brut = await m.get(`progression:${t.cle}`);
+        const fusion = brut ? fusionner(JSON.parse(brut) as Progression, recue) : recue;
+        await m.put(`progression:${t.cle}`, JSON.stringify(fusion));
+        return json(204);
+      }
+      if (route === 'POST /api/retours') {
+        const cleLimite = `limite:${t.cle}:${minute(maintenant())}`;
+        const deja = Number((await m.get(cleLimite)) ?? 0);
+        if (deja >= RETOURS_PAR_MINUTE) return json(429, { erreur: 'trop-de-retours' });
+        await m.put(cleLimite, String(deja + 1));
+        const d = await lireCorps(req);
+        if (!retourValide(d)) return json(400, { erreur: 'invalide' });
+        if ((await m.list('retour:')).some((k) => k.endsWith(`:${d.id}`))) return json(200, { deja: true });
+        const recuLe = maintenant().toISOString();
+        await m.put(`retour:${recuLe}:${d.id}`, JSON.stringify({ ...d, pseudo: t.fiche.pseudo, recuLe }));
+        return json(201);
+      }
+      return json(405);
+    }
+
+    if (chemin.startsWith('/api/admin/')) {
+      if (!estAdmin(req, env.cleAdmin)) return json(401, { erreur: 'non-autorise' });
+      if (route === 'GET /api/admin/retours') {
+        const cles = await m.list('retour:');
+        const liste = await Promise.all(cles.map(async (k) => JSON.parse((await m.get(k))!) as { recuLe: string }));
+        return json(200, liste.sort((a, b) => a.recuLe.localeCompare(b.recuLe)));
+      }
+      if (route === 'GET /api/admin/testeurs') {
+        const cles = await m.list('pseudo:');
+        const liste = await Promise.all(
+          cles.map(async (k) => {
+            const f = JSON.parse((await m.get(k))!) as FichePseudo;
+            const p = await m.get(`progression:${k.slice('pseudo:'.length)}`);
+            return { pseudo: f.pseudo, creeLe: f.creeLe, progression: p ? (JSON.parse(p) as Progression) : null };
+          }),
+        );
+        return json(200, liste);
+      }
+      if (route === 'POST /api/admin/liberer') {
+        const d = (await lireCorps(req)) as { pseudo?: unknown };
+        const cle = typeof d?.pseudo === 'string' ? cleDePseudo(d.pseudo) : '';
+        const fiche = cle ? await lireFiche(m, cle) : null;
+        if (!fiche) return json(404);
+        await m.put(`pseudo:${cle}`, JSON.stringify({ ...fiche, jetonHache: '' }));
+        return json(204);
+      }
+    }
+    return json(404);
+  } catch {
+    return json(400, { erreur: 'invalide' });
+  }
+}

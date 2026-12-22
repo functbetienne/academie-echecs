@@ -1,4 +1,4 @@
-/** Page « Mon répertoire » : réciter une ligne d'ouverture, ou la jouer jusqu'à la surprise. */
+/** Page « Mon répertoire » : réciter une ligne d'ouverture, la jouer jusqu'à la surprise, ou enchaîner des récitations. */
 import { Chess } from 'chess.js';
 import type { Catalogue } from '../contenu/types';
 import { creerEchiquier } from '../echiquier/echiquier';
@@ -7,9 +7,10 @@ import { creerAdversaire, NIVEAUX, type Adversaire } from '../jeu/adversaire';
 import { issuePartie, notationPartie } from '../jeu/partie';
 import { CLE_NIVEAU, lireNiveau } from '../jeu/vue-partie';
 import type { Progression } from '../progression/types';
+import { avancement, bilan, demarrerSerie, enregistrerPassage, prochaine, type EtatSerie, type Serie } from './repetitions';
 import { idRepertoire, jugerEcart, ligneDe, ouverturesProposees, pireCoup, pointDeSortie, verdict, type Ligne } from './repertoire';
 
-type Mode = 'reciter' | 'surprise';
+type Mode = 'reciter' | 'surprise' | 'repetitions';
 const PROFONDEUR = 10;
 /** La partie « Surprise ! » s'arrête une fois ce coup de l'élève joué. */
 const FIN_SURPRISE = 15;
@@ -87,6 +88,7 @@ export function afficherRepertoire(
     etiquette.htmlFor = choix.id;
     ligneChoix.append(etiquette, choix);
     let mode: Mode = 'reciter';
+    let serieChoisie: Serie = 'toutes';
     const niveau = el('select');
     niveau.id = 'repertoire-niveau';
     NIVEAUX.forEach((n, i) => {
@@ -102,20 +104,37 @@ export function afficherRepertoire(
     ligneNiveau.append(etiquetteNiveau, niveau);
     ligneNiveau.hidden = true;
     const aide = el('p', 'aveugle-aide');
-    const majAide = () =>
-      (aide.textContent =
+    const aucuneEtoile = !proposees.some((p) => p.marquee);
+    const aideSerie = el('p', 'aveugle-aide');
+    const majAide = () => {
+      aide.textContent =
         mode === 'reciter'
           ? 'L’adversaire joue les coups de la ligne du cours, toi les tiens. Une récitation sans faute fait revenir l’ouverture de plus en plus tard.'
-          : 'L’adversaire suit ta ligne, puis la quitte à un moment imprévu. Tu continues contre Stockfish jusqu’au 15ᵉ coup, puis il juge ta position.');
+          : mode === 'surprise'
+            ? 'L’adversaire suit ta ligne, puis la quitte à un moment imprévu. Tu continues contre Stockfish jusqu’au 15ᵉ coup, puis il juge ta position.'
+            : serieChoisie === 'une'
+              ? 'La même ligne jusqu’à trois récitations sans faute d’affilée.'
+              : 'Les lignes s’enchaînent ; une ligne ratée revient en fin de série. Seule la première récitation de chaque ouverture compte pour ses révisions.';
+      aideSerie.textContent = aucuneEtoile ? 'Marque une ouverture d’une ★ pour la réviser ici.' : '';
+    };
+    const groupeSerie = groupe<Serie>('Série', [['toutes', 'Toutes'], ['etoiles', 'Mes ★'], ['une', 'Une seule']], serieChoisie, (v) => {
+      serieChoisie = v;
+      majAide();
+    });
+    groupeSerie.hidden = true;
+    groupeSerie.appendChild(aideSerie);
+    if (aucuneEtoile) groupeSerie.querySelectorAll('button')[1].disabled = true;
     majAide();
     const z = el('section', 'bloc entrainement-reglages');
     z.append(
       ligneChoix,
-      groupe<Mode>('Exercice', [['reciter', 'Réciter la ligne'], ['surprise', 'Surprise !']], mode, (v) => {
+      groupe<Mode>('Exercice', [['reciter', 'Réciter la ligne'], ['surprise', 'Surprise !'], ['repetitions', 'Répétitions']], mode, (v) => {
         mode = v;
         ligneNiveau.hidden = v !== 'surprise';
+        groupeSerie.hidden = v !== 'repetitions';
         majAide();
       }),
+      groupeSerie,
       ligneNiveau,
     );
     const lancer = bouton('Commencer', 'bouton bouton-principal');
@@ -128,8 +147,92 @@ export function afficherRepertoire(
     apercu();
     lancer.addEventListener('click', () => {
       const m = proposees.find((p) => p.module.id === choix.value)!.module;
+      if (mode === 'repetitions') {
+        const etat = demarrerSerie(serieChoisie, proposees.map((p) => ({ id: p.module.id, marquee: p.marquee })), m.id);
+        if (etat) void serie(etat, proposees);
+        return;
+      }
       void jouer(m.id, m.titre, ligneDe(m)!, mode, Number(niveau.value));
     });
+  }
+
+  /** Récite la ligne jusqu'au coup `sortie` (exclu) ; `null` si interrompu (generation changée). */
+  async function reciterLigne(
+    l: Ligne,
+    vivant: () => boolean,
+    zones: { statut: HTMLElement; message: HTMLElement; liste: HTMLElement },
+    sortie: number,
+  ): Promise<{ fautes: number; ecarts: number; jeu: Chess; sortie: number } | null> {
+    const jeu = new Chess(l.fen);
+    echiquier.afficher({ fen: jeu.fen() }, l.orientation);
+    const majListe = () => (zones.liste.textContent = notationPartie(jeu));
+    let fautes = 0;
+    let ecarts = 0;
+
+    /** Le coup de répertoire attendu de l'élève ; vrai si une faute a été commise sur ce coup. */
+    async function coupDeLEleve(attendu: string): Promise<boolean | null> {
+      const fen = jeu.fen();
+      const sanAttendu = fr(sanDe(fen, attendu));
+      let essais = 0;
+      for (;;) {
+        zones.statut.textContent = 'À toi : le coup de ton répertoire.';
+        const uci = await echiquier.attendreCoup();
+        if (!vivant()) return null;
+        if (uci === attendu) {
+          echiquier.signaler('juste');
+          if (!essais) zones.message.textContent = '';
+          return essais > 0;
+        }
+        const sanEleve = fr(sanDe(fen, uci));
+        zones.statut.textContent = 'Stockfish regarde ton coup…';
+        let jugement: 'jouable' | 'faible' | 'inconnu' = 'inconnu';
+        try {
+          const ligne = -(await moteur().evaluer(apres(fen, attendu), PROFONDEUR));
+          const eleve = -(await moteur().evaluer(apres(fen, uci), PROFONDEUR));
+          jugement = jugerEcart(ligne, eleve);
+        } catch {
+          adversaire?.terminer();
+          adversaire = null;
+        }
+        if (!vivant()) return null;
+        if (jugement === 'jouable') {
+          ecarts++;
+          zones.message.textContent = `${sanEleve} est jouable, mais ton répertoire continue avec ${sanAttendu}.`;
+          echiquier.afficher({ fen: apres(fen, attendu), fleches: [attendu] }, l.orientation);
+          return false;
+        }
+        essais++;
+        echiquier.signaler('faux');
+        await pause(400);
+        if (!vivant()) return null;
+        const debut = jugement === 'faible' ? `${sanEleve} affaiblit ta position.` : `${sanEleve} n’est pas le coup de ton répertoire.`;
+        if (essais >= 3) {
+          zones.message.textContent = `${debut} Le coup du répertoire était ${sanAttendu}.`;
+          echiquier.afficher({ fen: apres(fen, attendu), fleches: [attendu] }, l.orientation);
+          return true;
+        }
+        zones.message.textContent = essais === 1 ? `${debut} Réessaie.` : `${debut} Indice : la pièce à jouer est surlignée.`;
+        echiquier.afficher({ fen, cases: essais === 2 ? [attendu.slice(0, 2)] : [] }, l.orientation);
+      }
+    }
+
+    for (let k = 0; k < sortie; k++) {
+      majListe();
+      const attendu = l.coups[k];
+      if (jeu.turn() === l.camp) {
+        const faute = await coupDeLEleve(attendu);
+        if (faute === null) return null;
+        if (faute) fautes++;
+      } else {
+        zones.statut.textContent = 'Ton adversaire joue…';
+        await pause(450);
+        if (!vivant()) return null;
+        echiquier.jouer(attendu);
+      }
+      jeu.move({ from: attendu.slice(0, 2), to: attendu.slice(2, 4), promotion: attendu[4] });
+    }
+    majListe();
+    return { fautes, ecarts, jeu, sortie };
   }
 
   // ——— Exercice ———
@@ -151,76 +254,10 @@ export function afficherRepertoire(
     recommencer.addEventListener('click', () => void jouer(moduleId, titre, l, mode, niveau));
     changer.addEventListener('click', reglages);
 
-    const jeu = new Chess(l.fen);
-    echiquier.afficher({ fen: jeu.fen() }, l.orientation);
+    const r = await reciterLigne(l, vivant, { statut, message, liste }, mode === 'surprise' ? pointDeSortie(l.coups.length, l.camp) : l.coups.length);
+    if (!r) return;
+    const { fautes, ecarts, jeu, sortie } = r;
     const majListe = () => (liste.textContent = notationPartie(jeu));
-    let fautes = 0;
-    let ecarts = 0;
-
-    /** Le coup de répertoire attendu de l'élève ; vrai si une faute a été commise sur ce coup. */
-    async function coupDeLEleve(attendu: string): Promise<boolean | null> {
-      const fen = jeu.fen();
-      const sanAttendu = fr(sanDe(fen, attendu));
-      let essais = 0;
-      for (;;) {
-        statut.textContent = 'À toi : le coup de ton répertoire.';
-        const uci = await echiquier.attendreCoup();
-        if (!vivant()) return null;
-        if (uci === attendu) {
-          echiquier.signaler('juste');
-          if (!essais) message.textContent = '';
-          return essais > 0;
-        }
-        const sanEleve = fr(sanDe(fen, uci));
-        statut.textContent = 'Stockfish regarde ton coup…';
-        let jugement: 'jouable' | 'faible' | 'inconnu' = 'inconnu';
-        try {
-          const ligne = -(await moteur().evaluer(apres(fen, attendu), PROFONDEUR));
-          const eleve = -(await moteur().evaluer(apres(fen, uci), PROFONDEUR));
-          jugement = jugerEcart(ligne, eleve);
-        } catch {
-          adversaire?.terminer();
-          adversaire = null;
-        }
-        if (!vivant()) return null;
-        if (jugement === 'jouable') {
-          ecarts++;
-          message.textContent = `${sanEleve} est jouable, mais ton répertoire continue avec ${sanAttendu}.`;
-          echiquier.afficher({ fen: apres(fen, attendu), fleches: [attendu] }, l.orientation);
-          return false;
-        }
-        essais++;
-        echiquier.signaler('faux');
-        await pause(400);
-        if (!vivant()) return null;
-        const debut = jugement === 'faible' ? `${sanEleve} affaiblit ta position.` : `${sanEleve} n’est pas le coup de ton répertoire.`;
-        if (essais >= 3) {
-          message.textContent = `${debut} Le coup du répertoire était ${sanAttendu}.`;
-          echiquier.afficher({ fen: apres(fen, attendu), fleches: [attendu] }, l.orientation);
-          return true;
-        }
-        message.textContent = essais === 1 ? `${debut} Réessaie.` : `${debut} Indice : la pièce à jouer est surlignée.`;
-        echiquier.afficher({ fen, cases: essais === 2 ? [attendu.slice(0, 2)] : [] }, l.orientation);
-      }
-    }
-
-    const sortie = mode === 'surprise' ? pointDeSortie(l.coups.length, l.camp) : l.coups.length;
-    for (let k = 0; k < sortie; k++) {
-      majListe();
-      const attendu = l.coups[k];
-      if (jeu.turn() === l.camp) {
-        const faute = await coupDeLEleve(attendu);
-        if (faute === null) return;
-        if (faute) fautes++;
-      } else {
-        statut.textContent = 'Ton adversaire joue…';
-        await pause(450);
-        if (!vivant()) return;
-        echiquier.jouer(attendu);
-      }
-      jeu.move({ from: attendu.slice(0, 2), to: attendu.slice(2, 4), promotion: attendu[4] });
-    }
-    majListe();
 
     if (mode === 'reciter') {
       const reussi = fautes === 0;
@@ -308,6 +345,74 @@ export function afficherRepertoire(
       adversaire = null;
       if (vivant()) statut.textContent = 'Le moteur n’a pas pu analyser la partie.';
     }
+  }
+
+  // ——— Répétitions ———
+  async function serie(depart: EtatSerie, proposees: ReturnType<typeof ouverturesProposees>) {
+    const moi = ++generation;
+    const vivant = () => moi === generation;
+    const titreDe = (id: string) => proposees.find((p) => p.module.id === id)?.module.titre ?? id;
+    let etat = depart;
+    zone.replaceChildren();
+    const progres = el('p', 'repertoire-message');
+    const ouverture = el('p', 'partie-statut');
+    const statut = el('p', 'partie-statut');
+    statut.setAttribute('aria-live', 'polite');
+    const message = el('p', 'repertoire-message');
+    message.setAttribute('aria-live', 'polite');
+    const liste = el('p', 'partie-coups');
+    const actions = el('div', 'bloc-actions');
+    const arreter = bouton('Arrêter');
+    actions.append(arreter);
+    zone.append(el('h2', '', 'Répétitions'), progres, ouverture, statut, message, liste, actions);
+    arreter.addEventListener('click', () => {
+      generation++;
+      afficherBilan(etat, titreDe, true, () => void serie(depart, proposees));
+    });
+
+    for (;;) {
+      const id = prochaine(etat);
+      if (id === null) break;
+      const l = ligneDe(proposees.find((p) => p.module.id === id)!.module)!;
+      progres.textContent = avancement(etat);
+      ouverture.textContent = titreDe(id);
+      message.textContent = '';
+      const r = await reciterLigne(l, vivant, { statut, message, liste }, l.coups.length);
+      if (!r) return;
+      const { fautes } = r;
+      const suite = enregistrerPassage(etat, id, fautes === 0);
+      etat = suite.etat;
+      if (suite.compteEspacement) o.surExercice(idRepertoire(id), fautes === 0);
+      progres.textContent = avancement(etat);
+      statut.textContent = fautes === 0
+        ? 'Sans faute.'
+        : `${fautes} faute${fautes > 1 ? 's' : ''} : ${etat.serie === 'une' ? 'on repart de zéro.' : 'elle reviendra en fin de série.'}`;
+      await pause(1500);
+      if (!vivant()) return;
+    }
+    afficherBilan(etat, titreDe, false, () => void serie(depart, proposees));
+  }
+
+  function afficherBilan(etat: EtatSerie, titreDe: (id: string) => string, arretee: boolean, relancer: () => void) {
+    zone.replaceChildren();
+    const b = bilan(etat);
+    zone.appendChild(el('h2', '', arretee ? 'Série arrêtée' : 'Série terminée'));
+    if (etat.serie === 'une') {
+      const id = Object.keys(etat.passages)[0];
+      const n = id ? etat.passages[id] : 0;
+      zone.appendChild(el('p', '', `${n} récitation${n > 1 ? 's' : ''} pour trois sans faute d’affilée.`));
+    } else {
+      zone.appendChild(el('p', '', `Du premier coup : ${b.duPremierCoup.length ? b.duPremierCoup.map(titreDe).join(', ') : 'aucune'}.`));
+      if (b.plusieurs.length)
+        zone.appendChild(el('p', '', `Plusieurs passages : ${b.plusieurs.map((x) => `${titreDe(x.id)} (×${x.passages})`).join(', ')}.`));
+    }
+    const actions = el('div', 'bloc-actions');
+    const encore = bouton('Recommencer la série');
+    const changer = bouton('Changer d’exercice');
+    actions.append(encore, changer);
+    zone.appendChild(actions);
+    encore.addEventListener('click', relancer);
+    changer.addEventListener('click', reglages);
   }
 
   reglages();

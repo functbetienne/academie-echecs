@@ -29,4 +29,9 @@ describe('slides de présentation', () => {
       expect(JSON.stringify(slides(o)).toLowerCase()).not.toContain('reine');
     }
   });
+
+  it('la slide 4 mentionne Répétitions dans Mon répertoire', () => {
+    const point = slides({ enLigne: false, testAFaire: false })[3].points?.find((p) => p.titre === 'Mon répertoire');
+    expect(point?.texte).toContain('Répétitions');
+  });
 });

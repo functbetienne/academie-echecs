@@ -70,7 +70,7 @@ export function slides(o: OptionsSlides): Slide[] {
       points: [
         { icone: '↻', titre: 'Révision', texte: 'Les exercices à reprendre.' },
         { icone: '📊', titre: 'Bilan', texte: 'Tes points forts et tes points faibles.' },
-        { icone: '★', titre: 'Mon répertoire', texte: 'Tes ouvertures, à réciter.' },
+        { icone: '★', titre: 'Mon répertoire', texte: 'Tes ouvertures, à réciter, ou en boucle avec Répétitions.' },
         { icone: '♞', titre: 'Cases, À l’aveugle, Apparence', texte: 'Voir l’échiquier, et le régler à ton goût.' },
       ],
     },

@@ -34,7 +34,7 @@ export function fetchIdentifie(f: typeof fetch, i: Identite): typeof fetch {
   return (url, init) => {
     if (!String(url).startsWith('/api/')) return f(url, init);
     const headers = new Headers(init?.headers);
-    headers.set('Authorization', `Pseudo ${i.pseudo}:${i.jeton}`);
+    headers.set('Authorization', `Pseudo ${encodeURIComponent(i.pseudo)}:${i.jeton}`);
     return f(url, { ...init, headers });
   };
 }

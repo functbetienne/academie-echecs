@@ -16,6 +16,8 @@ export interface OptionsCarte {
   surOuvrir: (r: Route) => void;
   /** Ajoute une ouverture au répertoire de l'élève, ou l'en retire. */
   surRepertoire?: (moduleId: string) => void;
+  /** Version en ligne seulement : bouton du test de positionnement tant qu'il n'est pas fait. */
+  testPositionnement?: boolean;
 }
 
 const ICONES: Record<Etat, string> = { verrouille: '🔒', ouvert: '●', valide: '✓' };
@@ -143,7 +145,7 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   else continuer.disabled = true;
   carte.appendChild(continuer);
   // Entraînement libre, ouvert à tout moment : le nom des cases doit devenir un réflexe.
-  if (!p.positionnement) {
+  if (o.testPositionnement && !p.positionnement) {
     const test = el('button', 'bouton bouton-principal entrainement-lien', '🎯 Test de positionnement');
     test.type = 'button';
     test.title = 'Une quinzaine de minutes pour commencer à ton niveau';

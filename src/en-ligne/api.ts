@@ -61,10 +61,17 @@ function nouveauJeton(): string {
   return [...o].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
+/** Requête mal formée (corps illisible ou trop grand) : 400 ; toute autre erreur est une panne (503). */
+class ErreurEntree extends Error {}
+
 async function lireCorps(req: Request): Promise<unknown> {
   const texte = await req.text();
-  if (texte.length > CORPS_MAX) throw new Error('trop grand');
-  return JSON.parse(texte);
+  if (texte.length > CORPS_MAX) throw new ErreurEntree('trop grand');
+  try {
+    return JSON.parse(texte);
+  } catch {
+    throw new ErreurEntree('illisible');
+  }
 }
 
 async function lireFiche(m: Magasin, cle: string): Promise<FichePseudo | null> {
@@ -76,7 +83,14 @@ async function lireFiche(m: Magasin, cle: string): Promise<FichePseudo | null> {
 async function testeur(req: Request, m: Magasin): Promise<{ cle: string; fiche: FichePseudo } | null> {
   const a = /^Pseudo (.+):([0-9a-f]{32})$/.exec(req.headers.get('Authorization') ?? '');
   if (!a) return null;
-  const cle = cleDePseudo(a[1]);
+  // Le pseudo voyage encodé (encodeURIComponent) : un en-tête HTTP n'accepte que l'ASCII.
+  let pseudo: string;
+  try {
+    pseudo = decodeURIComponent(a[1]);
+  } catch {
+    return null;
+  }
+  const cle = cleDePseudo(pseudo);
   const fiche = await lireFiche(m, cle);
   if (!fiche || !fiche.jetonHache || !egal(fiche.jetonHache, await hacher(a[2]))) return null;
   return { cle, fiche };
@@ -151,9 +165,10 @@ export async function traiter(
         await m.put(cleLimite, String(deja + 1));
         const d = await lireCorps(req);
         if (!retourValide(d)) return json(400, { erreur: 'invalide' });
-        if ((await m.list('retour:')).some((k) => k.endsWith(`:${d.id}`))) return json(200, { deja: true });
+        if (await m.get(`retour-id:${d.id}`)) return json(200, { deja: true });
         const recuLe = maintenant().toISOString();
         await m.put(`retour:${recuLe}:${d.id}`, JSON.stringify({ ...d, pseudo: t.fiche.pseudo, recuLe }));
+        await m.put(`retour-id:${d.id}`, recuLe);
         return json(201);
       }
       return json(405);
@@ -187,7 +202,8 @@ export async function traiter(
       }
     }
     return json(404);
-  } catch {
-    return json(400, { erreur: 'invalide' });
+  } catch (e) {
+    // Une panne du stockage (quota dépassé…) n'est pas la faute du client : il doit garder et renvoyer.
+    return e instanceof ErreurEntree ? json(400, { erreur: 'invalide' }) : json(503, { erreur: 'indisponible' });
   }
 }

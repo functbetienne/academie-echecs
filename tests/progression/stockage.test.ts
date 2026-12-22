@@ -97,6 +97,34 @@ describe('stockage', () => {
     expect(s.etat()).toBe('synchronise');
   });
 
+  it('espacement (en ligne) : des enregistrements continus partent au plus une fois par intervalle', async () => {
+    const { f, appels } = fauxFetch([{ status: 204 }]);
+    const s = creerStockage({ fetch: f, cache: fauxCache(), delaiMs: 120_000, espacer: true });
+    for (let i = 0; i < 16; i++) {
+      s.enregistrer(prog(`2026-12-05T10:00:${String(i).padStart(2, '0')}.000Z`, String(i)));
+      await vi.advanceTimersByTimeAsync(15_000);
+    }
+    // 240 s d'activité continue : 2 PUT, le dernier état envoyé est récent.
+    const puts = appels.filter((a) => a.methode === 'PUT');
+    expect(puts.length).toBe(2);
+    expect(Object.keys(JSON.parse(puts[1].corps!).tempsParJour)).toEqual(['15']);
+  });
+
+  it('envoyerMaintenant : part tout de suite, avec keepalive', async () => {
+    const inits: RequestInit[] = [];
+    const f = (async (_u: string, init?: RequestInit) => {
+      inits.push(init ?? {});
+      return new Response(null, { status: 204 });
+    }) as unknown as typeof fetch;
+    const s = creerStockage({ fetch: f, cache: fauxCache(), delaiMs: 120_000, espacer: true });
+    s.enregistrer(prog('2026-12-05T10:00:00.000Z', 'a'));
+    s.envoyerMaintenant();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(inits.filter((i) => i.method === 'PUT').map((i) => i.keepalive)).toEqual([true]);
+    await vi.advanceTimersByTimeAsync(200_000);
+    expect(inits.filter((i) => i.method === 'PUT').length).toBe(1);
+  });
+
   it('échec du PUT : cache écrit, état hors-ligne, nouvel essai réussi après 10 s', async () => {
     const cache = fauxCache();
     const { f, appels } = fauxFetch(['erreur', { status: 204 }]);

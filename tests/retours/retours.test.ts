@@ -71,6 +71,13 @@ describe('creerEnvoiRetours', () => {
     await creerEnvoiRetours({ fetch: f, cache: c }).envoyer(retour('a'));
     expect(enAttente(c)).toEqual([]);
   });
+  it('401, 429 et 503 : gardé en file pour plus tard', async () => {
+    for (const code of [401, 429, 503]) {
+      const c = fauxCache(); const { f } = fauxFetch([code]);
+      expect(await creerEnvoiRetours({ fetch: f, cache: c }).envoyer(retour('a'))).toBe('en-attente');
+      expect(enAttente(c)).toEqual(['a']);
+    }
+  });
   it('renvoyerEnAttente : dans l’ordre, puis file vide', async () => {
     const c = fauxCache(JSON.stringify([retour('a'), retour('b')])); const { f, envoyes } = fauxFetch([204]);
     await creerEnvoiRetours({ fetch: f, cache: c }).renvoyerEnAttente();

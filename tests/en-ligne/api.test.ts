@@ -170,6 +170,47 @@ describe('administration', () => {
     expect(r.etapes['a/theorie'].validee).toBe(true);
   });
 
+  it('panne du stockage : 503 (pas 400), pour que le client garde le retour', async () => {
+    const m = magasinMemoire();
+    const auth = await (async () => {
+      const r = await traiter(new Request('https://x/api/pseudo', { method: 'POST', body: JSON.stringify({ pseudo: 'Paul' }) }), { magasin: m, cleAdmin: CLE_ADMIN });
+      const j = (await r.json()) as { pseudo: string; jeton: string };
+      return `Pseudo ${j.pseudo}:${j.jeton}`;
+    })();
+    const enPanne: Magasin = { ...m, put: async () => { throw new Error('quota KV dépassé'); } };
+    const r = await traiter(
+      new Request('https://x/api/retours', { method: 'POST', headers: { Authorization: auth }, body: JSON.stringify(retour('R-20261222-100000-abcd')) }),
+      { magasin: enPanne, cleAdmin: CLE_ADMIN },
+    );
+    expect(r.status).toBe(503);
+    const illisible = await traiter(
+      new Request('https://x/api/retours', { method: 'POST', headers: { Authorization: auth }, body: '{pas du json' }),
+      { magasin: m, cleAdmin: CLE_ADMIN },
+    );
+    expect(illisible.status).toBe(400);
+  });
+
+  it('les doublons de retours se repèrent sans parcourir la liste', async () => {
+    const m = magasinMemoire();
+    const sansListe: Magasin = { ...m, list: async (p) => { if (p.startsWith('retour')) throw new Error('list interdit'); return m.list(p); } };
+    const env = { magasin: sansListe, cleAdmin: CLE_ADMIN };
+    const r0 = await traiter(new Request('https://x/api/pseudo', { method: 'POST', body: JSON.stringify({ pseudo: 'Paul' }) }), env);
+    const j = (await r0.json()) as { pseudo: string; jeton: string };
+    const envoyer = () =>
+      traiter(new Request('https://x/api/retours', { method: 'POST', headers: { Authorization: `Pseudo ${j.pseudo}:${j.jeton}` }, body: JSON.stringify(retour('R-20261222-100000-abcd')) }), env);
+    expect((await envoyer()).status).toBe(201);
+    expect((await envoyer()).status).toBe(200);
+  });
+
+  it('pseudo accentué : authentifié avec le pseudo encodé dans l’en-tête', async () => {
+    const { appeler } = banc();
+    const r = await appeler('POST', '/api/pseudo', { pseudo: 'Cœur-Hélène' });
+    const j = (await r.json()) as { pseudo: string; jeton: string };
+    const auth = `Pseudo ${encodeURIComponent(j.pseudo)}:${j.jeton}`;
+    expect((await appeler('GET', '/api/progression', undefined, auth)).status).toBe(404);
+    expect((await appeler('GET', '/api/progression', undefined, `Pseudo %E0%A4%A:${j.jeton}`)).status).toBe(401);
+  });
+
   it('route inconnue : 404', async () => {
     const { appeler } = banc();
     expect((await appeler('GET', '/api/rien')).status).toBe(404);

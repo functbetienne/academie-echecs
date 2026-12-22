@@ -51,13 +51,24 @@ async function demarrer(identite: Identite | null) {
   const reseau: typeof fetch = identite ? fetchIdentifie(window.fetch.bind(window), identite) : window.fetch.bind(window);
   const reponse = await fetch('./contenu/catalogue.json');
   const catalogue = (await reponse.json()) as Catalogue;
-  const stockage = creerStockage({ fetch: reseau, cache: window.localStorage });
+  const stockage = creerStockage({
+    fetch: reseau,
+    cache: window.localStorage,
+    // En ligne : quota d'écritures, la progression part au plus toutes les 2 minutes, et à la fermeture.
+    ...(EN_LIGNE ? { delaiMs: 120_000, espacer: true } : {}),
+  });
   let progression: Progression = await stockage.charger();
   let nettoyer: (() => void) | null = null;
   let message: string | undefined;
 
   installerGlossaire(racine, catalogue.glossaire);
   stockage.surChangementEtat(majIndicateurSauvegarde);
+  if (EN_LIGNE) {
+    window.addEventListener('pagehide', () => stockage.envoyerMaintenant());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') stockage.envoyerMaintenant();
+    });
+  }
 
   const enregistrer = (p: Progression) => {
     progression = p;
@@ -114,6 +125,7 @@ async function demarrer(identite: Identite | null) {
         catalogue,
         progression,
         etatSauvegarde: stockage.etat(),
+        testPositionnement: EN_LIGNE,
         message,
         surOuvrir: aller,
         surRepertoire: (moduleId) => {

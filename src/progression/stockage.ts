@@ -12,6 +12,8 @@ export interface Stockage {
   charger(): Promise<Progression>;
   enregistrer(p: Progression): void;
   etat(): EtatSauvegarde;
+  /** Envoie tout de suite ce qui attend (fermeture de la page : keepalive). */
+  envoyerMaintenant(): void;
   surChangementEtat(f: (e: EtatSauvegarde) => void): void;
 }
 
@@ -33,6 +35,11 @@ export function creerStockage(deps: {
   fetch: typeof fetch;
   cache: Pick<Storage, 'getItem' | 'setItem'>;
   delaiMs?: number;
+  /**
+   * Espacer plutôt que regrouper (version en ligne, quota d'écritures) : un enregistrement ne repousse pas
+   * l'envoi déjà prévu, donc une activité continue part au plus une fois par délai.
+   */
+  espacer?: boolean;
 }): Stockage {
   const delai = deps.delaiMs ?? 1000;
   let etat: EtatSauvegarde = 'synchronise';
@@ -48,11 +55,13 @@ export function creerStockage(deps: {
   };
 
   const planifier = (ms: number) => {
+    if (minuteur && deps.espacer) return;
     if (minuteur) clearTimeout(minuteur);
-    minuteur = setTimeout(envoyer, ms);
+    minuteur = setTimeout(() => void envoyer(), ms);
   };
 
-  async function envoyer() {
+  async function envoyer(keepalive = false) {
+    if (minuteur) clearTimeout(minuteur);
     minuteur = null;
     const p = enAttente;
     if (!p || enVol) return;
@@ -62,6 +71,7 @@ export function creerStockage(deps: {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(p),
+        ...(keepalive ? { keepalive: true } : {}),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       if (enAttente === p) {
@@ -115,6 +125,7 @@ export function creerStockage(deps: {
     charger,
     enregistrer,
     etat: () => etat,
+    envoyerMaintenant: () => void envoyer(true),
     surChangementEtat: (f) => void abonnes.push(f),
   };
 }

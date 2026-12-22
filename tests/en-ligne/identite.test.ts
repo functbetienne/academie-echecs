@@ -21,6 +21,16 @@ describe('identité', () => {
     expect(vus[1].auth).toBeNull();
   });
 
+  it('fetchIdentifie encode un pseudo accentué (en-tête HTTP en ASCII)', async () => {
+    let auth: string | null = null;
+    const f = (async (_u: RequestInfo | URL, init?: RequestInit) => {
+      auth = new Headers(init?.headers).get('Authorization');
+      return new Response('');
+    }) as typeof fetch;
+    await fetchIdentifie(f, { pseudo: 'Cœur', jeton: 'e'.repeat(32) })('/api/progression');
+    expect(auth).toBe(`Pseudo C%C5%93ur:${'e'.repeat(32)}`);
+  });
+
   it('reserverPseudo traduit 201, 400, 409 et une panne réseau', async () => {
     const repondre = (code: number, corps: unknown) => (async () => new Response(JSON.stringify(corps), { status: code })) as unknown as typeof fetch;
     expect(await reserverPseudo(repondre(201, { pseudo: 'Paul', jeton: 'b'.repeat(32) }), 'Paul')).toEqual({

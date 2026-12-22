@@ -80,8 +80,9 @@ export function creerEnvoiRetours(deps: { fetch: typeof fetch; cache: Pick<Stora
       } catch {
         return false;
       }
-      if (statut >= 500) return false;
-      // 2xx : écrit (ou déjà présent) ; 4xx : refusé pour de bon, on ne le garde pas pour ne rien bloquer.
+      // 5xx, 401 (pseudo à rétablir) et 429 (trop d'envois d'un coup) : on garde la file pour plus tard.
+      if (statut >= 500 || statut === 401 || statut === 429) return false;
+      // 2xx : écrit (ou déjà présent) ; autre 4xx : refusé pour de bon, on ne le garde pas pour ne rien bloquer.
       if (statut >= 400) console.warn(`Retour ${file[0].id} refusé par le serveur (${statut}).`);
       ecrire(lire().filter((x) => x.id !== file[0].id));
     }

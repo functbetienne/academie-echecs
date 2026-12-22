@@ -1,5 +1,8 @@
 # Lecture à voix haute — design
 
+> **Retirée le 2026-12-22** : jugée inutile pour l'instant, mais l'idée est gardée pour plus tard. Le code complet (lecteur, réglages, traducteur de notation et ses tests) se retrouve dans le commit 14c2010 ; la page À l'aveugle l'utilisait aussi (degré « voix seule », remplacé par « sans liste »).
+
+
 ## Intention
 
 L'élève peut écouter les leçons au lieu de les lire : on regarde l'échiquier pendant que la voix raconte. C'est facultatif, hors ligne et gratuit.

@@ -7,11 +7,10 @@ import { FEN_VIDE_REPERAGE } from '../exercices/vue-reperage';
 import { creerAdversaire, NIVEAUX, type Adversaire } from '../jeu/adversaire';
 import { issuePartie, notationPartie } from '../jeu/partie';
 import { CLE_NIVEAU, lireNiveau } from '../jeu/vue-partie';
-import { controlesVoix, lecteur } from '../voix/vue-voix';
 import { lireSaisie } from './saisie';
 import { genererSerie, suitesDuCatalogue, type Question } from './visualisation';
 
-type Degre = 'cases' | 'texte' | 'voix';
+type Degre = 'cases' | 'texte' | 'memoire';
 const CLE_RECORD = 'academie-record-aveugle';
 const CLE_REGLAGES = 'academie-reglages-aveugle';
 const DEPART = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -55,7 +54,7 @@ export function decrirePieces(jeu: Chess, couleur: 'w' | 'b'): string {
 function lireReglages(): { degre: Degre; camp: 'w' | 'b' } {
   try {
     const r = JSON.parse(localStorage.getItem(CLE_REGLAGES) ?? '{}') as { degre?: string; camp?: string };
-    return { degre: r.degre === 'texte' || r.degre === 'voix' ? r.degre : 'cases', camp: r.camp === 'b' ? 'b' : 'w' };
+    return { degre: r.degre === 'texte' || r.degre === 'memoire' ? r.degre : 'cases', camp: r.camp === 'b' ? 'b' : 'w' };
   } catch {
     return { degre: 'cases', camp: 'w' };
   }
@@ -64,18 +63,13 @@ function lireReglages(): { degre: Degre; camp: 'w' | 'b' } {
 export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitter: () => void }): () => void {
   racine.replaceChildren();
   window.scrollTo(0, 0);
-  const voix = lecteur();
-  const dire = (t: string, aLaSuite = false) => {
-    if (voix.reglages().active) voix.lire(t, aLaSuite);
-  };
   let nettoyages: (() => void)[] = [];
 
   // ——— Cadre ———
   const entete = el('header', 'lecon-entete');
   const retour = bouton('← Parcours', 'bouton bouton-discret');
   retour.addEventListener('click', o.surQuitter);
-  const controles = controlesVoix(() => {});
-  entete.append(retour, el('div', 'lecon-ariane', 'À l’aveugle'), controles.element);
+  entete.append(retour, el('div', 'lecon-ariane', 'À l’aveugle'));
   const corps = el('div', 'lecon-corps');
   const texte = el('article', 'lecon-texte');
   const plateau = el('aside', 'lecon-plateau');
@@ -106,7 +100,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
   const arreterTout = () => {
     for (const f of nettoyages) f();
     nettoyages = [];
-    voix.arreter();
   };
   const choisirOnglet = (quoi: 'echauffement' | 'partie') => {
     arreterTout();
@@ -173,7 +166,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
           }
           if (!bon) b.classList.add('faux');
           retourMsg.textContent = bon ? 'Juste.' : `Non : ${q.reponse.charAt(0).toLowerCase() + q.reponse.slice(1)}.`;
-          dire(retourMsg.textContent);
           avancement.textContent = `Question ${k + 1} sur ${questions.length} · ${justes} juste${justes > 1 ? 's' : ''}`;
           suivante.hidden = false;
           suivante.textContent = k + 1 < questions.length ? 'Question suivante →' : 'Voir le score';
@@ -181,7 +173,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
         });
         choix.appendChild(b);
       });
-      dire(`${q.question} ${q.choix.map((x, i) => `Réponse ${i + 1} : ${x}.`).join(' ')}`);
     };
     suivante.addEventListener('click', () => {
       k++;
@@ -190,7 +181,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
       const nouveau = justes > ancien;
       if (nouveau) localStorage.setItem(CLE_RECORD, String(justes));
       zone.replaceChildren(el('p', 'entrainement-score', `${justes}/10.${nouveau ? ' Nouveau record !' : ''}`));
-      dire(`${justes} sur 10.${nouveau ? ' Nouveau record !' : ''}`);
       const encore = bouton('Nouvelle série', 'bouton bouton-principal');
       encore.addEventListener('click', () => serie());
       zone.appendChild(encore);
@@ -217,7 +207,7 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
     etiquette.htmlFor = choixNiveau.id;
     ligneNiveau.append(etiquette, choixNiveau);
     z.append(
-      groupe<Degre>('Degré', [['cases', 'Pièces cachées'], ['texte', 'Texte seul'], ['voix', 'Voix seule']], reglages.degre, (v) => (reglages.degre = v)),
+      groupe<Degre>('Degré', [['cases', 'Pièces cachées'], ['texte', 'Texte seul'], ['memoire', 'Sans liste']], reglages.degre, (v) => (reglages.degre = v)),
       groupe<'w' | 'b'>('Tu joues', [['w', 'les Blancs'], ['b', 'les Noirs']], reglages.camp, (v) => (reglages.camp = v)),
       ligneNiveau,
     );
@@ -228,7 +218,7 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
     for (const t of [
       'Pièces cachées : l’échiquier est vide ; clique la case de départ, puis la case d’arrivée.',
       'Texte seul : tape tes coups (e4, Cf3, exd5, O-O, ou « cavalier f3 ») ; la liste des coups reste affichée.',
-      'Voix seule : la liste est cachée et Stockfish annonce ses coups à voix haute.',
+      'Sans liste : la liste des coups est cachée ; seul le dernier coup de Stockfish s’affiche.',
     ])
       aide.appendChild(el('li', '', t));
     const lancer = bouton('Commencer la partie', 'bouton bouton-principal');
@@ -241,15 +231,13 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
 
   function partie(degre: Degre, camp: 'w' | 'b', niveau: number) {
     zone.replaceChildren();
-    if (degre === 'voix' && voix.disponible && !voix.reglages().active) voix.regler({ active: true });
-    const parVoix = degre === 'voix' && voix.disponible;
+    const sansListe = degre === 'memoire';
     const orientation = camp === 'w' ? 'white' : 'black';
     const jeu = new Chess(DEPART);
     let adversaire: Adversaire | null = null;
     let generation = 1;
     let aides = 0;
     let refus = 0;
-    let dernierAnnonce = '';
     let minuteurVoir: ReturnType<typeof setTimeout> | null = null;
 
     const statut = el('p', 'partie-statut');
@@ -257,7 +245,7 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
     const annonce = el('p', 'aveugle-annonce');
     annonce.setAttribute('aria-live', 'polite');
     const liste = el('p', 'partie-coups');
-    liste.hidden = parVoix;
+    liste.hidden = sansListe;
     const formulaire = el('form', 'aveugle-saisie');
     const champ = el('input');
     champ.type = 'text';
@@ -272,12 +260,10 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
     const refusMsg = el('p', 'aveugle-refus');
     refusMsg.setAttribute('aria-live', 'assertive');
     const actions = el('div', 'bloc-actions');
-    const repeter = bouton('↻ Répéter le dernier coup');
-    repeter.hidden = !parVoix;
     const voir = bouton('Voir l’échiquier 5 s');
     const mesPieces = bouton('Où sont mes pièces ?');
     const abandonner = bouton('Abandonner');
-    actions.append(repeter, voir, mesPieces, abandonner);
+    actions.append(voir, mesPieces, abandonner);
     const pieces = el('p', 'aveugle-pieces');
     pieces.setAttribute('aria-live', 'polite');
     zone.append(statut, annonce, liste, formulaire, refusMsg, actions, pieces);
@@ -349,7 +335,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
           if (!r.ok) {
             refus++;
             refusMsg.textContent = r.raison;
-            dire(r.raison);
             champ.select();
             return;
           }
@@ -378,7 +363,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
       annonce.textContent = '';
       refusMsg.textContent = '';
       pieces.textContent = `${nbCoups} coup${nbCoups > 1 ? 's' : ''} joué${nbCoups > 1 ? 's' : ''} à l’aveugle, ${aides} aide${aides > 1 ? 's' : ''}, ${refus} coup${refus > 1 ? 's' : ''} refusé${refus > 1 ? 's' : ''}. Voici la position finale.`;
-      dire(`${texteFin} ${pieces.textContent}`);
       const encore = bouton('Nouvelle partie', 'bouton bouton-principal');
       encore.addEventListener('click', () => choisirOnglet('partie'));
       zone.appendChild(encore);
@@ -409,16 +393,11 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
           }
           if (moi !== generation || !uci) return;
           const m = jeu.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
-          dernierAnnonce = `Stockfish joue ${enFrancais(m.san)}.`;
-          annonce.textContent = parVoix ? 'Stockfish a joué (écoute, ou « Répéter »).' : dernierAnnonce;
-          dire(dernierAnnonce);
+          annonce.textContent = `Stockfish joue ${enFrancais(m.san)}.`;
         }
       }
     }
 
-    repeter.addEventListener('click', () => {
-      if (dernierAnnonce) voix.lire(dernierAnnonce);
-    });
     voir.addEventListener('click', () => {
       aides++;
       if (minuteurVoir) clearTimeout(minuteurVoir);
@@ -436,7 +415,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
     mesPieces.addEventListener('click', () => {
       aides++;
       pieces.textContent = decrirePieces(jeu, camp);
-      voix.lire(pieces.textContent);
     });
     abandonner.addEventListener('click', () => fin('Tu as abandonné.'));
 
@@ -456,7 +434,6 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
   document.title = 'À l’aveugle';
   return () => {
     arreterTout();
-    controles.detruire();
     echiquier.detruire();
   };
 }

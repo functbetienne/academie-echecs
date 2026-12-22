@@ -10,7 +10,6 @@ import { naviguer, type ActionLigne } from './ligne';
 import { reperageReussi } from '../exercices/reperage';
 import { monterSerie } from '../exercices/vue-reperage';
 import { ouvrirPartie } from '../jeu/vue-partie';
-import { controlesVoix, lecteur, texteParle } from '../voix/vue-voix';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
 
@@ -87,10 +86,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     passer.addEventListener('click', () => opts.surPasser!());
     entete.appendChild(passer);
   }
-  const voix = controlesVoix(() => {
-    if (actif >= 0) lireGroupe(actif);
-  });
-  entete.append(voix.element, avancement);
+  entete.appendChild(avancement);
 
   const corps = el('div', 'lecon-corps');
   const texte = el('article', 'lecon-texte');
@@ -191,7 +187,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       // Place le haut du bloc juste au-dessus de la ligne de lecture.
       const haut = cible.getBoundingClientRect().top + window.scrollY - window.innerHeight * (LIGNE_DE_LECTURE - 0.08);
       window.scrollTo({ top: Math.max(0, haut), behavior: 'smooth' });
-      if (suivant >= 0) activer(suivant, true);
+      if (suivant >= 0) activer(suivant);
     }, DELAI_AVANT_SUIVANT);
   };
 
@@ -239,7 +235,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   // ——— Ligne commentée ———
   const demiCoups = new Map<number, number>(); // bloc → demi-coup affiché
 
-  const montrerDemiCoup = (b: Ligne, i: number, cible: number, aDire = false) => {
+  const montrerDemiCoup = (b: Ligne, i: number, cible: number) => {
     const avant = demiCoups.get(i) ?? 0;
     demiCoups.set(i, cible);
     // Un pas en avant s'anime ; un saut réaffiche la position.
@@ -268,7 +264,6 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       s.querySelector<HTMLButtonElement>(repli)?.focus();
     }
     legende.textContent = cible === 0 ? '' : b.coups[cible - 1].libelle;
-    if (aDire && cible > 0) parler(`${b.coups[cible - 1].libelle}. ${texteParle(el('div', '', b.coups[cible - 1].html), A_TAIRE)}`);
   };
 
   const rendreLigne = (b: Ligne, i: number) => {
@@ -281,7 +276,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       bouton.type = 'button';
       bouton.addEventListener('click', () => {
         activer(i);
-        montrerDemiCoup(b, i, k + 1, true);
+        montrerDemiCoup(b, i, k + 1);
       });
       liste.appendChild(bouton);
     });
@@ -302,7 +297,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       bouton.setAttribute('aria-label', aide);
       bouton.addEventListener('click', () => {
         activer(i);
-        montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length), true);
+        montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length));
       });
       nav.appendChild(bouton);
     }
@@ -313,7 +308,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       if (!action || ev.altKey || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
       ev.preventDefault();
       activer(i);
-      montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length), true);
+      montrerDemiCoup(b, i, naviguer(demiCoups.get(i) ?? 0, action, b.coups.length));
     });
     // Après la ligne, l'élève reprend la position finale contre Stockfish.
     const jouer = el('button', 'bouton ligne-jouer', '♞ Jouer la suite contre Stockfish');
@@ -343,7 +338,6 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
         }
         if (!juste) bouton.classList.add('choix-faux');
         explication.classList.remove('bloc-masque');
-        parler(`${juste ? 'Bonne réponse.' : 'Ce n’est pas ça.'} ${texteParle(explication, A_TAIRE)}`);
         legende.textContent = juste ? 'Bonne réponse.' : 'Ce n’est pas ça — la bonne réponse est en vert.';
         resoudre(i);
       });
@@ -365,9 +359,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       indice.addEventListener('click', () => {
         const etat = etats.get(b.id)!;
         if (!etat.resolu) etat.reussi = false;
-        const affiche = el('div', 'indice', b.indiceHtml);
-        indice.replaceWith(affiche);
-        parler(texteParle(affiche, A_TAIRE));
+        indice.replaceWith(el('div', 'indice', b.indiceHtml));
       });
       actions.appendChild(indice);
     }
@@ -509,12 +501,11 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     });
   }
 
-  const activer = (i: number, aLaSuite = false) => {
+  const activer = (i: number) => {
     if (i === actif) return;
     elements[actif]?.classList.remove('bloc-actif');
     actif = i;
     elements[i].classList.add('bloc-actif');
-    lireGroupe(i, aLaSuite);
     const b = opts.blocs[i];
     // Une série de repérage en cours s'arrête dès qu'on passe à un autre bloc.
     if (serie) arreterSerie();
@@ -571,49 +562,6 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       activer(i);
     });
   }
-
-  // ——— Lecture à voix haute ———
-  const A_TAIRE =
-    '.statut-exercice, .bloc-actions, .bouton-signaler, .bloc-masque, .explication, .qcm-choix, .ligne-coups, .ligne-commentaire, .ligne-jouer, .bloc-retour, button:not(.glossaire), select';
-  const voixActive = () => lecteur().reglages().active;
-  function parler(texte: string) {
-    if (voixActive() && texte) lecteur().lire(texte);
-  }
-  const texteDuBloc = (i: number) => {
-    const s = elements[i];
-    let t = texteParle(s, A_TAIRE);
-    if (opts.blocs[i].type === 'qcm') {
-      const choix = [...s.querySelectorAll<HTMLButtonElement>('.qcm-choix button')];
-      t += ' ' + choix.map((c, k) => `Réponse ${k + 1} : ${(c.textContent ?? '').trim()}.`).join(' ');
-    }
-    return t;
-  };
-  /** Le passage `i` et les paragraphes sans position qui le précèdent (et, pour le dernier, ceux qui le suivent). */
-  function lireGroupe(i: number, aLaSuite = false) {
-    if (!voixActive()) return;
-    let debut = i;
-    while (debut > 0 && !activable(debut - 1)) debut--;
-    let finGroupe = i;
-    if (!opts.blocs.some((_, j) => j > i && activable(j))) finGroupe = opts.blocs.length - 1;
-    const morceaux: string[] = [];
-    if (debut === 0 || i === premierActivable()) morceaux.push(`${opts.titre}.`);
-    for (let j = debut; j <= finGroupe; j++) {
-      if (elements[j].classList.contains('bloc-masque')) break;
-      morceaux.push(texteDuBloc(j));
-    }
-    lecteur().lire(morceaux.join(' '), aLaSuite);
-  }
-  const premierActivable = () => opts.blocs.findIndex((_, j) => activable(j));
-  const surTouche = (ev: KeyboardEvent) => {
-    if (ev.key !== 'l' && ev.key !== 'L') return;
-    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    if ((ev.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
-    ev.preventDefault();
-    if (!voixActive()) voix.element.querySelector<HTMLButtonElement>('.voix-bouton')?.click();
-    else if (lecteur().parle()) lecteur().arreter();
-    else if (actif >= 0) lireGroupe(actif);
-  };
-  document.addEventListener('keydown', surTouche);
 
   // ——— Fin de séquence ———
   const fin = el('section', 'lecon-fin');
@@ -694,9 +642,6 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   return () => {
     detruite = true;
     jeton++;
-    document.removeEventListener('keydown', surTouche);
-    lecteur().arreter();
-    voix.detruire();
     opts.surEchiquier?.(null);
     observateur.disconnect();
     echiquier.detruire();

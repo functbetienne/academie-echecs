@@ -1,7 +1,43 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"], "port": 5173 },
-    { "name": "academie", "runtimeExecutable": "python3", "runtimeArgs": ["serveur.py"], "port": 8765 }
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "academie",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serveur.py"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "en-ligne",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "pages",
+        "dev",
+        "dist",
+        "--kv",
+        "ACADEMIE",
+        "--binding",
+        "CLE_ADMIN=essai",
+        "--port",
+        "8788"
+      ],
+      "port": 8788
+    }
   ]
 }

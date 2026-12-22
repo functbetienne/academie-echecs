@@ -1,0 +1,69 @@
+/*
+ * Identité du testeur dans la version en ligne : pseudo et jeton gardés par le navigateur,
+ * ajoutés à chaque appel /api/ (voir src/en-ligne/api.ts).
+ */
+
+/** Vrai dans le build en ligne (VITE_EN_LIGNE=1) ; le mode local (serveur.py) ne change pas. */
+export const EN_LIGNE: boolean = import.meta.env.VITE_EN_LIGNE === '1';
+
+export interface Identite {
+  pseudo: string;
+  jeton: string;
+}
+
+const CLE = 'academie.identite';
+
+export function lireIdentite(cache: Pick<Storage, 'getItem'>): Identite | null {
+  try {
+    const v = JSON.parse(cache.getItem(CLE) ?? 'null') as Partial<Identite> | null;
+    return v && typeof v.pseudo === 'string' && typeof v.jeton === 'string' ? { pseudo: v.pseudo, jeton: v.jeton } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function enregistrerIdentite(cache: Pick<Storage, 'setItem'>, i: Identite): void {
+  cache.setItem(CLE, JSON.stringify(i));
+}
+
+export function oublierIdentite(cache: Pick<Storage, 'removeItem'>): void {
+  cache.removeItem(CLE);
+}
+
+export function fetchIdentifie(f: typeof fetch, i: Identite): typeof fetch {
+  return (url, init) => {
+    if (!String(url).startsWith('/api/')) return f(url, init);
+    const headers = new Headers(init?.headers);
+    headers.set('Authorization', `Pseudo ${i.pseudo}:${i.jeton}`);
+    return f(url, { ...init, headers });
+  };
+}
+
+export async function reserverPseudo(
+  f: typeof fetch,
+  pseudo: string,
+): Promise<{ ok: true; identite: Identite } | { ok: false; erreur: 'invalide' | 'pris' | 'reseau' }> {
+  try {
+    const r = await f('/api/pseudo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pseudo }) });
+    if (r.status === 201) {
+      const j = (await r.json()) as Identite;
+      return { ok: true, identite: { pseudo: j.pseudo, jeton: j.jeton } };
+    }
+    if (r.status === 409) return { ok: false, erreur: 'pris' };
+    if (r.status === 400) return { ok: false, erreur: 'invalide' };
+    return { ok: false, erreur: 'reseau' };
+  } catch {
+    return { ok: false, erreur: 'reseau' };
+  }
+}
+
+/** Le serveur reconnaît-il encore ce pseudo et ce jeton (pseudo libéré, données effacées ailleurs) ? */
+export async function verifierIdentite(f: typeof fetch, i: Identite): Promise<'ok' | 'refuse' | 'reseau'> {
+  try {
+    const r = await fetchIdentifie(f, i)('/api/progression');
+    if (r.status === 401) return 'refuse';
+    return r.ok || r.status === 404 ? 'ok' : 'reseau';
+  } catch {
+    return 'reseau';
+  }
+}

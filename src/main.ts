@@ -1,4 +1,7 @@
 import { creerEnvoiRetours, decrireOu } from './retours/retours';
+import { EN_LIGNE, fetchIdentifie, lireIdentite, oublierIdentite, verifierIdentite, type Identite } from './en-ligne/identite';
+import { afficherAccueil } from './en-ligne/vue-accueil';
+import { cleDePseudo } from './en-ligne/api';
 import { installerRetours } from './retours/vue-retour';
 import './style.css';
 import { analyserRoute, versHash, type Route } from './app/routeur';
@@ -40,10 +43,11 @@ function melanger<T>(t: T[]): T[] {
   return r;
 }
 
-async function demarrer() {
+async function demarrer(identite: Identite | null) {
+  const reseau: typeof fetch = identite ? fetchIdentifie(window.fetch.bind(window), identite) : window.fetch.bind(window);
   const reponse = await fetch('./contenu/catalogue.json');
   const catalogue = (await reponse.json()) as Catalogue;
-  const stockage = creerStockage({ fetch: window.fetch.bind(window), cache: window.localStorage });
+  const stockage = creerStockage({ fetch: reseau, cache: window.localStorage });
   let progression: Progression = await stockage.charger();
   let nettoyer: (() => void) | null = null;
   let message: string | undefined;
@@ -80,7 +84,7 @@ async function demarrer() {
 
   const surExercice = (id: string, reussi: boolean) => enregistrer(enregistrerExercice(progression, id, reussi, new Date()));
 
-  const envoiRetours = creerEnvoiRetours({ fetch: window.fetch.bind(window), cache: window.localStorage });
+  const envoiRetours = creerEnvoiRetours({ fetch: reseau, cache: window.localStorage });
   void envoiRetours.renvoyerEnAttente();
   let fenAffichee: (() => string) | null = null;
   const surEchiquier = (f: (() => string) | null) => (fenAffichee = f);
@@ -300,7 +304,30 @@ async function demarrer() {
   afficher();
 }
 
-demarrer().catch((e) => {
+/** En ligne : un pseudo reconnu par le serveur avant tout ; en local, rien ne change. */
+async function identifier(): Promise<Identite | null> {
+  if (!EN_LIGNE) return null;
+  const connue = lireIdentite(window.localStorage);
+  let avertissement: string | undefined;
+  if (connue) {
+    if ((await verifierIdentite(window.fetch.bind(window), connue)) !== 'refuse') return connue;
+    oublierIdentite(window.localStorage);
+    avertissement = `Le pseudo « ${connue.pseudo} » n’est plus reconnu sur ce navigateur. Choisis-en un nouveau, ou demande à Etienne de te le rendre.`;
+  }
+  return new Promise((resoudre) => {
+    const fermer = afficherAccueil(racine, {
+      avertissement,
+      surIdentite: (i) => {
+        fermer();
+        // Un autre pseudo sur ce navigateur : sa progression ne doit pas hériter de la précédente.
+        if (connue && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
+        resoudre(i);
+      },
+    });
+  });
+}
+
+identifier().then(demarrer).catch((e) => {
   console.error(e);
   racine.innerHTML =
     '<main class="carte"><h1>Impossible de charger l’Académie</h1><p>Relance l’app avec « Académie.command ». Si le problème persiste, reconstruis-la avec <code>npm run build</code>.</p></main>';

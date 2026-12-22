@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'vitest';
+import {
+  SANS_FAUTE_REQUIS,
+  avancement,
+  bilan,
+  demarrerSerie,
+  enregistrerPassage,
+  prochaine,
+} from '../../src/repertoire/repetitions';
+
+const a = { id: 'a', marquee: true };
+const b = { id: 'b', marquee: false };
+const c = { id: 'c', marquee: false };
+
+describe('demarrerSerie', () => {
+  it('toutes : garde l’ordre proposé', () => {
+    const e = demarrerSerie('toutes', [a, b, c], 'b')!;
+    expect(e.file).toEqual(['a', 'b', 'c']);
+    expect(e.total).toBe(3);
+  });
+  it('etoiles : ne garde que les ★, ou null s’il n’y en a pas', () => {
+    const e = demarrerSerie('etoiles', [a, b, { id: 'c', marquee: true }], 'b')!;
+    expect(e.file).toEqual(['a', 'c']);
+    expect(demarrerSerie('etoiles', [b, c], 'b')).toBeNull();
+  });
+  it('une : seulement l’ouverture choisie', () => {
+    const e = demarrerSerie('une', [a, b], 'b')!;
+    expect(e.file).toEqual(['b']);
+    expect(e.total).toBe(1);
+  });
+});
+
+describe('série toutes', () => {
+  it('une faute remet la ligne en fin de file, comptée une seule fois pour l’espacement', () => {
+    const e0 = demarrerSerie('toutes', [a, b, c], 'a')!;
+    const r1 = enregistrerPassage(e0, 'a', false);
+    expect(r1.compteEspacement).toBe(true);
+    expect(r1.etat.file).toEqual(['b', 'c', 'a']);
+    const r2 = enregistrerPassage(r1.etat, 'b', true);
+    const r3 = enregistrerPassage(r2.etat, 'c', true);
+    const r4 = enregistrerPassage(r3.etat, 'a', true);
+    expect(r4.compteEspacement).toBe(false);
+    expect(r4.etat.file).toEqual([]);
+    const bi = bilan(r4.etat);
+    expect(bi.plusieurs).toEqual([{ id: 'a', passages: 2 }]);
+    expect(bi.duPremierCoup).toEqual(['b', 'c']);
+  });
+  it('avancement et fin', () => {
+    let e = demarrerSerie('toutes', [a, b, c], 'a')!;
+    expect(avancement(e)).toBe('0 sur 3');
+    e = enregistrerPassage(e, 'a', true).etat;
+    expect(avancement(e)).toBe('1 sur 3');
+    e = enregistrerPassage(e, 'b', true).etat;
+    e = enregistrerPassage(e, 'c', true).etat;
+    expect(prochaine(e)).toBeNull();
+    expect(avancement(e)).toBe('3 sur 3');
+  });
+});
+
+describe('série une', () => {
+  it('trois passages sans faute terminent la série', () => {
+    expect(SANS_FAUTE_REQUIS).toBe(3);
+    let e = demarrerSerie('une', [a, b], 'b')!;
+    expect(avancement(e)).toBe('○○○');
+    const premiere = enregistrerPassage(e, 'b', true);
+    expect(premiere.compteEspacement).toBe(true);
+    e = premiere.etat;
+    expect(avancement(e)).toBe('✓○○');
+    const deuxieme = enregistrerPassage(e, 'b', true);
+    expect(deuxieme.compteEspacement).toBe(false);
+    e = enregistrerPassage(deuxieme.etat, 'b', true).etat;
+    expect(prochaine(e)).toBeNull();
+    expect(avancement(e)).toBe('✓✓✓');
+  });
+  it('une faute remet la série d’enchaînés à zéro et continue', () => {
+    let e = demarrerSerie('une', [a, b], 'b')!;
+    e = enregistrerPassage(e, 'b', true).etat;
+    e = enregistrerPassage(e, 'b', false).etat;
+    expect(e.enchaines).toBe(0);
+    expect(avancement(e)).toBe('○○○');
+    expect(prochaine(e)).toBe('b');
+  });
+});
+
+describe('pureté', () => {
+  it('enregistrerPassage ne modifie pas son argument', () => {
+    const e = demarrerSerie('toutes', [a, b, c], 'a')!;
+    const copie = structuredClone(e);
+    enregistrerPassage(e, 'a', false);
+    enregistrerPassage(e, 'a', true);
+    expect(e).toEqual(copie);
+  });
+});

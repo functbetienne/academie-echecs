@@ -57,6 +57,16 @@ export function afficherLicences(racine: HTMLElement, o: { surQuitter: () => voi
     liste.append(li);
   }
   page.append(liste);
+  page.append(el('h2', '', 'Image'));
+  const image = el('p', 'accueil-texte');
+  image.append(
+    'Platon, d’après ',
+    el('em', '', 'L’École d’Athènes'),
+    ' de Raphaël (1509-1511), œuvre du domaine public. Relevé réalisé pour l’Académie à partir d’une reproduction de ',
+    lien('Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg'),
+    '.',
+  );
+  page.append(image);
   const texte = el('p', 'accueil-note');
   texte.append('Texte de la licence GPL fourni avec le moteur : ', lien('Copying.txt', './moteur/Copying.txt'), '.');
   page.append(texte);

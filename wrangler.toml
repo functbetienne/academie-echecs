@@ -5,5 +5,4 @@ compatibility_date = "2026-12-01"
 
 [[kv_namespaces]]
 binding = "ACADEMIE"
-# Identifiant rempli à la mise en ligne : npx wrangler kv namespace create ACADEMIE
-id = "a-remplir"
+id = "2035603790e04384adf91b43aa8f1629"

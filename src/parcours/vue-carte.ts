@@ -143,6 +143,13 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   else continuer.disabled = true;
   carte.appendChild(continuer);
   // Entraînement libre, ouvert à tout moment : le nom des cases doit devenir un réflexe.
+  if (!p.positionnement) {
+    const test = el('button', 'bouton bouton-principal entrainement-lien', '🎯 Test de positionnement');
+    test.type = 'button';
+    test.title = 'Une quinzaine de minutes pour commencer à ton niveau';
+    test.addEventListener('click', () => o.surOuvrir({ vue: 'positionnement' }));
+    carte.appendChild(test);
+  }
   const entrainement = el('button', 'bouton entrainement-lien', '♟ Entraînement aux cases');
   entrainement.type = 'button';
   entrainement.title = 'Trouver, nommer ou colorer les cases en 30 secondes';

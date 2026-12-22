@@ -15,6 +15,9 @@ import { afficherBilan } from './bilan/vue-bilan';
 import { afficherAveugle } from './aveugle/vue-aveugle';
 import { afficherRepertoire } from './repertoire/vue-repertoire';
 import { afficherApparence, appliquerApparence } from './apparence/vue-apparence';
+import { appliquerPositionnement } from './positionnement/positionnement';
+import { afficherPositionnement } from './positionnement/vue-positionnement';
+import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
@@ -185,6 +188,18 @@ async function demarrer(identite: Identite | null) {
       return;
     }
 
+    if (route.vue === 'positionnement') {
+      nettoyer = afficherPositionnement(racine, catalogue, {
+        surQuitter: () => aller({ vue: 'carte' }),
+        surFin: (r) => {
+          enregistrer(appliquerPositionnement(progression, r, new Date()));
+          localStorage.setItem(CLE_NIVEAU, String(r.niveauStockfish));
+          aller({ vue: 'carte' });
+        },
+      });
+      return;
+    }
+
     if (route.vue === 'apparence') {
       nettoyer = afficherApparence(racine, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
@@ -301,8 +316,12 @@ async function demarrer(identite: Identite | null) {
   }
 
   window.addEventListener('hashchange', afficher);
-  afficher();
+  // Nouveau testeur : le test de positionnement d'abord.
+  if (pseudoNouveau && !progression.positionnement) aller({ vue: 'positionnement' });
+  else afficher();
 }
+
+let pseudoNouveau = false;
 
 /** En ligne : un pseudo reconnu par le serveur avant tout ; en local, rien ne change. */
 async function identifier(): Promise<Identite | null> {
@@ -319,6 +338,7 @@ async function identifier(): Promise<Identite | null> {
       avertissement,
       surIdentite: (i) => {
         fermer();
+        pseudoNouveau = true;
         // Un autre pseudo sur ce navigateur : sa progression ne doit pas hériter de la précédente.
         if (connue && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
         resoudre(i);

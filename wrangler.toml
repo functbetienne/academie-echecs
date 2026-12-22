@@ -1,0 +1,9 @@
+# Version en ligne (docs/superpowers/specs/2026-12-22-version-en-ligne-design.md)
+name = "academie-echecs"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "ACADEMIE"
+# Identifiant rempli à la mise en ligne : npx wrangler kv namespace create ACADEMIE
+id = "a-remplir"

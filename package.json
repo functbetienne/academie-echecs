@@ -7,7 +7,9 @@
     "contenu:rapide": "tsx scripts/contenu/construire.ts --sans-moteur",
     "dev": "npm run contenu && vite",
     "build": "npm run contenu && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:en-ligne": "npm run contenu && VITE_EN_LIGNE=1 vite build",
+    "publier": "npm run build:en-ligne && wrangler pages deploy dist --project-name academie-echecs"
   },
   "license": "ISC",
   "type": "module",
@@ -17,6 +19,7 @@
     "markdown-it": "15.0.3"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
     "@types/markdown-it": "14.2.0",
     "@types/node": "26.6.11",
     "stockfish": "19.0.1",
@@ -24,7 +27,11 @@
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2",
+    "wrangler": "4.177.0",
     "yaml": "2.9.1"
   },
-  "private": true
+  "private": true,
+  "allowScripts": {
+    "workerd@1.20261217.1": true
+  }
 }

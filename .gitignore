@@ -6,3 +6,5 @@ public/contenu/
 __pycache__/
 .DS_Store
 public/moteur/
+.wrangler/
+.dev.vars

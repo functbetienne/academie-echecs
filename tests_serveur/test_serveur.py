@@ -205,6 +205,15 @@ class TestServeur(unittest.TestCase):
         self.assertEqual(doc["tempsParJour"], {"2026-12-05": 300, "2026-12-06": 600})
         self.assertEqual(doc["majLe"], "2026-12-06T10:00:00Z")
 
+    def test_le_positionnement_le_plus_recent_l_emporte(self):
+        neuf = {"date": "2026-12-20T00:00:00.000Z", "niveauxValides": [0, 1], "niveauStockfish": 2}
+        vieux = {"date": "2026-12-01T00:00:00.000Z", "niveauxValides": [0], "niveauStockfish": 1}
+        base = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}
+        self.assertEqual(serveur.fusionner(dict(base, positionnement=neuf), dict(base, positionnement=vieux))["positionnement"], neuf)
+        self.assertEqual(serveur.fusionner(dict(base, positionnement=vieux), dict(base, positionnement=neuf))["positionnement"], neuf)
+        self.assertEqual(serveur.fusionner(dict(base, positionnement=neuf), dict(base))["positionnement"], neuf)
+        self.assertNotIn("positionnement", serveur.fusionner(dict(base), dict(base)))
+
     def test_put_sans_rappels_vus_ne_les_efface_pas(self):
         avec = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {},
                 "rappelsVus": ["n0-deplacements"]}

@@ -51,5 +51,8 @@ export function fusionner(a: Progression, b: Progression): Progression {
       : (recente.repertoire ?? autre.repertoire);
   if (repertoire) r.repertoire = repertoire;
   if (da || db) r.repertoireMajLe = da > db ? da : db;
+  const pa = a.positionnement;
+  const pb = b.positionnement;
+  if (pa || pb) r.positionnement = !pb || (pa && pa.date > pb.date) ? pa : pb;
   return r;
 }

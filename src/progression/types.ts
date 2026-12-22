@@ -33,6 +33,16 @@ export interface Progression {
   repertoire?: string[];
   /** Date de la dernière modification du répertoire (arbitre la fusion, indépendamment de majLe). */
   repertoireMajLe?: string;
+  /** Résultat du test de positionnement ; facultatif (absent tant que le test n'est pas fini). */
+  positionnement?: Positionnement;
+}
+
+export interface Positionnement {
+  /** ISO 8601 — le plus récent l'emporte à la fusion. */
+  date: string;
+  niveauxValides: number[];
+  /** Niveau de Stockfish proposé par défaut (0 Débutant … 3 Fort). */
+  niveauStockfish: number;
 }
 
 export type Etat = 'verrouille' | 'ouvert' | 'valide';

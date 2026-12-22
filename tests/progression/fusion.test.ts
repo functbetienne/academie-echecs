@@ -19,6 +19,18 @@ describe('fusionner', () => {
     expect(fusionner(a, b).tempsParJour).toEqual({ '2026-12-05': 300, '2026-12-06': 600 });
   });
 
+  it('le positionnement le plus récent l’emporte', () => {
+    const vieux = { date: '2026-12-01T00:00:00.000Z', niveauxValides: [0], niveauStockfish: 1 };
+    const neuf = { date: '2026-12-20T00:00:00.000Z', niveauxValides: [0, 1], niveauStockfish: 2 };
+    const a = { ...progressionVide(), positionnement: neuf };
+    const b = { ...progressionVide(), positionnement: vieux };
+    expect(fusionner(a, b).positionnement).toEqual(neuf);
+    expect(fusionner(b, a).positionnement).toEqual(neuf);
+    expect(fusionner(a, progressionVide()).positionnement).toEqual(neuf);
+    expect(fusionner(progressionVide(), a).positionnement).toEqual(neuf);
+    expect('positionnement' in fusionner(progressionVide(), progressionVide())).toBe(false);
+  });
+
   it('fusionne aussi les examens', () => {
     const a = { ...progressionVide(), examens: { '0': r(true, 1, 1, 'x') } };
     expect(fusionner(a, progressionVide()).examens).toEqual({ '0': r(true, 1, 1, 'x') });

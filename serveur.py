@@ -100,6 +100,12 @@ def fusionner(ancien, nouveau):
         resultat["repertoire"] = repertoire
     if da or dn:
         resultat["repertoireMajLe"] = max(da, dn)
+    # Test de positionnement : le plus récent (sa propre date) fait foi. Même règle que fusion.ts.
+    pos = [d.get("positionnement") for d in (ancien, nouveau) if isinstance(d.get("positionnement"), dict)]
+    if pos:
+        resultat["positionnement"] = max(pos, key=lambda x: str(x.get("date", "")))
+    else:
+        resultat.pop("positionnement", None)
     if "majLe" in ancien or "majLe" in nouveau:
         resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
     return resultat

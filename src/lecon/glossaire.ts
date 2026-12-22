@@ -97,6 +97,8 @@ export function installerGlossaire(racine: HTMLElement, glossaire: Catalogue['gl
 
   const surTouche = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
+      // Signale aux autres écouteurs (la présentation) qu'Échap a servi à fermer quelque chose.
+      if (bulle || panneau.classList.contains('ouverte')) e.preventDefault();
       fermerBulle();
       fermerPanneau();
       return;

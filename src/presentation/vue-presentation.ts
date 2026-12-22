@@ -1,3 +1,4 @@
+import { toucheIgnoree } from './presentation';
 import type { Slide } from './slides';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, texte?: string): HTMLElementTagNameMap[K] {
@@ -99,6 +100,13 @@ export function afficherPresentation(
   };
 
   const clavier = (e: KeyboardEvent) => {
+    const cible = e.target instanceof Element ? e.target : null;
+    const ignoree = toucheIgnoree({
+      defaultPrevented: e.defaultPrevented,
+      dansSaisie: !!cible?.closest('input, textarea, [contenteditable="true"]'),
+      bibliothequeOuverte: !!document.querySelector('.bibliotheque.ouverte'),
+    });
+    if (ignoree) return;
     if (e.key === 'ArrowRight') montrer(n + 1);
     else if (e.key === 'ArrowLeft') montrer(n - 1);
     else if (e.key === 'Escape') finir();

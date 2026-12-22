@@ -17,6 +17,9 @@ import { afficherRepertoire } from './repertoire/vue-repertoire';
 import { afficherApparence, appliquerApparence } from './apparence/vue-apparence';
 import { appliquerPositionnement } from './positionnement/positionnement';
 import { afficherPositionnement } from './positionnement/vue-positionnement';
+import { doitAfficherPresentation, marquerPresentationVue } from './presentation/presentation';
+import { libelleFin, slides } from './presentation/slides';
+import { afficherPresentation } from './presentation/vue-presentation';
 import { afficherLicences } from './licences/vue-licences';
 import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
@@ -213,6 +216,19 @@ async function demarrer(identite: Identite | null) {
       return;
     }
 
+    if (route.vue === 'presentation') {
+      const o = { enLigne: EN_LIGNE, pseudo: identite?.pseudo, testAFaire: EN_LIGNE && !progression.positionnement };
+      nettoyer = afficherPresentation(racine, {
+        slides: slides(o),
+        libelleFin: libelleFin(o),
+        surFin: () => {
+          enregistrer(marquerPresentationVue(progression, new Date()));
+          aller(o.testAFaire ? { vue: 'positionnement' } : { vue: 'carte' });
+        },
+      });
+      return;
+    }
+
     if (route.vue === 'licences') {
       nettoyer = afficherLicences(racine, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
@@ -334,8 +350,9 @@ async function demarrer(identite: Identite | null) {
   }
 
   window.addEventListener('hashchange', afficher);
-  // Nouveau testeur : le test de positionnement d'abord.
-  if (pseudoNouveau && !progression.positionnement) aller({ vue: 'positionnement' });
+  // Première visite : la présentation d'abord ; puis, pour un nouveau testeur, le test de positionnement.
+  if (doitAfficherPresentation(progression)) aller({ vue: 'presentation' });
+  else if (pseudoNouveau && !progression.positionnement) aller({ vue: 'positionnement' });
   else afficher();
 }
 

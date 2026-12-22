@@ -99,7 +99,7 @@ export function slides(o: OptionsSlides): Slide[] {
           etiquette: 'Tu es testeur',
           titre: 'Ton avis construit l’académie',
           paragraphes: [
-            'Une explication obscure, un exercice douteux, une idée : le bouton « Signaler », toujours présent, nous l’envoie directement, avec l’endroit où tu te trouves.',
+            'Une explication obscure, un exercice douteux, une idée : le bouton «\u00a0Signaler\u00a0», toujours présent, nous l’envoie directement, avec l’endroit où tu te trouves.',
             'Chaque retour est lu. Les plus utiles changent l’application dans les jours qui suivent.',
           ],
         }
@@ -108,7 +108,7 @@ export function slides(o: OptionsSlides): Slide[] {
           etiquette: 'Tes retours',
           titre: 'Ton avis construit l’académie',
           paragraphes: [
-            'Une explication obscure, un exercice douteux, une idée : le bouton « Signaler », toujours présent, la garde avec l’endroit où tu te trouves.',
+            'Une explication obscure, un exercice douteux, une idée : le bouton «\u00a0Signaler\u00a0», toujours présent, la garde avec l’endroit où tu te trouves.',
           ],
         },
   ];

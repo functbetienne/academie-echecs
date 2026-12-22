@@ -296,9 +296,11 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   pied.innerHTML = 'Appuie sur <kbd>D</kbd> pour ouvrir la bibliothèque à tout moment.';
   carte.appendChild(pied);
   const piedLicences = el('footer', 'carte-pied');
+  const presentation = el('a', '', 'Présentation');
+  presentation.href = '#/presentation';
   const licences = el('a', '', 'Licences et code source');
   licences.href = '#/licences';
-  piedLicences.appendChild(licences);
+  piedLicences.append(presentation, ' · ', licences);
   carte.appendChild(piedLicences);
   racine.appendChild(carte);
 }

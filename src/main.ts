@@ -17,6 +17,7 @@ import { afficherRepertoire } from './repertoire/vue-repertoire';
 import { afficherApparence, appliquerApparence } from './apparence/vue-apparence';
 import { appliquerPositionnement } from './positionnement/positionnement';
 import { afficherPositionnement } from './positionnement/vue-positionnement';
+import { afficherLicences } from './licences/vue-licences';
 import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
@@ -197,6 +198,11 @@ async function demarrer(identite: Identite | null) {
           aller({ vue: 'carte' });
         },
       });
+      return;
+    }
+
+    if (route.vue === 'licences') {
+      nettoyer = afficherLicences(racine, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
     }
 

@@ -9,7 +9,9 @@
     "build": "npm run contenu && vite build",
     "test": "vitest run",
     "build:en-ligne": "npm run contenu && VITE_EN_LIGNE=1 vite build",
-    "publier": "npm run build:en-ligne && wrangler pages deploy dist --project-name academie-echecs"
+    "publier": "npm run build:en-ligne && wrangler pages deploy dist --project-name academie-echecs",
+    "retours": "python3 scripts/en-ligne/recuperer_retours.py",
+    "testeurs": "tsx scripts/en-ligne/testeurs.ts"
   },
   "license": "ISC",
   "type": "module",

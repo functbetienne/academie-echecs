@@ -27,7 +27,7 @@ CHAMP_MAX = 500
 ID_RETOUR = re.compile(r"^R-\d{8}-\d{6}-[a-z0-9]{4}$")
 # Champs de contexte d'un retour, dans l'ordre du compte rendu, avec leur libellé.
 CHAMPS_RETOUR = [
-    ("date", "Date", False), ("ou", "Où", False), ("route", "Page", False),
+    ("pseudo", "Testeur", False), ("date", "Date", False), ("ou", "Où", False), ("route", "Page", False),
     ("bloc", "Bloc", False), ("extrait", "Extrait", False), ("fenBloc", "Position du bloc", True),
     ("fenEchiquier", "Échiquier", True), ("exercice", "Exercice", False), ("fenetre", "Fenêtre", False),
 ]

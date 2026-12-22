@@ -106,6 +106,12 @@ def fusionner(ancien, nouveau):
         resultat["positionnement"] = max(pos, key=lambda x: str(x.get("date", "")))
     else:
         resultat.pop("positionnement", None)
+    # Présentation d'accueil : vue dès qu'une copie l'a vue (première date). Même règle que fusion.ts.
+    vues = sorted(str(d["presentationVue"]) for d in (ancien, nouveau) if d.get("presentationVue"))
+    if vues:
+        resultat["presentationVue"] = vues[0]
+    else:
+        resultat.pop("presentationVue", None)
     if "majLe" in ancien or "majLe" in nouveau:
         resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
     return resultat

@@ -35,6 +35,8 @@ export interface Progression {
   repertoireMajLe?: string;
   /** Résultat du test de positionnement ; facultatif (absent tant que le test n'est pas fini). */
   positionnement?: Positionnement;
+  /** ISO 8601 — date à laquelle la présentation d'accueil a été vue ou passée ; absente tant qu'elle ne l'a pas été. */
+  presentationVue?: string;
 }
 
 export interface Positionnement {

@@ -214,6 +214,14 @@ class TestServeur(unittest.TestCase):
         self.assertEqual(serveur.fusionner(dict(base, positionnement=neuf), dict(base))["positionnement"], neuf)
         self.assertNotIn("positionnement", serveur.fusionner(dict(base), dict(base)))
 
+    def test_la_presentation_vue_n_est_jamais_perdue(self):
+        base = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}
+        tot, tard = "2026-12-20T10:00:00.000Z", "2026-12-21T10:00:00.000Z"
+        self.assertEqual(serveur.fusionner(dict(base, presentationVue=tot), dict(base))["presentationVue"], tot)
+        self.assertEqual(serveur.fusionner(dict(base), dict(base, presentationVue=tot))["presentationVue"], tot)
+        self.assertEqual(serveur.fusionner(dict(base, presentationVue=tard), dict(base, presentationVue=tot))["presentationVue"], tot)
+        self.assertNotIn("presentationVue", serveur.fusionner(dict(base), dict(base)))
+
     def test_put_sans_rappels_vus_ne_les_efface_pas(self):
         avec = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {},
                 "rappelsVus": ["n0-deplacements"]}

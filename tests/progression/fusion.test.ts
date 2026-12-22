@@ -79,4 +79,12 @@ describe('fusionner', () => {
     expect(f.rappelsVus).toEqual(['m']);
     expect(f.exercices).toEqual(neuve.exercices);
   });
+  it('la présentation reste vue si l’une des copies l’a vue', () => {
+    const vue = { ...progressionVide(), presentationVue: '2026-12-20T10:00:00.000Z' };
+    expect(fusionner(progressionVide(), vue).presentationVue).toBe('2026-12-20T10:00:00.000Z');
+    expect(fusionner(vue, progressionVide()).presentationVue).toBe('2026-12-20T10:00:00.000Z');
+    const plusTard = { ...progressionVide(), presentationVue: '2026-12-21T10:00:00.000Z' };
+    expect(fusionner(plusTard, vue).presentationVue).toBe('2026-12-20T10:00:00.000Z');
+    expect(fusionner(progressionVide(), progressionVide()).presentationVue).toBeUndefined();
+  });
 });

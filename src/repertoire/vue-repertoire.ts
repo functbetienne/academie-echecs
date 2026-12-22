@@ -353,6 +353,7 @@ export function afficherRepertoire(
     const vivant = () => moi === generation;
     const titreDe = (id: string) => proposees.find((p) => p.module.id === id)?.module.titre ?? id;
     let etat = depart;
+    let courante: Ligne | null = null;
     zone.replaceChildren();
     const progres = el('p', 'repertoire-message');
     const ouverture = el('p', 'partie-statut');
@@ -367,6 +368,7 @@ export function afficherRepertoire(
     zone.append(el('h2', '', 'Répétitions'), progres, ouverture, statut, message, liste, actions);
     arreter.addEventListener('click', () => {
       generation++;
+      if (courante) echiquier.afficher({ fen: courante.fen }, courante.orientation);
       afficherBilan(etat, titreDe, true, () => void serie(depart, proposees));
     });
 
@@ -374,6 +376,7 @@ export function afficherRepertoire(
       const id = prochaine(etat);
       if (id === null) break;
       const l = ligneDe(proposees.find((p) => p.module.id === id)!.module)!;
+      courante = l;
       progres.textContent = avancement(etat);
       ouverture.textContent = titreDe(id);
       message.textContent = '';
@@ -396,11 +399,22 @@ export function afficherRepertoire(
   function afficherBilan(etat: EtatSerie, titreDe: (id: string) => string, arretee: boolean, relancer: () => void) {
     zone.replaceChildren();
     const b = bilan(etat);
-    zone.appendChild(el('h2', '', arretee ? 'Série arrêtée' : 'Série terminée'));
+    const terminee = !arretee || prochaine(etat) === null;
+    zone.appendChild(el('h2', '', terminee ? 'Série terminée' : 'Série arrêtée'));
     if (etat.serie === 'une') {
       const id = Object.keys(etat.passages)[0];
       const n = id ? etat.passages[id] : 0;
-      zone.appendChild(el('p', '', `${n} récitation${n > 1 ? 's' : ''} pour trois sans faute d’affilée.`));
+      zone.appendChild(
+        el(
+          'p',
+          '',
+          terminee
+            ? `${n} récitation${n > 1 ? 's' : ''} pour trois sans faute d’affilée.`
+            : n === 0
+              ? 'Aucune récitation.'
+              : `${n} récitation${n > 1 ? 's' : ''}, dont ${etat.enchaines} sans faute d’affilée.`,
+        ),
+      );
     } else {
       zone.appendChild(el('p', '', `Du premier coup : ${b.duPremierCoup.length ? b.duPremierCoup.map(titreDe).join(', ') : 'aucune'}.`));
       if (b.plusieurs.length)

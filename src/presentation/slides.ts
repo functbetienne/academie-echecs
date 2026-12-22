@@ -38,78 +38,56 @@ export function slides(o: OptionsSlides): Slide[] {
     {
       ...vide,
       etiquette: o.enLigne && o.pseudo ? `Bienvenue, ${o.pseudo}` : 'Bienvenue',
-      titre: 'La meilleure académie du monde pour apprendre les échecs',
-      paragraphes: [
-        'Ou du moins, celle qui compte le devenir. En quelques écrans : ce que nous cherchons à faire, et comment tu vas t’y prendre.',
-      ],
-      citation: 'Platon montre le ciel des idées. Ici, on les fait descendre sur l’échiquier.',
+      titre: 'Bienvenue à l’Académie',
+      paragraphes: ['Une école d’échecs encore en construction. Voici comment elle fonctionne.'],
       image: true,
     },
     {
       ...vide,
-      etiquette: 'Notre manière d’enseigner',
-      titre: 'Comprendre d’abord, retenir ensuite',
+      etiquette: 'Notre façon d’apprendre',
+      titre: 'Comprendre, puis s’exercer',
       points: [
-        { icone: '💡', titre: 'Une idée à la fois', texte: 'Chaque leçon explique un seul principe, avec son histoire, avant de te le faire jouer.' },
-        { icone: '♟', titre: 'Tout de suite sur l’échiquier', texte: 'Tu ne lis pas les échecs : tu les joues, exercice après exercice.' },
-        {
-          icone: '↻',
-          titre: 'Revenir au bon moment',
-          texte: 'Ce que tu rates revient vite ; ce que tu maîtrises revient de plus en plus tard. C’est la répétition espacée.',
-        },
-        {
-          icone: '✓',
-          titre: 'Vérifié par le moteur',
-          texte: 'Chaque position est contrôlée par Stockfish : pas de solution fausse, pas de piège involontaire.',
-        },
+        { icone: '💡', titre: 'Une idée à la fois', texte: 'Chaque leçon explique un seul principe.' },
+        { icone: '♟', titre: 'Sur l’échiquier', texte: 'Tu l’appliques tout de suite.' },
+        { icone: '↻', titre: 'Au bon moment', texte: 'Ce que tu rates revient vite, le reste plus tard.' },
+        { icone: '✓', titre: 'Vérifié', texte: 'Stockfish contrôle chaque position.' },
       ],
     },
     {
       ...vide,
       etiquette: 'Le parcours',
-      titre: 'Des niveaux, des modules, des étapes',
+      titre: 'Des niveaux à franchir',
       paragraphes: [
-        'Chaque niveau regroupe des modules ; un examen le valide et ouvre le suivant. Les couleurs te disent où tu en es :',
-        ...(o.enLigne && o.testAFaire
-          ? [
-              'Juste après cette présentation, un test de niveau mesure ce que tu sais déjà et ouvre directement les niveaux correspondants. Inutile de réapprendre la marche du cavalier si tu la connais.',
-            ]
-          : []),
+        'Un examen valide chaque niveau et ouvre le suivant.',
+        ...(o.enLigne && o.testAFaire ? ['Un court test de niveau t’évite de refaire ce que tu sais déjà.'] : []),
       ],
       legende: true,
     },
     {
       ...vide,
-      etiquette: 'Tes outils',
-      titre: 'Autour du parcours',
+      etiquette: 'Les outils',
+      titre: 'Pour s’entraîner autrement',
       points: [
-        { icone: '↻', titre: 'Révision', texte: 'Les exercices à reprendre, ratés en premier.' },
-        { icone: '📊', titre: 'Bilan', texte: 'Tes forces et tes faiblesses, par thème, avec un entraînement ciblé.' },
-        { icone: '★', titre: 'Mon répertoire', texte: 'Tes ouvertures, récitées de mémoire, et l’adversaire qui sort de la théorie.' },
-        {
-          icone: '♞',
-          titre: 'Entraînement aux cases, À l’aveugle, Apparence',
-          texte: 'Pour voir l’échiquier sans le regarder, et le voir à ton goût.',
-        },
+        { icone: '↻', titre: 'Révision', texte: 'Les exercices à reprendre.' },
+        { icone: '📊', titre: 'Bilan', texte: 'Tes points forts et tes points faibles.' },
+        { icone: '★', titre: 'Mon répertoire', texte: 'Tes ouvertures, à réciter.' },
+        { icone: '♞', titre: 'Cases, À l’aveugle, Apparence', texte: 'Voir l’échiquier, et le régler à ton goût.' },
       ],
     },
     o.enLigne
       ? {
           ...vide,
           etiquette: 'Tu es testeur',
-          titre: 'Ton avis construit l’académie',
+          titre: 'Tes retours nous aident',
           paragraphes: [
-            'Une explication obscure, un exercice douteux, une idée : le bouton «\u00a0Signaler\u00a0», toujours présent, nous l’envoie directement, avec l’endroit où tu te trouves.',
-            'Chaque retour est lu. Les plus utiles changent l’application dans les jours qui suivent.',
+            'L’académie a encore des défauts. Le bouton «\u00a0Signaler\u00a0» nous les fait connaître, avec l’endroit où tu te trouves. Merci pour ton aide.',
           ],
         }
       : {
           ...vide,
           etiquette: 'Tes retours',
-          titre: 'Ton avis construit l’académie',
-          paragraphes: [
-            'Une explication obscure, un exercice douteux, une idée : le bouton «\u00a0Signaler\u00a0», toujours présent, la garde avec l’endroit où tu te trouves.',
-          ],
+          titre: 'Tes retours nous aident',
+          paragraphes: ['Le bouton «\u00a0Signaler\u00a0» note un problème ou une idée, avec l’endroit où tu te trouves.'],
         },
   ];
 }

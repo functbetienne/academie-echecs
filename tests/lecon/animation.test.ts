@@ -27,6 +27,15 @@ describe('animerCoups', () => {
     expect(attentes).toEqual([800, 800, 800]);
   });
 
+  it('attend la fin du glissement de la dernière pièce, transmis à l’échiquier', async () => {
+    const glisses: (number | undefined)[] = [];
+    const attentes: number[] = [];
+    const echiquier = { afficher: () => {}, jouer: (_u: string, d?: number) => void glisses.push(d) };
+    await animerCoups(echiquier, 'depart', 'white', COUPS, 800, { perime: () => false, glisse: 500, attendre: async (ms) => void attentes.push(ms) });
+    expect(glisses).toEqual([500, 500, 500]);
+    expect(attentes).toEqual([800, 800, 800, 500]);
+  });
+
   it('s’arrête dès que l’animation est périmée (autre bloc activé)', async () => {
     const { journal, echiquier } = faux();
     let n = 0;

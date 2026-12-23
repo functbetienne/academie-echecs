@@ -55,3 +55,16 @@ Quand un passage cite une suite de coups (« après 4.Fg5 Cbd7 5.cxd5 exd5, les 
 
 - **Remplissage des passages :** un script propose `depart`, `avant` et `suite` en lisant les suites numérotées du texte, puis vérifie que `avant` aboutit à la FEN. Ce qu'il ne trouve pas est complété à la main avec chess.js. Les attributs ne contiennent que des coups cités par le texte, ou la ligne d'ouverture que le texte nomme.
 - **GUIDE.md :** documenter les trois attributs pour les prochains lots.
+
+## Révision du 23 décembre (retour de l'utilisateur : « ralentir, et pouvoir passer chaque coup un à un »)
+
+- **Vitesses :**
+  - Lente : 1,8 s par coup, glissement 0,65 s.
+  - Moyenne : 1,2 s par coup, glissement 0,45 s.
+  - Rapide : 0,65 s par coup, glissement 0,3 s.
+  - Coup par coup : rien ne se joue seul, l'échiquier attend ▶.
+  - Sans animation.
+- **Boutons ◀ ▶ sous chaque passage animé :** ils parcourent tout le chemin (départ, coups « avant », position, suite) et arrêtent la lecture automatique.
+- **Fluidité :**
+  - la dernière pièce finit de glisser avant que les flèches apparaissent (elles s'ajoutent sans redessiner l'échiquier) ;
+  - dans la bande, un coup qui sort se replie, et les autres glissent au lieu de sauter.

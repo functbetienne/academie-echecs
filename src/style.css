@@ -1952,3 +1952,33 @@ kbd {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* ——— Mentions légales et confidentialité ——— */
+.confidentialite-effacer {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.confidentialite-effacer h2 {
+  margin-top: 0;
+}
+.confidentialite-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bouton-danger {
+  background: #a3352b;
+  border-color: #a3352b;
+  color: #fff;
+}
+.bouton-danger:hover {
+  filter: brightness(1.08);
+}
+.fenetre-retour-note {
+  margin: 6px 0 0;
+  font: 13px var(--sans);
+  color: var(--texte-2);
+}

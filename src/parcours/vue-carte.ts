@@ -300,7 +300,9 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   presentation.href = '#/presentation';
   const licences = el('a', '', 'Licences et code source');
   licences.href = '#/licences';
-  piedLicences.append(presentation, ' · ', licences);
+  const confidentialite = el('a', '', 'Mentions légales et confidentialité');
+  confidentialite.href = '#/confidentialite';
+  piedLicences.append(presentation, ' · ', licences, ' · ', confidentialite);
   carte.appendChild(piedLicences);
   racine.appendChild(carte);
 }

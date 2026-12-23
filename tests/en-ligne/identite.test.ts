@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enregistrerIdentite, fetchIdentifie, lireIdentite, reserverPseudo } from '../../src/en-ligne/identite';
+import { effacerMesDonnees, enregistrerIdentite, fetchIdentifie, lireIdentite, reserverPseudo } from '../../src/en-ligne/identite';
 
 function cacheMemoire(initial: Record<string, string> = {}) {
   const m = new Map(Object.entries(initial));
@@ -64,5 +64,46 @@ describe('vérification', () => {
     expect(await verifierIdentite(code(404), i)).toBe('ok');
     expect(await verifierIdentite(code(401), i)).toBe('refuse');
     expect(await verifierIdentite(code(503), i)).toBe('reseau');
+  });
+});
+
+describe('effacer mes données', () => {
+  const i = { pseudo: 'Paul', jeton: 'a'.repeat(32) };
+  const cacheComplet = () => {
+    const m = new Map([
+      ['academie.identite', '{}'],
+      ['academie.progression', '{}'],
+      ['academie.retours-en-attente', '[]'],
+      ['academie.theme', 'sombre'],
+    ]);
+    return { m, cache: { removeItem: (k: string) => void m.delete(k) } };
+  };
+
+  it('envoie DELETE /api/moi identifié, puis vide ce navigateur sauf les réglages', async () => {
+    const vus: { url: string; methode?: string; auth: string | null }[] = [];
+    const f = (async (url: RequestInfo | URL, init?: RequestInit) => {
+      vus.push({ url: String(url), methode: init?.method, auth: new Headers(init?.headers).get('Authorization') });
+      return new Response(null, { status: 204 });
+    }) as typeof fetch;
+    const { m, cache } = cacheComplet();
+    expect(await effacerMesDonnees(f, i, cache)).toBe('ok');
+    expect(vus).toEqual([{ url: '/api/moi', methode: 'DELETE', auth: `Pseudo Paul:${'a'.repeat(32)}` }]);
+    expect([...m.keys()]).toEqual(['academie.theme']);
+  });
+
+  it('un pseudo déjà inconnu du serveur (401) est aussi effacé de ce navigateur', async () => {
+    const f = (async () => new Response(null, { status: 401 })) as typeof fetch;
+    const { m, cache } = cacheComplet();
+    expect(await effacerMesDonnees(f, i, cache)).toBe('ok');
+    expect(m.has('academie.identite')).toBe(false);
+  });
+
+  it('serveur injoignable : rien n’est effacé, pour pouvoir réessayer', async () => {
+    const f = (async () => {
+      throw new Error('hors ligne');
+    }) as typeof fetch;
+    const { m, cache } = cacheComplet();
+    expect(await effacerMesDonnees(f, i, cache)).toBe('reseau');
+    expect(m.size).toBe(4);
   });
 });

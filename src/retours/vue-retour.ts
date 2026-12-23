@@ -41,7 +41,8 @@ export function installerRetours(
     <form method="dialog">
       <h2>Ton retour</h2>
       <p class="fenetre-retour-contexte"></p>
-      <textarea maxlength="${TEXTE_MAX}" rows="6" placeholder="Ce qui t'a gêné, ce qui manque, une idée…"></textarea>
+      <textarea maxlength="${TEXTE_MAX}" rows="6" placeholder="Ce qui t'a gêné, ce qui manque, une idée…" aria-describedby="fenetre-retour-note"></textarea>
+      <p class="fenetre-retour-note" id="fenetre-retour-note">N’écris pas d’informations personnelles (nom, adresse, e-mail…).</p>
       <div class="bloc-actions">
         <button type="submit" class="bouton bouton-principal" value="envoyer" disabled>Envoyer</button>
         <button type="button" class="bouton" data-role="annuler">Annuler</button>

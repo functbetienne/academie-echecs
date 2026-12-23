@@ -67,3 +67,25 @@ export async function verifierIdentite(f: typeof fetch, i: Identite): Promise<'o
     return 'reseau';
   }
 }
+
+/** Ce que ce navigateur garde pour un testeur ; les réglages (thème, Stockfish…) restent. */
+const CLES_DU_TESTEUR = [CLE, 'academie.progression', 'academie.retours-en-attente'];
+
+/**
+ * Droit à l'effacement : le serveur efface pseudo, progression et retours, puis ce navigateur oublie le testeur.
+ * Un pseudo déjà inconnu du serveur (401) n'a plus rien là-bas : on efface quand même ici.
+ */
+export async function effacerMesDonnees(
+  f: typeof fetch,
+  i: Identite,
+  cache: Pick<Storage, 'removeItem'>,
+): Promise<'ok' | 'reseau'> {
+  try {
+    const r = await fetchIdentifie(f, i)('/api/moi', { method: 'DELETE' });
+    if (!r.ok && r.status !== 401) return 'reseau';
+  } catch {
+    return 'reseau';
+  }
+  for (const k of CLES_DU_TESTEUR) cache.removeItem(k);
+  return 'ok';
+}

@@ -16,6 +16,7 @@ export type Route =
   | { vue: 'apparence' }
   | { vue: 'positionnement' }
   | { vue: 'licences' }
+  | { vue: 'confidentialite' }
   | { vue: 'presentation' }
   | { vue: 'retravail'; cible: CibleRetravail };
 
@@ -31,6 +32,7 @@ export function analyserRoute(hash: string): Route {
   if (parts[0] === 'apparence' && parts.length === 1) return { vue: 'apparence' };
   if (parts[0] === 'positionnement' && parts.length === 1) return { vue: 'positionnement' };
   if (parts[0] === 'licences' && parts.length === 1) return { vue: 'licences' };
+  if (parts[0] === 'confidentialite' && parts.length === 1) return { vue: 'confidentialite' };
   if (parts[0] === 'presentation' && parts.length === 1) return { vue: 'presentation' };
   if (parts[0] === 'retravail' && parts.length === 3 && parts[2]) {
     if (parts[1] === 'module') return { vue: 'retravail', cible: { module: parts[2] } };
@@ -73,6 +75,8 @@ export function versHash(r: Route): string {
       return '#/positionnement';
     case 'licences':
       return '#/licences';
+    case 'confidentialite':
+      return '#/confidentialite';
     case 'presentation':
       return '#/presentation';
     case 'retravail':

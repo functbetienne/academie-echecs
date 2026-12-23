@@ -21,6 +21,7 @@ import { doitAfficherPresentation, marquerPresentationVue } from './presentation
 import { libelleFin, slides } from './presentation/slides';
 import { afficherPresentation } from './presentation/vue-presentation';
 import { afficherLicences } from './licences/vue-licences';
+import { afficherConfidentialite } from './licences/vue-confidentialite';
 import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
@@ -234,6 +235,11 @@ async function demarrer(identite: Identite | null) {
       return;
     }
 
+    if (route.vue === 'confidentialite') {
+      nettoyer = afficherConfidentialite(racine, { surQuitter: () => aller({ vue: 'carte' }), identite });
+      return;
+    }
+
     if (route.vue === 'apparence') {
       nettoyer = afficherApparence(racine, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
@@ -368,17 +374,41 @@ async function identifier(): Promise<Identite | null> {
     oublierIdentite(window.localStorage);
     avertissement = `Le pseudo « ${connue.pseudo} » n’est plus reconnu sur ce navigateur. Choisis-en un nouveau, ou demande à Etienne de te le rendre.`;
   }
+  // Avant d'avoir un pseudo, on peut lire la page des données et des droits (lien de l'accueil), puis revenir.
   return new Promise((resoudre) => {
-    const fermer = afficherAccueil(racine, {
-      avertissement,
-      surIdentite: (i) => {
+    const montrerPage = () => {
+      const fermerPage = afficherConfidentialite(racine, {
+        identite: null,
+        libelleRetour: '← Retour',
+        surQuitter: () => {
+          fermerPage();
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          montrerAccueil();
+        },
+      });
+    };
+    const montrerAccueil = () => {
+      const surHash = () => {
+        if (analyserRoute(window.location.hash).vue !== 'confidentialite') return;
+        window.removeEventListener('hashchange', surHash);
         fermer();
-        pseudoNouveau = true;
-        // Un autre pseudo sur ce navigateur : sa progression ne doit pas hériter de la précédente.
-        if (connue && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
-        resoudre(i);
-      },
-    });
+        montrerPage();
+      };
+      window.addEventListener('hashchange', surHash);
+      const fermer = afficherAccueil(racine, {
+        avertissement,
+        surIdentite: (i) => {
+          window.removeEventListener('hashchange', surHash);
+          fermer();
+          pseudoNouveau = true;
+          // Un autre pseudo sur ce navigateur : sa progression ne doit pas hériter de la précédente.
+          if (connue && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
+          resoudre(i);
+        },
+      });
+    };
+    if (analyserRoute(window.location.hash).vue === 'confidentialite') montrerPage();
+    else montrerAccueil();
   });
 }
 

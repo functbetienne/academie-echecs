@@ -43,9 +43,13 @@ export function afficherAccueil(
   const message = el('p', 'accueil-message');
   message.setAttribute('role', 'alert');
   formulaire.append(etiquette, champ, valider, message);
+  const note = el('p', 'accueil-note', 'Ta progression et tes retours sont enregistrés en ligne pour améliorer l’Académie. Garde ce navigateur : c’est lui qui retient ton pseudo. ');
+  const lienDonnees = el('a', '', 'Tes données et tes droits');
+  lienDonnees.href = '#/confidentialite';
+  note.append(lienDonnees, '.');
   page.append(
     formulaire,
-    el('p', 'accueil-note', 'Ta progression et tes retours sont enregistrés en ligne pour améliorer l’académie. Garde ce navigateur : c’est lui qui retient ton pseudo.'),
+    note,
   );
 
   formulaire.addEventListener('submit', async (e) => {

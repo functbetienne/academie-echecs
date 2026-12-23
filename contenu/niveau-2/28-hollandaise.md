@@ -8,7 +8,7 @@ repertoire: true
 
 Contre 1.e4, la Sicilienne répond de travers, par 1…c5. Contre 1.d4, la Hollandaise fait de même, de l'autre côté : **1…f5**. Le pion f surveille e4, une case du [[centre]] que les Blancs voudraient conquérir.
 
-::: position fen="rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2" fleches="f5e4"
+::: position fen="rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2" avant="d2d4 f7f5" fleches="f5e4"
 On attribue son nom à **Elias Stein**, un joueur installé aux Pays-Bas, qui la recommande dans un livre à la fin du XVIIIᵉ siècle. Plus tard, le champion du monde **Mikhaïl Botvinnik** la joue souvent. Défense audacieuse, elle dit dès le premier coup : « La case e4 est à moi. »
 :::
 
@@ -34,7 +34,7 @@ Quelle case le pion f5 surveille-t-il dans la Hollandaise ?
 **Le Stonewall : le mur de pierre.** Les Noirs placent leurs pions en c6, d5, e6 et f5. La case e4 devient une forteresse pour le cavalier noir. En échange, la case e5 est un trou : aucun pion noir ne pourra plus la surveiller, et un cavalier blanc en fera volontiers son [[avant-poste]].
 :::
 
-::: position fen="rnbq1rk1/ppp1p1bp/3p1np1/5p2/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 1 7" fleches="g7d4,e7e5"
+::: position fen="rnbq1rk1/ppp1p1bp/3p1np1/5p2/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 1 7" avant="d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 c2c4 d7d6 b1c3" fleches="g7d4,e7e5"
 **La Leningrad : un [[fianchetto]] en plus.** Les Noirs jouent …g6, …Fg7 et …d6, comme dans l'Est-indienne, mais avec un pion en f5. Leur plan : …e5, qui libère le fou g7 et frappe le centre.
 
 **La méthode**, avec les Noirs :
@@ -70,11 +70,11 @@ La Leningrad, coup par coup. Avance avec ▶ et lis chaque commentaire.
 - Le cavalier vise e4 et d5. Les Noirs vont jouer …De8 ou …c6, puis …e5.
 :::
 
-::: position fen="rnbqkb1r/ppppp1pp/5n2/6B1/3Pp3/2N5/PPP2PPP/R2QKBNR b KQkq - 3 4" fleches="e2e4"
+::: position fen="rnbqkb1r/ppppp1pp/5n2/6B1/3Pp3/2N5/PPP2PPP/R2QKBNR b KQkq - 3 4" avant="d2d4 f7f5 e2e4 f5e4 b1c3 g8f6 c1g5" fleches="e2e4"
 **Le gambit Staunton : 2.e4.** Nommé d'après l'Anglais Howard Staunton, ce [[gambit]] offre un pion pour ouvrir le jeu : 2…fxe4 3.Cc3 Cf6 4.Fg5. Les Blancs récupèrent souvent le pion en e4 et profitent de la diagonale h5-e8. Une réponse directe à l'audace de 1…f5.
 :::
 
-::: position fen="rnbqkbnr/ppppp3/7p/5pp1/3PP2B/8/PPP2PPP/RN1QKBNR b KQkq - 0 4" fleches="d1h5"
+::: position fen="rnbqkbnr/ppppp3/7p/5pp1/3PP2B/8/PPP2PPP/RN1QKBNR b KQkq - 0 4" avant="d2d4 f7f5 c1g5 h7h6 g5h4 g7g5 e2e4" suite="g5h4 d1h5" fleches="d1h5"
 **La diagonale en action.** Après 2.Fg5 h6 3.Fh4 g5 4.e4, les Noirs ont avancé leurs pions f, g et h. Si 4…gxh4??, alors 5.Dh5#. La diagonale h5-e8 était grande ouverte, et plus aucun pion ne pouvait s'interposer.
 :::
 
@@ -192,7 +192,7 @@ Quelle diagonale le pion f5 ouvre-t-il vers le roi noir ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2" fleches="f5e4,h5e8"
+::: position fen="rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2" avant="d2d4 f7f5" fleches="f5e4,h5e8"
 **La Hollandaise** : 1.d4 f5. Le pion f surveille e4, mais ouvre la diagonale h5-e8. Roque vite.
 :::
 
@@ -200,7 +200,7 @@ Quelle diagonale le pion f5 ouvre-t-il vers le roi noir ?
 **Le Stonewall** : c6-d5-e6-f5. La case e4 est à toi ; la case e5, aux Blancs.
 :::
 
-::: position fen="rnbq1rk1/ppp1p1bp/3p1np1/5p2/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 1 7" fleches="e7e5"
+::: position fen="rnbq1rk1/ppp1p1bp/3p1np1/5p2/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 1 7" avant="d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 c2c4 d7d6 b1c3" fleches="e7e5"
 **La Leningrad** : …g6, …Fg7, …d6, le roque, puis …e5.
 :::
 

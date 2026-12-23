@@ -8,7 +8,7 @@ repertoire: true
 
 Les ouvertures que tu as vues jusqu'ici sont des dialogues : chaque coup répond à celui de l'adversaire. Le Système de Londres est plutôt un monologue. Les Blancs y construisent presque toujours la même maison, quoi que fassent les Noirs.
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2" fleches="c1f4"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2" avant="d2d4 d7d5 c1f4" fleches="c1f4"
 Son nom viendrait d'un tournoi de **Londres**, en 1922, où plusieurs maîtres jouèrent 1.d4 puis sortirent tôt leur fou en f4. Pendant des décennies, on le juge sage, presque timide : un système pour éviter la [[théorie]] plutôt que pour gagner.
 :::
 
@@ -26,7 +26,7 @@ Qu'est-ce qui distingue le Système de Londres des ouvertures vues jusqu'ici ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2" fleches="c1f4"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2" avant="d2d4 d7d5 c1f4" fleches="c1f4"
 **Le fou sort d'abord.** Le coup clé est **2.Ff4**, joué **avant** e3. Le fou c1 sort de la future [[chaîne de pions]] c3-d4-e3 tant que la porte est ouverte.
 :::
 
@@ -34,7 +34,7 @@ Qu'est-ce qui distingue le Système de Londres des ouvertures vues jusqu'ici ?
 **L'ordre des coups compte.** Si les Blancs jouent e3 trop tôt, le fou c1 reste enfermé derrière ses pions : il n'a plus de [[diagonale]] vers f4. C'est exactement le problème du fou c8 dans le Gambit dame refusé, côté blanc.
 :::
 
-::: position fen="r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8" fleches="c3d4,e3d4" eval="="
+::: position fen="r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8" avant="d2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 c7c5 c2c3 b8c6 b1d2 f8d6 f4g3 e8g8 f1d3" fleches="c3d4,e3d4" eval="="
 **La pyramide.** Les pions c3, d4 et e3 forment une pyramide solide autour de d4. Derrière elle : le fou f4 (ou g3), le cavalier f3, le cavalier b1 en d2 (pour laisser c3 au pion), le fou f1 en d3, puis le petit [[roque]].
 
 **La méthode**, avec les Blancs :
@@ -76,7 +76,7 @@ La construction typique du Londres. Avance avec ▶ et lis chaque commentaire.
 **Le plan d'attaque : Ce5 et f4.** Le cavalier s'installe en e5, soutenu par d4 ; le pion f4 viendra le renforcer, comme dans un [[avant-poste]]. Le fou d3 vise h7, la dame peut rejoindre h5 ou f3. Si le cavalier f6 quitte la défense de h7, le [[sacrifice grec]] Fxh7+ devient possible.
 :::
 
-::: position fen="rnbqk2r/ppp2ppp/4pn2/3p4/3P4/4PNP1/PPP2PP1/RN1QKB1R b KQkq - 0 6" fleches="h1h7"
+::: position fen="rnbqk2r/ppp2ppp/4pn2/3p4/3P4/4PNP1/PPP2PP1/RN1QKB1R b KQkq - 0 6" avant="d2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 f8d6 f4g3 d6g3 h2g3" fleches="h1h7"
 **L'échange en g3.** Si les Noirs prennent le fou g3 (…Fxg3, hxg3), les Blancs ont des pions doublés… mais aussi une **colonne h ouverte** pour leur tour, contre le roi noir s'il roque de ce côté. Un défaut qui devient un atout.
 :::
 
@@ -112,7 +112,7 @@ Pourquoi le cavalier b1 va-t-il en d2 dans le Londres ?
 
 # Pièges
 
-::: position fen="rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4" fleches="b6b2"
+::: position fen="rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4" avant="d2d4 d7d5 c1f4 c7c5 e2e3 d8b6" suite="b1c3 b6b2 c3d5" fleches="b6b2"
 **Le pion b2.** Le fou c1 est parti en f4 : il ne défend plus b2. Les Noirs le savent, et jouent souvent …c5 puis **…Db6**. Une réponse tranchante : 4.Cc3, qui laisse le pion. Si 4…Dxb2??, alors **5.Cxd5 !** Le cavalier menace Cc7+, une [[fourchette]] du roi et de la tour a8, et la dame noire, partie croquer un pion, est bien loin de chez elle. Félicite-la pour son pion.
 :::
 
@@ -126,7 +126,7 @@ La dame noire vient de prendre le pion b2. Ton cavalier c3 a une case magnifique
 **Un système n'est pas un pilote automatique.** Les Noirs connaissent aussi le plan blanc. Avec …Fd6, ils proposent l'échange du fou qui fait la force du Londres ; avec …c5 et …Db6, ils visent b2. Contre une défense bien préparée, le Londres donne une position solide, mais rarement un avantage.
 :::
 
-::: position fen="rnb1kb1r/pp1ppppp/5n2/2p5/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" fleches="c3b5,b5c7"
+::: position fen="rnb1kb1r/pp1ppppp/5n2/2p5/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" avant="d2d4 g8f6 c1f4 c7c5 e2e3 d8b6 b1c3 b6b2" suite="c3b5" fleches="c3b5,b5c7"
 **Le même piège, raté.** Ici, les Noirs ont joué 1…Cf6 au lieu de 1…d5. Après 2.Ff4 c5 3.e3 Db6 4.Cc3 Dxb2 5.Cb5, le cavalier menace Cc7+… mais les Noirs ont des ressources : …Cd5 !, par exemple, couvre la case c7. Tu les chercheras en Évaluation. Un piège ne se recopie pas : il faut vérifier que chaque détail est bien là.
 :::
 
@@ -194,11 +194,11 @@ Quel sacrifice devient possible quand le cavalier f6 noir s'en va ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2" fleches="c1f4"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2" avant="d2d4 d7d5 c1f4" fleches="c1f4"
 **Le Londres** : 1.d4, 2.Ff4, avant e3, pour ne pas enfermer le fou c1.
 :::
 
-::: position fen="r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8" fleches="c3d4,e3d4"
+::: position fen="r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8" avant="d2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 c7c5 c2c3 b8c6 b1d2 f8d6 f4g3 e8g8 f1d3" fleches="c3d4,e3d4"
 **La pyramide c3-d4-e3**, le cavalier en d2, le fou en d3, le petit roque. Contre …Fd6, recule le fou en g3.
 :::
 
@@ -206,7 +206,7 @@ Quel sacrifice devient possible quand le cavalier f6 noir s'en va ?
 **Le plan** : Ce5, f4, puis l'attaque sur h7. Si le cavalier f6 s'en va, pense au sacrifice grec.
 :::
 
-::: position fen="rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4" fleches="b6b2"
+::: position fen="rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4" avant="d2d4 d7d5 c1f4 c7c5 e2e3 d8b6" suite="b1c3 b6b2 c3d5" fleches="b6b2"
 **Le point b2** : le fou f4 ne le défend plus. Contre …Db6, Cc3 laisse le pion ; si …Dxb2, Cxd5 menace Cc7+.
 :::
 

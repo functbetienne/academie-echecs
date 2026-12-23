@@ -26,15 +26,15 @@ Qui a recommandé 3.Fb5 dans un livre publié en 1561 ?
 
 # Théorie
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3" fleches="b5c6,f3e5"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3" avant="e2e4 e7e5 g1f3 b8c6 f1b5" fleches="b5c6,f3e5"
 **Attaquer le défenseur.** Le cavalier f3 attaque e5 ; le cavalier c6 le défend. Avec 3.Fb5, le fou attaque ce défenseur. Si le cavalier c6 disparaissait, e5 tomberait. C'est le principe de l'Espagnole : ne pas attaquer la cible, mais ce qui la protège.
 :::
 
-::: position fen="r1b1kbnr/1pp2ppp/p1p5/4N3/3qP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 6" fleches="d4e5,d4e4"
+::: position fen="r1b1kbnr/1pp2ppp/p1p5/4N3/3qP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 6" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6 d7c6 f3e5 d8d4" fleches="d4e5,d4e4"
 **Pas encore une menace.** Tout de suite, Fxc6 suivi de Cxe5 ne gagne rien. Après 3…a6 4.Fxc6 dxc6 5.Cxe5?, la dame noire répond **5…Dd4!** : elle attaque le cavalier e5 et le pion e4, que plus rien ne défend. Les Noirs récupèrent leur pion. La pression du fou b5 est réelle, mais elle n'est pas encore une menace.
 :::
 
-::: position fen="r1bq1rk1/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w - - 6 7" fleches="a4c6,f3e5" eval="+="
+::: position fen="r1bq1rk1/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w - - 6 7" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 e8g8" suite="a4c6 d7c6 f3e5" fleches="a4c6,f3e5" eval="+="
 **Avec Te1, la menace devient réelle.** Une fois e4 protégé par la tour, Fxc6 puis Cxe5 gagne vraiment un pion : la dame noire n'a plus de fourchette sur e4. Ici, les Noirs ont [[roqué]] trop tôt (6…O-O?) ; après **7.Fxc6 dxc6 8.Cxe5**, les Blancs ont un pion de plus. C'est pourquoi les Noirs chassent le fou au bon moment avec …b5, ou défendent e5 avec …d6.
 :::
 
@@ -78,15 +78,15 @@ Toute la ligne principale, coup par coup. Avance avec ▶ et lis chaque commenta
 - Coup discret : il interdit …Fg4, qui clouerait le cavalier f3 avant la poussée d4.
 :::
 
-::: position fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9" eval="="
+::: position fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3" eval="="
 **La ligne principale.** Après 3…a6 4.Fa4 Cf6 5.O-O Fe7 6.Te1, la menace sur e5 est réelle : **6…b5 7.Fb3 d6** chassent le fou puis défendent e5. **8.c3 O-O 9.h3** : les Blancs préparent d4 sans laisser venir le fou noir en g4. La position est égale. Elle est aussi très riche : on y joue depuis plus d'un siècle sans en avoir fait le tour.
 :::
 
-::: position fen="r1bq1rk1/4bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 b - - 0 11" fleches="a5b3,c5d4"
+::: position fen="r1bq1rk1/4bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPB2PP1/RNBQR1K1 b - - 0 11" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3 c6a5 b3c2 c7c5 d2d4" fleches="a5b3,c5d4"
 Une suite classique : **9…Ca5 10.Fc2 c5 11.d4**. Le cavalier a chassé le fou b3 pour l'éloigner de f7 et ouvrir la route du pion c. Les Noirs attaquent maintenant d4 ; les Blancs tiennent le centre et préparent une attaque à l'aile roi. Chaque camp a son aile.
 :::
 
-::: position fen="r1bq1rk1/4bppp/p1p5/1p1nR3/8/1BP5/PP1P1PPP/RNBQ2K1 w - - 0 12" eval="="
+::: position fen="r1bq1rk1/4bppp/p1p5/1p1nR3/8/1BP5/PP1P1PPP/RNBQ2K1 w - - 0 12" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 e8g8 c2c3 d7d5 e4d5 f6d5 f3e5 c6e5 e1e5 c7c6" eval="="
 **L'attaque Marshall.** Au lieu de 7…d6, les Noirs jouent 7…O-O 8.c3 **d5!?** et, après 9.exd5 Cxd5 10.Cxe5 Cxe5 11.Txe5 c6, ils ont un pion de moins. En échange, leurs pièces sortent vite et visent le roi blanc : …Fd6, …Dh4, …Fg4. La position est égale ; les Blancs doivent se défendre avec précision.
 :::
 
@@ -131,7 +131,7 @@ Pourquoi les Noirs jouent-ils …Ca5 dans l'Espagnole fermée ?
 
 # Pièges
 
-::: position fen="r2qkbnr/1pp2pp1/p1p5/4N3/4P1p1/8/PPPP1PP1/RNBQ1RK1 b kq - 0 8" fleches="d8h4" eval="-+"
+::: position fen="r2qkbnr/1pp2pp1/p1p5/4N3/4P1p1/8/PPPP1PP1/RNBQ1RK1 b kq - 0 8" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6 d7c6 e1g1 c8g4 h2h3 h7h5 h3g4 h5g4 f3e5" fleches="d8h4" eval="-+"
 **La [[colonne ouverte]].** Dans l'Espagnole d'échange (4.Fxc6 dxc6), les Noirs jouent 5…Fg4 6.h3 **h5!**. Si les Blancs prennent le fou (7.hxg4? hxg4), la colonne h s'ouvre devant leur roi. Le cavalier f3 est attaqué ; s'il prend un pion avec **8.Cxe5??**, la dame noire arrive en h4 et le roi blanc n'a plus d'abri : les Noirs matent en quelques coups.
 :::
 
@@ -142,11 +142,11 @@ Tu as les Noirs. Les Blancs ont pris ton fou, puis le pion e5. Ta tour h8 regard
 
 # Limites
 
-::: position fen="r2qkb1r/2p2ppp/p1n1b3/1p1pP3/4n3/1B3N2/PPP2PPP/RNBQ1RK1 w kq - 1 9" eval="="
+::: position fen="r2qkb1r/2p2ppp/p1n1b3/1p1pP3/4n3/1B3N2/PPP2PPP/RNBQ1RK1 w kq - 1 9" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 d4e5 c8e6" eval="="
 **On peut aussi prendre e4.** Dans l'Espagnole ouverte, les Noirs jouent 5…Cxe4 : ils prennent le pion dès que le roi blanc a roqué. Après 6.d4 b5 7.Fb3 d5 8.dxe5 Fe6, ils ont rendu le pion, mais leurs pièces sont actives et leur cavalier e4 est bien placé. La position est égale. La pression lente du fou b5 n'oblige pas à se défendre lentement.
 :::
 
-::: position fen="r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" fleches="f5e4"
+::: position fen="r1bqkbnr/pppp2pp/2n5/1B2pp2/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" avant="e2e4 e7e5 g1f3 b8c6 f1b5 f7f5" fleches="f5e4"
 Le **[[gambit]] Schliemann** (3…f5) va plus loin : les Noirs attaquent e4 tout de suite avec un pion de l'aile roi. C'est risqué, car le roi noir s'affaiblit, mais la défense a ses partisans. Contre une [[ouverture]] lente, une réponse rapide reste toujours possible ; elle demande simplement de connaître ses coups.
 :::
 
@@ -211,7 +211,7 @@ Contre qui Marshall a-t-il joué son attaque pour la première fois, en 1918 ?
 
 # À retenir
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3" fleches="b5c6,f3e5"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3" avant="e2e4 e7e5 g1f3 b8c6 f1b5" fleches="b5c6,f3e5"
 **L'Espagnole** : 3.Fb5 attaque le défenseur de e5. La pression est lente : tant que e4 n'est pas protégé, Fxc6 puis Cxe5 ne gagne rien, car …Dd4 attaque e5 et e4.
 :::
 

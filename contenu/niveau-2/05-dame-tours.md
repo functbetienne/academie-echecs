@@ -23,11 +23,11 @@ Quel conseil Lasker donnait-il à propos de la dame ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2" fleches="h5e5,h5f7"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2" avant="e2e4 e7e5 d1h5" fleches="h5e5,h5f7"
 On n'ouvre pas le bal avec la dame. Après 1.e4 e5 2.Dh5, la dame blanche menace déjà e5 et vise f7. Impressionnant ? Pas longtemps. Les Noirs vont défendre en se développant (…Cc6, …g6, …Cf6), et chaque pièce noire qui sort chassera la dame un peu plus loin. Une dame sortie trop tôt donne des temps à l'adversaire.
 :::
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PPQ1PPPP/R1B1KBNR b KQkq - 3 4" cases="c2"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PPQ1PPPP/R1B1KBNR b KQkq - 3 4" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2" cases="c2"
 **Où placer la dame.** Une fois les [[piece-mineure|pièces mineures]] en route, la dame quitte d1 pour une case **modeste** et sûre, où aucune pièce mineure ne viendra la chasser : e2, c2, d2 (ou e7, c7, d7 pour les Noirs). Ici, dans la Nimzo-indienne, 4.Dc2 protège le cavalier c3, contrôle e4, et libère la première [[rangée]].
 :::
 
@@ -51,7 +51,7 @@ Où la dame est-elle bien placée après le [[développement]] des pièces mineu
 
 # Démonstration
 
-::: position fen="r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5" cases="c6,f6,g6" eval="="
+::: position fen="r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5" avant="e2e4 e7e5 d1h5 b8c6 f1c4 g7g6 h5f3 g8f6" cases="c6,f6,g6" eval="="
 Suivons la dame impatiente : **1.e4 e5 2.Dh5 Cc6 3.Fc4 g6 4.Df3 Cf6**. La dame a déjà joué deux fois. Les Noirs ont répondu à chaque menace par un coup utile : deux cavaliers sortis, et le pion g6 prépare …Fg7. Les Blancs n'ont aucun avantage, et leur dame se tient en f3, sur la case de leur meilleur cavalier.
 :::
 
@@ -111,11 +111,11 @@ Dans la Scandinave, pourquoi la dame noire va-t-elle en a5 après 3.Cc3 ?
 
 # Pièges
 
-::: position fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" cases="b2"
+::: position fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" avant="d2d4 d7d5 c1f4 c7c5 e2e3 d8b6 b1c3 b6b2" cases="b2"
 **La dame gourmande en b2.** Dans ce Système de Londres, les Noirs ont joué …Db6, puis pris le pion b2. Délicieux, sans doute. Mais la dame est maintenant très loin de son camp, et les Noirs n'ont développé que leur dame. Les Blancs n'ont même pas besoin de la chasser : ils peuvent frapper ailleurs.
 :::
 
-::: position fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" fleches="c3d5,d5c7"
+::: position fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" avant="d2d4 d7d5 c1f4 c7c5 e2e3 d8b6 b1c3 b6b2" suite="c3d5" fleches="c3d5,d5c7"
 **5.Cxd5!** prend un pion et menace **Cc7+**, une [[fourchette]] du roi e8 et de la tour a8. La dame b2, trop loin, ne défend rien. Moralité : un pion pris par la dame se paie souvent en temps, et les temps se paient en pièces.
 :::
 

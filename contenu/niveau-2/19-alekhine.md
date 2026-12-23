@@ -8,7 +8,7 @@ repertoire: true
 
 En 1921, au tournoi de Budapest, **Alexandre Alekhine** répond à 1.e4 par un coup que personne ne prend au sérieux : **1…Cf6**. Le cavalier attaque e4 ; le pion avance en e5 et le chasse ; le cavalier fuit en d5, puis plus loin encore. Beaucoup y voient une plaisanterie.
 
-::: position fen="rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" fleches="e5f6,c2c4"
+::: position fen="rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" avant="e2e4 g8f6 e4e5 f6d5" fleches="e5f6,c2c4"
 Mais Alekhine, qui deviendra champion du monde six ans plus tard, ne plaisante jamais aux échecs. Son idée est [[hypermodernes|hypermoderne]] : **provoquer** les pions blancs, les laisser avancer, puis les attaquer quand ils sont trop loin de leurs bases. Un pion qui avance ne peut plus reculer.
 :::
 
@@ -26,15 +26,15 @@ Quelle est l'idée de la défense Alekhine ?
 
 # Théorie
 
-::: position fen="rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" fleches="d7d6"
+::: position fen="rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" avant="e2e4 g8f6 e4e5 f6d5" fleches="d7d6"
 **Le cavalier qui provoque.** Après 1.e4 Cf6 2.e5 Cd5, le cavalier est bien placé au centre. Les Blancs peuvent le chasser encore avec c4, et les Noirs répondent par **…d6**, qui attaque la pointe du centre blanc, le pion e5.
 :::
 
-::: position fen="rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5" eval="+="
+::: position fen="rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5" avant="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 f2f4" eval="+="
 **L'attaque des quatre pions.** Les Blancs les plus ambitieux avancent tout : 3.d4 d6 4.c4 Cb6 5.f4. Quatre pions blancs au centre ! Mais chacun d'eux est une cible. Les Noirs prennent en e5, développent leurs pièces (…Cc6, …Ff5, …e6) et visent d4.
 :::
 
-::: position fen="rn1qk2r/ppp1bppp/1n1pp3/4P3/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w kq - 1 8" eval="+="
+::: position fen="rn1qk2r/ppp1bppp/1n1pp3/4P3/2PP2b1/5N2/PP2BPPP/RNBQ1RK1 w kq - 1 8" avant="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3 c8g4 f1e2 e7e6 e1g1 f8e7 c2c4 d5b6" eval="+="
 **La [[variante]] moderne.** Avec 4.Cf3, les Blancs se contentent de deux pions au centre et développent leurs pièces. Les Noirs clouent le cavalier avec …Fg4, jouent …e6, …Fe7 et [[roque|roquent]]. Les Blancs gardent un peu d'espace ; les Noirs, une position solide.
 
 **La méthode**, avec les Noirs :
@@ -67,15 +67,15 @@ Toute la ligne, coup par coup, jusqu'à la variante d'échange. Avance avec ▶ 
 - Les Noirs reprennent vers le centre.
 :::
 
-::: position fen="rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6" eval="+="
+::: position fen="rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6" avant="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 c7d6" eval="+="
 **La variante d'échange.** Après 3.d4 d6 4.c4 Cb6 5.exd6 cxd6, les Blancs échangent leur pion e5. Leur centre est plus petit, mais solide ; les Noirs ont un pion d6 un peu passif. C'est une voie raisonnable pour les Blancs qui n'aiment pas les aventures.
 :::
 
-::: position fen="r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6" fleches="e5f7,d1h5"
+::: position fen="r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6" avant="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3 d6e5 f3e5 b8d7" suite="e5f7 e8f7 d1h5 f7e6" fleches="e5f7,d1h5"
 **Un cavalier en e5 et un roi trop confiant.** Dans la variante moderne, après 4…dxe5 5.Cxe5, le coup naturel 5…Cd7? permet **6.Cxf7!?**. Après 6…Rxf7 7.Dh5+, le roi noir doit sortir en e6 : il est exposé, et le cavalier d5 n'a plus que lui pour défenseur. La position reste compliquée, mais c'est un risque que les Noirs n'ont aucune raison de prendre.
 :::
 
-::: position fen="rnbqkb1r/pppppppp/8/4P3/3Pn3/8/PPP2PPP/RNBQKBNR w KQkq - 1 5" fleches="f2f3"
+::: position fen="rnbqkb1r/pppppppp/8/4P3/3Pn3/8/PPP2PPP/RNBQKBNR w KQkq - 1 5" avant="e2e4 g8f6 e4e5 f6e4 d2d3 e4c5 d3d4 c5e4" suite="f2f3" fleches="f2f3"
 **Le cavalier qui se promène trop.** Si le cavalier noir va en e4 au lieu de d5 (2…Ce4?), il est vite pourchassé : 3.d3 Cc5 4.d4 Ce4? et maintenant 5.f3 l'enferme, car il n'a plus aucune case sûre. Un cavalier au centre est fort ; un cavalier au centre sans retraite est une proie.
 :::
 
@@ -115,7 +115,7 @@ Pourquoi le cavalier noir va-t-il souvent en b6 ?
 
 # Pièges
 
-::: position fen="r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6" fleches="e5f7,d1h5,h5d5"
+::: position fen="r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6" suite="e5f7 e8f7 d1h5 f7e6" fleches="e5f7,d1h5,h5d5"
 **Le cavalier d5 sans défenseur.** Après 6.Cxf7 Rxf7 7.Dh5+, le roi noir doit aller en e6 pour garder le cavalier d5. S'il préfère se cacher (7…g6? ou 7…Rg8?), la dame prend en d5 avec [[échec]], et les Blancs récupèrent leur cavalier avec un pion de plus.
 :::
 
@@ -194,7 +194,7 @@ Après 5…Cd7? 6.Cxf7 Rxf7 7.Dh5+, pourquoi le roi noir va-t-il en e6 ?
 
 # À retenir
 
-::: position fen="rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" fleches="d7d6"
+::: position fen="rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" avant="e2e4 g8f6 e4e5 f6d5" fleches="d7d6"
 **L'Alekhine** : 1…Cf6 provoque les pions blancs ; …d6 attaque ensuite la pointe e5.
 :::
 
@@ -206,7 +206,7 @@ Après 5…Cd7? 6.Cxf7 Rxf7 7.Dh5+, pourquoi le roi noir va-t-il en e6 ?
 **Un cavalier sans retraite est une proie** : avant d'aller au centre, regarde par où revenir.
 :::
 
-::: position fen="r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6" fleches="e5f7"
+::: position fen="r1bqkb1r/pppnpppp/8/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 1 6" avant="e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3 d6e5 f3e5 b8d7" suite="e5f7" fleches="e5f7"
 **Le cavalier e5 vise f7** : 5…Cd7? permet Cxf7, et le cavalier d5 n'a plus que le roi pour défenseur.
 :::
 

@@ -8,7 +8,7 @@ repertoire: true
 
 Le Gambit dame refusé avait un défaut, tu t'en souviens : le fou c8, enfermé derrière e6. Vers 1900, des joueurs d'Europe slave proposent une autre façon de tenir d5, qui laisse ce fou libre. La défense prendra leur nom : la **Slave**.
 
-::: position fen="rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="c6d5,c8f5"
+::: position fen="rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 c7c6" fleches="c6d5,c8f5"
 L'idée tient en un coup : **2…c6**. Le pion c soutient d5 contre le [[gambit]] dame, et la [[diagonale]] c8-h3 reste ouverte. C'est la Caro-Kann transportée dans le monde de 1.d4.
 :::
 
@@ -30,11 +30,11 @@ Quel avantage la Slave a-t-elle sur le Gambit dame refusé ?
 **Tenir d5 avec le pion c.** Le pion c6 protège d5, comme e6 le faisait dans le Gambit dame refusé. La différence : e6 fermait la route du fou c8 ; c6, non. Le prix à payer : le cavalier b8 ne pourra pas aller en c6, sa meilleure case. Il ira en d7 ou en a6.
 :::
 
-::: position fen="rnbqkb1r/p3pppp/2p2n2/1p6/2pP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6" fleches="b5c4" eval="="
+::: position fen="rnbqkb1r/p3pppp/2p2n2/1p6/2pP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6" avant="d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 e2e3 b7b5" fleches="b5c4" eval="="
 **La menace …dxc4 et …b5.** Après 3.Cf3 Cf6 4.Cc3, les Noirs peuvent prendre en c4. Ici, contrairement au Gambit dame accepté, le pion c6 soutient …b5 : si les Blancs jouent tranquillement 5.e3, alors 5…b5 ! et le pion c4 est solide. Les Noirs gardent un pion de plus ; les Blancs devront se contenter d'un peu d'activité en échange.
 :::
 
-::: position fen="rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5" fleches="a4b5,c8f5"
+::: position fen="rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5" avant="d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4" fleches="a4b5,c8f5"
 **La réponse 5.a4.** Les Blancs empêchent …b5. Ils récupéreront le pion c4 plus tard. Mais a4 a un coût : la case **b4** n'est plus contrôlée par un pion blanc. Les Noirs y placeront leur fou. Et le fou c8, libre, sort en f5 **avant** …e6.
 
 **La méthode**, avec les Noirs :
@@ -73,11 +73,11 @@ La ligne principale de la Slave. Avance avec ▶ et lis chaque commentaire.
 - Les Noirs aussi : développement terminé, aucune faiblesse.
 :::
 
-::: position fen="rn1q1rk1/pp3ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P3PPP/R1BQ1RK1 w - - 3 9" fleches="d4e4" eval="="
+::: position fen="rn1q1rk1/pp3ppp/2p1pn2/5b2/PbBP4/2N1PN2/1P3PPP/R1BQ1RK1 w - - 3 9" avant="d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5 e2e3 e7e6 f1c4 f8b4 e1g1 e8g8" fleches="d4e4" eval="="
 **Après la ligne principale.** Les Blancs voudraient pousser **e4** pour gagner du [[centre]] ; les Noirs surveillent cette case avec le fou f5 et le cavalier f6. Chaque camp a un plan, aucun n'a de faiblesse : la position est égale.
 :::
 
-::: position fen="rnbqkbnr/pp2pppp/8/3p4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4"
+::: position fen="rnbqkbnr/pp2pppp/8/3p4/3P4/8/PP2PPPP/RNBQKBNR w KQkq - 0 4" avant="d2d4 d7d5 c2c4 c7c6 c4d5 c6d5"
 **La variante d'échange.** Avec 3.cxd5 cxd5, la [[structure de pions]] devient symétrique : une [[colonne ouverte]] en c, aucun déséquilibre. Les Blancs, qui ont le [[trait]], gardent une petite initiative. C'est une arme pour qui veut une partie calme.
 :::
 
@@ -117,7 +117,7 @@ Dans la Slave, où va souvent le cavalier b8 ?
 
 # Pièges
 
-::: position fen="rnbqkb1r/p3pppp/2p2n2/1p6/2pP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6" fleches="a2a4,b5b4"
+::: position fen="rnbqkb1r/p3pppp/2p2n2/1p6/2pP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6" avant="d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 e2e3 b7b5" suite="a2a4 b5b4 f1c4 b4c3" fleches="a2a4,b5b4"
 **Le cavalier oublié.** Après 5.e3 b5, les Blancs jouent souvent 6.a4 pour attaquer la chaîne. Les Noirs répondent **6…b4**, qui attaque le cavalier c3. Si les Blancs reprennent le pion sans réfléchir (7.Fxc4??), le pion b4 prend le cavalier. Le pion c4 coûte alors une pièce entière : l'affaire du siècle, pour les Noirs.
 :::
 
@@ -127,7 +127,7 @@ Les Blancs ont repris le pion c4 avec leur fou… sans s'occuper de leur cavalie
 
 # Limites
 
-::: position fen="rn1qk2r/pp3ppp/2p1pn2/4Nb2/PbpPP3/2N2P2/1P4PP/R1BQKB1R b KQkq - 0 8" fleches="f5e4"
+::: position fen="rn1qk2r/pp3ppp/2p1pn2/4Nb2/PbpPP3/2N2P2/1P4PP/R1BQKB1R b KQkq - 0 8" avant="d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5 f3e5 e7e6 f2f3 f8b4 e2e4" suite="f5e4 f3e4 f6e4" fleches="f5e4"
 **Une défense solide n'est pas une défense endormie.** Après 5.a4 Ff5, les Blancs peuvent jouer **6.Ce5**, puis f3 et e4, pour chasser le fou f5 et prendre tout le centre. Les Noirs répondent parfois par un [[sacrifice]] : …Fb4, puis …Fxe4 ! fxe4 Cxe4. Pour une pièce, ils obtiennent trois pions et un roi blanc à découvert. Dans la Slave aussi, il faut savoir calculer.
 :::
 
@@ -199,11 +199,11 @@ Quels champions du monde jouaient la Slave dans les années 1930 ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="c6d5,c8f5"
+::: position fen="rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 c7c6" fleches="c6d5,c8f5"
 **La Slave** : 2…c6. Le pion c soutient d5 et la diagonale du fou c8 reste ouverte.
 :::
 
-::: position fen="rnbqkb1r/p3pppp/2p2n2/1p6/2pP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6" fleches="b5c4"
+::: position fen="rnbqkb1r/p3pppp/2p2n2/1p6/2pP4/2N1PN2/PP3PPP/R1BQKB1R w KQkq - 0 6" avant="d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 e2e3 b7b5" suite="a2a4 b5b4" fleches="b5c4"
 **…dxc4 puis …b5** garde le pion si les Blancs n'ont pas joué a4. Et si 6.a4 b4, attention au cavalier c3.
 :::
 

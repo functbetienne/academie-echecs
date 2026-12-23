@@ -29,15 +29,15 @@ Que proposaient les hypermodernes ?
 Le [[centre]], ce sont les quatre cases d4, e4, d5 et e5 : un carré minuscule que les deux armées se disputent depuis le premier coup. Tu sais déjà pourquoi : une pièce au centre contrôle plus de cases (un cavalier en contrôle 8 en d4, 2 dans un coin), et elle rejoint les deux ailes en un ou deux coups. Qui tient le centre peut choisir où se passera la bataille ; l'autre doit suivre.
 :::
 
-::: position fen="rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2" cases="c5,d5,e5,f5"
+::: position fen="rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2" avant="e2e4 d7d6 d2d4" cases="c5,d5,e5,f5"
 **Occuper.** La façon classique : poser ses pions au centre. Ici, après 1.e4 d6 2.d4, les pions blancs e4 et d4 forment le **centre idéal**. Ils tiennent c5, d5, e5 et f5 : aucune pièce noire ne peut s'y poser sans être chassée par un pion. Derrière eux, les pièces blanches ont toute la place pour se développer.
 :::
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - 0 2" cases="d4,e5,d5"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - 0 2" avant="g1f3 d7d5 g2g3" cases="d4,e5,d5"
 **Contrôler de loin.** La façon des hypermodernes. Après 1.Cf3 d5 2.g3, aucun pion blanc n'est au centre, et pourtant le cavalier f3 surveille d4 et e5. Le fou viendra en g2 viser d5 tout au long de la grande [[diagonale]]. Les Blancs n'occupent rien : ils visent.
 :::
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" fleches="c4d5"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" avant="d2d4 d7d5 c2c4" fleches="c4d5"
 **Frapper le centre par le côté.** Un pion central se combat avec un pion d'une [[colonne]] voisine. Après 1.d4 d5 2.c4, le pion c4 attaque d5 : si les Noirs le prennent, les Blancs pourront reprendre le centre avec e4. Les Noirs répondent de même : …c5 contre d4, …e5 contre d4, …f5 contre e4. Deux pions qui se touchent créent une [[tension]] : chacun peut prendre l'autre, et celui qui garde ses nerfs le plus longtemps choisit le moment.
 
 **La méthode**, en trois temps :
@@ -60,19 +60,19 @@ Après 1.d4 d5 2.c4, pourquoi le pion c4 attaque-t-il d5 ?
 
 # Démonstration
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="e2e4,e7e5"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" avant="e2e4 e7e5" fleches="e2e4,e7e5"
 Regarde comment la lutte s'engage dès les premiers coups. **1.e4 e5** : chaque camp pose un pion au centre. Les deux pions se bloquent mutuellement : aucun ne peut plus avancer.
 :::
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" fleches="f3e5,c6e5"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" avant="e2e4 e7e5 g1f3 b8c6" fleches="f3e5,c6e5"
 **2.Cf3** se développe **et** attaque le pion e5 : un coup, deux services. **2…Cc6** fait de même en sens inverse : il sort une pièce et protège e5. Personne n'a perdu de [[temps]].
 :::
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3" fleches="d4e5,e5d4"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3" avant="e2e4 e7e5 g1f3 b8c6 d2d4" suite="e5d4" fleches="d4e5,e5d4"
 **3.d4** frappe le centre par le côté. Le pion d4 attaque e5 et la tension est créée. Si les Noirs ne font rien, les Blancs prendront e5 et resteront seuls au centre ; les Noirs prennent donc : **3…exd4**.
 :::
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" cases="d4,e4" eval="="
+::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4" cases="d4,e4" eval="="
 **4.Cxd4.** Le cavalier reprend et s'installe au centre. Bilan : les Blancs gardent un pion en e4, les Noirs n'en ont plus au centre, et les Blancs ont un peu plus de place. Les Noirs, en échange, sortent leurs pièces très vite (…Cf6 attaque déjà e4). La position reste égale : on vient de jouer l'**Écossaise**, que tu étudieras plus loin.
 :::
 
@@ -121,11 +121,11 @@ Quelles cases le centre idéal e4 + d4 contrôle-t-il ?
 
 # Pièges
 
-::: position fen="r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5" fleches="g5e5,g5g2" eval="=+"
+::: position fen="r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5" avant="e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5" fleches="g5e5,g5g2" eval="=+"
 **Le [[pion empoisonné]].** Après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Cd4, le pion e5 a l'air abandonné, et 4.Cxe5? le croque. Mais **4…Dg5!** attaque à la fois le cavalier e5 et le pion g2, derrière lequel se cache la tour h1. Les Noirs sont déjà mieux. La leçon : avant de prendre un pion central, demande-toi pourquoi on te l'offre.
 :::
 
-::: position fen="r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7" cases="f3"
+::: position fen="r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7" avant="e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4 c4e2" cases="f3"
 Et si les Blancs continuent leur festin ? 5.Cxf7 Dxg2 6.Tf1 Dxe4+ 7.Fe2 : le cavalier f7 attaque la tour h8, mais le roi blanc, entouré de ses propres pièces, n'a plus une case pour respirer.
 :::
 
@@ -136,7 +136,7 @@ Tu as les Noirs. Les Blancs ont goûté au pion e5, puis à f7, sans un regard p
 
 # Limites
 
-::: position fen="rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3" cases="d4,e5,d5,e6" eval="="
+::: position fen="rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3" avant="e2e4 e7e6 d2d4 d7d5 e4e5" cases="d4,e5,d5,e6" eval="="
 **Le centre bloqué.** Après 1.e4 e6 2.d4 d5 3.e5, les pions se font face et plus aucun ne peut avancer. Le centre est fermé : il ne décide plus rien tout seul. La bataille se déplace alors sur les ailes. Les Noirs attaquent la base de la chaîne blanche avec …c5 ; les Blancs gagnent de la place à l'aile roi.
 :::
 

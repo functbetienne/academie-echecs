@@ -31,7 +31,7 @@ Un coup de pion est une promesse : on ne la reprend pas. Dans l'ouverture, il fa
 **Pourquoi eux.** Chaque pion du centre qui avance ouvre une route. e4 libère le fou f1 et la dame ; d4 libère le fou c1. En deux coups de pion, les deux fous et la dame peuvent sortir : aucun autre pion ne rend autant de services.
 :::
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2" fleches="d8h4"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2" avant="e2e4 e7e5 f2f4" fleches="d8h4"
 **Les pions du roi.** Les pions f, g et h forment le mur derrière lequel le roi viendra s'abriter. Les pousser ouvre des chemins vers lui. Ici, 2.f4 a ouvert la [[diagonale]] h4-e1 : la dame noire peut déjà donner [[échec]] en h4 si le pion g ne s'interpose pas. Les gambits avec le pion f se jouent, mais en connaissant ce prix.
 :::
 
@@ -57,7 +57,7 @@ Quels pions joue-t-on en priorité dans l'ouverture ?
 
 # Démonstration
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" eval="="
+::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4" eval="="
 Les premiers coups de pion dessinent la **structure** de la partie, et la structure décide des plans. Premier modèle, le centre **ouvert** : après 1.e4 e5 2.Cf3 Cc6 3.d4 exd4 4.Cxd4, les pions e5 et d4 se sont échangés. Les lignes sont libres : c'est le terrain des pièces rapides et du [[développement]].
 :::
 
@@ -65,11 +65,11 @@ Les premiers coups de pion dessinent la **structure** de la partie, et la struct
 Deuxième modèle, le centre **fermé** : dans cette Est-indienne, les pions d5 et e5 se bloquent. Plus rien ne bouge au centre ; chaque camp attaque là où ses pions pointent. Les pions blancs pointent vers l'aile dame (c4-c5), les pions noirs vers l'aile roi (…f5). On joue du côté où pointe sa chaîne.
 :::
 
-::: position fen="rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" cases="c2,c7,d6,e7"
+::: position fen="rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" avant="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4" cases="c2,c7,d6,e7"
 Troisième modèle, le centre **semi-ouvert** : dans la Sicilienne, après 1.e4 c5 2.Cf3 d6 3.d4 cxd4 4.Cxd4, les Noirs ont échangé leur pion c contre le pion d blanc. Ils gardent deux pions centraux (d6, e7) contre un seul, et la colonne c est à demi ouverte pour leur tour. Les Blancs, eux, ont plus d'espace et une avance de développement. Chaque camp a sa part : c'est ce qui rend la Sicilienne si vivante.
 :::
 
-::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5" fleches="d4e5,d4c5"
+::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq - 0 5" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4" suite="e5d4" fleches="d4e5,d4c5"
 Enfin, voici comment un pion bien préparé change tout. Dans l'Italienne, 4.c3 a préparé **5.d4** : le pion attaque à la fois e5 et le fou c5. Les Noirs répondent par **5…exd4** : ils éliminent l'attaquant (après 5…Fb6, 6.dxe5 chasserait le cavalier f6).
 :::
 
@@ -120,7 +120,7 @@ Quel est le danger d'un coup comme f3 ou f4 en début de partie ?
 
 # Pièges
 
-::: position fen="rnbqk1nr/pppp1ppp/8/2b1P3/4P3/8/PPPP2PP/RNBQKBNR b KQkq - 0 3" fleches="d8h4"
+::: position fen="rnbqk1nr/pppp1ppp/8/2b1P3/4P3/8/PPPP2PP/RNBQKBNR b KQkq - 0 3" avant="e2e4 e7e5 f2f4 f8c5 f4e5" suite="d8h4" fleches="d8h4"
 **Le pion de trop.** Après 1.e4 e5 2.f4 Fc5, prendre le pion par **3.fxe5??** semble gratuit. Mais le pion f a quitté sa case, et la diagonale h4-e1 est ouverte. **3…Dh4+!** : si 4.Re2, Dxe4 est mat ; si 4.g3, la dame prend e4 avec échec et attaque la tour h1 en même temps.
 :::
 
@@ -131,7 +131,7 @@ Tu as les Noirs. Les Blancs ont trouvé le pion e5 délicieux. Fais-leur payer l
 
 # Limites
 
-::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" cases="a6" eval="="
+::: position fen="rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" avant="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6" cases="a6" eval="="
 **Un coup de bord peut être le meilleur.** Dans la Sicilienne Najdorf, l'une des ouvertures les plus jouées au plus haut niveau, les Noirs jouent **5…a6**. Ce n'est pas une perte de temps : le pion interdit b5 aux pièces blanches et prépare …e5 ou …b5. Un coup de pion est bon quand il répond à une question précise.
 :::
 

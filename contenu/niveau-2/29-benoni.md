@@ -26,11 +26,11 @@ Que signifie, selon la traduction habituelle, le mot hébreu « Ben-Oni » ?
 
 # Théorie
 
-::: position fen="rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 6" fleches="e2e4,e4e5,b7b5"
+::: position fen="rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 6" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6" fleches="e2e4,e4e5,b7b5"
 **Deux majorités.** Après 3.d5 e6 4.Cc3 exd5 5.cxd5 d6, les Blancs ont plus de pions au centre (d5 et e4 bientôt contre d6) ; les Noirs en ont plus à l'aile dame (a, b et c contre a et b). Le plan de chacun en découle : les Blancs pousseront **e5** ; les Noirs pousseront **…b5**.
 :::
 
-::: position fen="rnbq1rk1/pp3pbp/3p1np1/2pP4/4P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 5 9" fleches="g7b2,f8e8"
+::: position fen="rnbq1rk1/pp3pbp/3p1np1/2pP4/4P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 5 9" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 g1f3 f8g7 f1e2 e8g8 e1g1" fleches="g7b2,f8e8"
 **Le fianchetto, encore.** Le fou noir s'installe en g7, sur la grande [[diagonale]], où il pèse sur le centre et sur b2. La tour vient en e8 pour freiner e4-e5. Les Noirs ont un jeu actif ; les Blancs ont de l'[[espace]].
 
 **La méthode**, avec les Noirs :
@@ -74,11 +74,11 @@ La Benoni moderne, coup par coup. Avance avec ▶ et lis chaque commentaire.
 - Les Blancs roquent. Les Noirs vont jouer …Te8, …a6 et …b5.
 :::
 
-::: position fen="rnbqk2r/pp3pbp/3p1np1/1BpP4/4PP2/2N5/PP4PP/R1BQK1NR b KQkq - 2 8" fleches="b5e8,f4f5"
+::: position fen="rnbqk2r/pp3pbp/3p1np1/1BpP4/4PP2/2N5/PP4PP/R1BQK1NR b KQkq - 2 8" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 f2f4 f8g7 f1b5" fleches="b5e8,f4f5"
 **L'attaque Taimanov.** Avec f4 et Fb5+, les Blancs jouent agressivement. L'échec gêne beaucoup : le cavalier b8 ne peut pas s'interposer en c6, où d5 le prendrait. Les Noirs répondent par …Cfd7 (le plus sûr) ou …Fd7 ; …Cbd7? se heurte à e5. Dans tous les cas, leur position devient délicate.
 :::
 
-::: position fen="rnbq1rk1/p4pbp/3p1np1/1ppP4/4P3/2NB1N1P/PP3PP1/R1BQK2R w KQ - 0 10" fleches="b5b4,f6e4"
+::: position fen="rnbq1rk1/p4pbp/3p1np1/1ppP4/4P3/2NB1N1P/PP3PP1/R1BQK2R w KQ - 0 10" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 h2h3 f8g7 g1f3 e8g8 f1d3 b7b5" suite="d3b5 f6e4" fleches="b5b4,f6e4"
 **Le coup …b5 avant le roque blanc.** Ici, les Blancs n'ont pas encore roqué et leur fou est en d3. Les Noirs jouent …b5 tout de suite : si Fxb5, …Cxe4 ! et l'échec …Da5+ attrapera le fou b5. Une tactique à connaître, car elle revient souvent.
 :::
 
@@ -114,7 +114,7 @@ Quelle poussée les Blancs cherchent-ils dans la Benoni ?
 
 # Pièges
 
-::: position fen="rnbq1rk1/p4pbp/3p1np1/1ppP4/4P3/2NB1N1P/PP3PP1/R1BQK2R w KQ - 0 10" fleches="d3b5,f6e4,d8a5"
+::: position fen="rnbq1rk1/p4pbp/3p1np1/1ppP4/4P3/2NB1N1P/PP3PP1/R1BQK2R w KQ - 0 10" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 h2h3 f8g7 g1f3 e8g8 f1d3 b7b5" suite="d3b5 f6e4 c3e4 d8a5" fleches="d3b5,f6e4,d8a5"
 **Le fou gourmand.** Après …b5, le pion semble offert : 10.Fxb5? Mais 10…Cxe4! 11.Cxe4 et l'échec **…Da5+** attaque à la fois le roi et le fou b5. Les Noirs récupèrent leur pièce et gardent un centre détruit chez l'adversaire. Félicite le fou pour son pion.
 :::
 
@@ -196,19 +196,19 @@ Dans le piège …b5, quel échec récupère la pièce ?
 
 # À retenir
 
-::: position fen="rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 6" fleches="e4e5,b7b5"
+::: position fen="rnbqkb1r/pp3ppp/3p1n2/2pP4/8/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 6" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6" fleches="e4e5,b7b5"
 **La Benoni moderne** : …c5, …e6, échange en d5. Majorité blanche au centre (e5), majorité noire à l'aile dame (…b5).
 :::
 
-::: position fen="rnbq1rk1/pp3pbp/3p1np1/2pP4/4P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 5 9" fleches="g7b2,f8e8"
+::: position fen="rnbq1rk1/pp3pbp/3p1np1/2pP4/4P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 5 9" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 g1f3 f8g7 f1e2 e8g8 e1g1" fleches="g7b2,f8e8"
 **Le plan noir** : fianchetto, roque, …Te8 contre e5, puis …a6 et …b5.
 :::
 
-::: position fen="rnbq1rk1/p4pbp/3p1np1/1ppP4/4P3/2NB1N1P/PP3PP1/R1BQK2R w KQ - 0 10" fleches="f6e4,d8a5"
+::: position fen="rnbq1rk1/p4pbp/3p1np1/1ppP4/4P3/2NB1N1P/PP3PP1/R1BQK2R w KQ - 0 10" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 h2h3 f8g7 g1f3 e8g8 f1d3 b7b5" suite="d3b5 f6e4" fleches="f6e4,d8a5"
 **Le piège …b5** : si Fxb5, …Cxe4 puis …Da5+ récupère la pièce.
 :::
 
-::: position fen="rnbqk2r/pp3pbp/3p1np1/1BpP4/4PP2/2N5/PP4PP/R1BQK1NR b KQkq - 2 8" fleches="d5c6"
+::: position fen="rnbqk2r/pp3pbp/3p1np1/1BpP4/4PP2/2N5/PP4PP/R1BQK1NR b KQkq - 2 8" avant="d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 f2f4 f8g7 f1b5" fleches="d5c6"
 **Contre Fb5+ et f4**, n'interpose jamais le cavalier b8 en c6 : le pion d5 le prendrait.
 :::
 

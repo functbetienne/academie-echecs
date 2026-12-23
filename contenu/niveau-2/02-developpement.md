@@ -37,7 +37,7 @@ L'ouverture est une course. Au départ, les deux armées dorment derrière leurs
 **Compter les temps.** Chaque camp a joué quatre coups. Les Blancs ont sorti trois pièces (Cf3, Fc4, Cc3) en plus de leur pion e4. Les Noirs n'en ont sorti qu'une (Cf6) : …a6 et …h6 n'ont développé personne. Les Blancs ont **deux temps d'avance**. Ce n'est pas un détail : c'est comme jouer deux coups de suite.
 :::
 
-::: position fen="rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3" fleches="c3d5"
+::: position fen="rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3" avant="e2e4 d7d5 e4d5 d8d5 b1c3" fleches="c3d5"
 **Gagner un temps.** Après 1.e4 d5 2.exd5 Dxd5, le coup **3.Cc3** développe un cavalier **et** attaque la dame. Elle doit fuir : les Noirs jouent un coup qui ne développe rien, pendant que les Blancs ont sorti une pièce. Se développer avec une menace, c'est faire avancer son jeu aux frais de l'adversaire.
 
 Et l'inverse : on **perd un temps** en bougeant deux fois la même pièce sans raison, en jouant des coups de pion qui ne libèrent personne, ou en sortant une pièce là où elle se fera chasser.
@@ -53,7 +53,7 @@ Et l'inverse : on **perd un temps** en bougeant deux fois la même pièce sans r
 Un repère ancien dit que **trois temps valent environ un pion**. Ce n'est pas une loi, mais il explique pourquoi on accepte parfois de donner un pion pour sortir ses pièces plus vite : c'est le [[gambit]].
 :::
 
-::: position fen="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" fleches="b5a4"
+::: position fen="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" avant="e2e4 e7e5 g1f3 b8c6 f1b5 a7a6" suite="b5a4" fleches="b5a4"
 **Quand ça ne marche pas.** Ces règles sont des guides, pas des lois. Après 1.e4 e5 2.Cf3 Cc6 3.Fb5 a6, le fou attaqué recule en a4 : il bouge deux fois, mais les Noirs ont dépensé …a6 pour le chasser, et le compte reste juste. Et si l'adversaire laisse une pièce en prise, prends-la, même si ce n'est pas « un coup de développement ». Le concret passe toujours avant les principes.
 :::
 
@@ -67,7 +67,7 @@ Après 1.e4 d5 2.exd5 Dxd5 3.Cc3, pourquoi dit-on que les Blancs ont gagné un t
 
 # Démonstration
 
-::: position fen="rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5" fleches="c4f7,b2g7" eval="="
+::: position fen="rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5" avant="e2e4 e7e5 d2d4 e5d4 c2c3 d4c3 f1c4 c3b2 c1b2" fleches="c4f7,b2g7" eval="="
 **Un pion contre des temps : le Gambit danois.** Après 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Fc4 cxb2 5.Fxb2, les Blancs ont donné **deux pions**. En échange, leurs deux fous balaient l'échiquier, l'un vers f7, l'autre vers g7, et toutes leurs pièces sont prêtes à sortir. Les Noirs n'ont encore rien développé. [[stockfish|Stockfish]] juge la position égale : deux pions de moins, mais une armée en avance.
 :::
 
@@ -127,11 +127,11 @@ Lequel de ces coups **perd** un temps dans l'ouverture, sans raison ?
 
 # Pièges
 
-::: position fen="rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3" fleches="h5e8"
+::: position fen="rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3" avant="e2e4 e7e5 g1f3 f7f6" fleches="h5e8"
 **Le coup de pion de trop.** Après 1.e4 e5 2.Cf3, défendre e5 par **2…f6?** semble naturel. C'est une triple erreur : le pion ne développe rien, il prend au cavalier g8 sa meilleure case, et il ouvre la diagonale h5-e8 qui mène au roi noir. On l'appelle la défense Damiano, du nom d'un auteur portugais du XVIᵉ siècle qui la déconseillait déjà.
 :::
 
-::: position fen="rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4"
+::: position fen="rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4" avant="e2e4 e7e5 g1f3 f7f6 f3e5 f6e5"
 Les Blancs jouent **3.Cxe5!**, et si les Noirs reprennent **3…fxe5?**, leur roi se retrouve seul face à l'armée blanche. (Après 3.Cxe5, le moins mauvais est …De7, et les Blancs restent nettement mieux.)
 :::
 
@@ -217,7 +217,7 @@ Joue le Gambit danois : donne deux pions et prends deux fous actifs en échange.
 **Compter les temps** : on compare les pièces sorties. Ici, trois contre une : les Blancs ont deux temps d'avance, comme s'ils avaient joué deux coups de suite.
 :::
 
-::: position fen="rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3" fleches="c3d5"
+::: position fen="rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3" avant="e2e4 d7d5 e4d5 d8d5 b1c3" fleches="c3d5"
 **Gagner un temps** : se développer avec une menace. 3.Cc3 sort un cavalier et chasse la dame, qui doit bouger sans rien développer.
 :::
 

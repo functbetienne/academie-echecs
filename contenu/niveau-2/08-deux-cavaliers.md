@@ -26,18 +26,18 @@ Qu'est-ce qui distingue la défense des Deux cavaliers de l'Italienne ?
 
 # Théorie
 
-::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="f6e4"
+::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6" fleches="f6e4"
 **Trois réponses blanches.** Après 3…Cf6, le pion e4 est attaqué. Les Blancs ont trois grands plans :
 1. **4.Cg5**, qui attaque f7 avec le cavalier et le fou ;
 2. **4.d4**, qui ouvre le [[centre]] pendant que le roi noir n'a pas [[roqué]] ;
 3. **4.d3**, qui protège e4 et mène à un jeu lent, proche du *Giuoco Pianissimo*.
 :::
 
-::: position fen="r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6" fleches="a5c4"
+::: position fen="r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5" fleches="a5c4"
 **Contre 4.Cg5 : rendre un pion, gagner des temps.** Tu as vu au module sur le roi que 4…d5 coupe la diagonale du fou, et qu'après 5.exd5 il ne faut pas reprendre avec le cavalier (le Foie frit attend). Les Noirs jouent **5…Ca5** : le cavalier chasse le fou. Ils ont un pion de moins, mais chaque coup blanc qui suit sera un recul, pendant que les pièces noires avancent.
 :::
 
-::: position fen="r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7" fleches="e1e4,e4e8"
+::: position fen="r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 7" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d4 e5d4 e1g1 f6e4 f1e1 d7d5" suite="c4d5" fleches="e1e4,e4e8"
 **Contre 4.d4 : le cavalier en e4 est cloué.** Après 4…exd4 5.O-O Cxe4 6.Te1 d5, le cavalier e4 se trouve sur la [[colonne]] e, entre la tour blanche e1 et le roi noir e8. Il est cloué : s'il bouge, le roi est en échec. Le pion d5 le défend, mais les Blancs vont s'en prendre à ce défenseur. Ici, **7.Fxd5!** rend le fou pour attirer la dame en d5, où un cavalier pourra l'attaquer.
 
 **La méthode**, avec les Noirs :
@@ -74,15 +74,15 @@ Toute la ligne, du premier coup jusqu'au bilan. Avance avec ▶ et lis chaque co
 - Les Noirs reprennent ; leurs pièces vont sortir en chassant les pièces blanches.
 :::
 
-::: position fen="r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8"
+::: position fen="r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 8" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5 c4b5 c7c6 d5c6 b7c6"
 **La ligne principale.** Après 5…Ca5, le fou s'échappe avec échec : **6.Fb5+ c6 7.dxc6 bxc6**. Les Blancs ont un pion de plus, mais regarde le bilan : les pions noirs c6 et e5 tiennent le centre, et les deux fous noirs vont sortir avec gain de temps.
 :::
 
-::: position fen="r1bqk2r/p4pp1/2pb1n1p/n3N3/4p3/8/PPPPBPPP/RNBQK2R w KQkq - 2 11" cases="e5,e4" eval="="
+::: position fen="r1bqk2r/p4pp1/2pb1n1p/n3N3/4p3/8/PPPPBPPP/RNBQK2R w KQkq - 2 11" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5 c4b5 c7c6 d5c6 b7c6 b5e2 h7h6 g5f3 e5e4 f3e5 f8d6" cases="e5,e4" eval="="
 Puis **8.Fe2 h6 9.Cf3 e4 10.Ce5 Fd6** : chaque coup noir chasse une pièce blanche. Le cavalier g5 a dû reculer en f3, puis en e5 ; le pion e4 prend de l'espace et gêne le [[développement]] blanc. Les Noirs ont donné un pion, mais leurs pièces sont actives et leur roi va roquer. La position est égale.
 :::
 
-::: position fen="r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/2N2N2/PPP2PPP/R1BQR1K1 b kq - 1 8" fleches="c3d5,c3e4,e1e4"
+::: position fen="r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/2N2N2/PPP2PPP/R1BQR1K1 b kq - 1 8" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d4 e5d4 e1g1 f6e4 f1e1 d7d5 c4d5 d8d5 b1c3" fleches="c3d5,c3e4,e1e4"
 **Le coup de 4.d4.** Après 7.Fxd5 Dxd5, les Blancs jouent **8.Cc3!** : le cavalier attaque la dame d5 et le cavalier e4, toujours cloué. La dame doit partir et garder e4 (8…Da5 ou 8…Dh5) ; après 9.Cxe4, les Blancs ont repris leur pièce, et le roi noir est encore au centre.
 :::
 
@@ -122,7 +122,7 @@ Que veut dire « le cavalier e4 est cloué » quand la tour blanche est en e1 et
 
 # Pièges
 
-::: position fen="r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1p3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 8" fleches="d3c4"
+::: position fen="r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1p3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 8" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5 d2d3 h7h6 g5f3 e5e4" fleches="d3c4"
 **Le pion qui gardait le fou.** Après 5…Ca5, les Blancs peuvent aussi jouer 6.d3, qui protège le fou c4. Après 6…h6 7.Cf3 e4, ils doivent continuer par 8.De2, qui attaque e4. Le coup naturel **8.dxe4?** reprend un pion, mais le pion d3 ne défend plus le fou : **8…Cxc4** gagne une pièce.
 :::
 
@@ -133,7 +133,7 @@ Tu as les Noirs. Les Blancs ont repris ton pion e4 avec le pion d3. Remercie-les
 
 # Limites
 
-::: position fen="r2qk2r/ppp2ppp/2n1bP2/2b3N1/2pp4/8/PPP2PPP/RNBQR1K1 b kq - 3 9"
+::: position fen="r2qk2r/ppp2ppp/2n1bP2/2b3N1/2pp4/8/PPP2PPP/RNBQR1K1 b kq - 3 9" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d4 e5d4 e1g1 f8c5 e4e5 d7d5 e5f6 d5c4 f1e1 c8e6 f3g5"
 **Quand le calcul remplace les principes.** Après 4.d4 exd4 5.O-O, les Noirs peuvent aussi jouer 5…Fc5. Après 6.e5 d5 7.exf6 dxc4 8.Te1+ Fe6 9.Cg5, on entre dans l'**attaque Max Lange** : le pion f6 menace g7, le cavalier vise e6, et le roi noir est encore au centre. Ici, aucun principe simple ne suffit ; il faut connaître les coups exacts, ou calculer très loin.
 :::
 
@@ -202,7 +202,7 @@ Dans la ligne 6.d3 h6 7.Cf3 e4, pourquoi 8.dxe4? est-il une erreur ?
 
 # À retenir
 
-::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="f6e4,c4f7"
+::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6" fleches="f6e4,c4f7"
 **Les Deux cavaliers** : 3…Cf6 attaque e4 tout de suite, mais bouche la diagonale de la dame vers g5 : 4.Cg5 peut attaquer f7. Les Blancs choisissent entre 4.Cg5 (attaque de f7), 4.d4 (centre ouvert) et 4.d3 (jeu lent).
 :::
 
@@ -210,11 +210,11 @@ Dans la ligne 6.d3 h6 7.Cf3 e4, pourquoi 8.dxe4? est-il une erreur ?
 **Contre 4.Cg5** : …d5, puis …Ca5. Les Noirs rendent un pion et gagnent des temps : …c6, …h6, …e4 chassent les pièces blanches, et la position est égale.
 :::
 
-::: position fen="r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/2N2N2/PPP2PPP/R1BQR1K1 b kq - 1 8" fleches="c3d5,c3e4,e1e4"
+::: position fen="r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/2N2N2/PPP2PPP/R1BQR1K1 b kq - 1 8" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d4 e5d4 e1g1 f6e4 f1e1 d7d5 c4d5 d8d5 b1c3" fleches="c3d5,c3e4,e1e4"
 **Contre 4.d4** : le cavalier qui prend e4 se retrouve cloué sur la colonne e. Fxd5 attire la dame en d5, puis Cc3 attaque la dame et le cavalier cloué.
 :::
 
-::: position fen="r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1p3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 8" fleches="d3c4"
+::: position fen="r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1p3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 8" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5 d2d3 h7h6 g5f3 e5e4" suite="d3e4 a5c4" fleches="d3c4"
 **Un pion qui défend une pièce** ne quitte pas son poste à la légère : après 8.dxe4?, le fou c4 n'a plus de défenseur et …Cxc4 le prend.
 :::
 

@@ -26,19 +26,19 @@ Quel rêve prépare le coup discret 2.Cc3 de la Viennoise ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2" fleches="c3e4,c3d5"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2" avant="e2e4 e7e5 b1c3" fleches="c3e4,c3d5"
 **Un cavalier qui garde e4.** Le cavalier c3 protège le pion e4 et surveille d5. Il laisse le pion f libre d'avancer. Les Blancs choisissent ensuite entre deux plans : **3.f4**, un gambit du roi retardé, ou **3.Fc4**, qui vise f7 comme dans l'Italienne.
 :::
 
-::: position fen="rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4" fleches="d5e4"
+::: position fen="rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4" avant="e2e4 e7e5 b1c3 g8f6 f2f4 d7d5" suite="f4e5 f6e4" fleches="d5e4"
 **Contre 3.f4 : frapper au [[centre]].** Après 2…Cf6 3.f4, la meilleure réponse noire est **3…d5!** : au moment où le pion f s'éloigne du centre, le pion d attaque e4. Après 4.fxe5 Cxe4, le cavalier noir est très bien placé en e4, et les Noirs se développent librement.
 :::
 
-::: position fen="r1bqkb1r/pppp1ppp/2n2n2/8/3PP3/2N5/PPP3PP/R1BQKBNR w KQkq - 1 6" fleches="e4e5"
+::: position fen="r1bqkb1r/pppp1ppp/2n2n2/8/3PP3/2N5/PPP3PP/R1BQKBNR w KQkq - 1 6" avant="e2e4 e7e5 b1c3 g8f6 f2f4 b8c6 f4e5 c6e5 d2d4 e5c6" suite="e4e5" fleches="e4e5"
 **Ce qu'il ne faut pas faire.** Si les Noirs répondent mollement (3…Cc6?), les pions blancs avancent : 4.fxe5 Cxe5 5.d4 Cc6 6.e5, et le cavalier f6 doit retourner en g8. Les Blancs ont gagné une foule de [[temps]] et beaucoup d'espace. Contre un pion qui avance, il faut une réponse au centre.
 :::
 
-::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 3 3" fleches="f6e4"
+::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 3 3" avant="e2e4 e7e5 b1c3 g8f6 f1c4" suite="f6e4" fleches="f6e4"
 **Contre 3.Fc4 : le cavalier prend e4.** Le pion e4 semble protégé par le cavalier c3, mais **3…Cxe4!** est possible : après 4.Cxe4 d5, le pion fait une [[fourchette]] du fou et du cavalier, et les Noirs récupèrent leur pièce. Les Blancs répondent plutôt par 4.Dh5, qui menace f7.
 
 **La méthode**, avec les Noirs :
@@ -73,15 +73,15 @@ Toute la ligne, coup par coup, jusqu'au gambit viennois. Avance avec ▶ et lis 
 - Le roi noir est à l'abri ; chaque camp a ses atouts.
 :::
 
-::: position fen="rnbq1rk1/ppp1bppp/8/3pP3/3Pn3/2N2N2/PPP3PP/R1BQKB1R w KQ - 1 7" eval="="
+::: position fen="rnbq1rk1/ppp1bppp/8/3pP3/3Pn3/2N2N2/PPP3PP/R1BQKB1R w KQ - 1 7" avant="e2e4 e7e5 b1c3 g8f6 f2f4 d7d5 f4e5 f6e4 g1f3 f8e7 d2d4 e8g8" eval="="
 **Le gambit viennois.** Après 3.f4 d5 4.fxe5 Cxe4 5.Cf3 Fe7 6.d4 O-O, chaque camp a un atout. Les Blancs ont le pion e5, qui prend de l'espace, et la [[colonne]] f à moitié ouverte. Les Noirs ont un cavalier e4 solidement installé et un [[développement]] rapide. La position est égale.
 :::
 
-::: position fen="r1bqkb1r/pppp1ppp/2nn4/1N2p2Q/8/1B6/PPPP1PPP/R1B1K1NR b KQkq - 5 6" fleches="h5f7,b3f7,b5c7"
+::: position fen="r1bqkb1r/pppp1ppp/2nn4/1N2p2Q/8/1B6/PPPP1PPP/R1B1K1NR b KQkq - 5 6" avant="e2e4 e7e5 b1c3 g8f6 f1c4 f6e4 d1h5 e4d6 c4b3 b8c6 c3b5" suite="g7g6" fleches="h5f7,b3f7,b5c7"
 **La ligne aventureuse.** Après 3.Fc4 Cxe4 4.Dh5 Cd6 5.Fb3 Cc6 6.Cb5, la dame et le fou visent f7, et le cavalier vise c7. Le cavalier d6 défend f7 ; s'il prend le cavalier b5, f7 tombe avec mat. Les Noirs jouent **6…g6**, qui chasse la dame.
 :::
 
-::: position fen="N1bk1b1r/p2pq2p/1pnn2p1/3Qpp2/8/1B6/PPPP1PPP/R1B1K1NR w KQ - 0 11" eval="+="
+::: position fen="N1bk1b1r/p2pq2p/1pnn2p1/3Qpp2/8/1B6/PPPP1PPP/R1B1K1NR w KQ - 0 11" avant="e2e4 e7e5 b1c3 g8f6 f1c4 f6e4 d1h5 e4d6 c4b3 b8c6 c3b5 g7g6 h5f3 f7f5 f3d5 d8e7 b5c7 e8d8 c7a8 b7b6" eval="+="
 Après 7.Df3 f5 8.Dd5 De7 9.Cxc7+ Rd8 10.Cxa8 b6, les Blancs ont gagné une tour, mais leur cavalier a8 est enfermé, et les Noirs vont le cueillir après …Fb7. En attendant, les pièces noires prennent le centre. C'est la variante Frankenstein-Dracula : les Blancs restent un peu mieux, mais la partie n'a plus rien de tranquille.
 :::
 
@@ -126,7 +126,7 @@ Contre 3.f4, pourquoi 3…Cc6? est-il trop mou ?
 
 # Pièges
 
-::: position fen="r1bqkb1r/pppp1ppp/2n5/1n2p2Q/8/1B6/PPPP1PPP/R1B1K1NR w KQkq - 0 7" fleches="h5f7" eval="#"
+::: position fen="r1bqkb1r/pppp1ppp/2n5/1n2p2Q/8/1B6/PPPP1PPP/R1B1K1NR w KQkq - 0 7" avant="e2e4 e7e5 b1c3 g8f6 f1c4 f6e4 d1h5 e4d6 c4b3 b8c6 c3b5 d6b5" fleches="h5f7" eval="#"
 **Le défenseur qui part en balade.** Dans la ligne 3.Fc4 Cxe4 4.Dh5 Cd6 5.Fb3 Cc6 6.Cb5, le cavalier blanc semble offert. Si les Noirs le prennent (**6…Cxb5??**), le cavalier d6 abandonne la défense de f7. La dame, appuyée par le fou b3, mate en f7.
 :::
 
@@ -137,7 +137,7 @@ Les Noirs ont pris ton cavalier b5. Remercie-les.
 
 # Limites
 
-::: position fen="r1b1kbnr/pppp1ppp/2n5/8/3PPp1q/2N5/PPP1K1PP/R1BQ1BNR b kq - 2 5" cases="e2"
+::: position fen="r1b1kbnr/pppp1ppp/2n5/8/3PPp1q/2N5/PPP1K1PP/R1BQ1BNR b kq - 2 5" avant="e2e4 e7e5 b1c3 b8c6 f2f4 e5f4 d2d4 d8h4 e1e2" cases="e2"
 **Un roi au combat.** Dans le gambit Steinitz (2…Cc6 3.f4 exf4 4.d4), les Blancs laissent la dame noire donner [[échec]] en h4 et répondent par **5.Re2**. Le roi a perdu le roque, mais il est difficile à attaquer, et les Blancs ont un grand centre. C'est une position pour joueurs qui calculent bien : les règles générales (« roque tôt ») y servent peu.
 :::
 
@@ -205,15 +205,15 @@ Qui a inventé un gambit de la Viennoise où le roi blanc va en e2 dès le cinqu
 
 # À retenir
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2" fleches="c3e4,f2f4"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2" avant="e2e4 e7e5 b1c3" fleches="c3e4,f2f4"
 **La Viennoise** : 2.Cc3 protège e4 et prépare f4 (un gambit du roi retardé) ou Fc4 (contre f7).
 :::
 
-::: position fen="rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4" fleches="d5e4"
+::: position fen="rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4" avant="e2e4 e7e5 b1c3 g8f6 f2f4 d7d5" suite="f4e5 f6e4" fleches="d5e4"
 **Contre 3.f4**, frappe le centre avec 3…d5 : après 4.fxe5 Cxe4, le cavalier noir est très actif. Une réponse molle laisse les pions blancs avancer et chasser tes pièces.
 :::
 
-::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 3 3" fleches="f6e4"
+::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR b KQkq - 3 3" avant="e2e4 e7e5 b1c3 g8f6 f1c4" suite="f6e4" fleches="f6e4"
 **Contre 3.Fc4**, 3…Cxe4 est possible : après 4.Cxe4 d5, une fourchette de pion regagne la pièce. Après 4.Dh5, défends f7 avec …Cd6.
 :::
 

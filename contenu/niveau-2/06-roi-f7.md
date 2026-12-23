@@ -51,15 +51,15 @@ Pourquoi la case f7 est-elle si faible au début de la partie ?
 
 # Démonstration
 
-::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4" fleches="g5f7,c4f7"
+::: position fen="r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5" suite="d7d5" fleches="g5f7,c4f7"
 **L'assaut sur f7.** Dans la défense des Deux cavaliers, après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Cf6, les Blancs jouent **4.Cg5** : le cavalier et le fou visent f7 ensemble. Le roi seul ne suffit plus. La meilleure réponse noire est **4…d5!**, qui coupe la [[diagonale]] du fou.
 :::
 
-::: position fen="r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8" cases="e6" eval="+="
+::: position fen="r1bq1b1r/ppp3pp/2n1k3/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R w KQ - 2 8" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7 e8f7 d1f3 f7e6" suite="b1c3" cases="e6" eval="+="
 Mais après 5.exd5, si les Noirs reprennent naïvement par **5…Cxd5?**, voici ce qui arrive : **6.Cxf7! Rxf7 7.Df3+ Re6**. Le roi noir a été tiré au centre, où le fou c4 et la dame le visent ; les Blancs continuent par 8.Cc3 et l'attaque compense largement le cavalier sacrifié. On appelle cette attaque le **Foie frit** (*Fegatello*, en italien).
 :::
 
-::: position fen="r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6" fleches="a5c4"
+::: position fen="r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 1 6" avant="e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5" fleches="a5c4"
 La bonne réponse est **5…Ca5!** : le cavalier attaque le fou c4, qui doit partir, et les Noirs donnent un pion pour gagner des [[temps]] contre le cavalier g5 et le fou. Défendre f7, ici, c'est chasser ses agresseurs.
 :::
 
@@ -108,7 +108,7 @@ Quelles pièces visent f7 dans les attaques les plus rapides ?
 
 # Pièges
 
-::: position fen="rnbqkb1r/pppp1ppp/8/4P3/6n1/7P/PPPNPPP1/R1BQKBNR b KQkq - 0 4" fleches="g4e3"
+::: position fen="rnbqkb1r/pppp1ppp/8/4P3/6n1/7P/PPPNPPP1/R1BQKBNR b KQkq - 0 4" avant="d2d4 g8f6 b1d2 e7e5 d4e5 f6g4 h2h3" suite="g4e3 f2e3 d8h4 g2g3 h4g3" fleches="g4e3"
 **Le coup de pion de trop.** Dans la défense Budapest, les Blancs ont joué 2.Cd2 puis 4.h3??, pour chasser le cavalier g4. Mais ce cavalier ne recule pas : **4…Ce3!** attaque la dame d1. Si **5.fxe3??**, le pion f2 a quitté sa case et la diagonale h4-e1 s'ouvre : **5…Dh4+ 6.g3 Dxg3#**. Le roi blanc n'avait plus personne pour fermer la porte.
 :::
 

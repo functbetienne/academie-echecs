@@ -8,7 +8,7 @@ repertoire: true
 
 En 1843, à Paris, deux hommes se disputent le titre officieux de meilleur joueur du monde : le Français **Pierre de Saint-Amant** et l'Anglais **Howard Staunton**. Staunton gagne le match, et ouvre plusieurs parties par un coup encore rare : **1.c4**. Le coup prendra le nom de son pays.
 
-::: position fen="rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1" fleches="c4d5"
+::: position fen="rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1" avant="c2c4" fleches="c4d5"
 L'Anglaise reste ensuite longtemps dans l'ombre. Au XXᵉ siècle, les [[hypermodernes]] la redécouvrent : on peut contrôler d5 de côté, sans pousser un pion central. Plus tard, des champions du monde comme **Mikhaïl Botvinnik** et **Garry Kasparov** en font une arme de premier plan.
 :::
 
@@ -26,15 +26,15 @@ Qui a joué 1.c4 lors de son match de 1843 contre Saint-Amant ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1" fleches="c4d5"
+::: position fen="rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1" avant="c2c4" fleches="c4d5"
 **Contrôler d5 de côté.** Le pion c4 surveille la case d5, au cœur du [[centre]], sans s'exposer. Les Blancs garderont souvent leur pion d en d2 ou d3, et compléteront le contrôle de d5 avec Cc3 et un fou en g2.
 :::
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2" fleches="c4c5"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2" avant="c2c4 e7e5" fleches="c4c5"
 **La Sicilienne inversée.** Contre 1…e5, les Blancs jouent une Sicilienne… avec un [[temps]] de plus. Tout ce que tu sais de la Sicilienne s'applique, couleurs inversées : les Noirs ont le centre, les Blancs jouent sur la colonne c et l'[[aile dame]].
 :::
 
-::: position fen="r1bq1rk1/ppp1bppp/1nn5/4p3/1P6/P1N2NP1/3PPPBP/R1BQ1RK1 b - - 0 9" fleches="g2b7,b4b5"
+::: position fen="r1bq1rk1/ppp1bppp/1nn5/4p3/1P6/P1N2NP1/3PPPBP/R1BQ1RK1 b - - 0 9" avant="c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6 g1f3 b8c6 e1g1 f8e7 a2a3 e8g8 b2b4" fleches="g2b7,b4b5"
 **Le fou g2 et l'aile dame.** Le [[fianchetto]] blanc vise la grande diagonale jusqu'à b7. Avec a3 et b4, les Blancs avancent leurs pions de l'aile dame pour chasser le cavalier c6 et ouvrir des lignes.
 
 **La méthode**, avec les Blancs :
@@ -78,7 +78,7 @@ La Sicilienne inversée, coup par coup. Avance avec ▶ et lis chaque commentair
 **Le système Botvinnik.** Les Blancs placent leurs pions en c4, d3 et e4 : la case d5 est verrouillée, le cavalier y sautera un jour. Ils jouent ensuite f4 ou b4 selon les circonstances. Les Noirs répondent souvent par une structure miroir.
 :::
 
-::: position fen="r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 2 5"
+::: position fen="r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 2 5" avant="c2c4 c7c5 b1c3 b8c6 g2g3 g7g6 f1g2 f8g7"
 **L'Anglaise symétrique.** Contre 1…c5, les deux camps jouent souvent les mêmes coups. Celui qui rompt la symétrie au bon moment prend l'initiative : les Blancs ont le [[trait]], c'est à eux de trouver l'idée.
 :::
 
@@ -114,7 +114,7 @@ Où va le fou f1 dans l'Anglaise ?
 
 # Pièges
 
-::: position fen="rnbqkb1r/ppp2ppp/5n2/3Np3/2P5/6P1/PP1PPP1P/R1BQKBNR b KQkq - 0 4" fleches="f6d5,c4d5"
+::: position fen="rnbqkb1r/ppp2ppp/5n2/3Np3/2P5/6P1/PP1PPP1P/R1BQKBNR b KQkq - 0 4" avant="c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c3d5" suite="f6d5 c4d5 d8d5" fleches="f6d5,c4d5"
 **Reprendre avec la bonne pièce.** Contre …d5, il faut reprendre avec le **pion** c4. Si le cavalier prend (Cxd5?), les Noirs reprennent avec leur cavalier, et après cxd5 Dxd5, leur dame, centralisée, attaque la tour h1 et gagne du temps. Un échange mal choisi offre l'initiative.
 :::
 
@@ -124,7 +124,7 @@ Tu as les Noirs. Les Blancs ont pris en d5 avec leur cavalier au lieu du pion.
 
 # Limites
 
-::: position fen="r1bq1rk1/pppp1ppp/2n2n2/8/1bP1p3/2N2NP1/PP1PPPBP/R1BQ1RK1 w - - 0 7" fleches="e4f3,f3g5"
+::: position fen="r1bq1rk1/pppp1ppp/2n2n2/8/1bP1p3/2N2NP1/PP1PPPBP/R1BQ1RK1 w - - 0 7" avant="c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 f8b4 f1g2 e8g8 e1g1 e5e4" fleches="e4f3,f3g5"
 **La souplesse a un prix.** Sans pion au centre, les Blancs laissent les Noirs prendre de l'espace. Ici, …e4 chasse le cavalier f3. Les Blancs doivent réagir avec précision (Cg5 ou Ch4, puis d3) : un cavalier gourmand qui prend e4 sans calculer y laisse une pièce.
 :::
 
@@ -196,15 +196,15 @@ Combien de temps d'avance les Blancs ont-ils dans une Sicilienne inversée ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1" fleches="c4d5"
+::: position fen="rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1" avant="c2c4" fleches="c4d5"
 **L'Anglaise** : 1.c4. Le pion c contrôle d5 de côté ; Cc3 et le fou en g2 complètent le contrôle.
 :::
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2" fleches="c4c5"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2" avant="c2c4 e7e5" fleches="c4c5"
 **Contre 1…e5** : une Sicilienne inversée, avec un temps de plus. Reprends en d5 avec le pion.
 :::
 
-::: position fen="r1bq1rk1/ppp1bppp/1nn5/4p3/1P6/P1N2NP1/3PPPBP/R1BQ1RK1 b - - 0 9" fleches="b4b5,g2b7"
+::: position fen="r1bq1rk1/ppp1bppp/1nn5/4p3/1P6/P1N2NP1/3PPPBP/R1BQ1RK1 b - - 0 9" avant="c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6 g1f3 b8c6 e1g1 f8e7 a2a3 e8g8 b2b4" fleches="b4b5,g2b7"
 **Le plan** : fianchetto, roque, puis a3, b4, b5 à l'aile dame.
 :::
 

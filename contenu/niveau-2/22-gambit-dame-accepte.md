@@ -8,7 +8,7 @@ repertoire: true
 
 Le roi Midas, raconte le poète Ovide, obtint que tout ce qu'il touchait devienne or. Il en mourut presque de faim. Le Gambit dame accepté commence par une tentation du même genre : un pion offert, qu'on prend, et qu'on voudrait garder.
 
-::: position fen="rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="d5c4"
+::: position fen="rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 d5c4" fleches="d5c4"
 Après 1.d4 d5 2.c4, les Noirs prennent : **2…dxc4**. Pendant longtemps, on a jugé ce coup douteux : les Noirs abandonnent le [[centre]]. Puis on a compris qu'il ne s'agit pas de garder le pion, mais de **le rendre au bon moment**, en échange de [[temps]].
 :::
 
@@ -26,15 +26,15 @@ Dans le Gambit dame accepté, que cherchent les Noirs avec 2…dxc4 ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="e2e4,e2e3"
+::: position fen="rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 d5c4" fleches="e2e4,e2e3"
 **Le centre est libre.** Après 2…dxc4, les Blancs n'ont plus de pion c face au pion d noir : ils peuvent jouer e4 et posséder tout le centre. Mais ils ont aussi un pion à reprendre. Le plan le plus calme : **e3, puis Fxc4**, en développant le fou f1 au passage.
 :::
 
-::: position fen="rnbqkbnr/p3pppp/8/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR b KQkq - 1 6" fleches="f3a8" eval="+-"
+::: position fen="rnbqkbnr/p3pppp/8/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR b KQkq - 1 6" avant="d2d4 d7d5 c2c4 d5c4 e2e3 b7b5 a2a4 c7c6 a4b5 c6b5 d1f3" fleches="f3a8" eval="+-"
 **Pourquoi le pion ne se garde pas.** Si les Noirs le soutiennent avec …b5, les Blancs attaquent la chaîne par a4. Exemple : 3.e3 b5? 4.a4 c6 5.axb5 cxb5 6.**Df3!** La dame attaque la tour a8 par la grande [[diagonale]]. Les Noirs perdent une pièce ou la tour. Le pion empoisonné, c'est celui qu'on garde.
 :::
 
-::: position fen="rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7" fleches="c5d4" eval="="
+::: position fen="rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7" avant="d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5 e1g1 a7a6" fleches="c5d4" eval="="
 **La ligne classique.** 3.Cf3 Cf6 4.e3 e6 5.Fxc4 c5 6.0-0 a6. Les Blancs ont repris le pion. Les Noirs, eux, ont attaqué le centre avec **…c5** et préparent **…b5** pour chasser le fou c4 et gagner de l'[[espace]] sur l'[[aile dame]].
 
 **La méthode**, avec les Noirs :
@@ -75,11 +75,11 @@ La ligne classique, coup par coup. Avance avec ▶ et lis chaque commentaire.
 - Le cavalier se développe. Les deux camps sont prêts ; la partie commence.
 :::
 
-::: position fen="rnbqkb1r/1p3ppp/p3pn2/8/2BP4/5N2/PP2QPPP/RNB2RK1 b kq - 0 8" fleches="d4d5"
+::: position fen="rnbqkb1r/1p3ppp/p3pn2/8/2BP4/5N2/PP2QPPP/RNB2RK1 b kq - 0 8" avant="d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5 e1g1 a7a6 d1e2 c5d4 e3d4" fleches="d4d5"
 **Le pion isolé.** Souvent, les Noirs échangent en d4 : …cxd4, exd4. Les Blancs ont alors un [[pion isolé]] en d4. C'est une faiblesse en finale (aucun pion voisin ne peut le protéger), mais une force au milieu de partie : il contrôle e5 et c5, et la poussée d5 peut ouvrir le jeu d'un coup.
 :::
 
-::: position fen="rnbqkbnr/ppp2ppp/8/8/2BpP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 5" fleches="e4e5"
+::: position fen="rnbqkbnr/ppp2ppp/8/8/2BpP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 5" avant="d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 e5d4 f1c4" fleches="e4e5"
 **L'autre approche : 3.e4.** Les Blancs prennent tout le centre. Les Noirs répondent du tac au tac : **3…e5**, et après 4.Cf3 exd4 5.Fxc4, les deux camps ont des pièces actives. Le centre blanc impressionne ; il faudra le défendre.
 :::
 
@@ -115,7 +115,7 @@ Quel coup noir frappe le centre dans la ligne classique ?
 
 # Pièges
 
-::: position fen="rnbqkbnr/2p1pppp/p7/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 5" fleches="a4b5,a1a8"
+::: position fen="rnbqkbnr/2p1pppp/p7/1p6/P1pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 5" avant="d2d4 d7d5 c2c4 d5c4 e2e3 b7b5 a2a4 a7a6" suite="a4b5 a6b5 a1a8" fleches="a4b5,a1a8"
 **La colonne a s'ouvre.** Variante du même piège : 3.e3 b5 4.a4 a6? 5.axb5, et si 5…axb5??, la tour a1 prend la tour a8. Quand on défend un pion, il faut regarder ce que deviennent ses voisins. Félicite les Noirs : leur pion c4 est bien gardé, leur tour beaucoup moins.
 :::
 
@@ -129,7 +129,7 @@ Pourquoi 5…axb5?? perd-il la tour a8 ?
 
 # Limites
 
-::: position fen="rnbqkbnr/ppp2ppp/8/8/2BpP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 5" fleches="c4f7"
+::: position fen="rnbqkbnr/ppp2ppp/8/8/2BpP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 5" avant="d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3 e5d4 f1c4" fleches="c4f7"
 **Rendre le pion, oui ; rendre le temps, non.** Les Noirs doivent agir pendant que les Blancs reprennent c4. S'ils traînent, les Blancs ont le centre, le développement et l'initiative. Dans la ligne 3.e4, le fou c4 vise déjà f7 : la moindre lenteur se paie.
 :::
 
@@ -201,7 +201,7 @@ Après 3.e4, quelle réponse noire frappe le centre du tac au tac ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="d5c4"
+::: position fen="rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 d5c4" fleches="d5c4"
 **Le Gambit dame accepté** : 2…dxc4. Les Noirs prennent le pion pour le rendre au bon moment, en échange de temps.
 :::
 
@@ -209,7 +209,7 @@ Après 3.e4, quelle réponse noire frappe le centre du tac au tac ?
 **Ne garde pas le pion** : après …b5 et …c6, a4 puis Df3 vise la tour a8 par la grande diagonale.
 :::
 
-::: position fen="rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7" fleches="c5d4"
+::: position fen="rnbqkb1r/1p3ppp/p3pn2/2p5/2BP4/4PN2/PP3PPP/RNBQ1RK1 w kq - 0 7" avant="d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5 e1g1 a7a6" fleches="c5d4"
 **Le plan noir** : …Cf6, …e6, puis …c5 contre d4 ; …a6 et …b5 chassent le fou c4.
 :::
 

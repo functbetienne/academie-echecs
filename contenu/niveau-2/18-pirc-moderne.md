@@ -8,7 +8,7 @@ repertoire: true
 
 Dans les années 1920, une bande de jeunes maîtres bouscule les règles. Ils s'appellent les **[[hypermodernes]]** : Réti, Nimzowitsch, Breyer. Leur idée choque les classiques : on n'est pas obligé d'**occuper** le [[centre]] avec des pions ; on peut le **contrôler à distance**, avec des pièces, puis l'attaquer quand l'adversaire s'y est installé.
 
-::: position fen="rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3" fleches="g7d4"
+::: position fen="rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3" avant="e2e4 g7g6 d2d4 f8g7" fleches="g7d4"
 La défense **Moderne** (1…g6) pousse cette idée très loin : les Noirs laissent les Blancs construire le centre qu'ils veulent, et visent d4 avec leur fou g7. La défense **Pirc** (1…d6 et 2…Cf6) porte le nom de **Vasja Pirc**, un maître slovène (yougoslave) qui l'étudie à partir des années 1930.
 :::
 
@@ -26,11 +26,11 @@ Quelle est l'idée des hypermodernes ?
 
 # Théorie
 
-::: position fen="rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4" fleches="f8g7"
+::: position fen="rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4" avant="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6" fleches="f8g7"
 **La Pirc : un fou en embuscade.** Après 1.e4 d6 2.d4 Cf6 3.Cc3 g6, les Noirs préparent …Fg7 et le petit [[roque]]. Le pion d6 freine e4-e5, le cavalier f6 attaque e4 ; bientôt, le fou g7 visera d4 et toute la grande [[diagonale]].
 :::
 
-::: position fen="rnbqk1nr/2p1ppbp/p2p2p1/1p6/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 0 6" eval="+="
+::: position fen="rnbqk1nr/2p1ppbp/p2p2p1/1p6/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 0 6" avant="e2e4 g7g6 d2d4 f8g7 b1c3 d7d6 c1e3 a7a6 d1d2 b7b5" eval="+="
 **La Moderne : encore plus souple.** Avec 1…g6, les Noirs retardent même …Cf6. Ils peuvent jouer …a6 et …b5 à l'aile dame avant de décider où mettre leurs cavaliers. Cette souplesse a un prix : les Blancs prennent de l'espace.
 :::
 
@@ -67,15 +67,15 @@ Toute la ligne, coup par coup, jusqu'à l'attaque autrichienne. Avance avec ▶ 
 - Le roi noir est à l'abri ; il faut maintenant frapper ce centre, souvent par …c5.
 :::
 
-::: position fen="rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQ - 3 6" eval="+="
+::: position fen="rnbq1rk1/ppp1ppbp/3p1np1/8/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQ - 3 6" avant="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 e8g8" eval="+="
 **L'attaque autrichienne.** Avec 4.f4, les Blancs construisent un centre de trois pions : d4, e4, f4. Ils menacent d'avancer e5 et de chasser le cavalier f6. Les Noirs doivent réagir vite, souvent avec …c5, pour attaquer ce centre avant qu'il ne les étouffe.
 :::
 
-::: position fen="rnbqk2r/pp2ppbp/2pp1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 0 6" eval="+=" fleches="e3h6"
+::: position fen="rnbqk2r/pp2ppbp/2pp1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQkq - 0 6" avant="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 c1e3 f8g7 d1d2 c7c6" eval="+=" fleches="e3h6"
 **L'attaque 150.** Avec Fe3 et Dd2, les Blancs préparent Fh6 pour échanger le fou g7, puis h4-h5 contre le roque. Son nom viendrait de joueurs de club anglais classés autour de 150 (un bon niveau de club) : un plan si simple que tout le monde peut le jouer, et pourtant dangereux.
 :::
 
-::: position fen="rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 5 6"
+::: position fen="rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 5 6" avant="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 g1f3 f8g7 f1e2 e8g8 e1g1"
 **La ligne classique.** Avec 4.Cf3 et 5.Fe2, les Blancs développent sans ambition excessive. Les Noirs jouent …Fg4, …Cc6 ou …e5. La position est équilibrée, et la partie se jouera au milieu de jeu.
 :::
 
@@ -115,7 +115,7 @@ Pourquoi la Moderne est-elle plus souple que la Pirc ?
 
 # Pièges
 
-::: position fen="r1bqkbnr/pppnpp1p/3p2p1/8/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" fleches="c4f7,f3g5"
+::: position fen="r1bqkbnr/pppnpp1p/3p2p1/8/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" avant="e2e4 d7d6 g1f3 b8d7 f1c4 g7g6" suite="c4f7 e8f7 f3g5" fleches="c4f7,f3g5"
 **Le piège de f7.** Avec 1.e4 d6 2.Cf3 Cd7 3.Fc4 g6?, les Noirs préparent tranquillement …Fg7. Ils ont oublié f7, et le cavalier d7 bouche la meilleure retraite de leur dame. **4.Fxf7+! Rxf7 5.Cg5+** : si le roi revient en e8, **6.Ce6** enferme la dame noire, qui n'a plus aucune case.
 :::
 
@@ -126,7 +126,7 @@ Les Noirs ont joué …g6 avant de développer leur cavalier g8. Le point f7 n'e
 
 # Limites
 
-::: position fen="rn1Nk2r/pp2p2p/3p2p1/1bp5/5Pn1/2N1b3/PPP3PP/R1BQK2R b kq - 4 13" fleches="e3f2"
+::: position fen="rn1Nk2r/pp2p2p/3p2p1/1bp5/5Pn1/2N1b3/PPP3PP/R1BQK2R b kq - 4 13" avant="e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 c7c5 f1b5 c8d7 e4e5 f6g4 e5e6 f7e6 f3g5 d7b5 g5e6 g7d4 e6d8 d4f2 e1d2 f2e3 d2e1" fleches="e3f2"
 **Quand le calcul remplace la stratégie.** Dans l'attaque autrichienne, après 5…c5 6.Fb5+ Fd7 7.e5 Cg4 8.e6 fxe6 9.Cg5 Fxb5 10.Cxe6 Fxd4 11.Cxd8 Ff2+ 12.Rd2 Fe3+ 13.Re1, les deux camps ont tout sacrifié. Les Noirs peuvent donner [[échec]] en f2 et en e3 pour toujours : c'est un **[[échec perpétuel]]**. Une seule erreur dans ce désordre, et la partie bascule.
 :::
 

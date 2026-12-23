@@ -8,11 +8,11 @@ repertoire: true
 
 En 1924, au grand tournoi de New York, **José Raúl Capablanca** n'a pas perdu une seule partie depuis huit ans. Face à lui, le Tchécoslovaque **Richard Réti** ouvre par un coup discret : **1.Cf3**. À la fin de la partie, l'invincible a perdu.
 
-::: position fen="rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1" fleches="f3d4,f3e5"
+::: position fen="rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1" avant="g1f3" fleches="f3d4,f3e5"
 Réti (1889-1929) est l'un des penseurs des [[hypermodernes]]. Dans un livre sur les idées nouvelles aux échecs (1922), il défend une idée qui choque : ne pas occuper le centre tout de suite, mais le **viser**, avec des pièces et des pions de côté. L'ouverture qui porte son nom en est la démonstration.
 :::
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2" fleches="c4d5"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2" avant="g1f3 d7d5 c2c4" fleches="c4d5"
 Après 1.Cf3 d5 2.c4, les Blancs attaquent le pion d5 de côté. Les fous viendront en [[fianchetto]], sur les grandes [[diagonale|diagonales]]. Une ouverture de patience, dont la force n'apparaît qu'au milieu de partie.
 :::
 
@@ -30,11 +30,11 @@ Quel champion Réti a-t-il battu à New York en 1924 ?
 **Le pion d5 attaqué de côté.** Le cavalier f3 contrôle d4 et e5, deux cases du [[centre]] ; le pion c4 attaque d5. Les Noirs ont trois réponses : soutenir d5 (…e6 ou …c6), prendre (…dxc4), ou avancer (…d4).
 :::
 
-::: position fen="rnbqkbnr/ppp1pppp/8/8/2Pp4/5N2/PP1PPPPP/RNBQKB1R w KQkq - 0 3" fleches="e2e3,b2b4"
+::: position fen="rnbqkbnr/ppp1pppp/8/8/2Pp4/5N2/PP1PPPPP/RNBQKB1R w KQkq - 0 3" avant="g1f3 d7d5 c2c4 d5d4" fleches="e2e3,b2b4"
 **Contre …d4 : attaquer la pointe.** Le pion d4 gagne de l'[[espace]], mais il est loin de ses bases. Les Blancs l'attaquent avec e3 ou b4. Si e3 et exd4, les Noirs doivent reprendre **tout de suite** avec le cavalier : sinon, le pion blanc avance en d5 et chasse leurs pièces en gagnant un [[temps]].
 :::
 
-::: position fen="r2q1rk1/pb2bppp/1pn1pn2/2pp4/2P5/1PN1PNP1/PB1P1PBP/R2Q1RK1 w - - 2 10" fleches="g2d5,b2f6"
+::: position fen="r2q1rk1/pb2bppp/1pn1pn2/2pp4/2P5/1PN1PNP1/PB1P1PBP/R2Q1RK1 w - - 2 10" avant="g1f3 d7d5 c2c4 e7e6 g2g3 g8f6 f1g2 f8e7 e1g1 e8g8 b2b3 c7c5 c1b2 b8c6 e2e3 b7b6 b1c3 c8b7" fleches="g2d5,b2f6"
 **Le double fianchetto.** Contre …e6 et …d5, les Blancs placent leurs deux fous sur les grandes diagonales (b2 et g2). Les fous visent le centre noir de loin ; la poussée cxd5 ou d4 ouvrira le jeu au bon moment.
 
 **La méthode**, avec les Blancs :
@@ -79,7 +79,7 @@ La Réti avec double fianchetto. Avance avec ▶ et lis chaque commentaire.
 **Le système à la Réti.** Ici, les Noirs ont construit un grand centre (c6, d5, e5). Les Blancs le minent de côté avec cxd5 : après …cxd5, le fou g2 et une tour sur la colonne c trouveront des cibles. Il faut savoir reprendre au bon moment, des deux côtés.
 :::
 
-::: position fen="rnbqkbnr/ppp1pppp/8/8/Q1p5/5N2/PP1PPPPP/RNB1KB1R b KQkq - 1 3" fleches="a4c4"
+::: position fen="rnbqkbnr/ppp1pppp/8/8/Q1p5/5N2/PP1PPPPP/RNB1KB1R b KQkq - 1 3" avant="g1f3 d7d5 c2c4 d5c4 d1a4" fleches="a4c4"
 **Contre …dxc4.** Le pion pris se récupère facilement : 3.Da4+ puis Dxc4, ou 3.e3 puis Fxc4. Comme dans le Gambit dame accepté, les Noirs ne gardent pas ce pion longtemps.
 :::
 
@@ -115,7 +115,7 @@ Que contrôle le cavalier f3 dès le premier coup ?
 
 # Pièges
 
-::: position fen="r1bqkbnr/ppp1pppp/2n5/8/2PP4/5N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4" fleches="d4d5,c6d4"
+::: position fen="r1bqkbnr/ppp1pppp/2n5/8/2PP4/5N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4" avant="g1f3 d7d5 c2c4 d5d4 e2e3 b8c6 e3d4" suite="c6d4" fleches="d4d5,c6d4"
 **Le pion qui chasse.** Après 2…d4 3.e3 Cc6 4.exd4, le pion d4 blanc menace d'avancer en d5 et d'attaquer c6 : le cavalier devrait fuir. Les Noirs reprennent donc **4…Cxd4** tout de suite. Tout autre coup permet d5, avec un pion de plus et un cavalier chassé.
 :::
 
@@ -129,7 +129,7 @@ Pourquoi les Noirs doivent-ils reprendre en d4 tout de suite ?
 
 # Limites
 
-::: position fen="rnbqkbnr/ppp1pppp/8/8/2Pp4/5N2/PP1PPPPP/RNBQKB1R w KQkq - 0 3" fleches="d4c3,d4e3"
+::: position fen="rnbqkbnr/ppp1pppp/8/8/2Pp4/5N2/PP1PPPPP/RNBQKB1R w KQkq - 0 3" avant="g1f3 d7d5 c2c4 d5d4" fleches="d4c3,d4e3"
 **Viser le centre, c'est aussi le laisser.** Si les Blancs ne réagissent pas à …d4, le pion noir les étouffe : il enlève c3 et e3 aux pièces blanches. La Réti demande d'agir au bon moment, ni trop tôt ni trop tard.
 :::
 
@@ -201,15 +201,15 @@ Quand on prend en d5, que doit faire l'adversaire ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2" fleches="c4d5"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2" avant="g1f3 d7d5 c2c4" fleches="c4d5"
 **La Réti** : 1.Cf3 d5 2.c4. Le pion c attaque d5 de côté ; les fous suivent en fianchetto.
 :::
 
-::: position fen="r1bqkbnr/ppp1pppp/2n5/8/2PP4/5N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4" fleches="d4d5"
+::: position fen="r1bqkbnr/ppp1pppp/2n5/8/2PP4/5N2/PP1P1PPP/RNBQKB1R b KQkq - 0 4" avant="g1f3 d7d5 c2c4 d5d4 e2e3 b8c6 e3d4" fleches="d4d5"
 **Contre 2…d4** : e3 puis exd4. Si les Noirs ne reprennent pas tout de suite, d5 chasse le cavalier c6.
 :::
 
-::: position fen="r2q1rk1/pb2bppp/1pn1pn2/2pp4/2P5/1PN1PNP1/PB1P1PBP/R2Q1RK1 w - - 2 10" fleches="g2d5,b2f6"
+::: position fen="r2q1rk1/pb2bppp/1pn1pn2/2pp4/2P5/1PN1PNP1/PB1P1PBP/R2Q1RK1 w - - 2 10" avant="g1f3 d7d5 c2c4 e7e6 g2g3 g8f6 f1g2 f8e7 e1g1 e8g8 b2b3 c7c5 c1b2 b8c6 e2e3 b7b6 b1c3 c8b7" fleches="g2d5,b2f6"
 **Le double fianchetto** : Fb2 et Fg2 visent le centre ; cxd5 ou d4 ouvrent le jeu au bon moment.
 :::
 

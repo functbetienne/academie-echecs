@@ -8,11 +8,11 @@ repertoire: true
 
 Au début du XXᵉ siècle, une règle semble gravée dans le marbre : au centre, il faut des pions. Une bande de rebelles, les [[hypermodernes]], affirme le contraire : on peut **contrôler** le centre de loin, avec ses pièces, sans l'occuper.
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4" fleches="b4c3,c3e4,f6e4"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4" fleches="b4c3,c3e4,f6e4"
 Leur chef de file, **Aron Nimzowitsch** (1886-1935), joueur letton installé au Danemark, écrit en 1925 un livre devenu légendaire, *Mon système*. Son arme favorite avec les Noirs porte son nom : la **Nimzo-indienne**, 1.d4 Cf6 2.c4 e6 3.Cc3 Fb4. Pas un pion noir ne touche le centre ; pourtant, la case e4 est déjà sous contrôle.
 :::
 
-::: position fen="rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2" fleches="g8f6"
+::: position fen="rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2" avant="d2d4 g8f6" fleches="g8f6"
 On appelle « indiennes » toutes les défenses qui commencent par 1…Cf6 contre 1.d4. La Nimzo-indienne en est la plus respectée : presque tous les champions du monde l'ont jouée. Nimzowitsch, lui, aimait dire qu'il fallait d'abord **empêcher** l'adversaire de faire ce qu'il veut. Un programme modeste, en apparence.
 :::
 
@@ -30,11 +30,11 @@ Que prônaient les hypermodernes comme Nimzowitsch ?
 **Le clouage du cavalier c3.** Les Blancs voulaient jouer e4 avec l'aide du cavalier c3. Le fou b4 le cloue sur le roi : tant que le [[clouage]] dure, le cavalier ne contrôle plus vraiment e4. Le cavalier f6, lui, surveille e4 directement.
 :::
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 a2a3 b4c3 b2c3"
 **Le grand échange : fou contre cavalier.** Les Noirs prennent souvent en c3 (…Fxc3+, bxc3). Les Blancs ont alors des [[pions doublés]] sur la colonne c, une cible pour toute la partie. En échange, ils gagnent la [[paire de fous]] et un pion de plus au centre. C'est le marché de la Nimzo-indienne : structure contre fous.
 :::
 
-::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/2PP4/P1Q5/1P2PPPP/R1B1KBNR b KQ - 0 6" fleches="c3e5"
+::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/2PP4/P1Q5/1P2PPPP/R1B1KBNR b KQ - 0 6" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 e8g8 a2a3 b4c3 c2c3" fleches="c3e5"
 **4.Dc2, la réponse classique.** Pour éviter les pions doublés, les Blancs jouent 4.Dc2 : si …Fxc3, la dame reprend. Le prix : la dame a bougé, et les Blancs perdent un peu de [[temps]] de développement.
 
 **La méthode**, avec les Noirs :
@@ -71,11 +71,11 @@ La variante Rubinstein, la plus jouée. Avance avec ▶ et lis chaque commentair
 - Le cavalier attaque d4 : la tension est maximale au centre.
 :::
 
-::: position fen="r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 2 8" eval="="
+::: position fen="r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 2 8" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 b8c6" eval="="
 **La position de la Rubinstein.** Les deux camps ont roqué ; la [[tension]] est partout (c4 contre d5, d4 contre c5). Les Blancs pousseront souvent a3 pour obliger le fou à se décider : prendre en c3, ou reculer.
 :::
 
-::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N5/1PQ1PPPP/R1B1KBNR b KQ - 0 5" fleches="a3b4,b4c3"
+::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N5/1PQ1PPPP/R1B1KBNR b KQ - 0 5" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 e8g8 a2a3" fleches="a3b4,b4c3"
 **Le fou attaqué doit se décider.** Contre a3, la réponse principale du fou b4 est de prendre en c3. S'il recule en a5, b4 l'enferme ; s'il reste, il est pris. Un fou qui cloue est fort ; un fou qui hésite est perdu.
 :::
 
@@ -111,7 +111,7 @@ Pourquoi le fou b4 contrôle-t-il e4 ?
 
 # Pièges
 
-::: position fen="rnbq1rk1/pppp1ppp/4pn2/b7/2PP4/P1N5/1PQ1PPPP/R1B1KBNR w KQ - 1 6" fleches="b2b4"
+::: position fen="rnbq1rk1/pppp1ppp/4pn2/b7/2PP4/P1N5/1PQ1PPPP/R1B1KBNR w KQ - 1 6" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 e8g8 a2a3 b4a5" suite="b2b4 a5b6 c4c5" fleches="b2b4"
 **Le fou enfermé.** Contre 5.a3, les Noirs reculent parfois leur fou en a5, pour garder le clouage. Erreur : **6.b4!** Fb6 7.c5, et le fou n'a plus aucune case. Les pions de l'aile dame se referment sur lui comme une porte.
 :::
 
@@ -125,7 +125,7 @@ Les Noirs ont reculé leur fou en a5 pour garder le clouage. Ferme la porte.
 **Les pions doublés ne sont pas une faiblesse automatique.** Si la position s'ouvre, la paire de fous blanche devient redoutable. Les Noirs doivent garder la position **fermée** et viser c4, le pion doublé le plus exposé. Un fou contre un cavalier, c'est un pari ; il faut le jouer jusqu'au bout.
 :::
 
-::: position fen="r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/P1NBPN2/1P3PPP/R1BQ1RK1 b - - 0 8" fleches="a3b4,d8a5"
+::: position fen="r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/P1NBPN2/1P3PPP/R1BQ1RK1 b - - 0 8" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 b8c6 a2a3" suite="d8a5 c3a2" fleches="a3b4,d8a5"
 **Le clouage n'est pas éternel.** Ici, a3 attaque le fou b4. Si les Noirs le soutiennent par …Da5, le cavalier c3 s'échappe en a2 en attaquant le fou, et a3xb4 suit. Une fois les Blancs roqués, le clouage a disparu : Ca2 puis axb4 attrape le fou, qui n'a plus de case.
 :::
 
@@ -193,19 +193,19 @@ Si les Noirs prennent en c3 et que les Blancs reprennent avec le pion b, quelle 
 
 # À retenir
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4" fleches="b4c3,f6e4"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4" fleches="b4c3,f6e4"
 **La Nimzo-indienne** : 1.d4 Cf6 2.c4 e6 3.Cc3 Fb4. Le fou cloue le cavalier c3 ; e4 est contrôlée sans pion.
 :::
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 a2a3 b4c3 b2c3"
 **…Fxc3+ bxc3** : pions doublés contre paire de fous. Les Noirs gardent la position fermée et visent c4.
 :::
 
-::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N5/1PQ1PPPP/R1B1KBNR b KQ - 0 5" fleches="b4c3"
+::: position fen="rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/P1N5/1PQ1PPPP/R1B1KBNR b KQ - 0 5" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 e8g8 a2a3" fleches="b4c3"
 **Contre a3, le fou se décide** : il prend en c3. En a5, b4 l'enferme.
 :::
 
-::: position fen="r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 2 8"
+::: position fen="r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 2 8" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 b8c6"
 **La Rubinstein** : e3, Fd3, Cf3, roque ; les Noirs répondent …d5, …c5, …Cc6. Tension maximale au centre.
 :::
 

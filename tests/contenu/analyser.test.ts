@@ -93,6 +93,44 @@ describe('analyserModule', () => {
     expect(q.id).toBe('m/evaluation/0');
   });
 
+  it('position : les coups « avant » mènent du départ à la FEN, la « suite » se joue après', () => {
+    const APRES_E4_E5 = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2';
+    const m = analyserModule(
+      module(`# Théorie\n::: position fen="${APRES_E4_E5}" avant="e2e4 e7e5" suite="g1f3 b8c6"\n1.e4 e5, puis 2.Cf3 Cc6.\n:::\n${EVAL}`),
+      0,
+      GLOSSAIRE,
+    );
+    const b = m.etapes[0].blocs[0];
+    if (b.type !== 'texte' || !b.position) throw new Error();
+    expect(b.position.depart).toBe(DEPART);
+    expect(b.position.avant?.map((c) => c.libelle)).toEqual(['1.e4', '1…e5']);
+    expect(b.position.avant?.at(-1)?.fenApres.split(' ')[0]).toBe(APRES_E4_E5.split(' ')[0]);
+    expect(b.position.suite?.map((c) => [c.uci, c.libelle])).toEqual([['g1f3', '2.Cf3'], ['b8c6', '2…Cc6']]);
+  });
+
+  it('position : un départ explicite est accepté', () => {
+    const DEP = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
+    const FIN = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2';
+    const m = analyserModule(module(`# Théorie\n::: position fen="${FIN}" depart="${DEP}" avant="g1f3"\nTexte.\n:::\n${EVAL}`), 0, GLOSSAIRE);
+    const b = m.etapes[0].blocs[0];
+    if (b.type !== 'texte' || !b.position) throw new Error();
+    expect(b.position.depart).toBe(DEP);
+    expect(b.position.avant?.map((c) => c.libelle)).toEqual(['2.Cf3']);
+  });
+
+  it('position : refuse des coups « avant » qui n\'aboutissent pas à la FEN', () => {
+    const APRES_E4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+    expect(() =>
+      analyserModule(module(`# Théorie\n::: position fen="${APRES_E4}" avant="d2d4"\nTexte.\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(/n'aboutissent pas/);
+  });
+
+  it('position : refuse un coup illégal dans la suite', () => {
+    expect(() =>
+      analyserModule(module(`# Théorie\n::: position fen="${DEPART}" suite="e2e4 e2e4"\nTexte.\n:::\n${EVAL}`), 0, GLOSSAIRE),
+    ).toThrow(ErreurContenu);
+  });
+
   it('analyse une ligne commentée : un commentaire par coup, notation française', () => {
     const m = analyserModule(
       module(

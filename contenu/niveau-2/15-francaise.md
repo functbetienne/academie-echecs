@@ -26,15 +26,15 @@ D'où vient le nom de la défense Française ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3" fleches="d5e4"
+::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3" avant="e2e4 e7e6 d2d4 d7d5" fleches="d5e4"
 **Le pion d5 attaque e4.** Après 1…e6 2.d4 d5, les Blancs doivent décider quoi faire de leur pion e4. Ils ont trois choix : l'**avancer** (3.e5), le **protéger** (3.Cc3 ou 3.Cd2), ou l'**échanger** (3.exd5). Chaque choix donne une structure différente.
 :::
 
-::: position fen="r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6" fleches="c5d4,b6d4,c6d4"
+::: position fen="r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6" avant="e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 d8b6" fleches="c5d4,b6d4,c6d4"
 **L'avance : la chaîne de pions.** Après 3.e5, les pions blancs forment une chaîne b2-c3-d4-e5. Les Noirs attaquent le **pied** de la chaîne, d4 : 3…c5, puis …Cc6 et …Db6. Trois pièces noires visent d4. Plus tard, …f6 attaquera la tête de la chaîne, en e5.
 :::
 
-::: position fen="rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4" fleches="f6e4"
+::: position fen="rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4" avant="e2e4 e7e6 d2d4 d7d5 b1c3 g8f6" fleches="f6e4"
 **La défense du pion e4.** Après 3.Cc3, les Noirs ont plusieurs choix : 3…Fb4, la Winawer, qui cloue le cavalier ; 3…Cf6, la Classique, qui attaque e4 ; ou 3…dxe4, la Rubinstein, qui simplifie le [[centre]].
 
 **La méthode**, avec les Noirs :
@@ -70,11 +70,11 @@ Toute la ligne, coup par coup, jusqu'à la Winawer. Avance avec ▶ et lis chaqu
 - La dame attaque g7, que le fou noir ne défend plus.
 :::
 
-::: position fen="rnbqk2r/pp2nppp/4p3/2ppP3/3P2Q1/P1P5/2P2PPP/R1B1KBNR b KQkq - 2 7" eval="+="
+::: position fen="rnbqk2r/pp2nppp/4p3/2ppP3/3P2Q1/P1P5/2P2PPP/R1B1KBNR b KQkq - 2 7" avant="e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 b2c3 g8e7 d1g4" eval="+="
 **La Winawer : un pari sur la structure.** Après 3.Cc3 Fb4 4.e5 c5 5.a3 Fxc3+ 6.bxc3 Ce7 7.Dg4, les Noirs ont donné leur bon fou contre un cavalier, et les pions blancs sont doublés. En échange, la dame blanche menace g7, et les Blancs ont la [[paire de fous]]. Chaque camp a misé sur un avantage différent ; les Blancs sont un peu mieux.
 :::
 
-::: position fen="r1bqkb1r/ppp2ppp/4pn2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 0 7"
+::: position fen="r1bqkb1r/ppp2ppp/4pn2/8/3P4/5N2/PPP2PPP/R1BQKB1R w KQkq - 0 7" avant="e2e4 e7e6 d2d4 d7d5 b1c3 d5e4 c3e4 b8d7 g1f3 g8f6 e4f6 d7f6"
 **La Rubinstein : la paix, à un prix.** Après 3.Cc3 dxe4 4.Cxe4 Cd7 5.Cf3 Cgf6 6.Cxf6+ Cxf6, les Noirs ont rendu le centre. Leur position est solide, sans faiblesse ; les Blancs ont un pion d4 et un peu plus d'espace. Ceux qui choisissent cette ligne aiment les parties calmes et longues.
 :::
 
@@ -118,7 +118,7 @@ Avec quel coup les Noirs attaquent-ils la tête de la chaîne blanche, en e5 ?
 
 # Pièges
 
-::: position fen="r1b1kbnr/pp3ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQK2R w KQkq - 0 8" fleches="d3b5,b5e8"
+::: position fen="r1b1kbnr/pp3ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQK2R w KQkq - 0 8" avant="e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 d8b6 f1d3 c5d4 c3d4 c6d4" suite="f3d4 b6d4 d3b5" fleches="d3b5,b5e8"
 **Le [[pion empoisonné]] de d4.** Dans l'avance, après 5…Db6 6.Fd3 cxd4 7.cxd4, le pion d4 semble ne tenir qu'à un fil. Les Noirs le prennent : **7…Cxd4?**. Après 8.Cxd4 Dxd4, la dame noire a bien gagné un pion, mais elle se trouve sur la même [[colonne]] que la dame blanche d1, et seul le fou d3 les sépare. Fb5+ s'écarte en donnant [[échec]] : le roi doit répondre, et la dame d4 tombe.
 :::
 
@@ -136,7 +136,7 @@ Après 7…Cxd4? 8.Cxd4 Dxd4, comment les Blancs gagnent-ils la dame ?
 **Le [[roque]] noir sous surveillance.** Dans la Française, le pion e5 chasse le cavalier f6, le meilleur défenseur du roque. Le fou d3 vise h7, le cavalier f3 peut sauter en g5, la dame rejoindre h5 : c'est le décor du **[[sacrifice grec]]**, Fxh7+. Les Noirs doivent compter ces pièces avant chaque coup.
 :::
 
-::: position fen="rnbqkbnr/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4" eval="="
+::: position fen="rnbqkbnr/ppp2ppp/8/3p4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4" avant="e2e4 e7e6 d2d4 d7d5 e4d5 e6d5" eval="="
 **L'échange : la Française sans piment.** Après 3.exd5 exd5, la structure est symétrique, et le fou c8 noir est libéré. La position est égale, et souvent calme. Contre un joueur qui veut seulement annuler, les Noirs devront trouver eux-mêmes le moyen de créer des déséquilibres.
 :::
 
@@ -204,7 +204,7 @@ Quels champions ont fait de la Française une forteresse ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3" fleches="d5e4"
+::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3" avant="e2e4 e7e6 d2d4 d7d5" fleches="d5e4"
 **La Française** : 1…e6 prépare …d5. Les Blancs avancent, protègent ou échangent leur pion e4.
 :::
 

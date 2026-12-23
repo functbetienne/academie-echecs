@@ -57,6 +57,7 @@ export function slides(o: OptionsSlides): Slide[] {
       titre: 'Des niveaux, dans l’ordre ou non',
       paragraphes: [
         'Suis le parcours pas à pas, ou commence au niveau de ton choix. Un examen valide chaque niveau.',
+        'Tu débutes ? Commence par L’échiquier : dès le niveau 2, les explications nomment les cases (e4, f3…).',
         ...(o.enLigne && o.testAFaire ? ['Un court test de niveau t’évite de refaire ce que tu sais déjà.'] : []),
       ],
       legende: true,

@@ -25,7 +25,7 @@ Où Légal de Kermeur tendait-il son piège favori ?
 
 # Théorie
 
-::: position fen="r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6" fleches="e4d6"
+::: position fen="r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6" avant="e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 b8d7 d1e2 g8f6" suite="e4d6" fleches="e4d6"
 **L'anatomie d'un piège.** Il y a presque toujours :
 1. un **appât** : un pion, une pièce, une case qui semble gratuite ;
 2. une **idée cachée** : une [[fourchette]], un [[clouage]], une [[attaque à la découverte]], un mat.
@@ -37,7 +37,7 @@ Ici, dans la Caro-Kann, les Noirs viennent de jouer …Cgf6. Le pion e7 est clou
 **Les cases faibles autour du roi.** Beaucoup de pièges visent h2, h7, f2 ou f7. Ici, la dame noire vise déjà h2, et le cavalier g4 la soutient. Il suffit de chasser le défenseur de h2 pour mater.
 :::
 
-::: position fen="rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2" fleches="d8h4"
+::: position fen="rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2" avant="f2f3 e7e5 g2g4" suite="d8h4" fleches="d8h4"
 **Comment ne pas tomber dedans.** Avant chaque coup, trois questions :
 1. **Qu'est-ce que l'adversaire menace ?**
 2. **Pourquoi m'offre-t-il cela ?** Un cadeau trop beau cache souvent un fil.
@@ -78,11 +78,11 @@ Le piège sibérien, dans le gambit Smith-Morra. Avance avec ▶ et lis chaque c
 - Le cavalier attaque la dame e2. Si Cxd4, …Dh2 est mat ; si la dame fuit, …Cxf3+ puis …Dh2 mat.
 :::
 
-::: position fen="r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6" fleches="h3g4,h5h4"
+::: position fen="r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6" avant="e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6g4 h2h3 h7h5" suite="h3g4 h5g4" fleches="h3g4,h5h4"
 **La canne à pêche**, dans l'Espagnole. Les Noirs ont joué …Cg4 puis …h5 : le cavalier semble offert. Si hxg4? hxg4, le cavalier f3 est attaqué, et dès qu'il bouge, …Dh4 arrive par la colonne h, ouverte, et le mat suit. Mais si les Blancs ne mordent pas (c3 ou d4), les Noirs ont seulement perdu du temps.
 :::
 
-::: position fen="r1bqkb1r/pp1pnppp/2p2n2/4N3/2B1P3/3P4/PPP2PPP/RNBQK2R b KQkq - 1 6" fleches="d8a5"
+::: position fen="r1bqkb1r/pp1pnppp/2p2n2/4N3/2B1P3/3P4/PPP2PPP/RNBQK2R b KQkq - 1 6" avant="e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 d2d3 c6e7 f3e5 c7c6 b5c4" suite="d8a5" fleches="d8a5"
 **Le piège Mortimer**, dans l'Espagnole aussi. Les Noirs ont reculé leur cavalier en e7, comme s'ils se trompaient. Les Blancs ont pris e5, puis …c6 a chassé le fou. Maintenant, …Da5+ attaque à la fois le roi et le cavalier e5 : une [[attaque double]].
 :::
 
@@ -118,7 +118,7 @@ Quelle question faut-il se poser quand l'adversaire offre une pièce ?
 
 # Pièges
 
-::: position fen="r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8" fleches="e5d3,e7e1"
+::: position fen="r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8" avant="d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 c1f4 b8c6 g1f3 f8b4 b1d2 d8e7 a2a3 g4e5 a3b4" fleches="e5d3,e7e1"
 **Le piège Kieninger**, dans le gambit de Budapest. Les Blancs viennent de prendre le fou b4 avec leur pion a. Dès que le cavalier quitte e5, la dame e7 cloue le pion e2 sur la colonne e : il ne pourra pas prendre en d3. Et le roi n'a aucune case de fuite.
 :::
 
@@ -132,7 +132,7 @@ Tu as les Noirs. Le piège Mortimer : ton pion c6 a chassé le fou. Récupère t
 
 # Limites
 
-::: position fen="r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6" fleches="c2c3,d2d4"
+::: position fen="r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6" avant="e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6g4 h2h3 h7h5" fleches="c2c3,d2d4"
 **Un piège n'est pas un plan.** Si l'adversaire ne mord pas, celui qui l'a tendu a souvent une moins bonne position. Ici, après …h5, les Blancs jouent c3 ou d4 et se retrouvent mieux. Tendre des pièges en jouant de mauvais coups, c'est jouer « à l'espoir ».
 :::
 

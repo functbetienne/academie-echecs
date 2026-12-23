@@ -102,7 +102,7 @@ La dame non plus n'est pas à l'abri d'une [[fourchette]]. Gagne-la.
 
 # Pièges
 
-::: position fen="rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3" eval="#"
+::: position fen="rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3" avant="f2f3 e7e5 g2g4 d8h4" eval="#"
 Le **[[mat-du-lion|mat du lion]]**, le plus rapide possible : après 1.f3 e5 2.g4??, **Dh4** est mat. Les deux pions avancés ont ouvert la diagonale du roi blanc.
 :::
 

@@ -26,19 +26,19 @@ D'où vient le nom de l'Écossaise ?
 
 # Théorie
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3" fleches="d4e5"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3" avant="e2e4 e7e5 g1f3 b8c6 d2d4" suite="e5d4" fleches="d4e5"
 **Ouvrir tout de suite.** Dans l'Espagnole, les Blancs mettent la pression sur e5 lentement. Ici, **3.d4** l'attaque directement avec un pion. Les Noirs n'ont pas de bon moyen de garder e5 : ils prennent, **3…exd4**, et les Blancs reprennent avec le cavalier.
 :::
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" fleches="c6d4"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4" fleches="c6d4"
 **Le bilan après 4.Cxd4.** Les Blancs ont un pion en e4 ; les Noirs n'ont plus de pion au centre. C'est un avantage d'espace. Mais le cavalier d4 est seul au milieu de l'échiquier, et les Noirs vont s'en servir : chaque coup qui l'attaque est un coup de [[développement]] gagné. Deux réponses principales : **4…Fc5**, qui attaque d4, et **4…Cf6**, qui attaque e4.
 :::
 
-::: position fen="r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq - 2 7" fleches="c5d4,f6d4,c6d4"
+::: position fen="r1b1k2r/ppppnppp/2n2q2/2b5/2BNP3/2P1B3/PP3PPP/RN1QK2R b KQkq - 2 7" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 f8c5 c1e3 d8f6 c2c3 g8e7 f1c4" fleches="c5d4,f6d4,c6d4"
 **Contre 4…Fc5 : défendre d4.** Après 5.Fe3 Df6 6.c3 Cge7 7.Fc4, trois pièces noires visent d4 (le fou c5, la dame f6, le cavalier c6). Les Blancs le tiennent avec le fou e3, le pion c3 et la dame. Le cavalier d4 ne doit jamais rester avec moins de défenseurs que d'attaquants.
 :::
 
-::: position fen="r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq - 0 6" fleches="e5f6"
+::: position fen="r1bqkb1r/p1pp1ppp/2p2n2/4P3/8/8/PPP2PPP/RNBQKB1R b KQkq - 0 6" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5" suite="d8e7 d1e2" fleches="e5f6"
 **Contre 4…Cf6 : chasser le cavalier.** Les Blancs échangent en c6 (5.Cxc6 bxc6), puis poussent **6.e5** : le pion chasse le cavalier f6. Les Noirs répondent par **6…De7!** : la dame attaque e5, sur la [[colonne]] e où se trouve aussi le roi blanc. Si les Blancs défendent mal ce pion, il tombe avec [[échec]] ; ils jouent donc 7.De2.
 
 **La méthode**, avec les Noirs :
@@ -76,15 +76,15 @@ Toute la ligne, coup par coup, jusqu'à la [[variante]] Mieses. Avance avec ▶ 
 - Le pion chasse encore le cavalier en gagnant de l'espace.
 :::
 
-::: position fen="r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8" fleches="c4d5" eval="="
+::: position fen="r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c2c4" fleches="c4d5" eval="="
 **La variante Mieses.** Après 6.e5 De7 7.De2 Cd5 **8.c4**, le cavalier d5 est encore chassé. Il recule en b6, et les Noirs jouent ensuite …a5 et …Fa6 contre le pion c4. Bilan : les Blancs ont de l'espace et le pion e5 gêne les Noirs ; les Noirs ont deux fous actifs et des cibles. La position est égale.
 :::
 
-::: position fen="r1bq1rk1/p4ppp/2p2n2/3p2B1/1b6/2NB4/PPP2PPP/R2Q1RK1 w - - 0 11" eval="="
+::: position fen="r1bq1rk1/p4ppp/2p2n2/3p2B1/1b6/2NB4/PPP2PPP/R2Q1RK1 w - - 0 11" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 f1d3 d7d5 e4d5 c6d5 e1g1 e8g8 c1g5 c7c6" eval="="
 **Les quatre cavaliers écossais.** Si les Blancs défendent e4 par 5.Cc3, les Noirs clouent ce cavalier : 5…Fb4. Après 6.Cxc6 bxc6 7.Fd3 d5 8.exd5 cxd5 9.O-O O-O 10.Fg5 c6, les Noirs ont un centre de pions (c6, d5), et les Blancs des pièces actives contre lui. La position est égale.
 :::
 
-::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 4 6" fleches="d3d1,c6d4"
+::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 4 6" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 f1d3" suite="c6d4" fleches="d3d1,c6d4"
 **Le défenseur caché.** Dans cette même ligne, si les Blancs jouent **6.Fd3?** au lieu de 6.Cxc6, le fou se place entre la dame d1 et le cavalier d4. La dame ne défend plus le cavalier : **6…Cxd4** gagne une pièce.
 :::
 
@@ -129,7 +129,7 @@ Combien de défenseurs le cavalier d4 doit-il avoir ?
 
 # Pièges
 
-::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 4 6" fleches="d1d4" eval="-+"
+::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 4 6" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 f1d3" fleches="d1d4" eval="-+"
 **Le fou qui bouche la colonne.** Le cavalier d4 n'était défendu que par la dame d1. En jouant 6.Fd3?, les Blancs ont placé leur propre fou sur la colonne d, entre la dame et le cavalier. Plus personne ne défend d4.
 :::
 
@@ -140,11 +140,11 @@ Tu as les Noirs. Les Blancs ont développé leur fou en d3. Remercie-les pour ce
 
 # Limites
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4" fleches="c4f7"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq - 1 4" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4" fleches="c4f7"
 **Ne pas reprendre en d4.** Dans le **gambit écossais**, les Blancs jouent 4.Fc4 au lieu de reprendre le pion. Ils visent f7 et se développent ; le pion d4 attendra. Les Noirs peuvent garder le pion un moment, mais ils doivent surveiller f7 comme dans l'Italienne.
 :::
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/8/4P3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 5" eval="="
+::: position fen="r1bqkbnr/pppp1ppp/2n5/8/4P3/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 5" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 c2c3 d4c3 b1c3" eval="="
 Le **gambit Göring** va plus loin : 4.c3 dxc3 5.Cxc3. Les Blancs ont donné un pion pour sortir leurs pièces plus vite et tenir le centre. La position est égale : le pion d'avance des Noirs compense leur retard de développement. Une ouverture « simple » peut donc devenir un [[gambit]] ; ce qui compte, c'est le temps.
 :::
 
@@ -209,7 +209,7 @@ Dans le gambit Göring, que reçoivent les Blancs pour le pion ?
 
 # À retenir
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" fleches="c6d4"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4" fleches="c6d4"
 **L'Écossaise** : 3.d4 exd4 4.Cxd4. Les Blancs ont de l'espace (le pion e4 contre aucun pion noir au centre), mais le cavalier d4 est une cible : les Noirs se développent en l'attaquant.
 :::
 
@@ -217,11 +217,11 @@ Dans le gambit Göring, que reçoivent les Blancs pour le pion ?
 **Contre 4…Fc5**, les Blancs défendent d4 avec Fe3 et c3. Compte toujours les attaquants et les défenseurs du cavalier d4.
 :::
 
-::: position fen="r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8" fleches="c4d5"
+::: position fen="r1b1kb1r/p1ppqppp/2p5/3nP3/2P5/8/PP2QPPP/RNB1KB1R b KQkq - 0 8" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c2c4" fleches="c4d5"
 **La variante Mieses** : 5.Cxc6 bxc6 6.e5 De7 7.De2 Cd5 8.c4. Le pion e5 donne de l'espace aux Blancs, et …De7 l'attaque ; les Noirs ont deux fous actifs.
 :::
 
-::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 4 6" fleches="d3d1,c6d4"
+::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2NB4/PPP2PPP/R1BQK2R b KQkq - 4 6" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 f1d3" fleches="d3d1,c6d4"
 **Un coup naturel peut couper une défense** : 6.Fd3? place le fou entre la dame et le cavalier d4, qui tombe.
 :::
 

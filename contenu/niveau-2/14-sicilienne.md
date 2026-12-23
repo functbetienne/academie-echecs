@@ -8,7 +8,7 @@ repertoire: true
 
 Contre 1.e4, toutes les ouvertures vues jusqu'ici répondaient par 1…e5 : un pion face à un pion, au [[centre]]. La Sicilienne refuse ce face-à-face. Avec **1…c5**, les Noirs surveillent d4 de côté, depuis l'aile dame.
 
-::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="c5d4"
+::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" avant="e2e4 c7c5" fleches="c5d4"
 L'idée est ancienne : des auteurs italiens la décrivent dès la fin du XVIᵉ siècle, et son nom rappelle les joueurs de Sicile. Pendant longtemps, on la juge pourtant un peu bizarre. Il faut attendre le XXᵉ siècle pour qu'elle devienne la réponse la plus jouée à 1.e4 au haut niveau. **Bobby Fischer** et **Garry Kasparov** en font leur arme favorite avec les Noirs.
 :::
 
@@ -26,7 +26,7 @@ Que fait le coup 1…c5 de la Sicilienne ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4"
+::: position fen="rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" avant="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4"
 **L'échange qui décide de tout.** Dans la Sicilienne ouverte, après 2.Cf3 d6 3.d4 cxd4 4.Cxd4, les Noirs ont échangé leur pion c contre le pion d blanc. Le bilan est simple : les Noirs ont **un pion central de plus** (d et e contre e seul), et une **[[colonne]] c à moitié ouverte**. Les Blancs ont **de l'avance de [[développement]]** et plus d'espace.
 :::
 
@@ -34,7 +34,7 @@ Que fait le coup 1…c5 de la Sicilienne ?
 **Les plans des deux camps.** Les Blancs attaquent souvent l'aile roi noire, parfois après avoir fait le grand [[roque]]. Les Noirs contre-attaquent à l'aile dame, sur la colonne c, avec …b5 et …Tc8. Les deux armées courent chacune vers un roi différent : c'est une course, et le premier arrivé gagne souvent.
 :::
 
-::: position fen="rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" fleches="f8g7"
+::: position fen="rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" avant="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6" fleches="f8g7"
 **Le Dragon.** Avec 5…g6, les Noirs placent leur fou en g7, d'où il regarde toute la grande [[diagonale]] jusqu'à b2. La silhouette des pions noirs, de d6 à h7, rappelle, dit-on, la constellation du Dragon. C'est l'arme la plus pointue de la Sicilienne.
 
 **La méthode**, avec les Noirs :
@@ -74,15 +74,15 @@ Toute la ligne, coup par coup, jusqu'à l'attaque yougoslave contre le Dragon. A
 - Le fou contrôle d5 et vise f7 : c'est l'attaque yougoslave.
 :::
 
-::: position fen="r1bq1rk1/pp2ppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/R3K2R b KQ - 4 9" eval="+="
+::: position fen="r1bq1rk1/pp2ppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/R3K2R b KQ - 4 9" avant="e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8 d1d2 b8c6 f1c4" eval="+="
 **L'attaque yougoslave.** Contre le Dragon, les Blancs jouent 6.Fe3 Fg7 7.f3 O-O 8.Dd2 Cc6 9.Fc4. Le pion f3 protège e4 et empêche …Cg4. Le plan est clair : grand roque, puis h4-h5 pour ouvrir la colonne h et échanger le fou g7 par Fh6. Les Noirs répondent par …Fd7, …Tc8 et …Ce5, vers le roi blanc.
 :::
 
-::: position fen="rnbqkb1r/pp1ppppp/8/3nP3/3p4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 5"
+::: position fen="rnbqkb1r/pp1ppppp/8/3nP3/3p4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 1 5" avant="e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 d2d4 c5d4 g1f3"
 **La voie tranquille : l'Alapin.** Ceux qui n'aiment pas les courses jouent 2.c3, pour reprendre en d4 avec un pion. Après 2…Cf6 3.e5 Cd5 4.d4 cxd4 5.Cf3, les Blancs gardent un pion au centre, mais les Noirs se développent sans souci. La Sicilienne laisse peu de chemins sans embûches.
 :::
 
-::: position fen="rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4"
+::: position fen="rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4" avant="e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3"
 **Le [[gambit]] Morra.** Avec 2.d4 cxd4 3.c3 dxc3 4.Cxc3, les Blancs donnent un pion pour un développement éclair. Les colonnes c et d s'ouvrent, et les Noirs doivent jouer avec précision. Le moteur rend le pion aux Noirs, mais la pratique rend souvent la partie aux Blancs.
 :::
 
@@ -205,7 +205,7 @@ Dans le gambit Morra, que reçoivent les Blancs contre leur pion ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="c5d4"
+::: position fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" avant="e2e4 c7c5" fleches="c5d4"
 **La Sicilienne** : 1…c5 surveille d4 de côté et refuse le face-à-face de 1…e5.
 :::
 

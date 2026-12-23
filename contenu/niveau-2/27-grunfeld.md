@@ -8,7 +8,7 @@ repertoire: true
 
 Certaines défenses tiennent le centre. La Grünfeld fait le contraire : elle l'offre tout entier aux Blancs, comme on offrirait une forteresse à un ennemi… avant de l'assiéger de tous les côtés.
 
-::: position fen="rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4" fleches="d5c4"
+::: position fen="rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5" fleches="d5c4"
 Elle doit son nom à l'Autrichien **Ernst Grünfeld**, qui l'introduit dans les tournois au début des années 1920. Son coup clé : **3…d5**, après 1.d4 Cf6 2.c4 g6 3.Cc3. Les Noirs défient tout de suite le centre avec un [[fianchetto]] en préparation, pour mieux échanger ce pion et laisser les Blancs seuls avec leurs pions centraux.
 :::
 
@@ -26,11 +26,11 @@ Que font les Noirs avec la Grünfeld ?
 
 # Théorie
 
-::: position fen="rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4" fleches="c4d5,f6d5"
+::: position fen="rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5" suite="c4d5 f6d5" fleches="c4d5,f6d5"
 **Le défi 3…d5.** Les Noirs ne craignent pas cxd5 : ils reprennent avec le cavalier (…Cxd5), puis l'échangent souvent contre le cavalier c3. Les Blancs obtiennent alors le [[centre]] rêvé, avec des pions en c3, d4 et e4.
 :::
 
-::: position fen="rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7" fleches="c7c5,g7d4"
+::: position fen="rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7" fleches="c7c5,g7d4"
 **L'assaut contre d4.** Après 4.cxd5 Cxd5 5.e4 Cxc3 6.bxc3 Fg7, le fou g7 vise d4. Viendront **…c5**, puis **…Cc6**, parfois …Fg4 pour enlever un défenseur. Trois, quatre pièces contre un seul pion : d4 est la cible de toute l'ouverture.
 
 **La méthode**, avec les Noirs :
@@ -39,7 +39,7 @@ Que font les Noirs avec la Grünfeld ?
 3. attaque d4 avec …c5, …Cc6 et le fou g7 ; roque tôt.
 :::
 
-::: position fen="r1bq1rk1/pp2ppbp/2n3p1/2p5/2BPP3/2P1B3/P3NPPP/R2Q1RK1 b - - 5 10" fleches="c5d4,c6d4,g7d4" eval="="
+::: position fen="r1bq1rk1/pp2ppbp/2n3p1/2p5/2BPP3/2P1B3/P3NPPP/R2Q1RK1 b - - 5 10" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7 f1c4 c7c5 g1e2 b8c6 c1e3 e8g8 e1g1" fleches="c5d4,c6d4,g7d4" eval="="
 **La variante d'échange.** Les Blancs défendent d4 avec Ce2 et Fe3 ; leur fou c4 vise f7. Les Noirs pressent d4 de partout. Si le centre blanc tient, il étouffera les Noirs ; s'il cède, le fou g7 balaiera tout. Pour l'instant, la balance est égale.
 :::
 
@@ -112,7 +112,7 @@ Après 4.cxd5, avec quoi les Noirs reprennent-ils ?
 
 # Pièges
 
-::: position fen="rnbqkb1r/ppp1pp1p/6p1/8/1n1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 1 6" fleches="d1a4,a4b4"
+::: position fen="rnbqkb1r/ppp1pp1p/6p1/8/1n1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 1 6" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5b4" suite="d1a4" fleches="d1a4,a4b4"
 **Le cavalier égaré.** Après 5.e4, le cavalier d5 doit choisir. S'il va en b4 pour attaquer a2, **6.Da4+** donne échec et attaque le cavalier en même temps. Une [[attaque double]] : la pièce aventureuse ne revient pas.
 :::
 
@@ -126,7 +126,7 @@ Le cavalier noir est parti en b4. Trouve l'échec qui le gagne.
 **Un centre qu'on laisse, c'est un centre qui peut avancer.** Si les Noirs tardent à l'attaquer, les Blancs poussent d5 ou e5 et gagnent beaucoup d'[[espace]]. La Grünfeld exige une précision constante : chaque coup lent est un cadeau.
 :::
 
-::: position fen="r2q1rk1/pp2ppbp/2n3p1/2p5/2BPP1b1/2P1BP2/P3N1PP/R2Q1RK1 b - - 0 11" fleches="f3g4"
+::: position fen="r2q1rk1/pp2ppbp/2n3p1/2p5/2BPP1b1/2P1BP2/P3N1PP/R2Q1RK1 b - - 0 11" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7 f1c4 c7c5 g1e2 b8c6 c1e3 e8g8 e1g1 c8g4 f2f3" fleches="f3g4"
 **Le fou cloueur doit se décider.** …Fg4 attaque le cavalier e2, qui défend d4. Mais si les Blancs jouent f3, le fou doit partir ou prendre. Rester sur place, c'est le perdre.
 :::
 
@@ -194,15 +194,15 @@ Qu'est-ce qu'une attaque à la découverte ?
 
 # À retenir
 
-::: position fen="rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4" fleches="d5c4"
+::: position fen="rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5" fleches="d5c4"
 **La Grünfeld** : 1.d4 Cf6 2.c4 g6 3.Cc3 d5. Les Noirs défient le centre, puis échangent au centre.
 :::
 
-::: position fen="rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7" fleches="g7d4,c7c5"
+::: position fen="rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7" fleches="g7d4,c7c5"
 **Le siège de d4** : fou g7, …c5, …Cc6, parfois …Fg4. Le grand centre blanc est une cible.
 :::
 
-::: position fen="rnbqkb1r/ppp1pp1p/6p1/8/1n1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 1 6" fleches="d1a4"
+::: position fen="rnbqkb1r/ppp1pp1p/6p1/8/1n1PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 1 6" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5b4" suite="d1a4" fleches="d1a4"
 **Le cavalier d5 ne s'aventure pas en b4** : Da4+ l'attrape.
 :::
 

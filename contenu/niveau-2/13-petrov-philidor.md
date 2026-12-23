@@ -12,7 +12,7 @@ Contre 2.Cf3, la plupart des joueurs défendent e5 avec un cavalier. Deux défen
 Au XVIIIᵉ siècle, **François-André Danican Philidor** est à la fois compositeur d'opéras et le plus fort joueur de son temps. Il écrit un livre resté célèbre, où il affirme que les pions sont l'âme des échecs. Sa défense, 2…d6, suit cette idée : un pion solide protège e5, et les pièces viendront ensuite. Philidor étonnait aussi le public en jouant plusieurs parties à la fois sans voir l'échiquier.
 :::
 
-::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" fleches="f6e4,f3e5"
+::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" avant="e2e4 e7e5 g1f3 g8f6" fleches="f6e4,f3e5"
 Au siècle suivant, le Russe **Alexandre Petrov** analyse une réponse plus insolente : 2…Cf6. Les Noirs ne défendent pas e5, ils attaquent e4. Les deux camps se menacent l'un l'autre, comme deux voisins qui s'empruntent mutuellement leur tondeuse. Cette défense, aussi appelée **partie russe**, est devenue l'une des plus solides du haut niveau : elle sert souvent à annuler avec les Noirs.
 :::
 
@@ -26,11 +26,11 @@ Quelle idée de Philidor sa défense 2…d6 met-elle en pratique ?
 
 # Théorie
 
-::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" fleches="f6e4,f3e5"
+::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" avant="e2e4 e7e5 g1f3 g8f6" suite="f3e5 d7d6 e5f3 f6e4" fleches="f6e4,f3e5"
 **La Petrov : la symétrie.** Après 2…Cf6, les Blancs prennent souvent 3.Cxe5. Les Noirs ne doivent pas reprendre tout de suite en e4 : ils jouent d'abord **3…d6**, qui chasse le cavalier, puis 4.Cf3 Cxe4. Le matériel est égal, et la position est très solide.
 :::
 
-::: position fen="rnbqkb1r/ppp2ppp/8/3p4/3Pn3/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 6" eval="="
+::: position fen="rnbqkb1r/ppp2ppp/8/3p4/3Pn3/3B1N2/PPP2PPP/RNBQK2R b KQkq - 1 6" avant="e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5 f1d3" eval="="
 **La ligne principale.** Après 5.d4 d5 6.Fd3, le cavalier noir e4 est bien installé, appuyé par le pion d5. Les Noirs développent leur fou (…Fe7 ou …Fd6), [[roque|roquent]], et la position reste équilibrée. Les Blancs ont seulement un léger avantage de trait.
 :::
 
@@ -74,11 +74,11 @@ La ligne qui suit montre ce qu'il ne faut pas faire avec les Noirs. Avance avec 
 - Les Blancs reprennent ; ils gardent un petit avantage.
 :::
 
-::: position fen="rnb1kb1r/ppp1qppp/8/4P3/4Q3/8/PPP2PPP/RNB1KB1R b KQkq - 0 7" eval="+="
+::: position fen="rnb1kb1r/ppp1qppp/8/4P3/4Q3/8/PPP2PPP/RNB1KB1R b KQkq - 0 7" avant="e2e4 e7e5 g1f3 g8f6 f3e5 f6e4 d1e2 d8e7 e2e4 d7d6 d2d4 d6e5 d4e5" eval="+="
 **La symétrie ne pardonne pas.** Si les Noirs prennent trop tôt (3…Cxe4), la colonne e devient dangereuse : après 4.De2 De7 5.Dxe4 d6 6.d4 dxe5 7.dxe5, les Blancs ont gardé un petit avantage. Les Noirs doivent répondre précisément (…Cc6) pour limiter les dégâts.
 :::
 
-::: position fen="rnbq1rk1/ppp1bppp/3p1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 b - - 6 7" fleches="f6e4" eval="="
+::: position fen="rnbq1rk1/ppp1bppp/3p1n2/8/2BNP3/2N5/PPP2PPP/R1BQ1RK1 b - - 6 7" avant="e2e4 e7e5 g1f3 d7d6 d2d4 e5d4 f3d4 g8f6 b1c3 f8e7 f1c4 e8g8 e1g1" suite="f6e4 c3e4 d6d5" fleches="f6e4" eval="="
 **Céder le centre.** Dans la Philidor avec 3…exd4 4.Cxd4 Cf6 5.Cc3 Fe7 6.Fc4 O-O 7.O-O, les Blancs ont plus d'espace, mais les Noirs ont une petite astuce : 7…Cxe4! 8.Cxe4 d5, et la [[fourchette]] de pion regagne la pièce. La position est égale.
 :::
 
@@ -122,7 +122,7 @@ Dans la Petrov, que font les Blancs après 3…Cxe4?! trop pressé ?
 
 # Pièges
 
-::: position fen="rnbqkb1r/ppp2ppp/8/3p4/4n3/5N2/PPPPQPPP/RNB1KB1R w KQkq - 0 6" fleches="e2e8" cases="e4"
+::: position fen="rnbqkb1r/ppp2ppp/8/3p4/4n3/5N2/PPPPQPPP/RNB1KB1R w KQkq - 0 6" avant="e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d1e2 d6d5" fleches="e2e8" cases="e4"
 **Le cavalier cloué.** Dans la Petrov, après 3…d6 4.Cf3 Cxe4, les Blancs jouent parfois 5.De2. Les Noirs doivent alors répondre …De7. Si, distraits, ils jouent **5…d5?**, le cavalier e4 est cloué devant le roi par la dame e2. Il suffit d'un pion pour l'attaquer.
 :::
 
@@ -131,7 +131,7 @@ Le cavalier noir est cloué. Attaque-le.
 > Indice : c'est un pion qui joue : un coup calme, sans prise ni échec.
 :::
 
-::: position fen="r1bqk2r/ppp2ppp/2p2n2/2b5/4P3/3P4/PPP2PPP/RNBQKB1R w KQkq - 1 6" fleches="c5f2"
+::: position fen="r1bqk2r/ppp2ppp/2p2n2/2b5/4P3/3P4/PPP2PPP/RNBQKB1R w KQkq - 1 6" avant="e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 d2d3 f8c5" suite="c1g5" fleches="c5f2"
 **Le [[gambit]] Stafford.** Certains joueurs noirs aiment le piège : 3.Cxe5 Cc6!? 4.Cxc6 dxc6 sacrifie un pion pour l'activité. Après 5.d3 Fc5 6.Fg5??, les Blancs croient clouer le cavalier f6. Mais le cavalier saute quand même en e4 : si le fou prend la dame, les Noirs prennent en f2 avec échec, et le roi blanc tombe dans un filet.
 :::
 
@@ -145,11 +145,11 @@ Dans le gambit Stafford, après 5.d3 Fc5, pourquoi 6.Fg5?? est-il une erreur ?
 
 # Limites
 
-::: position fen="rnbq1b1r/ppp2kpp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKB1R b KQ - 0 5" cases="f7"
+::: position fen="rnbq1b1r/ppp2kpp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKB1R b KQ - 0 5" avant="e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f7 e8f7 d2d4" cases="f7"
 **Le gambit Cochrane.** Contre la Petrov, certains Blancs sacrifient un cavalier : 3.Cxe5 d6 4.Cxf7!? Rxf7 5.d4. Ils ont deux pions et un roi noir découvert contre une pièce. Le moteur préfère les Noirs, mais en partie rapide, défendre ce roi demande du sang-froid.
 :::
 
-::: position fen="rnbqkbnr/ppp3pp/4P3/3p2N1/4p3/8/PPP2PPP/RNBQKB1R b KQkq - 0 6"
+::: position fen="rnbqkbnr/ppp3pp/4P3/3p2N1/4p3/8/PPP2PPP/RNBQKB1R b KQkq - 0 6" avant="e2e4 e7e5 g1f3 d7d6 d2d4 f7f5 d4e5 f5e4 f3g5 d6d5 e5e6"
 **La Philidor n'aime pas l'aventure.** Les Noirs qui veulent la rendre agressive avec 3…f5 (le [[contre-gambit]] Philidor) affaiblissent leur roi : après 4.dxe5 fxe4 5.Cg5 d5 6.e6, le pion blanc s'enfonce dans le camp noir, et les Blancs ont un net avantage. Une défense solide ne se transforme pas en attaque par la seule volonté.
 :::
 
@@ -217,7 +217,7 @@ Pourquoi la Petrov est-elle appréciée au haut niveau ?
 
 # À retenir
 
-::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" fleches="f6e4"
+::: position fen="rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" avant="e2e4 e7e5 g1f3 g8f6" suite="f3e5 d7d6" fleches="f6e4"
 **La Petrov** : 2…Cf6 contre-attaque e4. Après 3.Cxe5, joue 3…d6 avant de prendre e4.
 :::
 

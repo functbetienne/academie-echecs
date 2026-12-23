@@ -8,7 +8,7 @@ repertoire: true
 
 La Scandinave est peut-être la plus ancienne défense connue. Dans l'une des toutes premières parties enregistrées avec les règles modernes, jouée à **Valence vers 1475**, les Noirs répondent déjà à 1.e4 par **1…d5**.
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="d5e4"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" avant="e2e4 d7d5" fleches="d5e4"
 Son nom vient des joueurs scandinaves qui l'ont étudiée à la fin du XIXᵉ siècle. Elle a longtemps eu mauvaise presse : sortir sa dame si tôt, n'est-ce pas offrir des temps à l'adversaire ? Pourtant, en 1995, **Viswanathan Anand** l'essaie contre Kasparov en championnat du monde, et de nombreux grands maîtres la jouent aujourd'hui, Magnus Carlsen compris.
 :::
 
@@ -26,11 +26,11 @@ Que fait le coup 1…d5 de la Scandinave ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="e4d5"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" avant="e2e4 d7d5" suite="e4d5" fleches="e4d5"
 **L'échange presque forcé.** Après 1…d5, les Blancs prennent presque toujours : 2.exd5. Les Noirs reprennent soit avec la dame (**2…Dxd5**), soit plus tard avec le cavalier (**2…Cf6**).
 :::
 
-::: position fen="rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4" fleches="c3d5"
+::: position fen="rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4" avant="e2e4 d7d5 e4d5 d8d5 b1c3 d5a5" fleches="c3d5"
 **La dame sort, puis se met à l'abri.** Après 2…Dxd5 3.Cc3, la dame est chassée avec gain de temps. Elle choisit sa retraite : **3…Da5**, d'où elle cloue parfois le cavalier c3 et surveille e5 ; ou **3…Dd6**, plus moderne, près du centre. Les Noirs ont perdu un temps, mais ils n'ont aucune faiblesse.
 :::
 
@@ -68,11 +68,11 @@ Toute la ligne, coup par coup. Avance avec ▶ et lis chaque commentaire.
 - Les Blancs posent la question au fou.
 :::
 
-::: position fen="rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6" fleches="g4f3"
+::: position fen="rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N1P/PPP2PP1/R1BQKB1R b KQkq - 0 6" avant="e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c8g4 h2h3" fleches="g4f3"
 **La ligne principale.** Après 3…Da5 4.d4 Cf6 5.Cf3 Fg4 6.h3, les Blancs posent la question au fou. Les Noirs peuvent l'échanger (…Fxf3) ou le garder (…Fh5). Les Blancs gardent un léger avantage d'espace, mais les Noirs sont solides.
 :::
 
-::: position fen="rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3"
+::: position fen="rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3" avant="e2e4 d7d5 e4d5 g8f6"
 **2…Cf6 : reprendre plus tard.** Les Noirs ne se pressent pas : le cavalier reprendra en d5. Si les Blancs veulent garder leur pion avec c4, les Noirs peuvent jouer …c6 et offrir un pion pour un développement rapide. Si les Blancs jouent 3.d4, le cavalier reprend en d5 et les Noirs se développent normalement.
 :::
 
@@ -116,7 +116,7 @@ Dans la Scandinave, à quelle défense la structure noire ressemble-t-elle souve
 
 # Pièges
 
-::: position fen="rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8" fleches="c3d5,d2a5"
+::: position fen="rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8" suite="c3d5" fleches="c3d5,d2a5"
 **Le cavalier qui se démasque.** Les Blancs jouent **8.Cd5**. Le cavalier s'offre : il attaque le cavalier f6, et surtout il démasque le fou d2 contre la dame a5. Les Noirs ne peuvent pas prendre ce cavalier sans perdre leur dame : la simple retraite …Dd8 suffit, mais toute gourmandise coûte la dame.
 :::
 
@@ -199,7 +199,7 @@ Quel champion indien a essayé la Scandinave contre Kasparov en 1995 ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" fleches="d5e4"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" avant="e2e4 d7d5" suite="e4d5" fleches="d5e4"
 **La Scandinave** : 1…d5 attaque e4 tout de suite. Après 2.exd5, les Noirs reprennent avec la dame ou plus tard avec le cavalier.
 :::
 

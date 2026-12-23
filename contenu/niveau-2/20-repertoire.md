@@ -28,11 +28,11 @@ Un répertoire répond à une question simple : **que joues-tu dans chaque situa
 
 La réponse à 1.d4 viendra avec les prochaines parties du niveau. Et quand l'adversaire choisit une défense que tu n'as pas étudiée, les principes du début de ce niveau te guident.
 
-::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4"
+::: position fen="r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4" avant="e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4"
 **Premier critère : ton style.** Si tu aimes les positions ouvertes, où les pièces s'activent vite et où le calcul décide, choisis des ouvertures qui ouvrent le [[centre]] : l'Écossaise, le Gambit du roi, la Sicilienne. Ici, après 4.Cxd4 dans l'Écossaise, les lignes sont déjà ouvertes.
 :::
 
-::: position fen="rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3"
+::: position fen="rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3" avant="e2e4 e7e6 d2d4 d7d5 e4e5"
 Si tu préfères les positions fermées, où l'on manœuvre longtemps derrière ses pions, choisis la Française ou la Caro-Kann. Ici, après 3.e5 dans la Française, la [[structure de pions]] décide déjà des plans : chaque camp sait de quel côté il attaquera.
 :::
 
@@ -62,7 +62,7 @@ Tu aimes les positions calmes et tu n'as pas envie d'apprendre beaucoup de théo
 **Bruno aime comprendre avant d'agir.** Avec les Blancs, il joue l'Espagnole, où l'on manœuvre longtemps. Avec les Noirs, il joue la Caro-Kann : ici, son fou est sorti en f5 avant …e6, et sa position n'a aucune faiblesse. Ses parties sont plus longues, mais il les comprend.
 :::
 
-::: position fen="rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+::: position fen="rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4" avant="e2e4 d7d5 e4d5 d8d5 b1c3 d5a5"
 **Et si tu veux surprendre ?** La Scandinave, ici après 3…Da5, ou la Viennoise avec les Blancs : moins jouées, faciles à apprendre, elles sortent l'adversaire de ses habitudes. Leur défaut : un adversaire bien préparé les connaît aussi.
 :::
 
@@ -98,7 +98,7 @@ Tu joues l'Italienne. Ton adversaire répond à 2.Cf3 par 2…Cf6 au lieu de 2�
 
 **Piège n° 2 : trop d'ouvertures.** Changer d'ouverture à chaque partie, c'est rester débutant partout. Garde les mêmes quelques mois, au moins.
 
-::: position fen="r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="d4f3"
+::: position fen="r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" avant="e2e4 e7e5 g1f3 b8c6 f1c4 c6d4" suite="f3e5 d8g5" fleches="d4f3"
 **Piège n° 3 : croire que l'adversaire joue « normalement ».** Tu joues l'Italienne, et les Noirs répondent 3…Cd4 : le cavalier saute au centre et laisse e5 sans défense. Prendre 4.Cxe5? paraît gratuit. Mais 4…Dg5! attaque à la fois le cavalier e5 et le pion g2 : le pion gagné attire les ennuis. Le réflexe sain est 4.Cxd4, qui échange le cavalier aventureux.
 :::
 
@@ -191,7 +191,7 @@ Un répertoire : **peu d'ouvertures, connues à fond**. Une avec les Blancs, une
 **Positions fermées**, manœuvres et plans : la Française, la Caro-Kann.
 :::
 
-::: position fen="r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="d4f3"
+::: position fen="r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" avant="e2e4 e7e5 g1f3 b8c6 f1c4 c6d4" suite="f3e5 d8g5" fleches="d4f3"
 Le répertoire ne dispense pas de réfléchir : après 3…Cd4, **4.Cxe5? Dg5!** ; le réflexe sain est 4.Cxd4.
 :::
 

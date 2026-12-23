@@ -26,15 +26,15 @@ Que veut dire *Giuoco Piano* ?
 
 # Théorie
 
-::: position fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="c4f7,c5f2"
+::: position fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5" fleches="c4f7,c5f2"
 **Deux fous face à face.** Après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5, chaque fou vise le point faible de l'autre camp : f7 pour les Blancs, f2 pour les Noirs. Le cavalier f3 attaque e5, que le cavalier c6 défend. La position est symétrique ; c'est aux Blancs, qui ont le trait, de proposer un plan.
 :::
 
-::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5" fleches="c3d4,f6e4"
+::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6" fleches="c3d4,f6e4"
 **Le plan des Blancs : c3, puis d4.** Le pion c3 prépare d4. Une fois d4 joué, le pion attaque e5 et le fou c5 ; si les Noirs échangent en d4, les Blancs reprennent avec le pion c et ont deux pions côte à côte au [[centre]], en e4 et d4. Les Noirs répondent par **4…Cf6** : le cavalier attaque e4, que plus aucun pion ne pourra défendre une fois le pion d parti en d4.
 :::
 
-::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6" fleches="d4c5"
+::: position fen="r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4" suite="c5b4" fleches="d4c5"
 **Le fou c5 est attaqué : il doit gagner un temps en partant.** Après 5.d4 exd4 6.cxd4, le pion d4 chasse le fou. S'il recule simplement (6…Fb6?), les pions blancs avancent : 7.d5 ou 7.e5 chasse un cavalier, et l'autre pion suit. La bonne réponse est **6…Fb4+** : le fou s'échappe avec [[échec]], et les Blancs perdent un [[temps]] à parer.
 
 **La méthode**, avec les Noirs :
@@ -77,15 +77,15 @@ Toute la ligne, du premier coup jusqu'à la position clé. Avance avec ▶ et li
 - Le coup clé : le pion frappe e4 et le fou c4 avant que les Blancs n'avancent.
 :::
 
-::: position fen="r1bqk2r/ppp2ppp/2n2n2/3p4/2BPP3/5N2/PP1N1PPP/R2QK2R w KQkq - 0 9" fleches="d5e4,d5c4"
+::: position fen="r1bqk2r/ppp2ppp/2n2n2/3p4/2BPP3/5N2/PP1N1PPP/R2QK2R w KQkq - 0 9" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4 c1d2 b4d2 b1d2 d7d5" fleches="d5e4,d5c4"
 **La ligne principale.** Après 6…Fb4+ 7.Fd2 Fxd2+ 8.Cbxd2, les Noirs ont échangé leur fou contre le fou c1. Ils frappent alors le centre : **8…d5!**. Le pion attaque e4 et le fou c4 en même temps. Sans ce coup, les Blancs joueraient e5 ou d5 et étoufferaient le camp noir.
 :::
 
-::: position fen="r1bqk2r/ppp2ppp/2n5/3n4/2BP4/1Q3N2/PP1N1PPP/R3K2R b KQkq - 1 10" fleches="b3b7,c4d5"
+::: position fen="r1bqk2r/ppp2ppp/2n5/3n4/2BP4/1Q3N2/PP1N1PPP/R3K2R b KQkq - 1 10" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4 c1d2 b4d2 b1d2 d7d5 e4d5 f6d5 d1b3" suite="c6e7" fleches="b3b7,c4d5"
 Après **9.exd5 Cxd5 10.Db3**, la dame blanche se place derrière le fou c4 et renforce son attaque sur le cavalier d5, tout en visant le pion b7. Les Noirs répondent par **10…Cce7** : le second cavalier vient protéger d5, et il libère la route du pion c.
 :::
 
-::: position fen="r1bq1rk1/ppp1nppp/8/3n4/2BP4/1Q3N2/PP1N1PPP/R4RK1 w - - 4 12" cases="d4" eval="="
+::: position fen="r1bq1rk1/ppp1nppp/8/3n4/2BP4/1Q3N2/PP1N1PPP/R4RK1 w - - 4 12" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4 c1d2 b4d2 b1d2 d7d5 e4d5 f6d5 d1b3 c6e7 e1g1 e8g8" cases="d4" eval="="
 Après **11.O-O O-O**, voici le bilan. Le pion d4 blanc est un [[pion-isole|pion isolé]] : aucun pion voisin ne pourra jamais le défendre. En échange, il donne aux Blancs de l'espace et des cases pour leurs pièces (e5, c5). Les Blancs veulent attaquer avant que la faiblesse ne compte ; les Noirs veulent échanger les pièces, puis gagner le pion. La position est égale.
 :::
 
@@ -130,7 +130,7 @@ Dans le *Giuoco Pianissimo*, pourquoi les Blancs jouent-ils h3 ?
 
 # Pièges
 
-::: position fen="r1bqk2r/pppp1ppp/1bn5/4P3/2B1n3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 7" fleches="d1d5,d5f7,d5e4" eval="+-"
+::: position fen="r1bqk2r/pppp1ppp/1bn5/4P3/2B1n3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 7" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 c5b6 d4e5 f6e4" suite="d1d5" fleches="d1d5,d5f7,d5e4" eval="+-"
 **Le pion de trop.** Après 4.c3 Cf6 5.d4, les Noirs ont joué 5…Fb6, puis, après 6.dxe5, ils ont pris le pion e4 avec le cavalier. Le pion semblait offert. Mais **7.Dd5!** attaque deux choses à la fois : f7, où la dame et le fou c4 menacent le mat, et le cavalier e4. Les Noirs parent le mat et perdent le cavalier.
 :::
 
@@ -141,11 +141,11 @@ Les Noirs ont cueilli le pion e4. Montre-leur ce qu'il coûtait.
 
 # Limites
 
-::: position fen="r1bqk1nr/pppp1ppp/2n5/b7/2BpP3/2P2N2/P4PPP/RNBQ1RK1 b kq - 1 7" eval="="
+::: position fen="r1bqk1nr/pppp1ppp/2n5/b7/2BpP3/2P2N2/P4PPP/RNBQ1RK1 b kq - 1 7" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3 b4a5 d2d4 e5d4 e1g1" eval="="
 **Le jeu tranquille peut devenir une tempête.** Dans le gambit Evans (4.b4), les Blancs donnent le pion b pour gagner le temps de jouer c3 et d4 en attaquant le fou. Ici, après 4…Fxb4 5.c3 Fa5 6.d4 exd4 7.O-O, ils ont deux pions de moins pour l'instant, mais un [[développement]] rapide et des lignes ouvertes vers le roi noir. La position reste égale : le matériel d'avance compense le retard des Noirs.
 :::
 
-::: position fen="r1bqk2r/pppp1ppp/2n5/8/2BP4/2b2N2/P4PPP/R1BQ1RK1 w kq - 0 10" eval="+-"
+::: position fen="r1bqk2r/pppp1ppp/2n5/8/2BP4/2b2N2/P4PPP/R1BQ1RK1 w kq - 0 10" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4 b1c3 f6e4 e1g1 e4c3 b2c3 b4c3" eval="+-"
 L'échec 6…Fb4+ a aussi son piège. Si les Blancs répondent **7.Cc3** et laissent prendre le pion e4 (7…Cxe4 8.O-O), le jeu s'ouvre vite. Après 8…Cxc3 9.bxc3, le coup gourmand **9…Fxc3?** prend encore un pion, mais laisse le roi noir au centre face à toutes les pièces blanches. Ici, les Blancs ont une attaque gagnante. Le bon coup était **9…d5!**, qui rend du matériel pour fermer la diagonale de f7.
 :::
 
@@ -211,11 +211,11 @@ Qui a inventé, vers 1827, un gambit dans l'Italienne ?
 
 # À retenir
 
-::: position fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" fleches="c4f7,c5f2"
+::: position fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5" fleches="c4f7,c5f2"
 **L'Italienne** : 1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5. Les deux fous visent f7 et f2. Le plan blanc est c3, puis d4, pour avoir deux pions au centre.
 :::
 
-::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7" fleches="b4e1"
+::: position fen="r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4" fleches="b4e1"
 **Contre c3 et d4**, les Noirs attaquent e4 avec …Cf6, échangent en d4 et font partir le fou attaqué avec l'échec …Fb4+. Un fou qui recule sans échec laisse les pions blancs avancer.
 :::
 

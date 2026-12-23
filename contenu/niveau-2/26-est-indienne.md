@@ -26,15 +26,15 @@ Quelle est l'idée de l'Est-indienne ?
 
 # Théorie
 
-::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5" fleches="g7d4,e7e5"
+::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6" fleches="g7d4,e7e5"
 **Le fianchetto et le coup …d6.** Le fou g7 vise d4 sur la grande [[diagonale]]. Le pion d6 prépare **…e5**, le coup qui défie le centre blanc. Sans lui, les Noirs seraient simplement étouffés par l'espace blanc ; avec lui, le combat commence.
 :::
 
-::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" fleches="c4c5,f7f5"
+::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7" fleches="c4c5,f7f5"
 **Le centre bloqué.** Souvent, les Blancs répondent à …e5 par **d5** : le centre se ferme. Les [[chaîne de pions|chaînes de pions]] indiquent alors où attaquer : chaque camp attaque du côté où sa chaîne pointe. La chaîne blanche (c4-d5) pointe vers l'aile dame : les Blancs pousseront c5. La chaîne noire (d6-e5) pointe vers l'aile roi : les Noirs pousseront …f5, puis …f4 et …g5.
 :::
 
-::: position fen="r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 w - - 0 11" fleches="f5f4,g6g5,c4c5"
+::: position fen="r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 w - - 0 11" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7 f3e1 f6d7 e1d3 f7f5" fleches="f5f4,g6g5,c4c5"
 **La course.** Les Noirs déplacent leurs cavaliers (…Ce7, …Cd7) pour libérer la route du pion f. Les Blancs préparent c5 avec Ce1-d3. Qui ouvre le premier gagne souvent l'initiative.
 
 **La méthode**, avec les Noirs :
@@ -77,11 +77,11 @@ La ligne classique, jusqu'au début de la course. Avance avec ▶ et lis chaque 
 - La course commence : …f5 attaque e4, …f4 et …g5 suivront.
 :::
 
-::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQkq - 0 5" fleches="f2f3,c1e3"
+::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2P2/PP4PP/R1BQKBNR b KQkq - 0 5" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 f2f3" fleches="f2f3,c1e3"
 **La Sämisch : 5.f3.** Les Blancs renforcent e4 et préparent Fe3, Dd2, parfois le grand roque et une attaque avec g4 et h4. Le pion f3 enlève aussi la case g4 aux pièces noires. Ici, les rôles peuvent s'inverser : c'est le roi noir qui subit l'attaque.
 :::
 
-::: position fen="r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 8" fleches="d5c6"
+::: position fen="r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 8" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5" fleches="d5c6"
 **Le cavalier chassé.** Après 8.d5, le cavalier c6 doit partir tout de suite : il est attaqué par un pion. Sa bonne case est e7, en route vers l'aile roi. Ailleurs, il risque de se perdre.
 :::
 
@@ -117,7 +117,7 @@ Pourquoi les Noirs jouent-ils …d6 dans l'Est-indienne ?
 
 # Pièges
 
-::: position fen="r1bq1rk1/ppp2pbp/3p1np1/n2Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" fleches="b2b4"
+::: position fen="r1bq1rk1/ppp2pbp/3p1np1/n2Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6a5" suite="b2b4" fleches="b2b4"
 **Le cavalier sur le bord.** Après 8.d5, le cavalier part parfois en a5 pour attaquer c4. Erreur : **9.b4!** et le cavalier n'a plus aucune case. Un cavalier sur le bord, dit le proverbe, est un cavalier triste ; celui-ci est surtout un cavalier perdu.
 :::
 
@@ -127,7 +127,7 @@ Le cavalier noir est parti en a5 pour attaquer ton pion c4. Montre-lui qu'il n'y
 
 # Limites
 
-::: position fen="r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 8" fleches="f6e4,d5c6"
+::: position fen="r1bq1rk1/ppp2pbp/2np1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 8" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5" suite="f6e4 c3e4" fleches="f6e4,d5c6"
 **L'audace a ses limites.** Contre 8.d5, le coup …Cxe4?! semble astucieux : le cavalier prend un pion central et compte sur le fou g7. Mais après 9.Cxe4, le pion d5 attaque aussi le cavalier c6 : les Noirs ne peuvent pas tout récupérer. Une contre-attaque doit être calculée, pas seulement osée.
 :::
 
@@ -199,19 +199,19 @@ Quel coup noir défie le centre blanc dans l'Est-indienne ?
 
 # À retenir
 
-::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5" fleches="g7d4"
+::: position fen="rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6" fleches="g7d4"
 **L'Est-indienne** : …Cf6, …g6, …Fg7, …d6, puis …e5. Les Blancs ont le centre ; les Noirs le défient.
 :::
 
-::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" fleches="c4c5,f7f5"
+::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7" fleches="c4c5,f7f5"
 **Centre bloqué par d5** : on attaque là où pointe sa chaîne. Les Blancs à l'aile dame (c5), les Noirs à l'aile roi (…f5).
 :::
 
-::: position fen="r1bq1rk1/ppp2pbp/3p1np1/n2Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" fleches="b2b4"
+::: position fen="r1bq1rk1/ppp2pbp/3p1np1/n2Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6a5" suite="b2b4" fleches="b2b4"
 **Après d5, le cavalier c6 va en e7**. En a5, b4 l'enferme.
 :::
 
-::: position fen="r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 w - - 0 11" fleches="f5f4,g6g5"
+::: position fen="r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 w - - 0 11" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7 f3e1 f6d7 e1d3 f7f5" fleches="f5f4,g6g5"
 **La course** : …f5, …f4, …g5 contre c5 et l'ouverture de la colonne c. Qui ouvre le premier prend l'initiative.
 :::
 

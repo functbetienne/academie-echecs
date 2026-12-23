@@ -8,11 +8,11 @@ repertoire: true
 
 Jusqu'ici, toutes tes ouvertures commençaient par 1.e4. Voici l'autre royaume : **1.d4**. Le pion d4, contrairement au pion e4, est protégé dès le départ par la dame. Les parties y sont plus lentes, plus stratégiques : on y bâtit plus qu'on n'y charge.
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" fleches="c4d5"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" avant="d2d4 d7d5 c2c4" fleches="c4d5"
 Après 1.d4 d5, le coup **2.c4** offre un pion : c'est le **[[gambit]] dame**. On le trouve déjà dans un manuscrit de la fin du XVᵉ siècle, le manuscrit de Göttingen. Le mot « gambit » est un peu trompeur : si les Noirs prennent, ils ne pourront pas garder ce pion bien longtemps.
 :::
 
-::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="e6d5"
+::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 e7e6" fleches="e6d5"
 La réponse la plus classique est **2…e6** : les Noirs refusent le cadeau et soutiennent leur pion d5. En 1927, à Buenos Aires, **Capablanca** et **Alekhine** se disputent le titre mondial ; presque toutes les parties du match commencent ainsi. La solidité devient un art. Et, en 2020, une série télévisée emprunte même son titre au gambit dame : preuve qu'une ouverture de manuscrit peut finir sur les écrans.
 :::
 
@@ -26,15 +26,15 @@ Que font les Noirs avec 2…e6 dans le Gambit dame refusé ?
 
 # Théorie
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" fleches="c4d5"
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" avant="d2d4 d7d5 c2c4" fleches="c4d5"
 **Pourquoi 2.c4 ?** Le pion c4 attaque d5, le pilier noir du [[centre]]. Si les Noirs le laissent partir (2…dxc4), les Blancs pourront jouer e4 et occuper tout le centre. C'est un gambit sans vrai risque : le pion c4 se récupère presque toujours.
 :::
 
-::: position fen="rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4" fleches="g5f6,f6d5"
+::: position fen="rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5" suite="f8e7" fleches="g5f6,f6d5"
 **La pression sur d5.** Après 2…e6 3.Cc3 Cf6 4.Fg5, les Blancs attaquent d5 deux fois (pion c4, cavalier c3) et menacent d'enlever un défenseur : le fou g5 vise le cavalier f6, qui protège d5. Le [[clouage]] sur la dame est léger, mais réel. Les Noirs répondent tranquillement : …Fe7, qui retire la dame de la ligne du fou, puis le petit [[roque]].
 :::
 
-::: position fen="r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7" fleches="e6c8"
+::: position fen="r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7" fleches="e6c8"
 **Le grand problème des Noirs : le fou c8.** Après 4…Fe7 5.e3 0-0 6.Cf3 Cbd7, toutes les pièces noires sont sorties, sauf une : le fou c8. Le pion e6, qui tient d5, lui ferme sa [[diagonale]]. C'est le prix de la solidité.
 
 **La méthode**, avec les Noirs :
@@ -43,7 +43,7 @@ Que font les Noirs avec 2…e6 dans le Gambit dame refusé ?
 3. ouvre enfin la diagonale du fou c8 en poussant …e5 (ou …c5).
 :::
 
-::: position fen="r1b2rk1/pp1nqppp/2p5/4p3/2BP4/2R1PN2/PP3PPP/3Q1RK1 w - - 0 13" fleches="c8h3" eval="="
+::: position fen="r1b2rk1/pp1nqppp/2p5/4p3/2BP4/2R1PN2/PP3PPP/3Q1RK1 w - - 0 13" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7 a1c1 c7c6 f1d3 d5c4 d3c4 f6d5 g5e7 d8e7 e1g1 d5c3 c1c3 e6e5" fleches="c8h3" eval="="
 **La manœuvre libératrice.** On l'attribue à Capablanca : …dxc4, puis …Cd5, qui échange deux paires de pièces, puis **…e5**. Le pion e5 frappe d4, et le fou c8 respire enfin. Moins de pièces, plus d'air : la position est égale.
 :::
 
@@ -85,7 +85,7 @@ La ligne classique, jusqu'à la manœuvre libératrice. Avance avec ▶ et lis c
 - Le pion e5 ouvre la diagonale du fou c8 : les Noirs sont libres.
 :::
 
-::: position fen="rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5" fleches="c4d5,e6d5"
+::: position fen="rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c4d5 e6d5" fleches="c4d5,e6d5"
 **L'échange, une autre idée.** Les Blancs peuvent aussi échanger tout de suite : 3.Cc3 Cf6 4.cxd5 exd5. Le fou c8 noir est libéré, mais les Blancs ont fixé la [[structure de pions]]. La [[colonne à moitié ouverte]] c leur appartient.
 :::
 
@@ -125,7 +125,7 @@ Dans la ligne classique, pourquoi les Noirs jouent-ils …Fe7 contre 4.Fg5 ?
 
 # Pièges
 
-::: position fen="r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6" fleches="c3d5,f6d5"
+::: position fen="r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 b8d7 c4d5 e6d5" suite="c3d5 f6d5 g5d8 f8b4" fleches="c3d5,f6d5"
 **Le piège de l'éléphant.** Après 3.Cc3 Cf6 4.Fg5 Cbd7 5.cxd5 exd5, le pion d5 semble ne tenir qu'à un fil : le cavalier f6 est cloué, croit-on. Les Blancs gourmands jouent **6.Cxd5??**. Erreur : le cavalier f6 n'est pas vraiment cloué. Il prend en d5, et si 7.Fxd8, l'échec …Fb4+ rend la dame. Les Blancs y laissent une pièce. Remercie-les.
 :::
 
@@ -136,11 +136,11 @@ Les Blancs viennent de prendre en d5 avec leur cavalier. Ton cavalier f6 n'est p
 
 # Limites
 
-::: position fen="rnbqkbnr/ppp2ppp/8/3pp3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="e5d4"
+::: position fen="rnbqkbnr/ppp2ppp/8/3pp3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 e7e5" suite="d4e5 d5d4" fleches="e5d4"
 **Le gambit dame ne se refuse pas toujours poliment.** Avec 2…e5, le **[[contre-gambit]] Albin**, les Noirs rendent la politesse : ils offrent un pion à leur tour. Après 3.dxe5 d4, le pion d4 gêne beaucoup les Blancs. Il ne faut pas s'en approcher à la légère.
 :::
 
-::: position fen="rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq - 0 6" fleches="e3f2"
+::: position fen="rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR w KQkq - 0 6" avant="d2d4 d7d5 c2c4 e7e5 d4e5 d5d4 e2e3 f8b4 c1d2 d4e3" suite="d2b4 e3f2 e1e2 f2g1n" fleches="e3f2"
 **Le piège de Lasker.** On l'attribue à Emanuel Lasker. Après 3.dxe5 d4 4.e3? Fb4+ 5.Fd2 dxe3, le coup naturel **6.Fxb4??** perd tout : 6…exf2+ 7.Re2 et le pion prend en g1 en devenant… un **cavalier**, avec échec. Une dame en g1 serait plus forte sur le papier, mais sans échec ; le cavalier, lui, gagne un temps et la partie. La [[promotion]] la plus modeste est parfois la meilleure.
 :::
 
@@ -208,15 +208,15 @@ Qu'appelle-t-on l'attaque de minorité ?
 
 # À retenir
 
-::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" fleches="e6d5"
+::: position fen="rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 e7e6" fleches="e6d5"
 **Le Gambit dame refusé** : 1.d4 d5 2.c4 e6. Les Noirs refusent le pion et soutiennent d5. Solide, mais leur fou c8 est enfermé par e6.
 :::
 
-::: position fen="r1b2rk1/pp1nqppp/2p5/4p3/2BP4/2R1PN2/PP3PPP/3Q1RK1 w - - 0 13" fleches="c8h3"
+::: position fen="r1b2rk1/pp1nqppp/2p5/4p3/2BP4/2R1PN2/PP3PPP/3Q1RK1 w - - 0 13" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7 a1c1 c7c6 f1d3 d5c4 d3c4 f6d5 g5e7 d8e7 e1g1 d5c3 c1c3 e6e5" fleches="c8h3"
 **La manœuvre libératrice** : …dxc4, …Cd5 pour échanger, puis …e5. Le fou c8 respire, la position s'équilibre.
 :::
 
-::: position fen="r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6" fleches="c3d5"
+::: position fen="r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 b8d7 c4d5 e6d5" suite="c3d5 f6d5 g5d8 f8b4" fleches="c3d5"
 **Le piège de l'éléphant** : le cavalier f6 n'est pas vraiment cloué. 6.Cxd5?? Cxd5 7.Fxd8 Fb4+ rend la dame et coûte une pièce.
 :::
 

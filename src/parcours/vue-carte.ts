@@ -5,6 +5,7 @@ import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progres
 import type { Etat, Progression } from '../progression/types';
 import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
 import { modulePrecedent } from '../rappel/rappel';
+import { avisEchiquier, MODULE_ECHIQUIER } from './avis-echiquier';
 import { aReviser, prochaineRevision } from '../revision/revision';
 import { ouverturesProposees } from '../repertoire/repertoire';
 
@@ -206,7 +207,9 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   carte.appendChild(apparence);
 
   // ——— Niveaux ———
+  const avis = avisEchiquier(c, p);
   for (const n of c.niveaux) {
+    if (avis && n.numero === 2) carte.appendChild(avisDebutant(c, o));
     const en = etatNiveau(c, p, n.numero);
     const section = el('section', `niveau ${en}`);
     const h = el('h2', 'niveau-titre');
@@ -305,6 +308,30 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   piedLicences.append(presentation, ' · ', licences, ' · ', confidentialite);
   carte.appendChild(piedLicences);
   racine.appendChild(carte);
+}
+
+/** Invitation aux débutants, juste avant le niveau 2 : le nom des cases d'abord. */
+function avisDebutant(c: Catalogue, o: OptionsCarte): HTMLElement {
+  const avis = el('aside', 'avis-debutant');
+  avis.setAttribute('aria-label', 'Conseil aux débutants');
+  avis.appendChild(el('p', 'avis-debutant-titre', 'Tu débutes ?'));
+  avis.appendChild(
+    el('p', '', 'À partir du niveau 2, les explications nomment les cases : « le cavalier va en f3 », « le pion e4 ». Commence par les exercices sur l’échiquier pour lire ces noms sans effort.'),
+  );
+  const actions = el('div', 'avis-debutant-actions');
+  const module = c.niveaux.flatMap((n) => n.modules).find((m) => m.id === MODULE_ECHIQUIER);
+  if (module) {
+    const b = el('button', 'bouton bouton-principal', `♟ ${module.titre}`);
+    b.type = 'button';
+    b.addEventListener('click', () => o.surOuvrir({ vue: 'etape', moduleId: module.id, etape: module.etapes[0].id }));
+    actions.appendChild(b);
+  }
+  const cases = el('button', 'bouton', 'Entraînement aux cases');
+  cases.type = 'button';
+  cases.addEventListener('click', () => o.surOuvrir({ vue: 'entrainement' }));
+  actions.appendChild(cases);
+  avis.appendChild(actions);
+  return avis;
 }
 
 export function majIndicateurSauvegarde(etat: EtatSauvegarde): void {

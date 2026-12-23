@@ -1982,3 +1982,49 @@ kbd {
   font: 13px var(--sans);
   color: var(--texte-2);
 }
+
+/* Conseil aux débutants, avant le niveau 2 */
+.avis-debutant {
+  margin: 24px 0 8px;
+  padding: 14px 18px;
+  border: 1px solid var(--bord);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+.avis-debutant p { margin: 0 0 10px; }
+.avis-debutant-titre { font-weight: 600; }
+.avis-debutant-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Coups animés d'un passage : revoir les coups, voir la suite. */
+.coups-animes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Bande des coups joués : le coup en cours en couleur, les précédents pâlissent puis sortent en fondu. */
+.bande-coups {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  min-height: 1.9em;
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.bande-coups .coup {
+  animation: coup-entree var(--duree-fondu, 300ms) ease-out;
+  transition: opacity var(--duree-fondu, 300ms) ease, transform var(--duree-fondu, 300ms) ease, color var(--duree-fondu, 300ms) ease;
+}
+.bande-coups .coup[data-age='0'] { color: var(--accent); font-weight: 600; }
+.bande-coups .coup[data-age='1'] { opacity: 0.6; }
+.bande-coups .coup[data-age='2'] { opacity: 0.32; }
+.bande-coups .coup-sortant { opacity: 0 !important; transform: translateX(-10px); }
+@keyframes coup-entree {
+  from { opacity: 0; transform: translateX(10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bande-coups .coup { animation: none; transition: none; }
+}

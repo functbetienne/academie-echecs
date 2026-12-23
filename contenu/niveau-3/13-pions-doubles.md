@@ -163,9 +163,9 @@ Finale de pions. Tes deux pions e sont doublés, et le roi noir attaque le pion 
 > Indice : le pion e2 ne peut pas protéger le pion e3. C'est à ton roi de le faire.
 :::
 
-::: coup fen="8/8/8/4k3/4P3/4P3/3K4/8 w - - 0 1" solution="d2d3"
-Finale de pions. Le roi noir attaque ton pion e4, et ton pion e3, juste derrière, ne peut rien pour lui. Un seul coup garde le gain.
-> Indice : un pion doublé ne protège jamais son voisin de colonne. Ton roi, si.
+::: coup fen="r1q1nrk1/p2p1ppp/bpn1p3/8/Q1PNP3/P1PBB3/5PPP/1R2K2R b K - 0 13" solution="c6e5"
+Tu as les Noirs. Le pion doublé c4 est défendu deux fois (la dame a4, le fou d3) et attaqué une seule fois, par ton fou a6. Trouve le coup qui lui ajoute deux attaquants d'un coup.
+> Indice : un saut de cavalier attaque c4, ouvre la colonne c à ta dame et menace un échec en d3.
 :::
 
 ::: coup fen="8/8/8/4k3/8/4P3/4PK2/8 b - - 0 1" solution="e5e4"

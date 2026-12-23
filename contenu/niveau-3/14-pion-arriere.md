@@ -171,12 +171,12 @@ Les Noirs viennent de jouer …Da5. Ton cavalier d5 peut frapper. Gagne du maté
 > Indice : un échec qui attaque aussi une tour.
 :::
 
-::: coup fen="rn1q1rk1/1p2bppp/p2pbn2/4p1B1/4P3/1NN5/PPP1BPPP/R2Q1RK1 w - - 6 10" solution="g5f6" moteur="plan"
-Le cavalier f6 est l'un des deux gardiens noirs de la case d5. Échange-le avec ton fou g5.
+::: coup fen="r2q1rk1/1p2bppp/p1npbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 3 11" solution="c3d5" moteur="plan"
+Le pion noir d6 est arriéré, et la case d5 devant lui est faible. Installe ton cavalier c3 sur cette case.
 :::
 
-::: coup fen="r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9" solution="c3d5|g5f6" moteur="plan"
-Le pion noir d6 est arriéré, et la case d5 devant lui est faible. Installe ton cavalier c3 sur cette case, ou prends d'abord le cavalier f6 qui la garde.
+::: coup fen="2r3k1/1p2bppp/p2p1n2/4p3/4P3/2N1B3/PPP2PPP/3R2K1 w - - 0 22" solution="e3g5" moteur="plan"
+Finale. Le cavalier f6 est le seul gardien noir de la case d5. Attaque-le avec ton fou, pour préparer son échange.
 :::
 
 ::: qcm reponse="a"

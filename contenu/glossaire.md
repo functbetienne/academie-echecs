@@ -377,3 +377,31 @@ Jeu actif du camp qui subit une attaque, mené ailleurs que là où il est attaq
 ## Surextension
 
 Situation d'un camp dont les pions ont avancé plus loin que ses pièces ne peuvent les soutenir. L'[[espace]] gagné devient une liste de cibles : les pions avancés sont attaqués, et les cases qu'ils ont laissées derrière eux ne sont plus gardées par ces pions.
+
+## Prophylaxie
+
+Art d'empêcher l'idée de l'adversaire avant qu'il ne la joue : un pion qui garde une case où une pièce adverse voulait venir, une pièce qui couvre la case d'une rupture. Le mot vient de la médecine (prévenir plutôt que guérir) ; Nimzowitsch en a fait l'un des piliers du jeu de position.
+
+## Échange
+
+Prise suivie de la reprise d'une pièce de même valeur : deux pièces quittent l'échiquier. Un échange est égal sur le papier ; il se juge à ce qui reste après lui (une bonne pièce contre une mauvaise, une case qui change de maître, une finale gagnée ou perdue).
+
+## Coup intermédiaire
+
+Coup joué au milieu d'un échange, au lieu de la reprise attendue : souvent un échec ou une menace, auquel l'adversaire doit répondre avant que la reprise ne vienne, dans de meilleures conditions.
+
+## Initiative
+
+Situation du camp qui crée les menaces pendant que l'adversaire y répond. L'initiative oblige l'autre camp à défendre au lieu de jouer son plan ; mais elle s'use, et il faut la transformer (en matériel, en case, en structure) avant qu'elle ne s'éteigne.
+
+## Sacrifice positionnel
+
+[[Sacrifice]] dont la compensation n'est pas un mat ou un gain calculé, mais un avantage durable : des colonnes ouvertes, une case, une structure abîmée chez l'adversaire. Le gambit Benko et le sacrifice de la [[qualite|qualité]] en c3 dans la sicilienne en sont des exemples classiques.
+
+## Simplification
+
+Échange volontaire de pièces pour aller vers une position plus simple, le plus souvent une [[finale]]. Le camp qui a un avantage matériel simplifie : moins il reste de pièces, moins le défenseur a de [[contre-jeu]], et plus le pion de plus pèse. On échange les pièces, pas les pions.
+
+## Principe des deux faiblesses
+
+Idée de conversion : une seule faiblesse se défend, deux faiblesses éloignées l'une de l'autre sont trop pour un seul défenseur. Quand l'adversaire tient bon sur une aile, on ouvre un second front sur l'autre, souvent avec un [[pion-passe|pion passé]] qui retient le roi adverse.

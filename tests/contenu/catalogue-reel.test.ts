@@ -19,7 +19,8 @@ const ATTENDUS: Record<number, string[]> = {
     'n3-avant-poste', 'n3-colonne-ouverte', 'n3-septieme-rangee', 'n3-dame', 'n3-roi-milieu',
     'n3-pion-isole', 'n3-pions-pendants', 'n3-pions-doubles', 'n3-pion-arriere',
     'n3-chaine', 'n3-majorite', 'n3-pion-passe', 'n3-structures-types',
-    'n3-roques-opposes', 'n3-roques-meme-cote', 'n3-attaque-minorite', 'n3-jeu-aile'],
+    'n3-roques-opposes', 'n3-roques-meme-cote', 'n3-attaque-minorite', 'n3-jeu-aile',
+    'n3-prophylaxie', 'n3-echanges', 'n3-initiative', 'n3-convertir'],
 };
 const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32, 3: 26 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24, 2: 64, 3: 52 };

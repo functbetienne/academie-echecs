@@ -35,7 +35,7 @@ Juger une position, c'est répondre à une question : **qui est mieux, et pourqu
 :::
 
 ::: position fen="1r3rk1/pppb1ppp/n7/8/3N4/5B2/PPP2PPP/3RR1K1 w - - 0 16" cases="d4,f3,d1,e1,a6,d7,b8" eval="+="
-**2. L'[[activite|activité]].** Le matériel est égal, la structure aussi. Mais compare les pièces. Le cavalier d4 rayonne au centre ; le cavalier a6 regarde le bord. Le fou f3 balaie la grande [[diagonale]] ; le fou d7 se cache derrière ses pions. Les tours blanches tiennent les [[colonne-ouverte|colonnes ouvertes]] *d* et *e* ; la tour b8 garde un pion. **Comment la mesurer** : compte les cases utiles que chaque pièce contrôle, et demande-toi si elle a un rôle. Les Blancs sont mieux.
+**2. L'[[activite|activité]].** Le matériel est égal, la structure aussi. Mais compare les pièces. Le cavalier d4 rayonne au centre ; le cavalier a6 regarde le bord. Le fou f3 balaie la grande [[diagonale]] ; le fou d7 n'a aucune cible faible. Les tours blanches tiennent les [[colonne-ouverte|colonnes ouvertes]] *d* et *e* ; la tour b8 garde un pion. **Comment la mesurer** : compte les cases utiles que chaque pièce contrôle, et demande-toi si elle a un rôle. Les Blancs sont mieux.
 :::
 
 ::: position fen="3r1rk1/p1pbnppp/2p1p3/8/3N4/4PB2/PPP2PPP/3R1RK1 w - - 0 15" cases="a7,c7,c6" eval="+="
@@ -83,7 +83,7 @@ Lequel de ces avantages est **statique** ?
 :::
 
 ::: position fen="r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9" fleches="c8e6,c8g4"
-**Ce que la revue dit de la suite.** Le jugement annonce déjà les plans. Les Blancs veulent échanger des pièces : chaque échange rapproche une finale où leur majorité compte et où les fous noirs perdent de leur force. Les Noirs veulent garder leurs fous et ouvrir le jeu ; ils sortent le fou c8 tout de suite, en e6 ou en g4, avec un temps. C'est l'objet du module suivant : **du jugement au plan**.
+**Ce que la revue dit de la suite.** Le jugement annonce déjà les plans. Les Blancs veulent échanger des pièces : chaque échange rapproche une finale où leur majorité compte et où les fous noirs perdent de leur force. Les Noirs veulent garder leurs fous et ouvrir le jeu ; ils sortent le fou c8 tout de suite, en g4 avec un temps, ou en e6. C'est l'objet du module suivant : **du jugement au plan**.
 :::
 
 ::: qcm reponse="a" fen="r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9"
@@ -130,7 +130,7 @@ Les Noirs ont une avance de développement, les Blancs un pion de plus. Qui doit
 # Pièges
 
 ::: position fen="r1b1k1nr/pppp1ppp/2n3q1/b3P3/2B5/1QN2N2/P4PPP/R1B2RK1 b kq - 0 10" eval="+="
-**Compter le matériel, et s'arrêter là.** C'est le piège le plus courant. Dans ce gambit Evans, les Noirs ont **deux pions de plus**. Un joueur qui ne regarde que le matériel les croit gagnants. Fais la revue : le roi noir est au centre, les pièces blanches sont toutes sorties et visent f7, le pion e5 prend des cases au cavalier g8. Stockfish donne même l'avantage aux Blancs, et les Noirs doivent jouer avec précision pour tenir.
+**Compter le matériel, et s'arrêter là.** C'est le piège le plus courant. Dans ce gambit Evans, les Noirs ont **deux pions de plus**. Un joueur qui ne regarde que le matériel les croit gagnants. Fais la revue : le roi noir est au centre, les pièces blanches sont presque toutes sorties, le fou c4 et la dame b3 visent f7, le pion e5 prend des cases au cavalier g8. Stockfish donne même l'avantage aux Blancs, et les Noirs doivent jouer avec précision pour tenir.
 :::
 
 ::: position fen="r1bq1rk1/pp1nbppp/1np1p3/3pP3/3P1P2/2PB1N2/PP4PP/RNBQ1RK1 w - - 0 10" fleches="d3h7" eval="+-"

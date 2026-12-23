@@ -29,13 +29,13 @@ Sur quoi Steinitz et Tchigorine s'opposaient-ils ?
 # Théorie
 
 ::: position fen="8/3n4/1p1k1p1p/p5p1/P2K2P1/1P2BP1P/8/8 w - - 0 40" cases="a5,b6,f6,g5,h6" eval="+="
-**Deux pièces, deux caractères.** Le fou est une pièce à **longue portée** : il traverse l'échiquier d'un coup et agit sur les deux ailes à la fois. Mais il est prisonnier d'une couleur. Le cavalier est une pièce **courte** : il lui faut plusieurs coups pour changer d'aile. Mais il va sur toutes les cases et saute par-dessus les pions.
+**Deux pièces, deux caractères.** Le fou est une pièce à **longue portée** : il traverse l'échiquier d'un coup et agit sur les deux ailes à la fois. Mais il est fidèle à une couleur. Le cavalier est une pièce **courte** : il lui faut plusieurs coups pour changer d'aile. Mais il va sur toutes les cases et saute par-dessus les pions.
 
 **Le fou aime les [[position-ouverte|positions ouvertes]] et les pions sur les deux ailes.** Ici, [[finale]] fou contre cavalier, pions sur les deux ailes. Les pions noirs a5, b6, f6, g5 et h6 sont tous sur des cases noires, la couleur du fou e3 : ce sont des cibles. Le fou les attaque d'une aile à l'autre ; le cavalier ne peut pas défendre partout. Les Blancs sont mieux.
 :::
 
 ::: position fen="2r5/p2bkp1p/4p1p1/1pNpP3/1P1P1P2/P5P1/5K1P/2R5 w - - 0 30" cases="c5,b5,d5,e6" eval="+="
-**Le cavalier aime les positions fermées et les points d'appui.** Ici, le matériel est égal et le centre est bloqué par d4-e5 contre d5-e6. Les pions noirs b5, d5 et e6 sont sur les cases blanches du fou d7 : il ne voit que ses propres pions. Le cavalier c5, lui, est planté sur une case noire que rien ne peut lui disputer, et il attaque sur toutes les couleurs. **Pourquoi** : dans une position fermée, la longue portée du fou ne sert à rien, car ses lignes sont bouchées ; le saut du cavalier, lui, ne craint aucun mur. Les Blancs sont mieux.
+**Le cavalier aime les positions fermées et les points d'appui.** Ici, le matériel est égal et le centre est bloqué par d4-e5 contre d5-e6. Les pions noirs b5, d5 et e6 sont sur les cases blanches du fou d7 : il ne voit que ses propres pions. Le cavalier c5, lui, est planté sur une case noire qu'aucun pion ni fou ne peut lui disputer, et il attaque sur toutes les couleurs. **Pourquoi** : dans une position fermée, la longue portée du fou ne sert à rien, car ses lignes sont bouchées ; le saut du cavalier, lui, ne craint aucun mur. Les Blancs sont mieux.
 :::
 
 ::: position fen="8/3n4/1p1k1p1p/p5p1/P2K2P1/1P1B1P1P/8/8 w - - 0 40" cases="a4,b3,f3,g4,h3" eval="="
@@ -74,7 +74,7 @@ Dans quel type de position le cavalier est-il en général plus fort que le fou 
 - Les Blancs profitent de ce que le cavalier f6 est attaqué pour prendre tout le [[centre]].
 - Les Noirs demandent au fou de se décider.
 - Les Blancs donnent leur fou contre le cavalier, plutôt que de reculer.
-- La dame reprend. Les Noirs ont la paire de fous ; les Blancs ont le centre et une avance de développement.
+- La dame reprend. Les Noirs ont la paire de fous ; les Blancs ont le centre et pourront gagner du temps sur la dame f6.
 :::
 
 ::: position fen="rnb1kb1r/pppp1pp1/4pq1p/8/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 5" fleches="b1c3,c2c3" eval="="
@@ -82,7 +82,7 @@ Dans quel type de position le cavalier est-il en général plus fort que le fou 
 :::
 
 ::: position fen="rnb1kb1r/pppp1pp1/4pq1p/8/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 5" cases="c8,f8"
-**Et les Noirs ?** Leur plan est l'inverse : ouvrir le centre par …c5 ou …d6 et …e5, pour que les deux fous respirent. Chaque camp joue pour sa pièce : c'est exactement la méthode de la Théorie, appliquée dès le cinquième coup.
+**Et les Noirs ?** Leur plan est l'inverse : ouvrir le centre par …c5 ou …d5, pour que les deux fous respirent. Chaque camp joue pour sa pièce : c'est exactement la méthode de la Théorie, appliquée dès le cinquième coup.
 :::
 
 ::: qcm reponse="a" fen="rnb1kb1r/pppp1pp1/4pq1p/8/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 5"
@@ -242,12 +242,12 @@ Donne ton fou contre le cavalier f6 : la position restera fermée, et tes cavali
 Tu as les Noirs. Le fou g4 est attaqué. Échange-le contre le cavalier f3 plutôt que de reculer.
 :::
 
-::: coup fen="rnbqkb1r/pppp1pp1/4pn1p/6B1/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 4" solution="g5f6" moteur="plan"
-Le fou est attaqué par le pion h6. Prends le cavalier, et garde ton centre.
+::: coup fen="rnbqkb1r/pppp1pp1/4pn1p/6B1/3P4/5N2/PPP1PPPP/RN1QKB1R w KQkq - 0 4" solution="g5f6" moteur="plan"
+Le fou g5 est attaqué par le pion h6. Plutôt que de reculer, donne-le contre le cavalier f6.
 :::
 
-::: coup fen="r1bq1rk1/pp2bppp/2n1p3/2ppP2n/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w - - 0 9" solution="g2g4" moteur="plan"
-Le cavalier h5 est au bord, sans case. Attaque-le.
+::: coup fen="r1bq1rk1/pp2bppp/2pppn2/n7/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 w - - 0 9" solution="b2b4" moteur="plan"
+Le cavalier a5 est au bord : b3 est tenue par tes pions a2 et c2, c4 par ton fou e2, et ses propres pions occupent b7 et c6. Attaque-le.
 :::
 
 ::: qcm reponse="a"
@@ -285,7 +285,7 @@ Qu'est-ce qu'un avant-poste pour un cavalier ?
 
 ::: qcm reponse="a"
 Après la Trompowsky, les Noirs ont la paire de fous. Que cherchent-ils ?
-- [a] À ouvrir le centre, par …c5 ou …e5
+- [a] À ouvrir le centre, par …c5 ou …d5
 - [b] À fermer le centre, par …d6 et …e5, puis à attendre
 - [c] À échanger leurs deux fous au plus vite
 > Les fous veulent des diagonales : il faut ouvrir la position.

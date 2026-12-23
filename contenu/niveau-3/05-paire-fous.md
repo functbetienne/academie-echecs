@@ -25,7 +25,7 @@ Combien vaut à peu près la paire de fous, selon les études modernes ?
 # Théorie
 
 ::: position fen="4k3/pp3ppp/2p1bn2/8/8/2B1PB2/PP3PPP/4K3 w - - 0 25" cases="c3,f3" eval="="
-**Quoi.** On a la paire de fous quand on a encore ses deux fous et que l'adversaire n'en a plus qu'un, ou plus du tout : il a des cavaliers à la place. **Pourquoi c'est un avantage** : les deux fous se complètent. Un fou seul laisse l'autre couleur sans défense, et l'adversaire y installe ses pièces ; deux fous couvrent tout. Ici, le fou c3 tient la grande diagonale noire, le fou f3 la grande diagonale blanche ; le fou f3 enlève déjà au cavalier f6 les cases d5, e4 et g4. Le plus est réel, mais petit : la position reste égale.
+**Quoi.** La paire de fous, ce sont les deux fous d'un même camp, l'un de cases blanches, l'autre de cases noires. Elle devient un avantage surtout quand l'adversaire n'a plus qu'un fou, ou plus du tout : il a des cavaliers à la place. **Pourquoi c'est un avantage** : les deux fous se complètent. Un fou seul laisse l'autre couleur sans défense, et l'adversaire y installe ses pièces ; deux fous couvrent tout. Ici, le fou c3 tient la grande diagonale noire, le fou f3 la grande diagonale blanche ; le fou f3 enlève déjà au cavalier f6 les cases d5, e4 et g4. Le plus est réel, mais petit : la position reste égale.
 :::
 
 ::: position fen="r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9" cases="c8,f8" eval="="
@@ -62,7 +62,7 @@ Pourquoi deux fous valent-ils plus que fou et cavalier dans une position ouverte
 
 ::: ligne fen="r1bqkbnr/1pp3pp/p1p2p2/4p3/3PP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 6" coups="e5d4 f3d4 c6c5 d4b3 d8d1 f1d1" camp="noirs"
 **Ouvrir pour les fous.** Dans l'espagnole d'échange, les Blancs ont donné leur fou contre le cavalier c6. Regarde comment les Noirs se servent de leur paire de fous.
-- Les Noirs prennent au centre. Le pion e5 disparaît : la diagonale du fou f8 s'ouvre.
+- Les Noirs prennent au centre. Le pion e5 disparaît : le centre s'ouvre (colonne e, case d4).
 - Le cavalier reprend et s'installe au centre.
 - Un pion chasse le cavalier, avec un temps : c'est l'idée n° 4, les pions soutenus par les fous prennent ses cases au cavalier.
 - Le cavalier recule.
@@ -71,7 +71,7 @@ Pourquoi deux fous valent-ils plus que fou et cavalier dans une position ouverte
 :::
 
 ::: position fen="r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9" fleches="c8g4,c8e6" eval="="
-**La suite.** Les Noirs sortent maintenant le fou c8, en g4 ou en e6, avec un temps, et gardent leurs deux fous à tout prix. Les Blancs, eux, veulent échanger un fou noir contre un cavalier, et pousser leur majorité de l'aile roi. Chaque camp sait ce qu'il veut : la position est égale, et le plan de chacun découle de ses fous ou de ses pions.
+**La suite.** Les Noirs sortent maintenant le fou c8, en g4 avec un temps, ou en e6, et gardent leurs deux fous à tout prix. Les Blancs, eux, veulent échanger un fou noir contre un cavalier, et pousser leur majorité de l'aile roi. Chaque camp sait ce qu'il veut : la position est égale, et le plan de chacun découle de ses fous ou de ses pions.
 :::
 
 ::: qcm reponse="c" fen="r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9"
@@ -118,16 +118,16 @@ Les Noirs ont la paire de fous, et pourtant la position est égale. Pourquoi ?
 # Pièges
 
 ::: position fen="rnbq1rk1/ppp1bppp/4p3/3p3n/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7" cases="f4,h5" fleches="h5f4"
-**Se laisser prendre un fou.** Le cavalier h5 attaque le fou f4. Si les Blancs ne font rien, les Noirs le prennent, et la paire de fous blanche disparaît. Si le fou recule en g3, le cavalier le prend quand même. Il faut trouver une case où il reste actif **et** hors de portée du cavalier. Beaucoup de paires de fous sont perdues ainsi, par distraction, sans le moindre échange voulu.
+**Se laisser prendre un fou.** Le cavalier h5 attaque le fou f4. Si les Blancs ne font rien, les Noirs le prennent, et la paire de fous blanche disparaît. Si le fou recule en g3, le cavalier peut encore le prendre : la position reste correcte, mais la paire de fous disparaît. Pour la garder, il faut une case où le fou reste actif **et** hors de portée du cavalier. Beaucoup de paires de fous sont perdues ainsi, par distraction, sans le moindre échange voulu.
 :::
 
 ::: position fen="r3k2r/pp1b1pbp/3p2p1/2pPp3/2P1P3/2N5/PP2NPPP/R3K2R w KQkq - 0 15" cases="d7,g7" eval="="
-**Fermer la position quand on a les fous.** L'erreur inverse : un camp qui a la paire de fous bloque lui-même le centre avec ses pions. Ici, les Noirs n'ont plus aucune diagonale, et leur paire de fous est devenue un souvenir. La position est seulement égale. Avec les fous, chaque coup de pion se juge à une question : ouvre-t-il ou ferme-t-il des lignes ?
+**Fermer la position quand on a les fous.** L'erreur inverse : un camp qui a la paire de fous bloque lui-même le centre avec ses pions. Ici, le fou g7 n'a plus de diagonale, et le fou d7 aucune cible : leur paire de fous est devenue un souvenir. La position est seulement égale. Avec les fous, chaque coup de pion se juge à une question : ouvre-t-il ou ferme-t-il des lignes ?
 :::
 
 ::: coup fen="rnbq1rk1/ppp1bppp/4p3/3p3n/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7" solution="f4e5" moteur="plan"
-Le cavalier h5 attaque ton fou f4. Recule-le au centre, sur une case où le cavalier ne pourra pas le prendre.
-> Indice : en g3, il serait pris ; cherche plus loin, au centre.
+Le cavalier h5 attaque ton fou f4. Place-le au centre, sur une case où le cavalier ne pourra pas le prendre.
+> Indice : en g3, le cavalier pourrait encore le prendre ; avance-le au centre.
 :::
 
 # Limites
@@ -161,6 +161,7 @@ Que doit faire le camp qui a la paire de fous, en général ?
 ::: coup fen="2kr3r/pp1nqppp/2n1p3/8/5B2/3B1Q2/PPP2PPP/R4RK1 w - - 0 14" solution="f3c6 b7c6 d3a6"
 Tes deux fous visent le roi noir, l'un les cases noires, l'autre les cases blanches. Mate en deux coups.
 > Indice : un sacrifice de dame ouvre la diagonale du fou d3.
+> Pourquoi : les deux fous croisés ferment toutes les cases libres du roi c8 : le fou a6 tient b7, le fou f4 tient c7 et b8. C'est le mat de Boden.
 :::
 
 ::: coup fen="r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P3P/2NB1N2/PPP2PP1/R1BQK2R w KQ - 0 8" solution="d3h7"

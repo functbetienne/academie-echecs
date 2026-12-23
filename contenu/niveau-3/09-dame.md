@@ -25,7 +25,7 @@ Que montre l'Immortelle d'Anderssen, en 1851 ?
 # Théorie
 
 ::: position fen="r1b2rk1/ppqnpp1p/3p2p1/8/3QP3/2N5/PPP1BPPP/3R1RK1 w - - 0 13" cases="d4,a7,g7,h8" eval="+="
-**Quoi.** Au milieu de partie, la dame cherche une case **centrale et sûre**, d'où elle agit dans plusieurs directions sans pouvoir être chassée. C'est la [[centralisation]]. Ici, la dame d4 vise a7 et, sur la grande diagonale, g7 et h8 : les Noirs n'ont plus leur fou de cases noires pour défendre ces cases. Aucune pièce mineure noire ne peut l'attaquer tout de suite ; seul le coup …e5 la chasserait, au prix d'un trou en d5. Le matériel est égal ; les Blancs sont mieux.
+**Quoi.** Au milieu de partie, la dame cherche une case **centrale et sûre**, d'où elle agit dans plusieurs directions sans pouvoir être chassée. C'est la [[centralisation]]. Ici, la dame d4 vise a7 et, sur la grande diagonale, g7 et h8 : les Noirs n'ont plus leur fou de cases noires pour défendre ces cases. Aucune pièce mineure noire ne peut l'attaquer tout de suite, et un seul pion le peut : …e5, au prix d'un trou en d5. Le matériel est égal ; les Blancs sont mieux.
 :::
 
 ::: position fen="rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3" cases="d5" fleches="b1c3"

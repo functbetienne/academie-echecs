@@ -265,8 +265,8 @@ Tu as les Noirs. Même idée dans la Slave : ton fou est dehors, ferme maintenan
 :::
 
 ::: coup fen="rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/RNBQ1RK1 b kq - 0 7" solution="b7b6" moteur="plan"
-Tu as les Noirs. Dans ce Stonewall, ton fou c8 est enfermé derrière d5 et e6. Prépare son échange par a6.
-> Indice : un pas de pion lui ouvre la case a6.
+Tu as les Noirs. Dans ce Stonewall, ton fou c8 est enfermé derrière d5 et e6. Prépare sa sortie par b7 ou a6.
+> Indice : un pas de pion lui ouvre les cases b7 et a6.
 :::
 
 ::: coup fen="r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2R1PN2/PP3PPP/3Q1RK1 b - - 0 12" solution="e6e5" moteur="plan"

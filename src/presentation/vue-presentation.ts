@@ -50,7 +50,7 @@ export function afficherPresentation(
       const platon = el('div', 'presentation-platon');
       platon.setAttribute('aria-hidden', 'true');
       // Adresse absolue : une url() relative dans une variable CSS se résoudrait depuis la feuille de style (assets/).
-      const image = new URL(`${import.meta.env.BASE_URL}images/platon.png`, document.baseURI).href;
+      const image = new URL(`${import.meta.env.BASE_URL}images/platon.webp`, document.baseURI).href;
       platon.style.setProperty('--masque', `url("${image}")`);
       carte.append(platon);
     }

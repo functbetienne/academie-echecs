@@ -36,6 +36,7 @@
  *   ligne d'ouverture, chaque coup de l'élève doit seulement être sain (≤ 0,60 pion
  *   du meilleur) ; les coups de l'app ne sont pas vérifiés.
  *   > Indice : texte de l'indice
+ *   > Pourquoi : explication affichée après la réponse (facultative)
  *   :::
  *
  *   ::: ligne fen="…" coups="e2e4 e7e5 g1f3" camp="noirs"   (camp facultatif : orientation)
@@ -301,7 +302,13 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
         lignes: lignesSolution,
         consigneHtml: rendre(texte, ctx),
       };
-      if (citations) ex.indiceHtml = rendre(citations.replace(/^Indice\s*:\s*/i, ''), ctx, true);
+      // « > Indice : … » s'affiche à la demande ; « > Pourquoi : … » après la réponse (réussie ou solution montrée).
+      const morceaux = citations.split(/^Pourquoi\s*:\s*/im);
+      if (morceaux.length > 2 || /^Indice\s*:/im.test(morceaux[1] ?? ''))
+        throw new ErreurContenu(`${ctx.source} : bloc coup — une seule ligne « > Pourquoi : », placée après l'indice`);
+      const [indice, pourquoi] = morceaux;
+      if (indice.trim()) ex.indiceHtml = rendre(indice.trim().replace(/^Indice\s*:\s*/i, ''), ctx, true);
+      if (pourquoi?.trim()) ex.explicationHtml = rendre(pourquoi.trim(), ctx, true);
       if (attrs.moteur !== undefined) {
         if (attrs.moteur !== 'libre' && attrs.moteur !== 'ouverture')
           throw new ErreurContenu(`${ctx.source} : moteur="${attrs.moteur}" inconnu (valeurs : libre, ouverture)`);

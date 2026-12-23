@@ -370,6 +370,11 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     solution.addEventListener('click', () => montrerSolution(b, i));
     actions.appendChild(solution);
     s.append(actions, retourEx);
+    if (b.explicationHtml) {
+      const pourquoi = el('div', 'explication bloc-masque', b.explicationHtml);
+      pourquoi.dataset.role = 'pourquoi';
+      s.append(pourquoi);
+    }
     return s;
   };
 
@@ -381,6 +386,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const solution = s.querySelector<HTMLElement>('[data-role="solution"]');
     echiquier.afficher({ fen: b.fen }, couleur(b.fen));
     if (etat.resolu) {
+      s.querySelector('[data-role="pourquoi"]')?.classList.remove('bloc-masque');
       // Rejoue la ligne pour montrer la position finale.
       for (const c of b.lignes[0]) echiquier.jouer(c);
       return;
@@ -415,6 +421,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       if (verdict.fini) {
         legende.textContent = '';
         solution?.classList.add('bloc-masque');
+        s.querySelector('[data-role="pourquoi"]')?.classList.remove('bloc-masque');
         resoudre(i);
         return;
       }
@@ -435,6 +442,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       echiquier.jouer(c);
     }
     elements[i].querySelector('[data-role="solution"]')?.classList.add('bloc-masque');
+    elements[i].querySelector('[data-role="pourquoi"]')?.classList.remove('bloc-masque');
     resoudre(i);
   }
 

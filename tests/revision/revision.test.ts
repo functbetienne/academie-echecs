@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BlocExercice, Catalogue, Module } from '../../src/contenu/types';
-import { aReviser, exercicesARevoir, prochaineRevision } from '../../src/revision/revision';
+import { aReviser, exercicesARevoir, exercicesSupplementaires, prochaineRevision } from '../../src/revision/revision';
 import { progressionVide } from '../../src/progression/verrou';
 
 const qcm = (id: string): BlocExercice => ({ type: 'qcm', id, questionHtml: 'Q', choix: [{ id: 'a', html: 'A' }, { id: 'b', html: 'B' }], reponse: 'a' });
@@ -85,5 +85,30 @@ describe('révision', () => {
       },
     };
     expect(prochaineRevision(catalogue, p, MAINTENANT)?.toISOString()).toBe(new Date(MAINTENANT.getTime() + 2 * 86_400_000).toISOString());
+  });
+});
+
+describe('exercices supplémentaires', () => {
+  const m: Module = { ...module('m', 1), bonus: [qcm('m/bonus/0'), qcm('m/bonus/1'), qcm('m/bonus/2')] };
+  const identite = <T,>(t: T[]) => t;
+  const ids = (b: BlocExercice[]) => b.map((x) => x.id);
+
+  it('sans exercice raté : les Bonus seuls, dans l’ordre du mélange', () => {
+    expect(ids(exercicesSupplementaires(m, progressionVide(), identite))).toEqual(['m/bonus/0', 'm/bonus/1', 'm/bonus/2']);
+    expect(ids(exercicesSupplementaires(m, progressionVide(), (t) => [...t].reverse()))).toEqual(['m/bonus/2', 'm/bonus/1', 'm/bonus/0']);
+  });
+
+  it('les exercices « à retravailler » du module passent en premier, le plus ancien d’abord, sans doublon', () => {
+    const p = {
+      ...progressionVide(),
+      exercices: {
+        'm/bonus/2': { reussi: false, derniere: jour(1) },
+        'm/evaluation/1': { reussi: false, derniere: jour(3) },
+        'm/evaluation/0': { reussi: true, derniere: jour(2) },
+        'm/histoire/0': { reussi: false, derniere: jour(5) }, // question de lecture : pas reprise
+        'b/evaluation/0': { reussi: false, derniere: jour(4) }, // autre module
+      },
+    };
+    expect(ids(exercicesSupplementaires(m, p, identite))).toEqual(['m/evaluation/1', 'm/bonus/2', 'm/bonus/0', 'm/bonus/1']);
   });
 });

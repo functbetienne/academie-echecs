@@ -55,6 +55,29 @@ describe('analyserModule', () => {
     expect(ex.indiceHtml).toContain('le pion du roi');
   });
 
+  it('un exercice de coup peut porter un « Pourquoi », séparé de l’indice', () => {
+    const m = analyserModule(
+      module(
+        `# Exercices\n::: coup fen="${DEPART}" solution="e2e4"\nJoue au centre.\n> Indice : le pion du roi.\n> Pourquoi : il libère la dame et le fou.\n:::\n${EVAL}`,
+      ),
+      0,
+      GLOSSAIRE,
+    );
+    const ex = m.etapes[0].blocs[0];
+    if (ex.type !== 'exercice-coup') throw new Error('type ' + ex.type);
+    expect(ex.indiceHtml).toContain('le pion du roi');
+    expect(ex.indiceHtml).not.toContain('libère');
+    expect(ex.explicationHtml).toContain('il libère la dame et le fou');
+    expect(ex.explicationHtml).not.toContain('Pourquoi');
+  });
+
+  it('« Pourquoi » avant « Indice », ou en double, est refusé', () => {
+    const avec = (c: string) => () =>
+      analyserModule(module(`# Exercices\n::: coup fen="${DEPART}" solution="e2e4"\nJoue.\n${c}\n:::\n${EVAL}`), 0, GLOSSAIRE);
+    expect(avec('> Pourquoi : a.\n> Indice : b.')).toThrow(/Pourquoi/);
+    expect(avec('> Pourquoi : a.\n> Pourquoi : b.')).toThrow(/Pourquoi/);
+  });
+
   it('analyse un qcm', () => {
     const m = analyserModule(
       module(`# Évaluation\n::: qcm reponse="b"\nCombien de cases ?\n- [a] 32\n- [b] 64\n- [c] 81\n> Huit fois huit.\n:::\n`),

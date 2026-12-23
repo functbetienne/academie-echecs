@@ -9,7 +9,7 @@ import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/
 import { installerGlossaire } from './lecon/glossaire';
 import { afficherSequence } from './lecon/vue-lecon';
 import { afficherEntrainement } from './exercices/vue-entrainement';
-import { exercicesARevoir } from './revision/revision';
+import { exercicesARevoir, exercicesSupplementaires } from './revision/revision';
 import { serieRetravail } from './bilan/bilan';
 import { afficherBilan } from './bilan/vue-bilan';
 import { afficherAveugle } from './aveugle/vue-aveugle';
@@ -314,7 +314,7 @@ async function demarrer(identite: Identite | null) {
       const t = trouverModule(route.moduleId);
       if (!t || !t.module.bonus.length) return aller({ vue: 'carte' });
       if (etatModule(catalogue, progression, route.moduleId) === 'verrouille') return refuser();
-      const blocs: Bloc[] = melanger(t.module.bonus).filter(estExercice);
+      const blocs: Bloc[] = exercicesSupplementaires(t.module, progression, melanger);
       nettoyer = afficherSequence(racine, {
         titre: `Exercices supplémentaires — ${t.module.titre}`,
         filAriane: `Niveau ${t.niveau.numero} · ${t.niveau.titre} › ${t.module.titre} › Exercices supplémentaires`,

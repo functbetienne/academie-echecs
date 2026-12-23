@@ -51,6 +51,8 @@ export type Bloc =
       lignes: string[][];
       consigneHtml: string;
       indiceHtml?: string;
+      /** Pourquoi ce coup : affiché une fois l'exercice réussi ou la solution montrée. */
+      explicationHtml?: string;
       /**
        * « libre » : pas d'analyse moteur (exercice de notation, sans enjeu de calcul).
        * « ouverture » : ligne d'ouverture ; chaque coup de l'élève doit être sain, pas forcément le seul bon.

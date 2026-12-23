@@ -15,6 +15,12 @@ export interface ContexteBloc {
 
 const TEXTE_MAX = 5000;
 
+/** Dans la fenêtre de retour, Entrée envoie ; Maj + Entrée va à la ligne (et rien pendant un accent composé). */
+export function envoiSurEntree(e: { key: string; shiftKey: boolean; isComposing: boolean; keyCode: number }): boolean {
+  // Safari signale la touche qui valide une composition par keyCode 229, avec isComposing à faux.
+  return e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229;
+}
+
 /** Vrai si le point est hors du cadre de la fenêtre (vrai clic sur le fond, pas dans sa marge intérieure). */
 export function clicHorsDuCadre(cadre: { left: number; top: number; right: number; bottom: number }, x: number, y: number): boolean {
   return x < cadre.left || x > cadre.right || y < cadre.top || y > cadre.bottom;
@@ -42,7 +48,7 @@ export function installerRetours(
       <h2>Ton retour</h2>
       <p class="fenetre-retour-contexte"></p>
       <textarea maxlength="${TEXTE_MAX}" rows="6" placeholder="Ce qui t'a gêné, ce qui manque, une idée…" aria-describedby="fenetre-retour-note"></textarea>
-      <p class="fenetre-retour-note" id="fenetre-retour-note">N’écris pas d’informations personnelles (nom, adresse, e-mail…).</p>
+      <p class="fenetre-retour-note" id="fenetre-retour-note">N’écris pas d’informations personnelles (nom, adresse, e-mail…).<br>Entrée envoie, Maj + Entrée va à la ligne.</p>
       <div class="bloc-actions">
         <button type="submit" class="bouton bouton-principal" value="envoyer" disabled>Envoyer</button>
         <button type="button" class="bouton" data-role="annuler">Annuler</button>
@@ -86,6 +92,11 @@ export function installerRetours(
   // Les raccourcis de l'app (D, Échap du glossaire) ne doivent pas réagir pendant la saisie.
   fenetre.addEventListener('keydown', (e) => {
     e.stopPropagation();
+    if (e.target === saisie && envoiSurEntree(e)) {
+      e.preventDefault();
+      if (!envoyer.disabled) envoyer.click();
+      return;
+    }
     if (e.key === 'Escape') {
       e.preventDefault();
       fenetre.close();

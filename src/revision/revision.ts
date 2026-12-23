@@ -2,7 +2,7 @@
  * Révision par répétition espacée : les exercices déjà faits arrivés à échéance, tous modules confondus.
  * D'abord les ratés (le plus ancien d'abord), puis les réussis, les plus en retard d'abord.
  */
-import { estExercice, type BlocExercice, type Catalogue } from '../contenu/types';
+import { estExercice, type BlocExercice, type Catalogue, type Module } from '../contenu/types';
 import { echeance, palierDe } from '../progression/paliers';
 import type { Progression, ResultatExercice } from '../progression/types';
 
@@ -44,4 +44,19 @@ export function prochaineRevision(c: Catalogue, p: Progression, maintenant: Date
     .liste.map(([, r]) => echeance(r).getTime())
     .filter((t) => t > maintenant.getTime());
   return a.length ? new Date(Math.min(...a)) : null;
+}
+
+/**
+ * « + d'exercices » d'un module : d'abord ses exercices à retravailler (ratés, hors Histoire), le plus ancien
+ * d'abord, puis les Bonus restants dans l'ordre donné par `melanger`.
+ */
+export function exercicesSupplementaires(m: Module, p: Progression, melanger: <T>(t: T[]) => T[]): BlocExercice[] {
+  const exercices = [...m.etapes.filter((e) => e.id !== 'histoire').flatMap((e) => e.blocs.filter(estExercice)), ...m.bonus.filter(estExercice)];
+  const rates = exercices
+    .map((b) => [b, p.exercices?.[b.id]] as const)
+    .filter((x): x is readonly [BlocExercice, ResultatExercice] => !!x[1] && palierDe(x[1]) === 0)
+    .sort((a, b) => a[1].derniere.localeCompare(b[1].derniere))
+    .map(([b]) => b);
+  const dejaLa = new Set(rates.map((b) => b.id));
+  return [...rates, ...melanger(m.bonus.filter(estExercice).filter((b) => !dejaLa.has(b.id)))];
 }

@@ -277,3 +277,7 @@ Plan où deux pions attaquent trois pions adverses sur la même aile, pour y cr�
 ## Majorité de pions
 
 Sur une aile, plus de pions que l'adversaire : trois contre deux, par exemple. Une majorité bien poussée peut créer un [[pion passé]]. Dans la Benoni, les Noirs ont une majorité à l'aile dame, les Blancs au centre.
+
+## Stockfish
+
+Programme d'échecs gratuit et libre, l'un des plus forts du monde, bien au-dessus des meilleurs joueurs humains. Il examine des millions de positions par seconde et donne une évaluation : quel camp est mieux, et de combien, mesuré en pions. Quand la leçon dit « Stockfish juge la position égale », cela veut dire qu'aucun camp n'a d'avantage net selon lui, même si le matériel n'est pas le même. L'Académie s'en sert pour vérifier chaque position et chaque exercice.

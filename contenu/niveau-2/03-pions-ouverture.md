@@ -156,6 +156,7 @@ Tu as les Noirs, dans le [[contre-gambit]] Albin (1.d4 d5 2.c4 e5). Les Blancs v
 ::: coup fen="rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq - 1 7" solution="f2g1n"
 Tu as les Noirs. Ton pion arrive en g1. Choisis bien ce qu'il devient : une dame serait prise, et la colonne d est ouverte entre les deux dames.
 > Indice : une [[promotion]] qui donne échec ne laisse pas aux Blancs le temps de prendre ta dame.
+> Pourquoi : une dame en g1 ne donnerait pas échec. Les Blancs échangeraient les dames en d8 (Dxd8+ Rxd8), puis prendraient ta nouvelle dame avec la tour : tu aurais seulement gagné un cavalier pour un pion. Le cavalier, lui, arrive en donnant échec au roi en e2. Les Blancs doivent d'abord s'occuper de leur roi, et Dxd8+ n'est plus possible. Et si la tour prend le cavalier, …Fg4+ attaque le roi et, derrière lui, la dame en d1 : tu la gagnes. Le cavalier n'a vécu qu'un coup, mais il a fait son travail.
 :::
 
 ::: coup fen="rnbqk1nr/ppp2ppp/3b4/8/8/2N5/PPPPP1PP/R1BQKBNR b KQkq - 1 4" solution="d8h4 g2g3 h4g3 h2g3 d6g3|d8h4 g2g3 d6g3 h2g3 h4g3"

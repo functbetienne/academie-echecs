@@ -9,7 +9,13 @@ En 1858, un jeune homme de La Nouvelle-Orléans traverse l'Atlantique. Il s'appe
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 Quelques mois plus tard, ils ne sourient plus. À Paris, Morphy bat **Adolf Anderssen**, que beaucoup tenaient pour le meilleur joueur d'Europe. Son secret n'a rien de magique : pendant que ses adversaires se lancent dans des attaques précoces, lui sort **toutes** ses pièces, met son roi à l'abri, puis ouvre les lignes au moment où son armée est prête. Ses adversaires attaquent avec deux pièces ; il répond avec six.
+:::
 
+::: position fen="rnb1kbnr/ppp2ppp/3p4/q5B1/2B1P3/2N2N2/PPPQ1PPP/3RR1K1 b kq - 0 10" cases="c3,f3,c4,g5,d2,d1,e1,g1,a5"
+À quoi ressemble une armée « toute sortie » ? Voici une position d'école, pas une partie de Morphy. Chez les Blancs, les deux cavaliers, les deux fous et la dame ont quitté leur case ; le roi s'est mis à l'abri par le roque, et les deux tours se sont rejointes au centre. Chez les Noirs, une seule pièce a bougé : la dame, partie seule en promenade en a5. Sept pièces au travail d'un côté, une de l'autre : c'est ce genre de tableau qu'il faut avoir avant d'ouvrir le jeu.
+:::
+
+::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 Puis, aussi soudainement qu'il était apparu, Morphy quitte la scène et ne joue presque plus jamais en compétition. Il laisse aux joueurs une leçon qui n'a pas pris une ride : dans l'ouverture, on ne gagne pas en frappant le premier, mais en arrivant le premier avec toute son armée.
 :::
 
@@ -62,7 +68,7 @@ Après 1.e4 d5 2.exd5 Dxd5 3.Cc3, pourquoi dit-on que les Blancs ont gagné un t
 # Démonstration
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5" fleches="c4f7,b2g7" eval="="
-**Un pion contre des temps : le Gambit danois.** Après 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Fc4 cxb2 5.Fxb2, les Blancs ont donné **deux pions**. En échange, leurs deux fous balaient l'échiquier, l'un vers f7, l'autre vers g7, et toutes leurs pièces sont prêtes à sortir. Les Noirs n'ont encore rien développé. Stockfish juge la position égale : deux pions de moins, mais une armée en avance.
+**Un pion contre des temps : le Gambit danois.** Après 1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Fc4 cxb2 5.Fxb2, les Blancs ont donné **deux pions**. En échange, leurs deux fous balaient l'échiquier, l'un vers f7, l'autre vers g7, et toutes leurs pièces sont prêtes à sortir. Les Noirs n'ont encore rien développé. [[stockfish|Stockfish]] juge la position égale : deux pions de moins, mais une armée en avance.
 :::
 
 ::: position fen="rnbqkbnr/pppp1ppp/8/8/2B1P3/8/PB3PPP/RN1QK1NR b KQkq - 0 5" cases="g8,b8,f8"

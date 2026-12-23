@@ -329,3 +329,15 @@ Deux pièces à longue portée alignées sur la même ligne, qui attaquent ensem
 ## Bouclier de pions
 
 Les pions placés devant le roi roqué (f2, g2 et h2 pour un petit roque blanc), qui l'abritent des pièces adverses. Chaque pion qui avance laisse derrière lui des cases qu'aucun pion ne défendra plus.
+
+## Blocus
+
+Pièce posée juste devant un pion adverse (souvent un [[pion-isole|pion isolé]] ou un [[pion-passe|pion passé]]) pour l'empêcher d'avancer. Le meilleur bloqueur est le cavalier : il garde toute son activité, et sur une case qu'aucun pion adverse ne peut attaquer, il est à l'abri. Nimzowitsch a fait du blocus l'un des principes de *Mon système*.
+
+## Pions pendants
+
+Deux pions côte à côte (souvent en c4 et d4, ou en c5 et d5), sans pion de leur camp sur les colonnes voisines. Ensemble, ils tiennent le centre et peuvent avancer pour ouvrir des lignes ; mais aucun pion ne peut les protéger, et dès que l'un avance, l'autre reste seul en arrière, devant une case qui devient un [[trou]].
+
+## Complexe de cases faibles
+
+Plusieurs cases faibles de la même couleur, voisines les unes des autres, qu'aucun pion ne peut plus garder. Il naît souvent quand un camp perd le fou de cette couleur alors que ses pions sont sur l'autre couleur (par exemple après …g6 et la disparition du fou g7). Il n'est dangereux que si l'adversaire a des pièces, surtout le fou de cette couleur, pour s'y installer.

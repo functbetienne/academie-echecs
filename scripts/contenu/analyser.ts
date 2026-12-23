@@ -26,6 +26,9 @@
  *   Texte associé : l'échiquier affiche cette position pendant sa lecture.
  *   eval (facultatif, obligatoire si le texte évalue la position) : = += =+ +- -+ #,
  *   du point de vue des Blancs, vérifié par Stockfish.
+ *   avant="e2e4 e7e5" (facultatif) : coups UCI cités par le texte, joués lentement depuis
+ *   depart="…" (facultatif, position initiale par défaut) ; ils doivent aboutir à fen.
+ *   suite="g1f3 b8c6" (facultatif) : coups UCI cités après la position, joués sur demande.
  *   :::
  *
  *   ::: coup fen="…" solution="e2e4 e7e5 g1f3|e2e4 c7c5 g1f3"
@@ -74,6 +77,7 @@ import {
   type Bloc,
   type BlocExercice,
   type Catalogue,
+  type CoupNote,
   type Etape,
   type Eval,
   EVALS,
@@ -161,7 +165,39 @@ function lirePosition(attrs: Record<string, string>, ctx: Contexte): Position {
       throw new ErreurContenu(`${ctx.source} : évaluation inconnue « ${attrs.eval} » (attendu : ${EVALS.join(' ')})`);
     position.eval = attrs.eval as Eval;
   }
+  if (attrs.depart !== undefined && !attrs.avant)
+    throw new ErreurContenu(`${ctx.source} : depart sans coups « avant »`);
+  if (attrs.avant) {
+    const depart = attrs.depart ?? FEN_INITIALE;
+    const uci = attrs.avant.trim().split(/\s+/);
+    verifierLigne(depart, uci, ctx);
+    const avant = noterCoups(depart, uci);
+    // Placement, trait et roques : la prise en passant et les compteurs peuvent différer d'une FEN écrite à la main.
+    const cle = (f: string) => f.split(' ').slice(0, 3).join(' ');
+    if (cle(avant.at(-1)!.fenApres) !== cle(attrs.fen))
+      throw new ErreurContenu(`${ctx.source} : les coups « ${attrs.avant} » n'aboutissent pas à la position « ${attrs.fen} »`);
+    position.depart = depart;
+    position.avant = avant;
+  }
+  if (attrs.suite) {
+    const uci = attrs.suite.trim().split(/\s+/);
+    verifierLigne(attrs.fen, uci, ctx);
+    position.suite = noterCoups(attrs.fen, uci);
+  }
   return position;
+}
+
+const FEN_INITIALE = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+/** Joue des coups UCI déjà vérifiés et les note en français, numérotés comme dans une partie. */
+function noterCoups(fen: string, uci: string[]): CoupNote[] {
+  const jeu = new Chess(fen);
+  return uci.map((u) => {
+    const trait = jeu.turn();
+    const numero = jeu.moveNumber();
+    const joue = jeu.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+    return { uci: u, libelle: `${numero}${trait === 'w' ? '.' : '…'}${sanFrancais(joue.san)}`, fenApres: jeu.fen() };
+  });
 }
 
 const LETTRES_FR: Record<string, string> = { K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' };
@@ -186,14 +222,7 @@ function analyserLigne(attrs: Record<string, string>, corps: string[], ctx: Cont
     throw new ErreurContenu(`${ctx.source} : ligne « ${attrs.coups} » : ${uci.length} coups, ${commentaires.length} commentaire(s)`);
   if (attrs.camp !== undefined && attrs.camp !== 'blancs' && attrs.camp !== 'noirs')
     throw new ErreurContenu(`${ctx.source} : camp="${attrs.camp}" inconnu (valeurs : blancs, noirs)`);
-  const jeu = new Chess(attrs.fen);
-  const coups = uci.map((u, i) => {
-    const trait = jeu.turn();
-    const numero = jeu.moveNumber();
-    const joue = jeu.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
-    const libelle = `${numero}${trait === 'w' ? '.' : '…'}${sanFrancais(joue.san)}`;
-    return { uci: u, libelle, html: rendre(commentaires[i], ctx, true), fenApres: jeu.fen() };
-  });
+  const coups = noterCoups(attrs.fen, uci).map((c, i) => ({ ...c, html: rendre(commentaires[i], ctx, true) }));
   return {
     type: 'ligne',
     fen: attrs.fen,

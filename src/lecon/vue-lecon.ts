@@ -10,8 +10,11 @@ import { naviguer, type ActionLigne } from './ligne';
 import { reperageReussi } from '../exercices/reperage';
 import { monterSerie } from '../exercices/vue-reperage';
 import { ouvrirPartie } from '../jeu/vue-partie';
+import { animerCoups, reprise } from './animation';
+import { delaiCoup, vitesseCourante } from './vitesse';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
+type Texte = Extract<Bloc, { type: 'texte' }>;
 
 export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel' | 'revision' | 'positionnement';
 
@@ -227,10 +230,84 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     s.appendChild(bouton);
   };
 
-  const rendreTexte = (b: Extract<Bloc, { type: 'texte' }>) => {
+  const rendreTexte = (b: Texte, i: number) => {
     const s = el('section', 'bloc bloc-texte', b.html);
     if (b.position) s.classList.add('bloc-avec-position');
+    const p = b.position;
+    if (p?.avant || p?.suite) {
+      const barre = el('div', 'coups-animes');
+      if (p.avant) {
+        const revoir = el('button', 'bouton bouton-discret coups-revoir', '↻ Revoir les coups');
+        revoir.type = 'button';
+        revoir.addEventListener('click', () => {
+          activer(i);
+          void jouerPassage(b, i, enCours === i ? 'retour' : 'depuis-le-debut');
+        });
+        barre.appendChild(revoir);
+      }
+      if (p.suite) {
+        const suite = el('button', 'bouton bouton-discret coups-suite', '▶ Voir la suite');
+        suite.type = 'button';
+        suite.addEventListener('click', () => {
+          activer(i);
+          void jouerPassage(b, i, suiteMontree.has(i) ? 'retour' : 'suite');
+        });
+        barre.appendChild(suite);
+      }
+      s.appendChild(barre);
+    }
     return s;
+  };
+
+  // ——— Coups animés d'un passage ———
+  const suiteMontree = new Set<number>(); // passages dont la suite est affichée
+  const marquerSuite = (i: number, montree: boolean) => {
+    if (montree) suiteMontree.add(i);
+    else suiteMontree.delete(i);
+    const bouton = elements[i]?.querySelector<HTMLButtonElement>('.coups-suite');
+    if (bouton) bouton.textContent = montree ? '↺ Revenir à la position' : '▶ Voir la suite';
+  };
+  let enCours = -1; // passage dont les coups « avant » se jouent (son bouton devient « Passer »)
+  const marquerEnCours = (i: number) => {
+    const ancien = elements[enCours]?.querySelector('.coups-revoir');
+    if (ancien) ancien.textContent = '↻ Revoir les coups';
+    enCours = i;
+    const bouton = elements[i]?.querySelector('.coups-revoir');
+    if (bouton) bouton.textContent = '⏭ Passer';
+  };
+  /**
+   * Joue les coups qui mènent à la position (« avant » : en reprenant la position déjà affichée si elle est
+   * sur le chemin ; « depuis-le-debut » : depuis le départ), ou la suite ; « retour » réaffiche la position.
+   */
+  const jouerPassage = async (b: Texte, i: number, quoi: 'avant' | 'depuis-le-debut' | 'suite' | 'retour') => {
+    const p = b.position!;
+    const moi = ++jeton;
+    const perime = () => detruite || moi !== jeton;
+    const annoncer = (c: { libelle: string } | null) => {
+      legende.textContent = c?.libelle ?? '';
+    };
+    const delai = delaiCoup(vitesseCourante());
+    marquerSuite(i, false);
+    marquerEnCours(-1);
+    if (quoi === 'suite' && p.suite) {
+      marquerSuite(i, true);
+      if (await animerCoups(echiquier, p.fen, 'white', p.suite, delai, { perime, surCoup: annoncer })) annoncer(p.suite.at(-1)!);
+      return;
+    }
+    if ((quoi === 'avant' || quoi === 'depuis-le-debut') && p.avant) {
+      const k = quoi === 'avant' ? reprise(echiquier.fen(), p.avant) : 0;
+      if (k < p.avant.length) {
+        const depart = k === 0 ? p.depart! : p.avant[k - 1].fenApres;
+        marquerEnCours(i);
+        const fini = await animerCoups(echiquier, depart, 'white', p.avant.slice(k), delai, { perime, surCoup: annoncer });
+        if (perime()) return;
+        marquerEnCours(-1);
+        if (!fini) return;
+      }
+    }
+    if (perime()) return;
+    echiquier.afficher(p);
+    annoncer(null);
   };
 
   // ——— Ligne commentée ———
@@ -515,6 +592,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     elements[actif]?.classList.remove('bloc-actif');
     actif = i;
     elements[i].classList.add('bloc-actif');
+    marquerEnCours(-1);
     const b = opts.blocs[i];
     // Une série de repérage en cours s'arrête dès qu'on passe à un autre bloc.
     if (serie) arreterSerie();
@@ -535,8 +613,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       return;
     }
     if (b.type === 'texte' && b.position) {
-      echiquier.afficher(b.position);
-      legende.textContent = '';
+      void jouerPassage(b, i, 'avant');
     } else if (b.type === 'qcm') {
       echiquier.afficher(b.position ?? FEN_VIDE);
       legende.textContent = '';
@@ -546,7 +623,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   opts.blocs.forEach((b, i) => {
     const e =
       b.type === 'texte'
-        ? rendreTexte(b)
+        ? rendreTexte(b, i)
         : b.type === 'qcm'
           ? rendreQcm(b, i)
           : b.type === 'ligne'

@@ -114,7 +114,7 @@ Quelle est la différence entre un clouage absolu et un clouage relatif ?
 
 # Pièges
 
-::: position fen="r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6" cases="d5,f6"
+::: position fen="r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 b8d7 c4d5 e6d5 c3d5" suite="f6d5 g5d8 f8b4 d1d2 b4d2 e1d2 e8d8" cases="d5,f6"
 **Le piège de l'Éléphant.** Dans le Gambit dame, après 4.Fg5 Cbd7 5.cxd5 exd5, les Blancs croient gagner un pion par **6.Cxd5??**, puisque le cavalier f6 est cloué. Mais ce clouage-là est relatif, et les Noirs le rompent : **6…Cxd5!** 7.Fxd8 Fb4+! 8.Dd2 Fxd2+ 9.Rxd2 Rxd8. Les Noirs ont rendu leur dame, repris la dame blanche, et gardent une pièce de plus.
 :::
 

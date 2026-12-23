@@ -1995,3 +1995,11 @@ kbd {
 .avis-debutant p { margin: 0 0 10px; }
 .avis-debutant-titre { font-weight: 600; }
 .avis-debutant-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Coups animés d'un passage : revoir les coups, voir la suite. */
+.coups-animes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}

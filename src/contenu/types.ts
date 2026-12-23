@@ -35,11 +35,23 @@ export type Eval = '=' | '+=' | '=+' | '+-' | '-+' | '#';
 export const EVALS: Eval[] = ['=', '+=', '=+', '+-', '-+', '#'];
 
 /** fleches au format "e2e4", cases au format "e4". */
+/** Un coup d'une suite : UCI, notation française numérotée (« 6…Cxd5 ») et position atteinte. */
+export interface CoupNote {
+  uci: string;
+  libelle: string;
+  fenApres: string;
+}
+
 export interface Position {
   fen: string;
   fleches?: string[];
   cases?: string[];
   eval?: Eval;
+  /** Coups animés qui mènent de `depart` à `fen` (cités par le texte du passage). */
+  depart?: string;
+  avant?: CoupNote[];
+  /** Coups cités après la position, joués à la demande (« Voir la suite »). */
+  suite?: CoupNote[];
 }
 
 export type Bloc =

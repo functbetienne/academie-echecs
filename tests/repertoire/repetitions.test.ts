@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   SANS_FAUTE_REQUIS,
+  annonceLigne,
   avancement,
   bilan,
   demarrerSerie,
@@ -126,5 +127,24 @@ describe('pureté', () => {
     enregistrerPassage(e, 'a', false);
     enregistrerPassage(e, 'a', true);
     expect(e).toEqual(copie);
+  });
+});
+
+describe('annonceLigne', () => {
+  const titre = (id: string) => id.toUpperCase();
+  it('toutes : numérote les ouvertures commencées, « Reprise » pour un nouveau passage', () => {
+    let e = demarrerSerie('toutes', [a, b, c], 'a')!;
+    expect(annonceLigne(e, 'a', titre)).toBe('Ligne 1 sur 3 : A');
+    e = enregistrerPassage(e, 'a', false).etat;
+    expect(annonceLigne(e, 'b', titre)).toBe('Ligne 2 sur 3 : B');
+    e = enregistrerPassage(e, 'b', true).etat;
+    e = enregistrerPassage(e, 'c', true).etat;
+    expect(annonceLigne(e, 'a', titre)).toBe('Reprise : A');
+  });
+  it('une : numérote les récitations', () => {
+    let e = demarrerSerie('une', [a, b], 'b')!;
+    expect(annonceLigne(e, 'b', titre)).toBe('Récitation 1 : B');
+    e = enregistrerPassage(e, 'b', true).etat;
+    expect(annonceLigne(e, 'b', titre)).toBe('Récitation 2 : B');
   });
 });

@@ -7,8 +7,8 @@ import { creerAdversaire, NIVEAUX, type Adversaire } from '../jeu/adversaire';
 import { issuePartie, notationPartie } from '../jeu/partie';
 import { CLE_NIVEAU, lireNiveau } from '../jeu/vue-partie';
 import type { Progression } from '../progression/types';
-import { avancement, bilan, demarrerSerie, enregistrerPassage, prochaine, SANS_FAUTE_REQUIS, type EtatSerie, type Serie } from './repetitions';
-import { coupsDeLEleve, idRepertoire, jugerEcart, ligneDe, ouverturesProposees, pireCoup, pointDeSortie, verdict, type Ligne, type Proposee } from './repertoire';
+import { annonceLigne, avancement, bilan, demarrerSerie, enregistrerPassage, prochaine, SANS_FAUTE_REQUIS, type EtatSerie, type Serie } from './repetitions';
+import { coupsAJouer, coupsDeLEleve, idRepertoire, jugerEcart, ligneDe, ouverturesProposees, pireCoup, pointDeSortie, verdict, type Ligne, type Proposee } from './repertoire';
 
 type Mode = 'reciter' | 'surprise' | 'repetitions';
 const PROFONDEUR = 10;
@@ -140,7 +140,8 @@ export function afficherRepertoire(
         sousListe.appendChild(li);
       }
     }
-    const visibles = () => proposees.filter(visible).map((p) => p.module.id);
+    // Ordre d'affichage (Blancs puis Noirs) : la Map est remplie dans cet ordre, `proposees` non.
+    const visibles = () => [...options].filter(([, li]) => !li.hidden).map(([id]) => id);
     function appliquerFiltre(annoncer = false) {
       for (const p of proposees) options.get(p.module.id)!.hidden = !visible(p);
       for (const bloc of camps) bloc.hidden = ![...bloc.querySelectorAll<HTMLElement>('[role="option"]')].some((li) => !li.hidden);
@@ -166,7 +167,7 @@ export function afficherRepertoire(
       defilerVers(options.get(id)!);
       const l = ligneDe(proposees.find((p) => p.module.id === id)!.module)!;
       echiquier.afficher({ fen: l.fen }, l.orientation);
-      resume.textContent = `${coupsDeLEleve(l)} coups à jouer · tu as les ${l.orientation === 'white' ? 'Blancs' : 'Noirs'}`;
+      resume.textContent = `${coupsAJouer(coupsDeLEleve(l))} · tu as les ${l.orientation === 'white' ? 'Blancs' : 'Noirs'}`;
     }
     liste.addEventListener('keydown', (e) => {
       if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
@@ -521,10 +522,8 @@ export function afficherRepertoire(
       courante = l;
       progres.textContent = avancement(etat);
       ouverture.textContent = titreDe(id);
-      annonce.textContent =
-        etat.serie === 'une'
-          ? `Récitation ${(etat.passages[id] ?? 0) + 1} : ${titreDe(id)}`
-          : `Ligne ${etat.total - etat.file.length + 1} sur ${etat.total} : ${titreDe(id)}`;
+      annonce.textContent = '';
+      annonce.textContent = annonceLigne(etat, id, titreDe);
       message.textContent = '';
       const r = await reciterLigne(l, vivant, { statut, message, liste }, l.coups.length);
       if (!r) return;

@@ -82,3 +82,14 @@ export function bilan(e: EtatSerie): { duPremierCoup: string[]; plusieurs: { id:
       .map(([id, passages]) => ({ id, passages })),
   };
 }
+
+/**
+ * Annonce d'une nouvelle ligne pour les lecteurs d'écran : « Ligne n sur N : Titre » (n = ouvertures
+ * commencées), « Reprise : Titre » pour un nouveau passage, ou « Récitation n : Titre » pour « Une seule ».
+ */
+export function annonceLigne(e: EtatSerie, id: string, titreDe: (id: string) => string): string {
+  const faits = e.passages[id] ?? 0;
+  if (e.serie === 'une') return `Récitation ${faits + 1} : ${titreDe(id)}`;
+  if (faits > 0) return `Reprise : ${titreDe(id)}`;
+  return `Ligne ${Object.keys(e.passages).length + 1} sur ${e.total} : ${titreDe(id)}`;
+}

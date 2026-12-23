@@ -3,6 +3,7 @@ import type { Catalogue, Module } from '../../src/contenu/types';
 import { progressionVide } from '../../src/progression/verrou';
 import {
   PERTE_JOUABLE,
+  coupsAJouer,
   coupsDeLEleve,
   idRepertoire,
   jugerEcart,
@@ -131,5 +132,12 @@ describe('coupsDeLEleve', () => {
     const fenNoirs = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
     expect(coupsDeLEleve(l('b', 3, fenNoirs))).toBe(2);
     expect(coupsDeLEleve(l('w', 3, fenNoirs))).toBe(1);
+  });
+});
+
+describe('coupsAJouer', () => {
+  it('accorde « coup » au nombre', () => {
+    expect(coupsAJouer(1)).toBe('1 coup à jouer');
+    expect(coupsAJouer(4)).toBe('4 coups à jouer');
   });
 });

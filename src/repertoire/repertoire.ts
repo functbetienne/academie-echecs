@@ -27,6 +27,9 @@ export function coupsDeLEleve(l: Ligne): number {
   return Math.max(0, Math.ceil((l.coups.length - premier) / 2));
 }
 
+/** « 1 coup à jouer », « 4 coups à jouer ». */
+export const coupsAJouer = (n: number) => `${n} coup${n > 1 ? 's' : ''} à jouer`;
+
 /** La ligne de référence d'un module d'ouverture (sa première ligne commentée). */
 export function ligneDe(m: Module): Ligne | null {
   for (const e of m.etapes)

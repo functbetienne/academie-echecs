@@ -8,7 +8,7 @@ ordre: 11
 Il y a des héros que tout le monde admire et que personne ne voudrait être. Le pion isolé est de ceux-là. Seul au milieu de l'échiquier, sans frère à sa droite ni à sa gauche, il porte sur ses épaules toute l'audace de son camp, et toute sa fragilité. Depuis plus d'un siècle, les maîtres se disputent à son sujet comme les dieux d'Ovide autour d'un mortel trop hardi : les uns le chérissent, les autres guettent sa chute.
 
 ::: position fen="r1bq1rk1/pp2bpp1/2n2n1p/3p4/3N4/2N1B1P1/PP2PPBP/R2Q1RK1 b - - 1 11" cases="d5"
-Dans le camp des admirateurs, un nom domine : **Siegbert Tarrasch** (1862-1934), le médecin de Nuremberg que tu as croisé dans le module sur le plan. Contre le gambit dame, il défend avec obstination une ouverture qui porte aujourd'hui son nom, la **défense Tarrasch** (1.d4 d5 2.c4 e6 3.Cc3 c5). Les Noirs y acceptent un [[pion-isole|pion isolé]] en d5, comme ici, en échange de pièces libres et actives. On lui prête une boutade restée célèbre : celui qui a peur du pion isolé ferait mieux de renoncer aux échecs.
+Dans le camp des admirateurs, un nom domine : **Siegbert Tarrasch** (1862-1934), le médecin de Nuremberg que tu as croisé dans le module sur le plan. Contre le gambit dame, il défend avec obstination une ouverture qui porte aujourd'hui son nom, la **défense Tarrasch** (1.d4 d5 2.c4 e6 3.Cc3 c5). Les Noirs y acceptent un [[pion-isole|pion isolé]] en d5, comme ici, en échange de pièces libres et actives. On lui prête, au tournant du XXᵉ siècle, une boutade restée célèbre : celui qui a peur du pion isolé ferait mieux de renoncer aux échecs.
 :::
 
 ::: position fen="r1bq1rk1/1p2bppp/p1n1p3/3n2B1/3P4/1BN2N2/PP3PPP/R2QR1K1 w - - 7 12" cases="d5,d4"
@@ -25,21 +25,21 @@ Que recommande Nimzowitsch contre un pion isolé ?
 # Théorie
 
 ::: position fen="r1bq1rk1/1p2bppp/p1n1pn2/6B1/3P4/1BN2N2/PP3PPP/R2Q1RK1 w - - 5 11" cases="d4,c5,e5,d5" eval="="
-**Quoi.** Un pion isolé est un pion qui n'a **aucun pion de son camp sur les deux colonnes voisines**. Ici, le pion blanc d4 n'a pas de pion blanc sur la colonne *c*, ni sur la colonne *e*. C'est le cas le plus fréquent, le **pion dame isolé**, qui naît dans de nombreuses ouvertures (gambit dame, Caro-Kann, sicilienne Alapine…). Regarde les cases qui l'entourent : il soutient c5 et e5, deux bonnes cases pour les pièces blanches. Mais la case d5, juste devant lui, ne sera jamais gardée par un pion blanc. Stockfish juge la position égale.
+**Quoi.** Un pion isolé est un pion qui n'a **aucun pion de son camp sur les deux colonnes voisines**. Ici, le pion blanc d4 n'a pas de pion blanc sur la colonne *c*, ni sur la colonne *e*. C'est le cas le plus fréquent, le **pion dame isolé**, qui naît dans de nombreuses ouvertures (gambit dame, Caro-Kann, sicilienne Alapine…). Regarde les cases qui l'entourent : il soutient c5 et e5, deux bonnes cases pour les pièces blanches. Mais la case d5, juste devant lui, ne peut plus être gardée par un pion blanc, sauf si une prise ramène un jour un pion blanc sur la colonne *c* ou *e*. Stockfish juge la position égale.
 :::
 
 ::: position fen="2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14" cases="d4,e5,h7" fleches="c2h7,d4d5" eval="+="
-**Pourquoi il est fort.** Le pion isolé donne trois choses. **De l'espace** : il tient c5 et e5, et le cavalier f3 peut sauter en e5. **Des lignes** : la colonne *c* est ouverte, et la colonne *e* est à moitié ouverte pour les Blancs (il n'y reste que le pion noir e6), si bien que la tour e1 vise déjà le camp noir. **Une percée** : le pion peut avancer en d5 pour ouvrir le jeu au moment choisi. Ici, la dame d3 et le fou c2 forment une [[batterie]] vers h7, que seul le cavalier f6 défend. Le matériel est égal ; Stockfish donne l'avantage aux Blancs, parce que tout est prêt pour la percée.
+**Pourquoi il est fort.** Le pion isolé donne trois choses. **De l'espace** : il tient c5 et e5, et le cavalier f3 peut sauter en e5. **Des lignes** : la colonne *c* est ouverte, et la colonne *e* est à moitié ouverte pour les Blancs (il n'y reste que le pion noir e6), si bien que la tour e1 vise déjà le camp noir. **Une percée** : le pion peut avancer en d5 pour ouvrir le jeu au moment choisi. Ici, la dame d3 et le fou c2 forment une [[batterie]] vers h7, que seuls le cavalier f6 et le roi défendent. Le matériel est égal ; Stockfish donne l'avantage aux Blancs, parce que tout est prêt pour la percée.
 :::
 
-::: position fen="3r4/pp3ppp/4pk2/3n4/3P4/4B3/PP3PPP/3R2K1 w - - 0 25" cases="d4,d5" fleches="d8d4,d5e3" eval="=+"
-**Pourquoi il est faible.** Aucun pion ne peut le protéger : seules des pièces le défendent, et elles deviennent passives. La case devant lui, d5, est un [[trou]] dans le camp blanc : un cavalier noir s'y installe, et aucun pion blanc ne pourra le chasser. Plus il y a d'échanges, plus le pion est seul. Ici, dans cette [[finale]], le matériel est égal (tour et fou contre tour et cavalier, six pions chacun). La tour blanche est attachée à la défense de d4, le cavalier noir trône en d5 et le roi noir est plus actif. Les Noirs sont mieux.
+::: position fen="3r4/pp3ppp/4pk2/3n4/3P4/4B3/PP3PPP/3R2K1 w - - 0 25" cases="d4,d5" fleches="d5e3" eval="=+"
+**Pourquoi il est faible.** Aucun pion ne peut le protéger : seules des pièces le défendent, et elles deviennent passives. La case devant lui, d5, est une case de [[blocus]] idéale : un cavalier noir en fait son [[avant-poste]], et aucun pion blanc ne peut plus le chasser, sauf si une prise ramène un pion blanc sur la colonne *c* ou *e*. Plus il y a d'échanges, plus le pion est seul. Ici, dans cette [[finale]], le matériel est égal (tour et fou contre tour et cavalier, six pions chacun). Le cavalier noir trône en d5, le roi noir est plus actif, et dès que le cavalier quittera d5, la tour d8 attaquera le pion, ce qui attachera la tour blanche à sa défense. Les Noirs sont mieux.
 :::
 
 ::: position fen="2rq1rk1/pb2bp1p/1pn1pnp1/6B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 w - - 0 15" cases="e5,d5" fleches="h2h4,d4d5,f3e5"
 **Comment jouer avec le pion isolé.** Ton atout est dynamique : il fond si tu attends.
 1. **Garde les pièces** sur l'échiquier. Chaque échange rapproche la finale, où le pion est faible.
-2. **Attaque le roi** : fou sur la diagonale b1-h7, dame derrière, cavalier en e5, tour sur la colonne *e*. Ici, les Noirs ont dû jouer …g6, et les Blancs peuvent même lancer le pion h.
+2. **Attaque le roi** : [[batterie]] dame-fou sur la diagonale b1-h7, cavalier en e5, tour sur la colonne *e*. Ici, les Noirs ont dû jouer …g6, et les Blancs peuvent même lancer le pion h.
 3. **Prépare la percée d5**, et joue-la quand tes pièces sont prêtes à profiter des lignes ouvertes.
 :::
 
@@ -47,7 +47,7 @@ Que recommande Nimzowitsch contre un pion isolé ?
 **Comment jouer contre le pion isolé.** Change de camp : ici, tu as les Noirs, et tu joues contre le pion d4.
 1. **Bloque** la case d5 avec une pièce, de préférence un cavalier : c'est fait.
 2. **Échange les pièces**, surtout celles qui attaquent ton roi. Chaque échange affaiblit le pion.
-3. **Attaque le pion** : le fou f6 et le cavalier c6 le visent déjà ; une tour viendra en d8.
+3. **Attaque le pion** : le fou f6 et le cavalier c6 le visent déjà ; une tour viendra en d8 après un coup de dame.
 :::
 
 ::: position fen="r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/P1NB1N2/1P3PPP/R1BQ1RK1 b - - 0 10" cases="d5" eval="="
@@ -87,7 +87,7 @@ Pourquoi la percée d5 a-t-elle si bien marché ici ?
 
 ::: coup fen="r1bq1rk1/1p2bppp/p1n1pn2/6B1/3P4/1BN2N2/PP3PPP/R2QR1K1 b - - 6 11" solution="f6d5" moteur="plan"
 Tu as les Noirs. Bloque le pion isolé : installe ton cavalier sur la case juste devant lui.
-> Indice : le cavalier f6 va en d5. Aucun pion blanc ne pourra l'en chasser.
+> Indice : le cavalier f6 va en d5. Aucun pion blanc ne peut plus l'en chasser, sauf si une prise en ramène un sur la colonne c ou e.
 :::
 
 ::: coup fen="r1bq1rk1/1p2bppp/p3pn2/6B1/1n1P4/1BN2N2/PP2QPPP/R4RK1 w - - 7 12" solution="f3e5" moteur="plan"
@@ -103,9 +103,9 @@ Les Noirs n'ont pas encore bloqué la case d5. Pousse ton pion isolé pour ouvri
 ::: qcm reponse="b" fen="r1bq1rk1/1p2bppp/p1n1pn2/6B1/3P4/1BN2N2/PP3PPP/R2Q1RK1 w - - 5 11"
 Pourquoi la case d5 est-elle une bonne case pour un cavalier noir ?
 - [a] Parce qu'elle est au centre, et que toutes les cases du centre sont des avant-postes
-- [b] Aucun pion blanc ne pourra jamais l'attaquer : les Blancs n'ont pas de pion c ni de pion e
+- [b] Aucun pion blanc ne peut plus l'attaquer : les Blancs n'ont ni pion c ni pion e
 - [c] Parce que le pion d4 la protège
-> Sans pion blanc sur les colonnes c et e, aucun pion blanc ne peut plus toucher d5 : c'est un trou dans le camp blanc.
+> Sans pion blanc sur les colonnes c et e, aucun pion blanc ne peut plus toucher d5, sauf si une prise en ramène un sur l'une de ces colonnes : c'est la case de blocus idéale.
 :::
 
 ::: qcm reponse="c"
@@ -175,12 +175,12 @@ Ton fou b3 est attaqué. Recule-le sur la diagonale qui vise h7 et le roque noir
 :::
 
 ::: qcm reponse="d"
-Les Blancs ont un pion isolé en d4. Laquelle de ces cases est un trou dans leur camp, idéal pour un cavalier noir ?
+Les Blancs ont un pion isolé en d4. Laquelle de ces cases est la case de blocus idéale pour un cavalier noir ?
 - [a] e5
 - [b] c5
 - [c] e3
 - [d] d5
-> Aucun pion blanc ne peut plus attaquer d5. e5 et c5, au contraire, sont soutenues par le pion d4 : ce sont de bonnes cases pour les Blancs ; e3 est gardée par le pion f2.
+> Aucun pion blanc ne peut plus attaquer d5, sauf si une prise en ramène un sur la colonne c ou e. e5 et c5, au contraire, sont soutenues par le pion d4 : ce sont de bonnes cases pour les Blancs ; e3 est gardée par le pion f2.
 :::
 
 ::: qcm reponse="a"
@@ -210,7 +210,7 @@ Le camp du pion isolé a ses pièces prêtes, et la case devant le pion n'est pa
 # À retenir
 
 ::: position fen="r1bq1rk1/1p2bppp/p1n1pn2/6B1/3P4/1BN2N2/PP3PPP/R2Q1RK1 w - - 5 11" cases="d4,d5"
-**Le pion isolé.** Un pion sans pion de son camp sur les colonnes voisines. Aucun pion ne peut le défendre, et la case devant lui (ici d5) est un trou dont l'adversaire peut faire un avant-poste.
+**Le pion isolé.** Un pion sans pion de son camp sur les colonnes voisines. Aucun pion ne peut le défendre, et la case devant lui (ici d5) est une case de blocus dont l'adversaire peut faire un [[avant-poste]].
 :::
 
 ::: position fen="2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14" fleches="c2h7,d4d5"
@@ -232,12 +232,12 @@ Tu as les Noirs. Bloque le pion isolé avec ton cavalier.
 :::
 
 ::: coup fen="rnbqk2r/pp2bppp/4pn2/3P4/3P4/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 7" solution="f6d5" moteur="plan"
-Tu as les Noirs. Reprends en d5 de façon à laisser aux Blancs un pion isolé en d4, et à le bloquer tout de suite.
-> Indice : reprends avec le cavalier, pas avec le pion.
+Tu as les Noirs. Reprends en d5 avec ton cavalier : les Blancs gardent un pion isolé en d4, et tu le bloques tout de suite.
+> Indice : le cavalier f6.
 :::
 
-::: coup fen="2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14" solution="d4d5" moteur="plan"
-Tes pièces sont prêtes. Joue la percée.
+::: coup fen="r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 10" solution="c6b4" moteur="plan"
+Tu as les Noirs. Contre le pion isolé, cherche les échanges : attaque avec ton cavalier c6 le fou d3, qui vise ton roque.
 :::
 
 ::: coup fen="r1bqr1k1/pp2bpp1/2n2n1p/3p4/3N4/2N1B1P1/PP2PPBP/R2Q1RK1 w - - 2 12" solution="a1c1" moteur="plan"
@@ -245,7 +245,7 @@ Les Noirs ont un pion isolé en d5. Place ta tour a1 sur la colonne c, ouverte.
 :::
 
 ::: coup fen="r2q1rk1/pb2bppp/1pn1pn2/8/3P4/P1N2N2/1PB2PPP/R1BQR1K1 w - - 2 13" solution="d1d3" moteur="plan"
-Forme une batterie avec ta dame derrière le fou c2, sur la diagonale b1-h7.
+Forme une batterie dame-fou avec le fou c2, sur la diagonale b1-h7.
 :::
 
 ::: coup fen="2rq1rk1/pb2bp1p/1pn1pnp1/6B1/3P4/P1NQ1N2/1PB2PPP/3RR1K1 b - - 1 15" solution="f6d5" moteur="plan"

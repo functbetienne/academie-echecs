@@ -42,7 +42,7 @@ Comment appelle-t-on souvent la case d5 dans les siciliennes où les Noirs ont p
 
 ::: position fen="r2q1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1QPPP/3R1RK1 w - - 0 15" cases="d5,d6" fleches="c3d5,d1d3"
 **Comment jouer contre.**
-1. **Fixe-le** : contrôle d5 au moins autant de fois que l'adversaire, pour que la percée …d5 ne soit jamais possible.
+1. **Fixe-le** : contrôle d5 plus de fois que l'adversaire (une fois de plus suffit), pour que la percée …d5 ne soit jamais possible.
 2. **Occupe la case devant lui**, de préférence avec un cavalier. S'il est échangé, un autre prend sa place.
 3. **Attaque-le** avec les tours sur la colonne *d*, et échange les pièces qui le défendent.
 
@@ -171,12 +171,12 @@ Les Noirs viennent de jouer …Da5. Ton cavalier d5 peut frapper. Gagne du maté
 > Indice : un échec qui attaque aussi une tour.
 :::
 
-::: coup fen="2rq1rk1/1p2bppp/p2p4/4p3/4P3/2N5/PPP1QPPP/3R1RK1 w - - 0 20" solution="c3d5" moteur="plan"
-Installe ton cavalier sur la case faible devant le pion arriéré d6.
+::: coup fen="rn1q1rk1/1p2bppp/p2pbn2/4p1B1/4P3/1NN5/PPP1BPPP/R2Q1RK1 w - - 6 10" solution="g5f6" moteur="plan"
+Le cavalier f6 est l'un des deux gardiens noirs de la case d5. Échange-le avec ton fou g5.
 :::
 
-::: coup fen="r2q1rk1/pp2bppp/2npbn2/4p3/4P3/1NN1B3/PPP1BPPP/R1Q2RK1 b - - 7 10" solution="d6d5" moteur="plan"
-Tu as les Noirs. Joue la percée qui fait disparaître ton pion arriéré.
+::: coup fen="r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9" solution="c3d5|g5f6" moteur="plan"
+Le pion noir d6 est arriéré, et la case d5 devant lui est faible. Installe ton cavalier c3 sur cette case, ou prends d'abord le cavalier f6 qui la garde.
 :::
 
 ::: qcm reponse="a"
@@ -244,8 +244,8 @@ Tu as les Noirs. Amène ton cavalier d7 en b6, d'où il surveille la case d5.
 Les Noirs n'ont plus de fou de cases noires. Installe ton fou sur la case h6, qu'aucun pion noir ne peut plus garder.
 :::
 
-::: coup fen="r2q1rk1/pp2bppp/2npbn2/4p3/4P3/1NN1B3/PPPQBPPP/R4RK1 b - - 7 10" solution="d6d5" moteur="plan"
-Tu as les Noirs. Joue la percée libératrice.
+::: coup fen="r1bq1rk1/1p1nbppp/p2p1n2/4p1B1/4P3/1NN5/PPP1BPPP/R2Q1RK1 w - - 6 10" solution="a2a4" moteur="plan"
+Empêche …b5, qui préparerait …b4 contre ton cavalier c3, l'un des gardiens de d5 : pousse ton pion a de deux cases.
 :::
 
 ::: coup fen="rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1B3/PPP1BPPP/R2Q1RK1 w - - 6 10" solution="d1d3" moteur="plan"

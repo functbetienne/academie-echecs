@@ -33,7 +33,7 @@ Comment naissent des pions doublés ?
 :::
 
 ::: position fen="4k3/1pp2ppp/p1p5/8/4P3/8/PPP2PPP/4K3 w - - 0 1" cases="c6,c7,e4,f2,g2,h2" eval="+="
-**Pourquoi ils sont faibles (2) : ils ne créent pas de pion passé.** Dans cette [[finale]] de pions, le matériel est égal. Les Blancs ont quatre pions contre trois à l'aile roi : une [[majorite-de-pions|majorité]] saine, qui peut faire naître un [[pion-passe|pion passé]]. Les Noirs ont aussi quatre pions contre trois, à l'aile dame, mais avec deux pions doublés en c7 et c6 : face aux pions blancs a2, b2 et c2, ils ne pourront jamais créer de pion passé. Stockfish donne nettement l'avantage aux Blancs.
+**Pourquoi ils sont faibles (2) : ils créent mal un pion passé.** Dans cette [[finale]] de pions, le matériel est égal. Les Blancs ont quatre pions contre trois à l'aile roi : une [[majorite-de-pions|majorité]] saine, qui peut faire naître un [[pion-passe|pion passé]]. Les Noirs ont aussi quatre pions contre trois, à l'aile dame, mais avec deux pions doublés en c7 et c6 : face aux pions blancs a2, b2 et c2, ils ne peuvent pas, à eux seuls, créer de pion passé : il faudrait l'aide du roi, ou une prise qui change un pion de colonne. Stockfish donne nettement l'avantage aux Blancs.
 :::
 
 ::: position fen="r2qnrk1/p2p1ppp/bp2p3/n1p5/2PPPP2/P1PB4/4N1PP/R1BQ1RK1 w - - 1 12" cases="c1,d3,b1" fleches="f4f5,a1b1" eval="="
@@ -48,8 +48,8 @@ Ici, les Noirs ont mis deux pièces contre c4 (le cavalier a5, le fou a6), loin 
 ::: position fen="r2qnrk1/p2p1ppp/bpn1p3/2p5/2PPP3/P1PB4/4NPPP/R1BQ1RK1 w - - 3 11" cases="c4" fleches="a6c4,c6a5,a8c8"
 **Comment jouer contre.**
 1. **Fixe** le pion de devant : ici, …c5 empêche c4-c5, et le pion c4 reste une cible.
-2. **Attaque-le** avec tes pièces : le fou en a6, le cavalier en a5, une tour en c8.
-3. **Échange** les pièces qui défendent, et rapproche-toi de la finale, où les pions doublés ne créent pas de pion passé.
+2. **Attaque-le** avec tes pièces : le fou en a6, le cavalier en a5, une tour en c8 une fois la colonne *c* ouverte.
+3. **Échange** les pièces qui défendent, et rapproche-toi de la finale, où les pions doublés créent difficilement un pion passé.
 
 **Comment jouer avec.** Fais l'inverse : garde les pièces, sers-toi de la colonne ouverte et de la paire de fous, et agis vite, au centre ou contre le roi, avant que la faiblesse ne compte.
 :::
@@ -69,7 +69,7 @@ Pourquoi des pions doublés créent-ils difficilement un pion passé ?
 # Démonstration
 
 ::: ligne fen="2rqnrk1/p2p1ppp/bp2p3/n1p5/2PPP3/P1PBB1N1/4QPPP/R4RK1 b - - 8 13" coups="c5d4 c3d4 a6c4 d3c4 a5c4" camp="noirs"
-**Le siège de c4.** Tu as les Noirs. Le fou a6, le cavalier a5 et la tour c8 visent le pion c4. Le fou d3 le défend, et la dame e2 se tient derrière lui. Regarde comment les Noirs font tomber la forteresse.
+**Le siège de c4.** Tu as les Noirs. Le fou a6 et le cavalier a5 visent le pion c4, et la tour c8 attend que la colonne s'ouvre. Le fou d3 le défend, et la dame e2 se tient derrière lui. Regarde comment les Noirs font tomber la forteresse.
 - Le pion c échange contre le pion d. Il ouvre la colonne *c* pour la tour c8.
 - Le pion c3 reprend en d4. Les pions ne sont plus doublés, mais le pion c4 est resté seul sur sa colonne, face à la tour c8.
 - Le fou d3 défend c4, et la dame e2, derrière lui, le défend aussi en rayons X. Trois attaquants (fou, cavalier, tour) contre deux défenseurs : le fou prend.
@@ -102,7 +102,7 @@ Tu as les Noirs. Attaque le pion doublé c4 avec ton fou.
 :::
 
 ::: coup fen="r2qnrk1/p2p1ppp/bpn1p3/2p5/2PPPP2/P1PB4/4N1PP/R1BQ1RK1 b - - 0 11" solution="c6a5" moteur="plan"
-Tu as les Noirs. Ajoute ton cavalier aux attaquants du pion c4.
+Tu as les Noirs. Ajoute ton cavalier c6 aux attaquants du pion c4.
 > Indice : le cavalier c6 va en a5.
 :::
 
@@ -158,23 +158,23 @@ Des pions doublés sont-ils toujours une faiblesse ?
 
 # Évaluation
 
-::: coup fen="r2qnrk1/p4ppp/bp2p3/n1p1P3/2P2B2/P1PB4/4NPPP/1R1Q1RK1 b - - 2 14" solution="a6c4"
-Tu as les Noirs. Les Blancs ont joué Tb1 sans s'occuper de leur pion c4. Gagne du matériel.
-> Indice : compte les attaquants et les défenseurs de c4.
+::: coup fen="8/8/8/8/4k3/4P3/4P3/5K2 w - - 0 1" solution="f1f2"
+Finale de pions. Tes deux pions e sont doublés, et le roi noir attaque le pion e3. Un seul coup garde le gain.
+> Indice : le pion e2 ne peut pas protéger le pion e3. C'est à ton roi de le faire.
 :::
 
-::: coup fen="r2q1rk1/p5pp/bp2pn2/2p5/2P2B2/PnPB4/2Q1NPPP/R4RK1 w - - 1 17" solution="a1d1"
-Le cavalier noir a quitté a5 pour b3, loin de la dame d8. Trouve le coup qui gagne du matériel.
-> Indice : place une tour sur la colonne de la dame noire, derrière ton fou d3.
+::: coup fen="8/8/8/4k3/4P3/4P3/3K4/8 w - - 0 1" solution="d2d3"
+Finale de pions. Le roi noir attaque ton pion e4, et ton pion e3, juste derrière, ne peut rien pour lui. Un seul coup garde le gain.
+> Indice : un pion doublé ne protège jamais son voisin de colonne. Ton roi, si.
 :::
 
-::: coup fen="r1bq1rk1/1pp2ppp/2np1n2/pB2p1B1/1b2P3/2NP1N2/PPP2PPP/R2Q1RK1 w - - 0 8" solution="c3d5"
-Les Noirs ont joué …a5. Le cavalier f6 est toujours cloué. Trouve le coup qui gagne du matériel.
-> Indice : un saut de cavalier qui attaque deux pièces.
+::: coup fen="8/8/8/4k3/8/4P3/4PK2/8 b - - 0 1" solution="e5e4"
+Tu as les Noirs. Les Blancs ont deux pions de plus, mais ils sont doublés. Un seul coup sauve la partie.
+> Indice : pose ton roi juste devant les pions.
 :::
 
-::: coup fen="r2qnrk1/p2p1ppp/bp2p3/n1p5/2PPP3/P1PBB3/4NPPP/R2Q1RK1 w - - 5 12" solution="a1b1" moteur="plan"
-Tes pions c sont doublés. Sers-toi de ce qu'ils t'ont donné : place ta tour a1 sur la colonne b, à moitié ouverte.
+::: coup fen="rnbq1rk1/ppp2ppp/3ppn2/8/2PPP3/P1P2P2/6PP/R1BQKBNR b KQ - 0 7" solution="c7c5" moteur="plan"
+Tu as les Noirs. Les pions c blancs sont doublés. Fixe celui de devant : pose ton pion c face à lui, pour qu'il reste bloqué en c4, à portée de tes pièces.
 :::
 
 ::: coup fen="8/1pp1kppp/p1p5/8/4P3/8/PPP2PPP/4K3 w - - 0 1" solution="f2f4" moteur="plan"
@@ -184,7 +184,7 @@ Ta majorité de l'aile roi est saine. Commence à l'avancer pour créer un pion 
 ::: qcm reponse="b"
 Les Noirs ont quatre pions contre trois à l'aile dame, dont deux pions doublés en c7 et c6. Que vaut cette majorité ?
 - [a] Elle crée facilement un pion passé, comme n'importe quelle majorité de pions
-- [b] Presque rien : les pions doublés ne peuvent pas créer de pion passé
+- [b] Presque rien : seuls, ses pions doublés ne créent pas de pion passé
 - [c] Elle vaut une pièce
 > Le pion c7 ne peut pas dépasser le pion c6 : face à trois pions blancs sains, la majorité est stérile.
 :::
@@ -195,7 +195,7 @@ Ton adversaire a des pions doublés. Quel plan suis-tu en général ?
 - [b] Doubler aussi tes propres pions pour rétablir l'égalité
 - [c] Pousser tes pions à l'aile où il a ses pions doublés
 - [d] Fixer et attaquer le pion de devant, échanger les pièces, viser la finale
-> En finale, les pions doublés ne créent pas de pion passé : chaque échange te rapproche de ce moment.
+> En finale, les pions doublés créent difficilement un pion passé : chaque échange te rapproche de ce moment.
 :::
 
 ::: qcm reponse="a"
@@ -221,7 +221,7 @@ Pourquoi un roi posé juste devant deux pions doublés peut-il les arrêter tous
 :::
 
 ::: position fen="4k3/1pp2ppp/p1p5/8/4P3/8/PPP2PPP/4K3 w - - 0 1" cases="c6,c7"
-**En finale.** Une majorité qui contient des pions doublés ne crée pas de pion passé. C'est pourquoi le camp qui joue contre eux cherche les échanges.
+**En finale.** Une majorité qui contient des pions doublés crée difficilement un pion passé, sauf avec l'aide du roi. C'est pourquoi le camp qui joue contre eux cherche les échanges.
 :::
 
 ::: position fen="r2qnrk1/p2p1ppp/bp2p3/n1p5/2PPPP2/P1PB4/4N1PP/R1BQ1RK1 w - - 1 12" fleches="f4f5,a1b1"
@@ -234,8 +234,8 @@ Pourquoi un roi posé juste devant deux pions doublés peut-il les arrêter tous
 
 # Bonus
 
-::: coup fen="2rqnrk1/p2p1ppp/bp2p3/n1p5/2PPP3/P1PBB1N1/4QPPP/R4RK1 b - - 8 13" solution="c5d4" moteur="plan"
-Tu as les Noirs. Échange ton pion c contre le pion d : la colonne c s'ouvrira pour ta tour c8.
+::: coup fen="r1bqkbnr/1pp2ppp/p1p5/8/3pP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6" solution="d1d4" moteur="plan"
+Les Noirs ont des pions doublés en c7 et c6. Reprends en d4 avec ta dame : tu proposes l'échange des dames, et en finale ta majorité saine de l'aile roi comptera plus que leurs pions doublés.
 :::
 
 ::: coup fen="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4" solution="b5c6" moteur="plan"

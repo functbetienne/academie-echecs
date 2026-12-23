@@ -41,7 +41,7 @@ Que sont des pions pendants ?
 :::
 
 ::: position fen="2rr2k1/p3qppp/4bn2/3p4/2pN4/4PB2/PP2QPPP/2RR2K1 w - - 0 19" cases="d4,d5" fleches="f3d5" eval="="
-**Pourquoi l'avance est un choix lourd.** Les Noirs ont poussé …c4. Les jumeaux sont séparés. Le pion d5 est resté en arrière : aucun pion ne pourra plus le protéger, et le fou f3 le vise déjà. La case d4, que tenait le pion c quand il était en c5, est devenue un [[trou]] dans le camp noir : le cavalier blanc s'y installe, et le [[blocus]] est en place. Si c'était le pion d qui avait avancé, le pion c serait resté seul en arrière, et les cases c4 et e4 seraient tombées aux mains des pièces blanches. Stockfish juge encore la position égale, mais les Noirs ont perdu leur dynamisme, et les Blancs ont un plan sans risque.
+**Pourquoi l'avance est un choix lourd.** Les Noirs ont poussé …c4. Les jumeaux sont séparés. Le pion d5 est resté en arrière : aucun pion ne pourra plus le protéger, et le fou f3 le vise déjà. La case d4, que tenait le pion c quand il était en c5, est devenue une case faible juste devant le pion d5 : le cavalier blanc s'y installe, et le [[blocus]] est en place. Si c'était le pion d qui avait avancé, le pion c serait resté seul en arrière, et les cases c4 et e4 seraient tombées aux mains des pièces blanches. Stockfish juge encore la position égale, mais les Noirs ont perdu leur dynamisme, et les Blancs ont un plan sans risque.
 :::
 
 ::: position fen="2rr2k1/pb2qppp/5n2/2pp4/8/4PNP1/PP2QPBP/2RR2K1 b - - 0 18" cases="c5,d5" fleches="d1d5,c1c5"
@@ -86,9 +86,9 @@ Qu'a gagné la percée …d4 dans la Démonstration ?
 
 # Exercices
 
-::: coup fen="2rr2k1/pb2qppp/5n2/2pp4/8/4PN2/PPQ1BPPP/2RR2K1 w - - 0 18" solution="c2b3|c2d3" moteur="plan"
+::: coup fen="2rr2k1/pb2qppp/5n2/2pp4/8/4PN2/PPQ1BPPP/2RR2K1 w - - 0 18" solution="c2b3|c2d3|c2d2|c2f5" moteur="plan"
 Ajoute une pièce contre le pion d5 : attaque-le avec ta dame.
-> Indice : la dame peut viser d5 par la colonne d ou par la diagonale a2-g8.
+> Indice : la dame peut viser d5 par la colonne d, par la diagonale a2-g8 ou par la cinquième rangée.
 :::
 
 ::: coup fen="2rr2k1/pb2qppp/5n2/3p4/2p5/4PN2/PPQ1BPPP/2RR2K1 w - - 0 19" solution="f3d4" moteur="plan"
@@ -158,9 +158,9 @@ Tu as les Noirs. Le cavalier blanc vient de sauter en b5. Gagne du matériel ave
 > Indice : le fou d3 protège le cavalier b5 en passant par la case c4.
 :::
 
-::: coup fen="1r1r2k1/pb2qppp/5n2/2pp4/8/4PN2/PPQ1BPPP/2RR2K1 w - - 1 19" solution="c2c5"
-La tour noire a quitté c8. Gagne du matériel.
-> Indice : compte les attaquants et les défenseurs du pion c5.
+::: coup fen="r1r3k1/p2nqpp1/4b2p/3p4/2p5/Q3PN2/PP2BPPP/2R2RK1 w - - 0 17" solution="a3e7"
+Les Noirs viennent de pousser …c4, sans se demander ce que le pion c5 faisait là. Gagne du matériel.
+> Indice : une avance ouvre des lignes. Regarde la diagonale de ta dame.
 :::
 
 ::: coup fen="1rr3k1/p2nqpp1/7p/2pp1b2/8/Q3PN2/PP2BPPP/2RR2K1 w - - 4 18" solution="d1d5"
@@ -172,8 +172,8 @@ Le fou noir a quitté e6. Gagne du matériel.
 Les Noirs ont des pions pendants en c5 et d5. Place ta tour f1 sur la colonne d, face au pion d5.
 :::
 
-::: coup fen="2rr2k1/pb2qppp/5n2/3p4/2p5/4PN2/PP2BPPP/2RRQ1K1 w - - 0 19" solution="f3d4" moteur="plan"
-Les Noirs ont poussé …c4. Bloque le pion d5 avec ton cavalier, sur la case que les jumeaux ne contrôlent plus.
+::: coup fen="rn1q1rk1/pb3pp1/5b1p/2pp4/8/2N1PN2/PP2BPPP/R2Q1RK1 w - - 0 13" solution="d1b3" moteur="plan"
+Les Noirs viennent de former des pions pendants en c5 et d5. Mets-les sous pression : place ta dame sur une case d'où elle vise le pion d5, et en prime le fou b7.
 :::
 
 ::: qcm reponse="c"
@@ -181,7 +181,7 @@ Des pions pendants noirs en c5 et d5. Les Noirs poussent …c4. Quel pion noir d
 - [a] Le pion c4, qui a avancé
 - [b] Le pion h7, qui protège le roi et ne bouge pas de la partie
 - [c] Le pion d5, resté en arrière sans protection possible
-> Le pion d5 ne pourra plus être protégé par un pion, et la case d4 devant lui devient un trou.
+> Le pion d5 ne pourra plus être protégé par un pion, et la case d4 devant lui devient une case de blocus pour une pièce blanche.
 :::
 
 ::: qcm reponse="b"

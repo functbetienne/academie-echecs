@@ -54,9 +54,9 @@ export function slides(o: OptionsSlides): Slide[] {
     {
       ...vide,
       etiquette: 'Le parcours',
-      titre: 'Des niveaux à franchir',
+      titre: 'Des niveaux, dans l’ordre ou non',
       paragraphes: [
-        'Un examen valide chaque niveau et ouvre le suivant.',
+        'Suis le parcours pas à pas, ou commence au niveau de ton choix. Un examen valide chaque niveau.',
         ...(o.enLigne && o.testAFaire ? ['Un court test de niveau t’évite de refaire ce que tu sais déjà.'] : []),
       ],
       legende: true,

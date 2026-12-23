@@ -90,7 +90,7 @@ describe('appliquerPositionnement', () => {
   it("sans niveau validé, rien n'est validé (test abandonné ou raté)", () => {
     const p = appliquerPositionnement(progressionVide(), { niveauxValides: [], niveauStockfish: 0 }, MAINTENANT);
     expect(p.examens).toEqual({});
-    expect(etatNiveau(catalogue, p, 1)).toBe('verrouille');
+    expect(etatNiveau(catalogue, p, 0)).toBe('ouvert'); // ouvert, pas validé
   });
 
   it('ne baisse pas un résultat déjà meilleur', () => {

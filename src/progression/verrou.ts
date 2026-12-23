@@ -1,12 +1,13 @@
 /*
  * Règles du verrou strict (spec §5.3) :
- * 1. Niveau 0 ouvert ; niveau N+1 ouvert ssi l'examen N est validé. Niveau validé ssi son examen l'est.
+ * 1. Tous les niveaux sont ouverts dès le départ : l'élève choisit où commencer. Niveau validé ssi son examen l'est.
+ *    Le parcours conseillé (prochaineEtape) suit toujours les niveaux dans l'ordre.
  * 2. Module validé ssi son étape « evaluation » est validée, ou l'examen de son niveau l'est.
  * 3. Dans un niveau ouvert, le premier module est ouvert ; le suivant s'ouvre quand le précédent est validé.
  *    Exception (ordre libre, niveau.yaml) : tous les modules d'un niveau ouvert sont ouverts.
  * 4. Dans un module ouvert, la première étape est ouverte ; une étape s'ouvre quand la précédente est validée.
  *    Exception (validation directe) : l'évaluation d'un module ouvert est toujours ouverte.
- * 5. L'examen d'un niveau ouvert est toujours ouvert (test d'entrée).
+ * 5. L'examen d'un niveau est toujours ouvert (test d'entrée).
  * 6. Ce qui est validé le reste, même si le contenu change ; les étapes d'un module validé sont accessibles.
  *    Les clés inconnues du catalogue sont ignorées.
  * 7. Une tentative garde le meilleur score ; « validee » ne redevient jamais faux.
@@ -38,10 +39,7 @@ function examenValide(p: Progression, niveau: number): boolean {
 
 export function etatNiveau(c: Catalogue, p: Progression, niveau: number): Etat {
   if (examenValide(p, niveau)) return 'valide';
-  const rang = c.niveaux.findIndex((n) => n.numero === niveau);
-  if (rang < 0) return 'verrouille';
-  if (rang === 0) return 'ouvert';
-  return examenValide(p, c.niveaux[rang - 1].numero) ? 'ouvert' : 'verrouille';
+  return c.niveaux.some((n) => n.numero === niveau) ? 'ouvert' : 'verrouille';
 }
 
 export function etatExamen(c: Catalogue, p: Progression, niveau: number): Etat {

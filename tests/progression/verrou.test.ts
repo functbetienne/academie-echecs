@@ -38,8 +38,6 @@ describe('verrou', () => {
     const c = catalogue();
     c.niveaux[1] = { ...c.niveaux[1], ordreLibre: true, modules: [mod('C', 1, 1), mod('D', 1, 2), mod('E', 1, 3)] };
     let p = progressionVide();
-    expect(etatModule(c, p, 'D')).toBe('verrouille'); // niveau 1 encore fermé
-    p = enregistrerTentative(p, { niveau: 0 }, 1, T);
     expect(['C', 'D', 'E'].map((m) => etatModule(c, p, m))).toEqual(['ouvert', 'ouvert', 'ouvert']);
     expect(etatEtape(c, p, 'E', 'theorie')).toBe('ouvert');
     expect(etatEtape(c, p, 'E', 'exercices')).toBe('verrouille');
@@ -56,10 +54,20 @@ describe('verrou', () => {
     expect(etatEtape(c, p, 'A', 'exercices')).toBe('verrouille');
     expect(etatModule(c, p, 'B')).toBe('verrouille');
     expect(etatNiveau(c, p, 0)).toBe('ouvert');
-    expect(etatNiveau(c, p, 1)).toBe('verrouille');
-    expect(etatModule(c, p, 'C')).toBe('verrouille');
     expect(etatExamen(c, p, 0)).toBe('ouvert');
-    expect(etatExamen(c, p, 1)).toBe('verrouille');
+  });
+
+  it('tous les niveaux sont ouverts dès le départ, chacun garde l’ordre de ses modules', () => {
+    const c = catalogue();
+    c.niveaux[1] = { ...c.niveaux[1], modules: [mod('C', 1, 1), mod('D', 1, 2)] };
+    const p = progressionVide();
+    expect(etatNiveau(c, p, 1)).toBe('ouvert');
+    expect(etatExamen(c, p, 1)).toBe('ouvert');
+    expect(etatModule(c, p, 'C')).toBe('ouvert');
+    expect(etatEtape(c, p, 'C', 'theorie')).toBe('ouvert');
+    expect(etatModule(c, p, 'D')).toBe('verrouille');
+    // Le parcours conseillé commence toujours au niveau 0.
+    expect(prochaineEtape(c, p)).toEqual({ moduleId: 'A', etape: 'theorie' });
   });
 
   it('valider A/theorie ouvre A/exercices', () => {
@@ -87,7 +95,7 @@ describe('verrou', () => {
     expect(p.etapes['A/evaluation']).toEqual({ validee: false, meilleurScore: 0.79, tentatives: 1, derniere: T.toISOString() });
   });
 
-  it('réussir l\'examen 0 valide A et B et ouvre le niveau 1', () => {
+  it('réussir l\'examen 0 valide A et B', () => {
     const p = enregistrerTentative(progressionVide(), { niveau: 0 }, 1, T);
     expect(etatModule(catalogue(), p, 'A')).toBe('valide');
     expect(etatModule(catalogue(), p, 'B')).toBe('valide');

@@ -40,7 +40,7 @@ Que montre l'Immortelle d'Anderssen, en 1851 ?
 :::
 
 ::: position fen="r4rk1/ppp2ppp/8/8/8/8/PPP2PPP/3Q2K1 w - - 0 30" eval="="
-**Quand ça ne marche pas.** Seule, la dame ne fait pas tout. Ici, elle affronte deux tours. Elle vaut neuf pions, les deux tours dix : sur le papier, c'est presque l'équilibre, et Stockfish juge la position égale. Les tours, si elles se protègent l'une l'autre, ne craignent rien ; la dame, elle, ne peut attaquer qu'un point à la fois là où il faudrait en attaquer deux. Contre des pièces coordonnées, la dame doit trouver des alliés.
+**Quand ça ne marche pas.** Seule, la dame ne fait pas tout. Ici, elle affronte deux tours. Elle vaut neuf pions, les deux tours dix : sur le papier, c'est presque l'équilibre, et Stockfish juge la position égale. Les tours, si elles se protègent l'une l'autre, ne craignent rien ; la dame ne trouve pas de cible qu'une tour ne puisse défendre, et une fourchette suppose deux cibles sans défense. Contre des pièces coordonnées, la dame doit trouver des alliés.
 :::
 
 ::: qcm reponse="c"
@@ -112,7 +112,7 @@ Ta dame vient d'être attaquée par un cavalier adverse. Qu'a gagné ton adversa
 # Pièges
 
 ::: position fen="rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/2N1P3/PPP2PPP/R2QKBNR b KQkq - 2 4" cases="b2,b6" eval="+="
-**La dame gourmande.** Dans ce système de Londres, les Blancs viennent de jouer Cc3 et laissent le pion b2 sans défense. Stockfish préfère déjà un peu les Blancs. La dame noire n'a qu'à tendre la main… mais regarde ce qui l'entoure : aucune pièce noire n'est développée, le pion d5 n'est défendu par aucune pièce, et la case c7 n'a pas de gardien.
+**La dame gourmande.** Dans ce système de Londres, les Blancs viennent de jouer Cc3 et laissent le pion b2 sans défense. Stockfish préfère déjà un peu les Blancs. La dame noire n'a qu'à tendre la main… mais regarde ce qui l'entoure : aucune pièce noire n'est développée, le pion d5 n'est défendu par aucune pièce, et dès que la dame aura quitté b6, c7 n'aura plus de gardien, et le fou f4 la vise.
 :::
 
 ::: coup fen="rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 5" solution="c3d5"
@@ -220,7 +220,7 @@ La dame noire a pris b2. Chasse-la avec ta tour, en gagnant un temps.
 :::
 
 ::: coup fen="rnb1kb1r/1p3ppp/pq1ppn2/6B1/3NPP2/2N5/PPPQ2PP/R3KB1R b KQkq - 2 8" solution="b6b2" moteur="plan"
-Tu as les Noirs. Dans la variante du pion empoisonné, prends le pion b2 : ici, ta dame ne risque rien.
+Tu as les Noirs. Dans la variante du pion empoisonné, prends le pion b2 : ici, ta dame n'est pas en danger tout de suite.
 :::
 
 ::: coup fen="rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3" solution="d5a5" moteur="plan"

@@ -308,7 +308,7 @@ Fou dont les pions centraux sont sur les cases de l'autre couleur : ses diagonal
 
 ## Trou
 
-Case de son propre camp qu'aucun pion ne peut plus défendre, parce que les pions voisins ont avancé ou disparu. Un pion ne reculant jamais, le trou est définitif : l'adversaire peut y installer une pièce, et il devient pour lui un [[avant-poste]].
+Case de son propre camp qu'aucun pion ne peut plus défendre, parce que les pions voisins ont avancé ou disparu. Un pion ne reculant jamais, le trou est durable (seule une prise, en faisant changer un pion voisin de colonne, pourrait le reboucher) : l'adversaire peut y installer une pièce, et il devient pour lui un [[avant-poste]].
 
 ## Tours doublées
 

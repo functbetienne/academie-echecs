@@ -12,7 +12,7 @@ Ici, une position d'école. Sur la [[septieme-rangee|septième rangée]], la tou
 :::
 
 ::: position fen="6k1/ppRR1ppp/8/8/8/8/8/6K1 w - - 0 1" cases="c7,d7"
-**Aron Nimzowitsch** consacre à la septième et à la huitième rangée un chapitre entier de *Mon système*. Il y distingue la septième rangée « absolue », celle où le roi adverse ne peut pas quitter sa dernière rangée. Les joueurs anglophones, moins solennels, ont donné aux deux tours qui s'installent côte à côte sur la septième un surnom affectueux : les « cochons ». Il paraît que les pions noirs n'apprécient pas l'humour.
+**Aron Nimzowitsch** consacre à la septième et à la huitième rangée un chapitre entier de *Mon système*. Il y distingue la septième rangée « absolue », celle où le roi adverse ne peut pas quitter sa dernière rangée. Dans l'usage anglophone, moins solennel, les deux tours qui s'installent côte à côte sur la septième portent un surnom : les « cochons ». Il paraît que les pions noirs n'apprécient pas l'humour.
 :::
 
 ::: qcm reponse="c"
@@ -25,7 +25,7 @@ Pourquoi les pions adverses de la septième rangée sont-ils si faciles à attaq
 # Théorie
 
 ::: position fen="1r3rk1/pp1R1ppp/8/8/8/7P/PP3PP1/2R3K1 b - - 0 25" cases="d7,b7,f7" eval="="
-**Quoi.** Une tour sur la septième rangée attaque les pions adverses restés chez eux. Ici, la tour d7 vise b7 et f7. Mais seule, elle ne gagne rien : la tour b8 défend b7, la tour f8 défend f7, et les Noirs peuvent encore jouer …a6 puis …b5. Stockfish juge la position égale. Une tour sur la septième est un atout, pas une victoire : elle oblige l'adversaire à défendre.
+**Quoi.** Une tour sur la septième rangée attaque les pions adverses restés chez eux. Ici, la tour d7 vise b7 et f7. Mais pour l'instant, elle ne gagne rien : la tour b8 défend b7, la tour f8 défend f7, et les Noirs, au trait, peuvent contester les colonnes ouvertes par …Tfd8 ou …Tfc8. Stockfish juge la position égale. Une tour sur la septième est un atout, pas une victoire : elle oblige l'adversaire à défendre.
 :::
 
 ::: position fen="1r3rk1/ppRR1ppp/8/8/8/7P/PP3PP1/6K1 b - - 0 26" cases="c7,d7,a7,b7,f7" eval="+="
@@ -100,7 +100,7 @@ Les joueurs anglophones donnent un surnom à deux tours installées sur la septi
 - [a] Les « jumelles »
 - [b] Les « cochons »
 - [c] Les « gardiens »
-> Un surnom affectueux… pour celui qui a les tours.
+> C'est l'usage anglophone. Le surnom amuse surtout celui qui a les tours.
 :::
 
 # Pièges
@@ -226,7 +226,7 @@ Tu as les Noirs. La tour blanche d7 attaque ton pion b7. Défends-le avec ta tou
 :::
 
 ::: coup fen="1r3rk1/1p1R1ppp/p7/8/8/7P/PP3PP1/2R3K1 w - - 0 26" solution="c1c7" moteur="plan"
-Ta tour d7 est déjà sur la septième. Double-la.
+Ta tour d7 est déjà sur la septième. Amène l'autre tour à côté d'elle, sur la septième.
 :::
 
 ::: qcm reponse="c"

@@ -5,14 +5,14 @@ ordre: 6
 ---
 # Histoire
 
-Il est des conquêtes qui se défont au premier vent, et d'autres que rien n'efface. Sur l'échiquier, la plupart des cases changent de maître à chaque coup. Mais certaines, une fois prises, ne se rendent plus. Aucun pion ne peut en déloger l'occupant : pour l'en chasser, il faudrait qu'un pion recule, et les pions ne reculent jamais.
+Il est des conquêtes qui se défont au premier vent, et d'autres que rien n'efface. Sur l'échiquier, la plupart des cases changent de maître à chaque coup. Mais certaines, une fois prises, ne se rendent plus. Aucun pion voisin ne peut plus en déloger l'occupant : il faudrait qu'un pion recule, et les pions ne reculent jamais. Seule une prise, qui fait changer un pion de colonne, rebattrait les cartes.
 
 ::: position fen="4k3/8/3p4/3Np3/4P3/8/8/4K3 w - - 0 1" cases="d5"
 Au XIXᵉ siècle déjà, **Wilhelm Steinitz** apprend à ses lecteurs à repérer les cases faibles : celles qu'aucun pion ne peut plus défendre. Une génération plus tard, **Aron Nimzowitsch** (1886-1935), joueur né à Riga et installé au Danemark, donne à l'idée sa forme moderne. Dans *Mon système*, paru en allemand à partir de 1925, il parle d'**[[avant-poste|avant-postes]]** : des cases avancées, soutenues par un pion, où une pièce s'installe pour de bon. Ici, une position d'école : le cavalier d5, appuyé par le pion e4, ne peut être chassé par aucun pion noir.
 :::
 
 ::: position fen="4k3/8/3p4/3Np3/4P3/8/8/3RK3 w - - 0 1" cases="d5" fleches="d1d4"
-Nimzowitsch lie l'avant-poste à la [[colonne-ouverte|colonne ouverte]] : la tour qui avance sur une colonne a besoin d'un point d'appui, et la pièce installée sur l'avant-poste le lui donne. Son livre, au ton piquant et polémique, divise ses contemporains ; un siècle plus tard, on l'enseigne encore. Ses contradicteurs, eux, sont un peu moins lus.
+Un avant-poste sert aussi de point d'appui : sur une [[colonne-ouverte|colonne ouverte]], la tour qui avance a besoin d'une case sûre, et la pièce installée sur l'avant-poste la lui offre. Le livre de Nimzowitsch, au ton piquant et polémique, divise ses contemporains ; un siècle plus tard, on l'enseigne encore. Ses contradicteurs, eux, sont un peu moins lus.
 :::
 
 ::: qcm reponse="b"
@@ -25,7 +25,7 @@ Pourquoi une pièce installée sur un avant-poste est-elle difficile à déloger
 # Théorie
 
 ::: position fen="2rq1rk1/1p2bppp/p2p4/3Np3/4P3/3Q4/PPP2PPP/3R1RK1 w - - 0 20" cases="d5" eval="+="
-**Quoi.** Un avant-poste est une case **avancée** (dans le camp adverse ou au centre), **soutenue par un de tes pions**, et qu'**aucun pion adverse ne peut plus attaquer**. Ici, d5 réunit les trois conditions. Le pion e4 la soutient. Les Noirs n'ont plus de pion c, et leur pion e est déjà passé en e5 : aucun pion noir ne pourra jamais toucher d5. Le matériel est égal, et pourtant les Blancs sont mieux : leur cavalier règne en d5, face au fou e7, gêné par ses propres pions d6 et e5.
+**Quoi.** Un avant-poste est une case **avancée** (dans le camp adverse ou au centre), **soutenue par un de tes pions**, et qu'**aucun pion adverse ne peut plus attaquer**. Ici, d5 réunit les trois conditions. Le pion e4 la soutient. Les Noirs n'ont plus de pion c, et leur pion e est déjà passé en e5 : plus aucun pion noir ne peut toucher d5 (sauf à changer de colonne par une prise). Le matériel est égal, et pourtant les Blancs sont mieux : leur cavalier règne en d5, face au fou e7, gêné par ses propres pions d6 et e5.
 :::
 
 ::: position fen="2rq1rk1/1pp1bppp/3p4/3Np3/4P3/3Q4/PPP2PPP/3R1RK1 w - - 0 20" cases="c7,d5" fleches="c7c6"
@@ -92,7 +92,7 @@ Tu as les Noirs. Les Blancs n'ont plus de pion c, et leur pion e est en e4 : la 
 :::
 
 ::: coup fen="rnb1k2r/pp2q1pp/2pbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/RNBQ1RK1 w kq - 1 8" solution="f3e5" moteur="plan"
-Dans ce Stonewall hollandais, les pions noirs d5 et f5 ont dépassé la case e5 : plus aucun pion noir ne pourra l'attaquer. Installe ton cavalier sur cet avant-poste.
+Dans ce Stonewall hollandais, les pions noirs d5 et f5 ne peuvent plus attaquer la case e5. Installe ton cavalier sur cet avant-poste.
 > Indice : le cavalier f3 va en e5.
 :::
 
@@ -115,7 +115,7 @@ Le cavalier adverse s'installe sur un avant-poste dans ton camp. Que peux-tu fai
 # Pièges
 
 ::: position fen="rnbqkb1r/1p3ppp/p2p1n2/4p1B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 0 7" cases="d5,f6" fleches="g5f6,c3d5" eval="+="
-**Creuser soi-même le trou.** Dans cette Najdorf, les Noirs viennent de jouer …e5. Le pion d6 ne pourra plus jamais être soutenu par le pion e, et la case d5 n'a plus qu'un gardien, le cavalier f6, que le fou g5 peut échanger tout de suite. Les Noirs ont eu l'excellente idée de créer un avant-poste pour leur adversaire. Stockfish donne l'avantage aux Blancs. Avant de pousser un pion, demande-toi quelles cases il cesse de garder.
+**Creuser soi-même le trou.** Dans cette Najdorf, les Noirs viennent de jouer …e5. Ce coup attaque bien le cavalier d4, qui ira au mieux en f5, mais aucun pion noir ne pourra plus attaquer d5, et cette case n'a plus qu'un gardien, le cavalier f6, que le fou g5 peut échanger tout de suite. Les Noirs ont eu l'excellente idée de créer un avant-poste pour leur adversaire. Stockfish donne l'avantage aux Blancs. Avant de pousser un pion, demande-toi quelles cases il cesse de garder.
 :::
 
 ::: position fen="2rq1rk1/1p2bppp/p2p1n2/4p1B1/4P3/2NQ4/PPP2PPP/3R1RK1 w - - 0 18" fleches="c3d5,f6d5,e7g5" cases="g5"
@@ -162,7 +162,7 @@ Ton cavalier d5 est sur un avant-poste. Le pion noir est en g6, pas en g7 : la c
 :::
 
 ::: coup fen="3r1rk1/1bq2ppp/p2p4/1p3N2/4P1Q1/8/PPP2PPP/3R1RK1 w - - 0 22" solution="g4g7"
-Ton cavalier f5, soutenu par le pion e4, ne peut être chassé par aucun pion noir. Mate en un coup.
+Ton cavalier f5 attaque g7. Mate en un coup.
 :::
 
 ::: coup fen="r4rk1/1pq1bp1p/p2p4/4p3/4P3/2P3N1/PP1Q1P1P/3R1RK1 w - - 0 22" solution="g3f5" moteur="plan"
@@ -170,7 +170,7 @@ Les Noirs n'ont plus de pion g, et leur pion e est en e5 : la case f5 est un ava
 :::
 
 ::: coup fen="r1bq1rk1/ppp1npbp/2np2p1/4p3/2P1P3/2NP2P1/PP2NPBP/R1BQ1RK1 b - - 2 8" solution="c6d4" moteur="plan"
-Tu as les Noirs. Les pions blancs c4, d3 et e4 ne pourront jamais attaquer la case d4. Installe ton cavalier sur cet avant-poste.
+Tu as les Noirs. Les pions blancs c4, d3 et e4 ne peuvent plus attaquer la case d4. Installe ton cavalier sur cet avant-poste.
 :::
 
 ::: qcm reponse="d"
@@ -195,12 +195,12 @@ Ton adversaire peut créer un trou dans son camp en poussant un pion. Qu'en pens
 - [a] Tant mieux : une case qu'aucun pion ne garde peut devenir un avant-poste pour toi
 - [b] C'est mauvais pour toi : il gagne de l'espace et sa position devient plus solide
 - [c] Cela ne change rien, les trous ne comptent qu'en finale
-> Un pion ne recule jamais : une case qu'il ne garde plus est perdue pour toujours.
+> Un pion ne recule jamais : une case qu'il ne garde plus est perdue pour de bon, sauf si une prise le fait changer de colonne.
 :::
 
 ::: qcm reponse="c"
 Un cavalier adverse occupe un avant-poste dans ton camp, et tu as encore un fou de la couleur de cette case. Que fais-tu ?
-- [a] Tu échanges vite ce fou contre un cavalier inoffensif
+- [a] Tu sacrifies ce fou contre un pion pour ouvrir le jeu
 - [b] Tu le gardes à la maison pour protéger ton roi
 - [c] Tu peux l'échanger contre le cavalier
 > Un fou de la bonne couleur est la pièce qui peut encore s'échanger contre l'intrus.
@@ -281,11 +281,11 @@ Pourquoi le cavalier est-il plus à l'aise qu'un fou sur un avant-poste ?
 :::
 
 ::: qcm reponse="b"
-Quelle pièce Nimzowitsch associe-t-il à l'avant-poste, pour l'exploiter ensemble ?
-- [a] Le roi, qui viendrait l'occuper en finale
-- [b] La tour, sur une colonne ouverte
-- [c] Le pion passé, qui viendrait le remplacer
-> L'avant-poste sert de point d'appui à la tour qui avance sur la colonne.
+Sur une colonne ouverte, à quoi peut servir un avant-poste ?
+- [a] D'abri au roi, qui viendrait s'y cacher en finale
+- [b] De point d'appui à la tour qui avance
+- [c] De relais à un pion passé, qui viendrait le remplacer
+> La tour qui pénètre a besoin d'une case sûre : l'avant-poste la lui offre.
 :::
 
 ::: qcm reponse="b"

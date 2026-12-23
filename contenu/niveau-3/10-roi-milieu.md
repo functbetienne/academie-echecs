@@ -8,11 +8,11 @@ ordre: 10
 Au temps des romantiques, au XIXᵉ siècle, le roi était une cible. On sacrifiait pièce sur pièce pour l'atteindre, et la partie se jugeait à l'élégance de l'attaque. Le roi, lui, n'avait qu'un rôle : se cacher, et espérer que ses défenseurs tiennent bon.
 
 ::: position fen="r1b1kbnr/pppp1ppp/2n5/8/3PPp1q/2N5/PPP1K1PP/R1BQ1BNR b kq - 2 5" cases="e2" eval="="
-Puis vint **Wilhelm Steinitz**, qui regardait le roi d'un autre œil. Pour lui, c'était une pièce forte, capable de se défendre elle-même, pourvu que ses pions et ses pièces soient bien placés. Il le prouvait jusque dans ses ouvertures : dans le **gambit Steinitz**, après 1.e4 e5 2.Cc3 Cc6 3.f4 exf4 4.d4 Dh4+, le roi blanc part en e2 dès le cinquième coup. Le coup surprend encore aujourd'hui ; Stockfish, lui, juge la position égale.
+Puis vint **Wilhelm Steinitz**, qui regardait le roi d'un autre œil. Pour lui, c'était une pièce forte, capable de se défendre elle-même, pourvu que ses pions et ses pièces soient bien placés. Il le prouvait jusque dans ses ouvertures : dans le **gambit Steinitz**, après 1.e4 e5 2.Cc3 Cc6 3.f4 exf4 4.d4 Dh4+, le roi blanc part en e2 dès le cinquième coup. Le coup surprend encore aujourd'hui ; Stockfish, lui, la juge à peu près égale, les Blancs ayant donné un pion contre le développement.
 :::
 
 ::: position fen="r1bk1b1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 w - - 0 9" cases="d8"
-Un siècle plus tard, la leçon a mûri. À Londres, en 2000, **Vladimir Kramnik** affronte **Garry Kasparov** pour le titre mondial, et ressort une vieille défense, la berlinoise de l'espagnole. Les dames disparaissent dès le huitième coup ; le roi noir reste en d8, il ne [[roque|roquera]] jamais. Kasparov ne parvient pas à percer ce mur, et Kramnik devient champion du monde. Le roi n'est pas toujours une cible : tout dépend de ce qui reste sur l'échiquier.
+Un siècle plus tard, la leçon a mûri. À Londres, en 2000, **Vladimir Kramnik** affronte **Garry Kasparov** pour le titre mondial, et ressort une vieille défense, la berlinoise de l'espagnole. Les dames disparaissent dès le huitième coup ; le roi noir se trouve en d8, il ne [[roque|roquera]] jamais. Kasparov ne parvient pas à percer ce mur, et Kramnik devient champion du monde. Le roi n'est pas toujours une cible : tout dépend de ce qui reste sur l'échiquier.
 :::
 
 ::: qcm reponse="a"
@@ -227,7 +227,7 @@ Tu as les Noirs. Chasse le fou h4 avec ton pion g : ici, ton roi ne risque rien,
 :::
 
 ::: coup fen="r1bqk2r/ppp1bppp/2n2n2/6B1/2B5/2N2N2/PPP2PPP/R2QR1K1 w kq - 0 9" solution="g5f6" moteur="plan"
-Le roi noir est resté au centre. Prends le cavalier f6 : le fou e7, cloué par ta tour, ne peut pas reprendre.
+Le roi noir est resté au centre. Prends le cavalier f6 : le fou e7, cloué par ta tour, ne peut pas reprendre, et seul le pion g peut le faire.
 :::
 
 ::: qcm reponse="c"

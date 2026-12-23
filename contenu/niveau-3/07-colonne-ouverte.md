@@ -35,7 +35,7 @@ Selon Nimzowitsch, à quoi sert une colonne ouverte ?
 3. **Double tes tours** : deux [[tours-doublees|tours doublées]] l'une derrière l'autre tiennent la colonne même si l'adversaire en conteste une.
 4. **Entre** par une case que l'adversaire ne contrôle pas, le plus souvent sur la septième rangée.
 
-Ici, la tour a8 noire est enfermée par son propre cavalier, et la tour f8 ne peut pas venir en d8 sans y être prise. Le matériel est égal ; Stockfish préfère les Blancs.
+Ici, la tour a8 noire est gênée par son propre cavalier, et la tour f8 ne peut pas venir en d8 sans y être prise. Le matériel est égal ; Stockfish préfère les Blancs.
 :::
 
 ::: position fen="r6r/ppp1kppp/2n1b3/4p3/4P3/4BN2/PPP2PPP/R2R2K1 w - - 0 15" cases="d6,d7,d8" eval="="
@@ -61,8 +61,8 @@ Les Blancs ont une tour sur la colonne d ouverte. Les Noirs contrôlent d6, d7 e
 - La tour entre sur la septième rangée. Elle attaque le pion b7 et, depuis que le pion f est parti, le pion g7.
 :::
 
-::: position fen="r4rk1/1p1R2p1/1Bn2pbp/p3p3/4P3/2N5/PP3PPP/3R2K1 b - - 1 20" cases="d7,b7,g7" eval="+="
-**Le bilan.** La tour d7, soutenue par la tour d1, est entrée chez l'adversaire. Les Noirs doivent défendre b7 et g7, et leurs pièces deviennent passives. Le matériel est toujours égal ; les Blancs sont mieux.
+::: position fen="r4rk1/1p1R2p1/1Bn2pbp/p3p3/4P3/2N5/PP3PPP/3R2K1 b - - 1 20" cases="d7,b7" eval="+="
+**Le bilan.** La tour d7, soutenue par la tour d1, est entrée chez l'adversaire. Elle attaque le pion b7, que les Noirs doivent défendre, et leurs pièces deviennent passives. Le matériel est toujours égal ; les Blancs sont mieux.
 :::
 
 ::: qcm reponse="c" fen="r4rk1/1p1R2p1/1Bn2pbp/p3p3/4P3/2N5/PP3PPP/3R2K1 b - - 1 20"
@@ -218,7 +218,7 @@ Ta tour c1 attend derrière ton pion c4. Échange ce pion en d5 pour ouvrir la r
 :::
 
 ::: coup fen="rnbq1rk1/ppp2ppp/3b1n2/3p4/3P4/3B1N2/PPP2PPP/RNBQ1RK1 w - - 6 7" solution="f1e1" moteur="plan"
-Dans cette variante d'échange de la française, la colonne e est ouverte. Occupe-la.
+Dans cette variante d'échange de la française, la colonne e est ouverte. Occupe-la avec une tour.
 :::
 
 ::: coup fen="rnbq1rk1/ppp2ppp/3b1n2/3p4/3P4/3B1N2/PPP2PPP/RNBQR1K1 b - - 7 7" solution="f8e8" moteur="plan"

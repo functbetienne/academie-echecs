@@ -40,7 +40,7 @@ Que montre l'Immortelle d'Anderssen, en 1851 ?
 :::
 
 ::: position fen="r4rk1/ppp2ppp/8/8/8/8/PPP2PPP/3Q2K1 w - - 0 30" eval="="
-**Quand ça ne marche pas.** Seule, la dame ne fait pas tout. Ici, elle affronte deux tours. Elle vaut neuf pions, les deux tours dix : sur le papier, c'est presque l'équilibre, et Stockfish juge la position égale. Les tours, si elles se protègent l'une l'autre, ne craignent rien ; la dame ne trouve pas de cible qu'une tour ne puisse défendre, et une fourchette suppose deux cibles sans défense. Contre des pièces coordonnées, la dame doit trouver des alliés.
+**Quand ça ne marche pas.** Seule, la dame ne fait pas tout. Ici, elle affronte deux tours. Elle vaut neuf pions, les deux tours dix : sur le papier, c'est presque l'équilibre, et Stockfish juge la position égale. Les tours, si elles se protègent l'une l'autre, ne craignent rien : une fourchette suppose deux cibles sans défense, et deux tours qui se protègent n'en offrent aucune. Contre des pièces coordonnées, la dame doit trouver des alliés.
 :::
 
 ::: qcm reponse="c"

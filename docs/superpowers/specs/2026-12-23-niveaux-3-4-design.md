@@ -92,7 +92,7 @@ Stockfish (profondeur 18) n'a pas de tables de finales ; il connaît quelques fi
 
 - **Le mode `plan` est à coder**, en première tâche, avant tout module du niveau 3 : analyseur, vérification (même seuil de 0,60 pion que `ouverture`, sans exigence d'unicité), message de l'app « Ce n'est pas le coup demandé. Réessaie. », tests et guide.
 - **Examens** : au moins 2 questions par module, comme aux niveaux 1 et 2, soit au moins 52 pour le niveau 3 et 50 pour le niveau 4 (`EXAMEN_MIN`).
-- **Ordre gardé** : `ordreLibre` reste absent aux niveaux 3 et 4.
+- **Ordre libre** (décision du 23 décembre, après la première publication) : `ordreLibre: true` aux niveaux 3 et 4, comme au niveau 2. L’élève peut suivre le parcours conseillé (ordre des fichiers) ou ouvrir le module de son choix ; les étapes d’un module restent dans l’ordre.
 - **Test de niveau en ligne** : aujourd'hui limité aux niveaux 0 à 2. Il s'étend à un niveau dès que son examen existe (tâche de l'examen).
 - **Glossaire** : les « 5 termes par module » comptent tous les liens vers le glossaire, anciens ou nouveaux ; chaque terme nouveau a son entrée.
 - **Finales refusées à tort** : au-delà de 5 positions justes refusées dans un même lot du niveau 4, on s'arrête et on en reparle avec l'utilisateur.

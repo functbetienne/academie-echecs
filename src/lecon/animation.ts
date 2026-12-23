@@ -16,7 +16,7 @@ export async function animerCoups(
   orientation: Orientation,
   coups: CoupNote[],
   delai: number,
-  o: { perime: () => boolean; attendre?: (ms: number) => Promise<void>; surCoup?: (c: CoupNote | null) => void },
+  o: { perime: () => boolean; attendre?: (ms: number) => Promise<void>; surCoup?: (c: CoupNote | null) => void; glisse?: number },
 ): Promise<boolean> {
   const attendre = o.attendre ?? attendreMs;
   if (delai === 0 || coups.length === 0) {
@@ -28,9 +28,11 @@ export async function animerCoups(
     await attendre(delai);
     if (o.perime()) return false;
     o.surCoup?.(c);
-    echiquier.jouer(c.uci);
+    echiquier.jouer(c.uci, o.glisse);
   }
-  return true;
+  // Laisse la dernière pièce finir de glisser avant que l'appelant ne redessine l'échiquier.
+  if (o.glisse) await attendre(o.glisse);
+  return !o.perime();
 }
 
 /** Placement et trait : deux FEN de la même position peuvent différer par la prise en passant ou les compteurs. */

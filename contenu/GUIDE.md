@@ -54,7 +54,7 @@ Une notion importante prend plusieurs positions plutôt qu'un long paragraphe. L
 3. Itère sur le texte avec `npm run contenu:rapide` ; lance `npm run contenu` (avec Stockfish) avant chaque commit.
 4. **Coups animés.** Quand un passage `::: position` cite une suite de coups, donne-les à l'échiquier pour qu'il les joue lentement :
    - `avant` contient les coups UCI qui mènent à la position, joués depuis `depart` (la position initiale par défaut). L'analyseur refuse des coups qui n'aboutissent pas exactement à `fen`.
-   - `suite` contient les coups cités après la position, joués quand l'élève clique « Voir la suite ».
+   - `suite` contient les coups cités après la position, joués quand l'élève clique « Voir la suite ». Les boutons ◀ ▶ permettent aussi de parcourir tout le chemin coup par coup.
    - Aux ouvertures, pars de la position initiale, pour que l'élève voie l'ouverture se construire.
    - Ailleurs, pars de la position juste avant les coups cités.
    - Ne mets que des coups que le texte cite, ou la ligne de l'ouverture qu'il nomme. Pour une suite, prends la ligne principale, jamais une variante citée « au lieu de ».

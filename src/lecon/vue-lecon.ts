@@ -10,8 +10,9 @@ import { naviguer, type ActionLigne } from './ligne';
 import { reperageReussi } from '../exercices/reperage';
 import { monterSerie } from '../exercices/vue-reperage';
 import { ouvrirPartie } from '../jeu/vue-partie';
-import { animerCoups, reprise } from './animation';
-import { delaiCoup, vitesseCourante } from './vitesse';
+import { attendreMs, reprise } from './animation';
+import { cheminDuPassage, fenAu } from './pas-a-pas';
+import { delaiCoup, glissement, vitesseCourante } from './vitesse';
 import { creerBande } from './bande-coups';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
@@ -102,7 +103,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const zoneBande = el('div');
   collant.append(zoneEchiquier, zoneBande, legende);
   // Coups joués sous l'échiquier ; les fondus suivent la vitesse choisie (aucun sans animation).
-  const bande = creerBande(zoneBande, () => Math.min(450, Math.round(delaiCoup(vitesseCourante()) * 0.45)));
+  const bande = creerBande(zoneBande, () => glissement(vitesseCourante()));
   plateau.appendChild(collant);
   corps.append(texte, plateau);
   racine.append(entete, corps);
@@ -240,38 +241,30 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const p = b.position;
     if (p?.avant || p?.suite) {
       const barre = el('div', 'coups-animes');
-      if (p.avant) {
-        const revoir = el('button', 'bouton bouton-discret coups-revoir', '↻ Revoir les coups');
-        revoir.type = 'button';
-        revoir.addEventListener('click', () => {
+      const bouton = (classe: string, texte: string, aria: string | null, f: () => void) => {
+        const x = el('button', `bouton bouton-discret ${classe}`, texte);
+        x.type = 'button';
+        if (aria) x.setAttribute('aria-label', aria);
+        x.addEventListener('click', () => {
           activer(i);
-          void jouerPassage(b, i, enCours === i ? 'retour' : 'depuis-le-debut');
+          f();
         });
-        barre.appendChild(revoir);
-      }
-      if (p.suite) {
-        const suite = el('button', 'bouton bouton-discret coups-suite', '▶ Voir la suite');
-        suite.type = 'button';
-        suite.addEventListener('click', () => {
-          activer(i);
-          void jouerPassage(b, i, suiteMontree.has(i) ? 'retour' : 'suite');
-        });
-        barre.appendChild(suite);
-      }
+        barre.appendChild(x);
+      };
+      if (p.avant) bouton('coups-revoir', '↻ Revoir les coups', null, () => void jouerPassage(b, i, enCours === i ? 'passer' : 'revoir'));
+      bouton('coups-precedent', '◀', 'Coup précédent', () => pasManuel(b, i, -1));
+      bouton('coups-suivant', '▶', 'Coup suivant', () => pasManuel(b, i, +1));
+      if (p.suite) bouton('coups-suite', '▶ Voir la suite', null, () => void jouerPassage(b, i, suiteMontree(b, i) ? 'retour' : 'suite'));
       s.appendChild(barre);
     }
     return s;
   };
 
   // ——— Coups animés d'un passage ———
-  const suiteMontree = new Set<number>(); // passages dont la suite est affichée
-  const marquerSuite = (i: number, montree: boolean) => {
-    if (montree) suiteMontree.add(i);
-    else suiteMontree.delete(i);
-    const bouton = elements[i]?.querySelector<HTMLButtonElement>('.coups-suite');
-    if (bouton) bouton.textContent = montree ? '↺ Revenir à la position' : '▶ Voir la suite';
-  };
-  let enCours = -1; // passage dont les coups « avant » se jouent (son bouton devient « Passer »)
+  // Chaque passage a un chemin (départ → coups « avant » → sa position → suite) et un nombre de coups joués.
+  const pas = new Map<number, number>();
+  const suiteMontree = (b: Texte, i: number) => (pas.get(i) ?? 0) > cheminDuPassage(b.position!).repere;
+  let enCours = -1; // passage dont les coups se jouent automatiquement (son bouton « Revoir » devient « Passer »)
   const marquerEnCours = (i: number) => {
     const ancien = elements[enCours]?.querySelector('.coups-revoir');
     if (ancien) ancien.textContent = '↻ Revoir les coups';
@@ -279,40 +272,94 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const bouton = elements[i]?.querySelector('.coups-revoir');
     if (bouton) bouton.textContent = '⏭ Passer';
   };
+  const majBoutons = (b: Texte, i: number) => {
+    const ch = cheminDuPassage(b.position!);
+    const k = pas.get(i) ?? ch.repere;
+    const s = elements[i];
+    if (!s) return;
+    const prec = s.querySelector<HTMLButtonElement>('.coups-precedent');
+    const suiv = s.querySelector<HTMLButtonElement>('.coups-suivant');
+    if (prec) prec.disabled = k <= 0;
+    if (suiv) suiv.disabled = k >= ch.coups.length;
+    const suite = s.querySelector('.coups-suite');
+    if (suite) suite.textContent = k > ch.repere ? '↺ Revenir à la position' : '▶ Voir la suite';
+  };
   /**
-   * Joue les coups qui mènent à la position (« avant » : en reprenant la position déjà affichée si elle est
-   * sur le chemin ; « depuis-le-debut » : depuis le départ), ou la suite ; « retour » réaffiche la position.
+   * Amène l'échiquier au k-ième coup du chemin : un pas en avant glisse (et s'inscrit dans la bande),
+   * un saut réaffiche. Sur la position du passage, ses flèches et cases reviennent après le glissement.
    */
-  const jouerPassage = async (b: Texte, i: number, quoi: 'avant' | 'depuis-le-debut' | 'suite' | 'retour') => {
+  const allerA = (b: Texte, i: number, k: number, anime: boolean) => {
     const p = b.position!;
+    const ch = cheminDuPassage(p);
+    const avant = pas.get(i);
+    pas.set(i, k);
+    const glisse = glissement(vitesseCourante());
+    const pasEnAvant = anime && avant !== undefined && k === avant + 1 && echiquier.fen().split(' ')[0] === fenAu(ch, avant).split(' ')[0];
+    if (pasEnAvant) {
+      echiquier.jouer(ch.coups[k - 1].uci, glisse);
+      bande.ajouter(ch.coups[k - 1].libelle);
+    } else {
+      echiquier.afficher(k === ch.repere ? p : { fen: fenAu(ch, k) }, 'white');
+      bande.remplacer(ch.coups.slice(Math.max(0, k - 3), k).map((c) => c.libelle));
+    }
+    if (pasEnAvant && k === ch.repere && (p.fleches || p.cases)) {
+      const moi = jeton;
+      setTimeout(() => {
+        if (!detruite && moi === jeton && pas.get(i) === k) echiquier.decorer(p);
+      }, glisse);
+    }
+    majBoutons(b, i);
+  };
+  /** Coup précédent ou suivant, à la main : arrête toute lecture automatique. */
+  const pasManuel = (b: Texte, i: number, sens: number) => {
+    jeton++;
+    marquerEnCours(-1);
+    legende.textContent = '';
+    const ch = cheminDuPassage(b.position!);
+    const k = Math.min(ch.coups.length, Math.max(0, (pas.get(i) ?? ch.repere) + sens));
+    allerA(b, i, k, sens > 0);
+  };
+  /**
+   * « avant » (à l'activation) : joue les coups qui mènent à la position, en reprenant la position affichée
+   * si elle est sur le chemin ; « revoir » : depuis le départ ; « suite » : la suite ; « retour » et « passer » :
+   * la position du passage. En coup par coup, rien ne se joue seul : l'échiquier attend « ▶ ».
+   */
+  const jouerPassage = async (b: Texte, i: number, quoi: 'avant' | 'revoir' | 'suite' | 'retour' | 'passer') => {
+    const p = b.position!;
+    const ch = cheminDuPassage(p);
     const moi = ++jeton;
     const perime = () => detruite || moi !== jeton;
-    const annoncer = (c: { libelle: string } | null) => {
-      if (c && !perime()) bande.ajouter(c.libelle);
-    };
-    legende.textContent = '';
-    bande.vider();
-    const delai = delaiCoup(vitesseCourante());
-    marquerSuite(i, false);
+    const v = vitesseCourante();
     marquerEnCours(-1);
-    if (quoi === 'suite' && p.suite) {
-      marquerSuite(i, true);
-      await animerCoups(echiquier, p.fen, 'white', p.suite, delai, { perime, surCoup: annoncer });
+    legende.textContent = '';
+    if (quoi === 'retour' || quoi === 'passer' || v === 'aucune' || !(p.avant || p.suite)) {
+      allerA(b, i, ch.repere, false);
       return;
     }
-    if ((quoi === 'avant' || quoi === 'depuis-le-debut') && p.avant) {
-      const k = quoi === 'avant' ? reprise(echiquier.fen(), p.avant) : 0;
-      if (k < p.avant.length) {
-        const depart = k === 0 ? p.depart! : p.avant[k - 1].fenApres;
-        marquerEnCours(i);
-        const fini = await animerCoups(echiquier, depart, 'white', p.avant.slice(k), delai, { perime, surCoup: annoncer });
-        if (perime()) return;
-        marquerEnCours(-1);
-        if (!fini) return;
-      }
+    if (v === 'pas' && (quoi === 'avant' || quoi === 'revoir')) {
+      allerA(b, i, 0, false);
+      if (ch.coups.length) legende.textContent = '▶ joue le coup suivant, ◀ revient en arrière.';
+      return;
     }
-    if (perime()) return;
-    echiquier.afficher(p);
+    // Lecture automatique ; « Revoir » et « Voir la suite » jouent aussi en coup par coup, au rythme moyen.
+    const delai = delaiCoup(v) || delaiCoup('moyenne');
+    let debut: number;
+    let fin: number;
+    if (quoi === 'suite') {
+      debut = ch.repere;
+      fin = ch.coups.length;
+    } else {
+      debut = quoi === 'avant' && p.avant ? reprise(echiquier.fen(), p.avant) : 0;
+      fin = ch.repere;
+    }
+    allerA(b, i, debut, false);
+    if (debut < fin && quoi !== 'suite') marquerEnCours(i);
+    for (let k = debut + 1; k <= fin; k++) {
+      await attendreMs(delai);
+      if (perime()) return;
+      allerA(b, i, k, true);
+    }
+    if (quoi !== 'suite') marquerEnCours(-1);
   };
 
   // ——— Ligne commentée ———
@@ -323,7 +370,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     demiCoups.set(i, cible);
     // Un pas en avant s'anime ; un saut réaffiche la position.
     if (actif === i && cible === avant + 1 && cible > 0) {
-      echiquier.jouer(b.coups[cible - 1].uci);
+      echiquier.jouer(b.coups[cible - 1].uci, glissement(vitesseCourante()) || 220);
       bande.ajouter(b.coups[cible - 1].libelle);
     } else {
       bande.vider();

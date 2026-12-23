@@ -16,8 +16,10 @@ export interface Echiquier {
   afficher(pos: Position, orientation?: Orientation): void;
   /** Laisse l'élève jouer un coup légal du camp au trait ; résout en UCI (« e7e8n »). */
   attendreCoup(): Promise<string>;
-  /** Joue un coup de l'app, avec animation. */
-  jouer(uci: string): void;
+  /** Joue un coup de l'app ; la pièce glisse pendant `duree` ms (220 par défaut, 0 = sans glissement). */
+  jouer(uci: string, duree?: number): void;
+  /** Ajoute les flèches et les cases d'une position à l'échiquier affiché, sans le redessiner. */
+  decorer(pos: Pick<Position, 'fleches' | 'cases'>): void;
   /** Retour visuel ; « faux » annule le dernier coup de l'élève. */
   signaler(type: 'juste' | 'faux'): void;
   /** Attend un clic sur une case (exercices de repérage) ; résout son nom (« e4 »). */
@@ -162,13 +164,21 @@ export function creerEchiquier(conteneur: HTMLElement): Echiquier {
       });
     },
 
-    jouer(uci) {
+    jouer(uci, duree = 220) {
       const de = uci.slice(0, 2);
       const vers = uci.slice(2, 4);
       jeu.move({ from: de, to: vers, promotion: uci[4] });
+      cg.set({ animation: { enabled: duree > 0, duration: duree } });
       cg.move(de as Key, vers as Key);
       synchroniser([de, vers]);
       fenAvantCoup = null;
+    },
+
+    decorer(pos) {
+      cg.set({ highlight: { custom: new Map((pos.cases ?? []).map((c) => [c as Key, 'surligne'])) } });
+      cg.setAutoShapes(
+        (pos.fleches ?? []).map((f) => ({ orig: f.slice(0, 2) as Key, dest: f.slice(2, 4) as Key, brush: 'green' })),
+      );
     },
 
     signaler(type) {

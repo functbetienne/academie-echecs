@@ -14,6 +14,8 @@ export interface Bande {
   ajouter(libelle: string): void;
   /** Efface la bande en fondu. */
   vider(): void;
+  /** Montre aussitôt ces coups (après un saut dans la ligne), sans fondu. */
+  remplacer(libelles: string[]): void;
 }
 
 /** Bande dans `conteneur` ; `duree` (ms) règle les fondus, 0 = sans fondu. */
@@ -45,6 +47,18 @@ export function creerBande(conteneur: HTMLElement, duree: () => number): Bande {
     vider() {
       joues = [];
       vivants().forEach(sortir);
+    },
+    remplacer(libelles) {
+      joues = [...libelles];
+      conteneur.replaceChildren(
+        ...coupsVisibles(joues).map((l, k, t) => {
+          const s = document.createElement('span');
+          s.className = 'coup coup-immobile';
+          s.dataset.age = String(t.length - 1 - k);
+          s.textContent = l;
+          return s;
+        }),
+      );
     },
   };
 }

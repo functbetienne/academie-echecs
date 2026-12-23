@@ -2,7 +2,7 @@
 import cburnett from 'chessground/assets/chessground.cburnett.css?raw';
 import { creerEchiquier } from '../echiquier/echiquier';
 import { animerCoups, attendreMs } from '../lecon/animation';
-import { CLE_VITESSE, delaiCoup, vitesseCourante, VITESSES, type IdVitesse } from '../lecon/vitesse';
+import { CLE_VITESSE, delaiCoup, glissement, vitesseCourante, VITESSES, type IdVitesse } from '../lecon/vitesse';
 import { CLE_APPARENCE, cssApparence, DAMIERS, FINITIONS, lireApparence, svgDamier, type Apparence, type IdDamier, type IdFinition } from './apparence';
 
 /** Applique l'apparence à tous les échiquiers de l'application (feuille de style partagée). */
@@ -115,7 +115,7 @@ export function afficherApparence(racine: HTMLElement, o: { surQuitter: () => vo
   const sectionVitesse = el('section', 'bloc');
   sectionVitesse.appendChild(el('h2', '', 'Vitesse des coups animés'));
   sectionVitesse.appendChild(
-    el('p', 'aveugle-aide', 'Dans les leçons, l’échiquier joue les coups cités par le texte, un par un. Choisis le rythme qui te laisse suivre.'),
+    el('p', 'aveugle-aide', 'Dans les leçons, l’échiquier joue les coups cités par le texte, un par un. Choisis le rythme qui te laisse suivre, ou « Coup par coup » pour avancer toi-même avec ◀ et ▶.'),
   );
   const vitesses = el('div', 'apparence-choix');
   vitesses.setAttribute('role', 'group');
@@ -124,8 +124,10 @@ export function afficherApparence(racine: HTMLElement, o: { surQuitter: () => vo
   const montrer = async (v: IdVitesse) => {
     const moi = ++demo;
     const perime = () => moi !== demo;
-    if (await animerCoups(echiquier, DEPART, 'white', DEMO, delaiCoup(v), { perime })) {
-      await attendreMs(Math.max(delaiCoup(v), 600));
+    // Coup par coup : l'aperçu joue au rythme moyen, comme « Revoir les coups » dans les leçons.
+    const delai = v === 'pas' ? delaiCoup('moyenne') : delaiCoup(v);
+    if (await animerCoups(echiquier, DEPART, 'white', DEMO, delai, { perime, glisse: glissement(v) })) {
+      await attendreMs(Math.max(delai, 800));
       if (!perime()) echiquier.afficher(APERCU, 'white');
     }
   };

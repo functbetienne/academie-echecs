@@ -1996,32 +1996,41 @@ kbd {
 .avis-debutant-titre { font-weight: 600; }
 .avis-debutant-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* Coups animés d'un passage : revoir les coups, voir la suite. */
+/* Coups animés d'un passage : revoir les coups, coup par coup, voir la suite. */
 .coups-animes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
 }
+.coups-animes .coups-precedent,
+.coups-animes .coups-suivant { min-width: 2.6em; }
 
 /* Bande des coups joués : le coup en cours en couleur, les précédents pâlissent puis sortent en fondu. */
 .bande-coups {
   display: flex;
   justify-content: center;
-  gap: 16px;
   min-height: 1.9em;
   margin-top: 10px;
   font-size: 1.1rem;
   font-variant-numeric: tabular-nums;
 }
 .bande-coups .coup {
+  /* Pas de « gap » : un coup qui sort se replie (largeur et marges), et les autres glissent sans sauter. */
+  display: inline-block;
+  max-width: 5.5em;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
   animation: coup-entree var(--duree-fondu, 300ms) ease-out;
-  transition: opacity var(--duree-fondu, 300ms) ease, transform var(--duree-fondu, 300ms) ease, color var(--duree-fondu, 300ms) ease;
+  transition: opacity var(--duree-fondu, 300ms) ease, transform var(--duree-fondu, 300ms) ease,
+    color var(--duree-fondu, 300ms) ease, max-width var(--duree-fondu, 300ms) ease, padding var(--duree-fondu, 300ms) ease;
 }
+.bande-coups .coup-immobile { animation: none; }
 .bande-coups .coup[data-age='0'] { color: var(--accent); font-weight: 600; }
 .bande-coups .coup[data-age='1'] { opacity: 0.6; }
 .bande-coups .coup[data-age='2'] { opacity: 0.32; }
-.bande-coups .coup-sortant { opacity: 0 !important; transform: translateX(-10px); }
+.bande-coups .coup-sortant { opacity: 0 !important; max-width: 0; padding: 0; }
 @keyframes coup-entree {
   from { opacity: 0; transform: translateX(10px); }
 }

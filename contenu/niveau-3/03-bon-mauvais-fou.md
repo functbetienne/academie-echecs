@@ -33,7 +33,7 @@ Pourquoi un fou peut-il être gêné par ses propres pions ?
 :::
 
 ::: position fen="2r5/p2bkp1p/4p1p1/1pNpP3/1P1P1P2/P5P1/5K1P/2R5 w - - 0 30" cases="b5,d5,e6,f7,g6,h7" eval="+="
-**Pourquoi c'est grave.** Un fou attaque et défend sur sa couleur. Si ses pions occupent ces cases, il perd deux fois. D'abord, il a moins de cases pour bouger. Ensuite, les cases de l'autre couleur dans son propre camp restent sans gardien : ici, c5, b6 et d6 sont noires, aucun pion noir ne pourra plus jamais les protéger, et le fou d7 ne les voit pas. Le cavalier blanc s'est installé en c5, un [[avant-poste]] au cœur de ces trous, et le fou d7 ne peut que garder ses pions. Les Blancs sont mieux.
+**Pourquoi c'est grave.** Un fou attaque et défend sur sa couleur. Si ses pions occupent ces cases, il perd deux fois. D'abord, il a moins de cases pour bouger. Ensuite, les cases de l'autre couleur dans son propre camp restent sans gardien : ici, c5 et d6 sont noires, aucun pion noir ne pourra plus jamais les protéger, et le fou d7 ne les voit pas. Le cavalier blanc s'est installé en c5, un [[avant-poste]] au cœur de ces trous, et le fou d7 ne peut que garder ses pions. Les Blancs sont mieux.
 :::
 
 ::: position fen="rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5" cases="f5" eval="="
@@ -271,7 +271,7 @@ Tu as les Noirs. Dans ce Stonewall, ton fou c8 est enfermé derrière d5 et e6. 
 
 ::: coup fen="r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2R1PN2/PP3PPP/3Q1RK1 b - - 0 12" solution="e6e5" moteur="plan"
 Tu as les Noirs. Ton fou c8 étouffe derrière le pion e6. Change la structure : avance ce pion, et la diagonale c8-h3 s'ouvrira dès que ton cavalier d7 aura bougé.
-> Indice : le pion e avance de deux cases.
+> Indice : le pion e avance d'une case.
 :::
 
 ::: qcm reponse="b"

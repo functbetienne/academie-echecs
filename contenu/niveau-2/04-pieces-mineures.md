@@ -133,8 +133,8 @@ Tu as les Noirs. Les Blancs ont pris ton pion d5, confiants dans leur clouage. M
 **Donner un fou n'est pas une faute.** Dans l'Espagnole, [[variante]] d'échange (3…a6 4.Fxc6 dxc6), les Blancs rendent la [[paire de fous]] à leur adversaire. En échange, ils abîment ses pions : les pions c doublés pèseront en [[finale]], où les Blancs auront une majorité utile à l'aile roi. La position reste égale, et des champions du monde l'ont jouée.
 :::
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4" fleches="b4c3"
-Dans la Nimzo-indienne, les Noirs sont même **prêts** à donner leur fou b4 contre le cavalier c3 : ils doublent les pions blancs et contrôlent e4. Les règles disent « garde tes fous » ; les grandes ouvertures disent « sauf si tu reçois mieux en échange ».
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4" fleches="b4c3"
+Dans la Nimzo-indienne (1.d4 Cf6 2.c4 e6 3.Cc3 Fb4), le fou b4 cloue le cavalier c3 sur le roi. Les Noirs sont même **prêts** à donner leur fou b4 contre le cavalier c3 : ils doublent les pions blancs et contrôlent e4. Les règles disent « garde tes fous » ; les grandes ouvertures disent « sauf si tu reçois mieux en échange ».
 :::
 
 ::: qcm reponse="b"

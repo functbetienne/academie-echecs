@@ -34,8 +34,8 @@ Quelle partie du Gambit du roi s'est retrouvée, à peine modifiée, dans un fil
 **Le gambit accepté.** Après 2…exf4, les Blancs jouent presque toujours **3.Cf3** : le cavalier garde h4 et empêche l'échec de la dame. Les Noirs choisissent alors entre deux idées. Garder le pion avec **3…g5**, au prix d'une [[aile roi]] affaiblie. Ou le rendre avec **3…d5**, pour se développer librement.
 :::
 
-::: position fen="rnbqk1nr/pppp1ppp/8/2b1p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3" avant="e2e4 e7e5 f2f4 f8c5" fleches="c5g1"
-**Le gambit refusé.** Avec **2…Fc5**, les Noirs ne prennent pas, et leur fou se poste sur la diagonale a7-g1. Il interdit le petit [[roque]] blanc, car le roi ne peut pas passer par une case attaquée ni arriver sur l'une d'elles. Et il rend la prise 3.fxe5 dangereuse : la dame noire attend son tour en h4.
+::: position fen="rnbqk1nr/pppp1ppp/8/2b1p3/4PP2/8/PPPP2PP/RNBQKBNR w KQkq - 1 3" avant="e2e4 e7e5 f2f4 f8c5" suite="g1f3 d7d6" fleches="c5g1"
+**Le gambit refusé.** Avec **2…Fc5**, les Noirs ne prennent pas, et leur fou se poste sur la diagonale a7-g1. Il interdit le petit [[roque]] blanc, car le roi ne peut pas passer par une case attaquée ni arriver sur l'une d'elles. Et il rend la prise 3.fxe5 dangereuse : la dame noire attend son tour en h4. Les Blancs se développent d'ordinaire par 3.Cf3, qui attaque e5 ; les Noirs le défendent avec un pion, **3…d6**, qui ouvre aussi la route du fou c8.
 
 **La méthode**, avec les Noirs :
 1. contre 2.f4, ne prends que si tu sais quoi faire ensuite ;

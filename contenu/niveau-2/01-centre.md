@@ -37,13 +37,17 @@ Le [[centre]], ce sont les quatre cases d4, e4, d5 et e5 : un carré minuscule q
 **Contrôler de loin.** La façon des hypermodernes. Après 1.Cf3 d5 2.g3, aucun pion blanc n'est au centre, et pourtant le cavalier f3 surveille d4 et e5. Le fou viendra en g2 viser d5 tout au long de la grande [[diagonale]]. Les Blancs n'occupent rien : ils visent.
 :::
 
-::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" avant="d2d4 d7d5 c2c4" fleches="c4d5"
-**Frapper le centre par le côté.** Un pion central se combat avec un pion d'une [[colonne]] voisine. Après 1.d4 d5 2.c4, le pion c4 attaque d5 : si les Noirs le prennent, les Blancs pourront reprendre le centre avec e4. Les Noirs répondent de même : …c5 contre d4, …e5 contre d4, …f5 contre e4. Deux pions qui se touchent créent une [[tension]] : chacun peut prendre l'autre, et celui qui garde ses nerfs le plus longtemps choisit le moment.
+::: position fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2" avant="d2d4 d7d5 c2c4" suite="e7e6" fleches="c4d5"
+**Frapper le centre par le côté.** Un pion central se combat avec un pion d'une [[colonne]] voisine. Après 1.d4 d5 2.c4, le pion c4 attaque d5 : si les Noirs le prennent, les Blancs pourront reprendre le centre avec e4. Les Noirs préfèrent souvent garder d5 en le soutenant par un autre pion : **2…e6**, ou 2…c6 (position suivante). Pour attaquer, ils répondent de même : …c5 contre d4, …e5 contre d4, …f5 contre e4. Deux pions qui se touchent créent une [[tension]] : chacun peut prendre l'autre, et celui qui garde ses nerfs le plus longtemps choisit le moment.
 
 **La méthode**, en trois temps :
 1. place un ou deux pions au centre (e4, d4, ou …e5, …d5) ;
 2. soutiens-les avec tes pièces (Cf3, Cc3), pour qu'un échange ne te laisse pas le centre vide ;
 3. attaque le centre adverse avec un pion d'une colonne voisine.
+:::
+
+::: position fen="rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3" avant="d2d4 d7d5 c2c4 c7c6" cases="d5" fleches="c6d5"
+**Soutenir.** Après 1.d4 d5 2.c4, le pion d5 est frappé par le côté. Avec **2…c6**, comme avec 2…e6, les Noirs le soutiennent par un pion : si les Blancs prennent en d5, un pion noir reprend et le centre reste partagé. C'est le deuxième temps de la méthode, avec un pion à la place d'une pièce.
 :::
 
 ::: position fen="rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5" eval="+="

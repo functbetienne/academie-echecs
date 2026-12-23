@@ -135,7 +135,10 @@ export function afficherRepertoire(
           marques.append(etoile, el('span', 'sr-only', ', dans ton répertoire'));
         }
         li.appendChild(marques);
-        li.addEventListener('click', () => choisir(p.module.id));
+        li.addEventListener('click', () => {
+          choisir(p.module.id);
+          fermer(true);
+        });
         options.set(p.module.id, li);
         sousListe.appendChild(li);
       }
@@ -165,11 +168,21 @@ export function afficherRepertoire(
       for (const [cle, li] of options) li.setAttribute('aria-selected', String(cle === id));
       liste.setAttribute('aria-activedescendant', `repertoire-${id}`);
       defilerVers(options.get(id)!);
+      const choix = options.get(id)!;
+      valeur.replaceChildren(
+        el('span', 'repertoire-option-titre', choix.querySelector('.repertoire-option-titre')!.textContent!),
+        choix.querySelector('.repertoire-option-marques')!.cloneNode(true),
+      );
       const l = ligneDe(proposees.find((p) => p.module.id === id)!.module)!;
       echiquier.afficher({ fen: l.fen }, l.orientation);
       resume.textContent = `${coupsAJouer(coupsDeLEleve(l))} · tu as les ${l.orientation === 'white' ? 'Blancs' : 'Noirs'}`;
     }
     liste.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fermer(true);
+        return;
+      }
       if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
       e.preventDefault();
       const ids = visibles();
@@ -199,7 +212,57 @@ export function afficherRepertoire(
     const enteteChoix = el('div', 'repertoire-choix-entete');
     const titreChoix = el('span', 'repertoire-choix-titre', 'Ouverture');
     titreChoix.id = 'repertoire-choix-titre';
-    enteteChoix.append(titreChoix, filtres);
+    enteteChoix.append(titreChoix);
+
+    // ——— Menu déroulant : le champ montre l'ouverture choisie, la liste s'ouvre au clic ———
+    const declencheur = el('button', 'repertoire-declencheur');
+    declencheur.type = 'button';
+    declencheur.setAttribute('aria-haspopup', 'listbox');
+    declencheur.setAttribute('aria-expanded', 'false');
+    declencheur.setAttribute('aria-labelledby', `${titreChoix.id} repertoire-declencheur-valeur`);
+    const valeur = el('span', 'repertoire-declencheur-valeur');
+    valeur.id = 'repertoire-declencheur-valeur';
+    const chevron = el('span', 'repertoire-chevron');
+    chevron.setAttribute('aria-hidden', 'true');
+    declencheur.append(valeur, chevron);
+    const panneau = el('div', 'repertoire-panneau');
+    panneau.id = 'repertoire-panneau';
+    panneau.hidden = true;
+    declencheur.setAttribute('aria-controls', panneau.id);
+    panneau.append(filtres, liste);
+    const selecteur = el('div', 'repertoire-selecteur');
+    selecteur.append(declencheur, panneau);
+    function ouvrir() {
+      panneau.hidden = false;
+      declencheur.setAttribute('aria-expanded', 'true');
+      liste.focus({ preventScroll: true });
+      defilerVers(options.get(choisie)!);
+    }
+    function fermer(rendreFocus: boolean) {
+      if (panneau.hidden) return;
+      panneau.hidden = true;
+      declencheur.setAttribute('aria-expanded', 'false');
+      if (rendreFocus) declencheur.focus();
+    }
+    declencheur.addEventListener('click', () => (panneau.hidden ? ouvrir() : fermer(true)));
+    declencheur.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        ouvrir();
+      }
+    });
+    panneau.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        fermer(true);
+      } else if (e.key === 'Tab') fermer(false);
+    });
+    const horsDuMenu = (e: PointerEvent) => {
+      if (!selecteur.isConnected) return document.removeEventListener('pointerdown', horsDuMenu);
+      if (!selecteur.contains(e.target as Node)) fermer(false);
+    };
+    document.addEventListener('pointerdown', horsDuMenu);
 
     // ——— Exercice : trois fiches ———
     const aucuneEtoile = !proposees.some((p) => p.marquee);
@@ -268,11 +331,11 @@ export function afficherRepertoire(
     pied.append(lancer, resume);
     const carte = el('section', 'repertoire-choix');
     carte.setAttribute('aria-labelledby', titreChoix.id);
-    carte.append(enteteChoix, liste, exos, groupeSerie, ligneNiveau, aide, pied);
+    carte.append(enteteChoix, selecteur, exos, groupeSerie, ligneNiveau, aide, pied);
     zone.append(carte);
     choisir(choisie);
     appliquerFiltre();
-    if (revenu) focaliser(liste);
+    if (revenu) focaliser(declencheur);
     lancer.addEventListener('click', () => {
       const m = proposees.find((p) => p.module.id === choisie)!.module;
       if (mode === 'repetitions') {

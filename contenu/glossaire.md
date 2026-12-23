@@ -281,3 +281,27 @@ Sur une aile, plus de pions que l'adversaire : trois contre deux, par exemple. U
 ## Stockfish
 
 Programme d'échecs gratuit et libre, l'un des plus forts du monde, bien au-dessus des meilleurs joueurs humains. Il examine des millions de positions par seconde et donne une évaluation : quel camp est mieux, et de combien, mesuré en pions. Quand la leçon dit « Stockfish juge la position égale », cela veut dire qu'aucun camp n'a d'avantage net selon lui, même si le matériel n'est pas le même. L'Académie s'en sert pour vérifier chaque position et chaque exercice.
+
+## Élément de position
+
+Chacun des critères qui servent à juger une position : le matériel, l'[[activite|activité]] des pièces, la [[structure-de-pions|structure de pions]], la sûreté des rois et l'[[espace]]. On les passe en revue pour les deux camps ; la plus grande différence décide qui est mieux.
+
+## Activité
+
+Capacité d'une pièce à agir : nombre de cases utiles qu'elle contrôle, rôle qu'elle joue dans la position. Un cavalier au centre est actif ; un cavalier au bord, ou une tour enfermée derrière ses pions, est passif.
+
+## Avantage statique
+
+Avantage qui dure : un pion de plus, une meilleure [[structure-de-pions|structure de pions]], un [[avant-poste]], un [[mauvais-fou|mauvais fou]] adverse. Celui qui le possède peut prendre son temps.
+
+## Avantage dynamique
+
+Avantage qui fond si l'on ne s'en sert pas : une avance de [[developpement|développement]], une attaque, des pièces plus actives. Celui qui le possède doit agir vite, avant que l'adversaire ne réorganise ses forces.
+
+## Plan
+
+Projet qui relie le jugement d'une position aux coups : un but (attaquer une faiblesse, occuper une case, créer un [[pion-passe|pion passé]]) et le chemin pour l'atteindre. Le plan découle surtout de la [[structure-de-pions|structure de pions]] ; il change quand elle change.
+
+## Bon fou
+
+Fou dont les pions centraux sont sur les cases de l'autre couleur : ses diagonales restent libres, et ses pions tiennent les cases qu'il ne voit pas. Le contraire d'un [[mauvais-fou|mauvais fou]].

@@ -1982,3 +1982,16 @@ kbd {
   font: 13px var(--sans);
   color: var(--texte-2);
 }
+
+/* Conseil aux débutants, avant le niveau 2 */
+.avis-debutant {
+  margin: 24px 0 8px;
+  padding: 14px 18px;
+  border: 1px solid var(--bord);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+.avis-debutant p { margin: 0 0 10px; }
+.avis-debutant-titre { font-weight: 600; }
+.avis-debutant-actions { display: flex; flex-wrap: wrap; gap: 8px; }

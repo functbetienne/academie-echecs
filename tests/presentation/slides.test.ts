@@ -24,6 +24,12 @@ describe('slides de présentation', () => {
     expect(texte).not.toContain('testeur');
   });
 
+  it('invite les débutants à commencer par L’échiquier', () => {
+    for (const o of [{ enLigne: true, pseudo: 'Ada', testAFaire: true }, { enLigne: false, testAFaire: false }]) {
+      expect(slides(o)[2].paragraphes.some((p) => p.includes('L’échiquier') && p.includes('niveau 2'))).toBe(true);
+    }
+  });
+
   it('on écrit « dame », jamais « reine »', () => {
     for (const o of [{ enLigne: true, pseudo: 'Ada', testAFaire: true }, { enLigne: false, testAFaire: false }]) {
       expect(JSON.stringify(slides(o)).toLowerCase()).not.toContain('reine');

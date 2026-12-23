@@ -157,9 +157,9 @@ Les Blancs ont la majorité à l'aile dame, mais leur roi a roqué de ce côté.
 
 # Évaluation
 
-::: coup fen="8/1p4pp/p4p2/1PP1k3/P1K4P/6P1/8/8 w - - 0 1" solution="b5b6"
-Finale de pions, matériel égal. Ta majorité de l'aile dame, trois pions contre deux, peut créer un pion passé. Trouve le premier coup.
-> Indice : avance le pion b au contact du pion b7. Ensuite, le pion c se sacrifiera pour lui ouvrir la route.
+::: coup fen="8/1p4pp/p3kp2/1PP5/P6P/5KP1/8/8 w - - 0 1" solution="c5c6"
+Finale de pions, matériel égal. Ta majorité de l'aile dame, trois pions contre deux, peut créer un pion passé. Un seul coup gagne : trouve-le.
+> Indice : sacrifie le pion c. Si …bxc6, bxa6 ; si …axb5, cxb7 : un pion blanc file à dame.
 :::
 
 ::: coup fen="8/pp4pp/4pk2/5p2/5P2/4K3/PPP3PP/8 w - - 0 1" solution="e3d4"

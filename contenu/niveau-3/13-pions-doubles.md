@@ -164,7 +164,7 @@ Finale de pions. Tes deux pions e sont doublés, et le roi noir attaque le pion 
 :::
 
 ::: coup fen="r1q1nrk1/p2p1ppp/bpn1p3/8/Q1PNP3/P1PBB3/5PPP/1R2K2R b K - 0 13" solution="c6e5"
-Tu as les Noirs. Le pion doublé c4 est défendu deux fois (la dame a4, le fou d3) et attaqué une seule fois, par ton fou a6. Trouve le coup qui lui ajoute deux attaquants d'un coup.
+Tu as les Noirs. Le pion doublé c4 est défendu deux fois (la dame a4, le fou d3) et attaqué une seule fois, par ton fou a6. Trouve le coup qui lui ajoute deux attaquants d'un coup et menace un échec.
 > Indice : un saut de cavalier attaque c4, ouvre la colonne c à ta dame et menace un échec en d3.
 :::
 

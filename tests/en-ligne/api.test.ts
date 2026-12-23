@@ -316,3 +316,91 @@ describe('effacer mes données', () => {
     expect((await appeler('DELETE', '/api/moi')).status).toBe(401);
   });
 });
+
+describe('relecture sécurité', () => {
+  const SIX_MOIS = 180 * 86400;
+  function bancTtl(quand = new Date('2026-12-22T10:30:00Z')) {
+    const vus: { cle: string; ttl?: number }[] = [];
+    const base = magasinMemoire();
+    const magasin: Magasin = { ...base, put: (c, v, ttl) => (vus.push({ cle: c, ttl }), base.put(c, v, ttl)) };
+    const appeler = (methode: string, chemin: string, corps?: unknown, auth?: string, ip?: string) =>
+      traiter(
+        new Request(`https://x${chemin}`, {
+          method: methode,
+          headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: auth } : {}), ...(ip ? { 'CF-Connecting-IP': ip } : {}) },
+          body: corps === undefined ? undefined : JSON.stringify(corps),
+        }),
+        { magasin, cleAdmin: CLE_ADMIN, maintenant: () => quand },
+      );
+    const inscrire = async (pseudo: string, ip?: string) => {
+      const j = (await (await appeler('POST', '/api/pseudo', { pseudo }, undefined, ip)).json()) as { pseudo: string; jeton: string };
+      return `Pseudo ${j.pseudo}:${j.jeton}`;
+    };
+    return { vus, magasin, appeler, inscrire };
+  }
+
+  it('conservation : pseudo, progression et retours expirent après six mois sans activité', async () => {
+    const { vus, appeler, inscrire } = bancTtl();
+    const auth = await inscrire('Paul');
+    await appeler('PUT', '/api/progression', progression(), auth);
+    await appeler('POST', '/api/retours', retour('R-20261222-100000-aaaa'), auth);
+    for (const prefixe of ['pseudo:', 'progression:', 'retour:', 'retour-id:'])
+      expect(vus.filter((v) => v.cle.startsWith(prefixe)).every((v) => v.ttl === SIX_MOIS), prefixe).toBe(true);
+  });
+
+  it('conservation : la fiche du pseudo est prolongée au plus une fois par semaine', async () => {
+    const base = magasinMemoire();
+    const ecrits: string[] = [];
+    let quand = new Date('2026-12-01T10:00:00Z');
+    const magasin: Magasin = { ...base, put: (c, v, ttl) => (ecrits.push(c), base.put(c, v, ttl)) };
+    const appeler = (methode: string, chemin: string, corps?: unknown, auth?: string) =>
+      traiter(new Request(`https://x${chemin}`, { method: methode, headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: auth } : {}) }, body: corps === undefined ? undefined : JSON.stringify(corps) }), { magasin, cleAdmin: CLE_ADMIN, maintenant: () => quand });
+    const j = (await (await appeler('POST', '/api/pseudo', { pseudo: 'Paul' })).json()) as { pseudo: string; jeton: string };
+    const auth = `Pseudo ${j.pseudo}:${j.jeton}`;
+    ecrits.length = 0;
+    quand = new Date('2026-12-03T10:00:00Z');
+    await appeler('PUT', '/api/progression', progression(), auth);
+    expect(ecrits.filter((c) => c.startsWith('pseudo:'))).toHaveLength(0);
+    quand = new Date('2026-12-09T10:00:00Z');
+    await appeler('PUT', '/api/progression', progression(), auth);
+    expect(ecrits.filter((c) => c.startsWith('pseudo:'))).toHaveLength(1);
+  });
+
+  it('limite : seules les créations réussies comptent (pseudos déjà pris essayés librement)', async () => {
+    const { appeler, inscrire } = bancTtl();
+    await inscrire('Paul', '9.9.9.9');
+    for (let i = 0; i < 8; i++) expect((await appeler('POST', '/api/pseudo', { pseudo: 'Paul' }, undefined, '1.2.3.4')).status).toBe(409);
+    expect((await appeler('POST', '/api/pseudo', { pseudo: 'Zoe' }, undefined, '1.2.3.4')).status).toBe(201);
+  });
+
+  it('limite : une connexion IPv6 compte pour tout son préfixe /64', async () => {
+    const { appeler } = bancTtl();
+    for (let i = 1; i <= 5; i++) expect((await appeler('POST', '/api/pseudo', { pseudo: `joueur${i}` }, undefined, `2001:db8:1:2::${i}`)).status).toBe(201);
+    expect((await appeler('POST', '/api/pseudo', { pseudo: 'joueur6' }, undefined, '2001:db8:1:2:ffff::9')).status).toBe(429);
+  });
+
+  it('limite : le compteur expire à la fin de l’heure, pas une heure après le dernier essai', async () => {
+    const { vus, inscrire } = bancTtl(new Date('2026-12-22T10:59:00Z'));
+    await inscrire('Paul', '1.2.3.4');
+    const ttl = vus.find((v) => v.cle.startsWith('limite-ip:'))!.ttl!;
+    expect(ttl).toBeLessThanOrEqual(120);
+    expect(ttl).toBeGreaterThanOrEqual(60);
+  });
+
+  it('limite : l’empreinte de l’adresse dépend d’un secret du serveur', async () => {
+    const cles = async (cleAdmin: string) => {
+      const m = magasinMemoire();
+      await traiter(new Request('https://x/api/pseudo', { method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '1.2.3.4' }, body: JSON.stringify({ pseudo: 'Paul' }) }), { magasin: m, cleAdmin });
+      return (await m.list('limite-ip:'))[0];
+    };
+    expect(await cles('secret-1')).not.toBe(await cles('secret-2'));
+  });
+
+  it('un pseudo neuf ne récupère jamais une progression restée d’un compte effacé', async () => {
+    const { magasin, appeler } = bancTtl();
+    await magasin.put('progression:paul', JSON.stringify(progression({ x: { validee: true } as never })));
+    const r = await appeler('POST', '/api/pseudo', { pseudo: 'Paul' });
+    expect(r.status).toBe(201);
+    expect(await magasin.get('progression:paul')).toBeNull();
+  });
+});

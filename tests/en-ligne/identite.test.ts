@@ -39,6 +39,7 @@ describe('identité', () => {
     });
     expect(await reserverPseudo(repondre(400, { erreur: 'invalide' }), 'ab')).toEqual({ ok: false, erreur: 'invalide' });
     expect(await reserverPseudo(repondre(409, { erreur: 'pris' }), 'Paul')).toEqual({ ok: false, erreur: 'pris' });
+    expect(await reserverPseudo(repondre(429, { erreur: 'trop-de-pseudos' }), 'Paul')).toEqual({ ok: false, erreur: 'trop' });
     expect(await reserverPseudo(repondre(500, {}), 'Paul')).toEqual({ ok: false, erreur: 'reseau' });
     const panne = (async () => {
       throw new TypeError('hors ligne');

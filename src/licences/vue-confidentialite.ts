@@ -90,9 +90,9 @@ export function afficherConfidentialite(
         'Seul l’éditeur du site les lit ; elles ne sont ni vendues ni partagées.',
       ),
       paragraphe(
-        `Elles sont gardées ${CONSERVATION} après ta dernière visite, puis effacées. `,
+        `Ton pseudo et ta progression sont effacés automatiquement ${CONSERVATION} après ta dernière activité, tes retours ${CONSERVATION} après leur envoi. `,
         'Elles sont stockées chez Cloudflare, aux États-Unis ; cette entreprise adhère au cadre de protection des données entre l’Union européenne et les États-Unis. ',
-        'Pour faire fonctionner le site, Cloudflare voit aussi ton adresse IP. Lors de la création d’un pseudo, l’Académie la garde une heure, sous une forme brouillée, pour limiter les abus.',
+        'Pour faire fonctionner le site, Cloudflare voit aussi ton adresse IP. Lors de la création d’un pseudo, l’Académie en garde au plus une heure une empreinte chiffrée, pour limiter les abus.',
       ),
       paragraphe(
         'Ton navigateur retient ton pseudo, une clé secrète qui prouve que c’est toi, ta progression et tes réglages. ',

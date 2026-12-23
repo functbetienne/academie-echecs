@@ -76,6 +76,17 @@ describe('stockage', () => {
     expect(appels.filter((a) => a.methode === 'PUT').length).toBe(1);
   });
 
+  it('progression refusée pour de bon (413) : pas de nouvel essai toutes les 10 s', async () => {
+    const { f, appels } = fauxFetch([{ status: 404 }, { status: 413 }]);
+    const s = creerStockage({ fetch: f, cache: fauxCache() });
+    await s.charger();
+    s.enregistrer(prog('2026-12-05T12:00:00.000Z'));
+    await vi.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(appels.filter((a) => a.methode === 'PUT')).toHaveLength(1);
+    expect(s.etat()).toBe('hors-ligne');
+  });
+
   it('serveur injoignable : renvoie le cache et état hors-ligne', async () => {
     const cache = prog('2026-12-05T11:00:00.000Z', 'cache');
     const { f } = fauxFetch(['erreur']);

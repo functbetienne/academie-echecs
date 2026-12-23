@@ -73,6 +73,11 @@ export function creerStockage(deps: {
         body: JSON.stringify(p),
         ...(keepalive ? { keepalive: true } : {}),
       });
+      if (r.status === 413 || r.status === 415) {
+        // Refus définitif (progression trop grande) : réessayer ne servirait qu'à user le quota.
+        changer('hors-ligne');
+        return;
+      }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       if (enAttente === p) {
         enAttente = null;

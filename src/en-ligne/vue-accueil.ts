@@ -13,6 +13,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, text
 const MESSAGES = {
   pris: 'Ce pseudo est déjà pris : choisis-en un autre.',
   invalide: '3 à 20 caractères : lettres, chiffres ou tiret.',
+  trop: 'Trop de pseudos créés depuis cette connexion : réessaie dans une heure.',
   reseau: 'Connexion impossible : réessaie dans un instant.',
 } as const;
 

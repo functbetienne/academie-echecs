@@ -28,6 +28,8 @@ interface FichePseudo {
   pseudo: string;
   jetonHache: string;
   creeLe: string;
+  /** Dernière prolongation de la fiche (conservation : six mois après la dernière activité). */
+  vuLe?: string;
 }
 
 const TEXTE_MAX = 5000;
@@ -36,6 +38,19 @@ const CORPS_MAX = 5 * 1024 * 1024;
 const RETOURS_PAR_MINUTE = 10;
 const PSEUDOS_PAR_HEURE = 5;
 const PROGRESSION_MAX = 256 * 1024;
+/** Durée de conservation après la dernière activité, annoncée sur la page « Mentions légales et confidentialité ». */
+const CONSERVATION_S = 180 * 86400;
+const PROLONGER_FICHE_MS = 7 * 86400 * 1000;
+
+/** Clé de limite d'une adresse : une connexion IPv6 dispose de tout un /64, on le compte comme une seule adresse. */
+function adresseLimitee(ip: string): string {
+  return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip;
+}
+
+/** Secondes jusqu'à la fin de l'heure (au moins 60, le minimum de Cloudflare). */
+function finDeLHeure(d: Date): number {
+  return Math.max(60, 3600 - (d.getUTCMinutes() * 60 + d.getUTCSeconds()));
+}
 const ID_RETOUR = /^R-\d{8}-\d{6}-[a-z0-9]{4}$/;
 const CHAMPS_RETOUR = ['date', 'ou', 'route', 'bloc', 'extrait', 'fenBloc', 'fenEchiquier', 'exercice', 'fenetre'];
 
@@ -75,6 +90,7 @@ class ErreurTaille extends Error {}
 async function lireCorps(req: Request, max = CORPS_MAX): Promise<unknown> {
   // Seul le JSON est accepté : un formulaire posté depuis un autre site ne passe pas.
   if (!(req.headers.get('Content-Type') ?? '').startsWith('application/json')) throw new ErreurType();
+  if (Number(req.headers.get('Content-Length') ?? 0) > max) throw new ErreurTaille();
   const texte = await req.text();
   if (texte.length > max) throw new ErreurTaille();
   try {
@@ -145,22 +161,24 @@ export async function traiter(
   try {
     if (route === 'POST /api/pseudo') {
       const d = (await lireCorps(req)) as { pseudo?: unknown };
-      // Au plus quelques créations par heure et par adresse ; l'adresse n'est gardée que hachée, le temps de l'heure.
+      // Au plus quelques créations réussies par heure et par adresse. L'adresse n'est gardée que sous une empreinte
+      // salée par un secret du serveur, et jusqu'à la fin de l'heure.
       const ip = req.headers.get('CF-Connecting-IP');
-      if (ip) {
-        const cleLimite = `limite-ip:${(await hacher(`academie:${ip}`)).slice(0, 24)}:${heure(maintenant())}`;
-        const deja = Number((await m.get(cleLimite)) ?? 0);
-        if (deja >= PSEUDOS_PAR_HEURE) return json(429, { erreur: 'trop-de-pseudos' });
-        await m.put(cleLimite, String(deja + 1), 3600);
-      }
+      const cleLimite = ip ? `limite-ip:${(await hacher(`${env.cleAdmin}:${adresseLimitee(ip)}`)).slice(0, 24)}:${heure(maintenant())}` : null;
+      const creees = cleLimite ? Number((await m.get(cleLimite)) ?? 0) : 0;
+      if (creees >= PSEUDOS_PAR_HEURE) return json(429, { erreur: 'trop-de-pseudos' });
       if (typeof d?.pseudo !== 'string' || !pseudoValide(d.pseudo)) return json(400, { erreur: 'invalide' });
       const pseudo = d.pseudo.trim();
       const cle = cleDePseudo(pseudo);
       const existante = await lireFiche(m, cle);
       if (existante?.jetonHache) return json(409, { erreur: 'pris' });
       const jeton = nouveauJeton();
-      const fiche: FichePseudo = { pseudo, jetonHache: await hacher(jeton), creeLe: existante?.creeLe ?? maintenant().toISOString() };
-      await m.put(`pseudo:${cle}`, JSON.stringify(fiche));
+      const fiche: FichePseudo = { pseudo, jetonHache: await hacher(jeton), creeLe: existante?.creeLe ?? maintenant().toISOString(), vuLe: maintenant().toISOString() };
+      // Pseudo neuf : rien ne doit rester d'un compte effacé (un envoi tardif a pu réécrire sa progression).
+      // Un pseudo libéré par l'administrateur (fiche sans jeton) garde, lui, sa progression.
+      if (!existante) await m.delete(`progression:${cle}`);
+      await m.put(`pseudo:${cle}`, JSON.stringify(fiche), CONSERVATION_S);
+      if (cleLimite) await m.put(cleLimite, String(creees + 1), finDeLHeure(maintenant()));
       return json(201, { pseudo, jeton });
     }
 
@@ -177,7 +195,11 @@ export async function traiter(
         if (!recue || typeof recue !== 'object' || recue.version !== 1 || typeof recue.majLe !== 'string') return json(400, { erreur: 'invalide' });
         const brut = await m.get(`progression:${t.cle}`);
         const fusion = brut ? fusionner(JSON.parse(brut) as Progression, recue) : recue;
-        await m.put(`progression:${t.cle}`, JSON.stringify(fusion));
+        await m.put(`progression:${t.cle}`, JSON.stringify(fusion), CONSERVATION_S);
+        // Prolonger la fiche du pseudo avec la progression, au plus une fois par semaine (quota d'écritures).
+        const vu = Date.parse(t.fiche.vuLe ?? t.fiche.creeLe);
+        if (!(maintenant().getTime() - vu < PROLONGER_FICHE_MS))
+          await m.put(`pseudo:${t.cle}`, JSON.stringify({ ...t.fiche, vuLe: maintenant().toISOString() }), CONSERVATION_S);
         return json(204);
       }
       if (route === 'POST /api/retours') {
@@ -189,16 +211,17 @@ export async function traiter(
         if (!retourValide(d)) return json(400, { erreur: 'invalide' });
         if (await m.get(`retour-id:${d.id}`)) return json(200, { deja: true });
         const recuLe = maintenant().toISOString();
-        await m.put(`retour:${recuLe}:${d.id}`, JSON.stringify({ ...d, pseudo: t.fiche.pseudo, recuLe }));
-        await m.put(`retour-id:${d.id}`, recuLe);
+        await m.put(`retour:${recuLe}:${d.id}`, JSON.stringify({ ...d, pseudo: t.fiche.pseudo, cle: t.cle, recuLe }), CONSERVATION_S);
+        await m.put(`retour-id:${d.id}`, recuLe, CONSERVATION_S);
         return json(201);
       }
       if (route === 'DELETE /api/moi') {
         // Droit à l'effacement : pseudo, progression et retours du testeur ; le pseudo redevient libre.
         for (const k of await m.list('retour:')) {
           const brut = await m.get(k);
-          const r = brut ? (JSON.parse(brut) as { id?: string; pseudo?: string }) : null;
-          if (r?.pseudo !== t.fiche.pseudo) continue;
+          const r = brut ? (JSON.parse(brut) as { id?: string; pseudo?: string; cle?: string }) : null;
+          // Les retours récents portent la clé du pseudo ; les anciens, seulement le nom affiché.
+          if (!r || (r.cle ? r.cle !== t.cle : cleDePseudo(r.pseudo ?? '') !== t.cle)) continue;
           await m.delete(k);
           if (r.id) await m.delete(`retour-id:${r.id}`);
         }
@@ -232,7 +255,7 @@ export async function traiter(
         const cle = typeof d?.pseudo === 'string' ? cleDePseudo(d.pseudo) : '';
         const fiche = cle ? await lireFiche(m, cle) : null;
         if (!fiche) return json(404);
-        await m.put(`pseudo:${cle}`, JSON.stringify({ ...fiche, jetonHache: '' }));
+        await m.put(`pseudo:${cle}`, JSON.stringify({ ...fiche, jetonHache: '' }), CONSERVATION_S);
         return json(204);
       }
     }

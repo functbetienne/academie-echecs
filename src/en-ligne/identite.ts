@@ -42,7 +42,7 @@ export function fetchIdentifie(f: typeof fetch, i: Identite): typeof fetch {
 export async function reserverPseudo(
   f: typeof fetch,
   pseudo: string,
-): Promise<{ ok: true; identite: Identite } | { ok: false; erreur: 'invalide' | 'pris' | 'reseau' }> {
+): Promise<{ ok: true; identite: Identite } | { ok: false; erreur: 'invalide' | 'pris' | 'trop' | 'reseau' }> {
   try {
     const r = await f('/api/pseudo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pseudo }) });
     if (r.status === 201) {
@@ -51,6 +51,7 @@ export async function reserverPseudo(
     }
     if (r.status === 409) return { ok: false, erreur: 'pris' };
     if (r.status === 400) return { ok: false, erreur: 'invalide' };
+    if (r.status === 429) return { ok: false, erreur: 'trop' };
     return { ok: false, erreur: 'reseau' };
   } catch {
     return { ok: false, erreur: 'reseau' };

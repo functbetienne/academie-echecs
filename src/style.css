@@ -1624,11 +1624,6 @@ kbd {
   font-size: 1.25rem;
   text-align: center;
 }
-.presentation-citation {
-  margin: 10px 0 0;
-  font: italic 0.95rem var(--serif);
-  color: var(--texte-2);
-}
 .presentation-bas {
   margin-top: auto;
   padding-top: 24px;

@@ -14,8 +14,6 @@ export interface Slide {
   points: PointSlide[];
   /** Affiche la légende « 🔒 fermé · ● ouvert · ✓ validé ». */
   legende: boolean;
-  /** En italique, sous les paragraphes. */
-  citation?: string;
   /** Platon à droite. */
   image: boolean;
 }
@@ -80,7 +78,7 @@ export function slides(o: OptionsSlides): Slide[] {
           etiquette: 'Tu es testeur',
           titre: 'Tes retours nous aident',
           paragraphes: [
-            'L’académie a encore des défauts. Le bouton «\u00a0Signaler\u00a0» nous les fait connaître, avec l’endroit où tu te trouves. Merci pour ton aide.',
+            'L’Académie a encore des défauts. Le bouton «\u00a0Signaler\u00a0» nous les fait connaître, avec l’endroit où tu te trouves. Merci pour ton aide.',
           ],
         }
       : {

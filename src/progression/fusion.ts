@@ -57,6 +57,5 @@ export function fusionner(a: Progression, b: Progression): Progression {
   // Présentation d'accueil : vue dès qu'une copie l'a vue (on garde la première date). Même règle que serveur.py.
   const vues = [a.presentationVue, b.presentationVue].filter((d): d is string => !!d).sort();
   if (vues.length) r.presentationVue = vues[0];
-  else delete r.presentationVue;
   return r;
 }

@@ -30,6 +30,12 @@ describe('slides de présentation', () => {
     }
   });
 
+  it('« l’Académie » prend une majuscule, comme dans le titre', () => {
+    for (const o of [{ enLigne: true, pseudo: 'Ada', testAFaire: true }, { enLigne: false, testAFaire: false }]) {
+      expect(JSON.stringify(slides(o))).not.toMatch(/académie/);
+    }
+  });
+
   it('la slide 4 mentionne Répétitions dans Mon répertoire', () => {
     const point = slides({ enLigne: false, testAFaire: false })[3].points?.find((p) => p.titre === 'Mon répertoire');
     expect(point?.texte).toContain('Répétitions');

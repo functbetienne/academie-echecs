@@ -90,8 +90,6 @@ export function afficherPresentation(
       contenu.append(liste);
     }
 
-    if (s.citation) contenu.append(el('p', 'presentation-citation', s.citation));
-
     const bas = el('div', 'presentation-bas');
     const points = el('div', 'presentation-avancement');
     points.setAttribute('role', 'img');

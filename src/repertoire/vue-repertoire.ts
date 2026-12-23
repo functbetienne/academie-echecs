@@ -219,7 +219,7 @@ export function afficherRepertoire(
     ligneNiveau.append(etiquetteNiveau, niveau);
     ligneNiveau.hidden = mode !== 'surprise';
     const aide = el('p', 'aveugle-aide');
-    const aideSerie = el('p', 'aveugle-aide');
+    const aideSerie = el('p', 'aveugle-aide', 'Marque une ouverture d’une ★ pour la réviser ici.');
     const majAide = () => {
       aide.textContent =
         mode === 'reciter'
@@ -229,7 +229,6 @@ export function afficherRepertoire(
             : serieChoisie === 'une'
               ? `La même ligne jusqu’à ${enLettres(SANS_FAUTE_REQUIS)} récitations sans faute d’affilée. Seule la première compte pour ses révisions.`
               : 'Les lignes s’enchaînent ; une ligne ratée revient en fin de série. Seule la première récitation de chaque ouverture compte pour ses révisions.';
-      aideSerie.textContent = aucuneEtoile ? 'Marque une ouverture d’une ★ pour la réviser ici.' : '';
     };
     const groupeSerie = groupe<Serie>('Série', [['toutes', 'Toutes'], ['etoiles', 'Mes ★'], ['une', 'Une seule']], serieChoisie, (v) => {
       serieChoisie = v;
@@ -292,7 +291,7 @@ export function afficherRepertoire(
     vivant: () => boolean,
     zones: { statut: HTMLElement; message: HTMLElement; liste: HTMLElement },
     sortie: number,
-  ): Promise<{ fautes: number; ecarts: number; jeu: Chess; sortie: number } | null> {
+  ): Promise<{ fautes: number; ecarts: number; jeu: Chess } | null> {
     const jeu = new Chess(l.fen);
     echiquier.afficher({ fen: jeu.fen() }, l.orientation);
     const majListe = () => (zones.liste.textContent = notationPartie(jeu));
@@ -363,7 +362,7 @@ export function afficherRepertoire(
       jeu.move({ from: attendu.slice(0, 2), to: attendu.slice(2, 4), promotion: attendu[4] });
     }
     majListe();
-    return { fautes, ecarts, jeu, sortie };
+    return { fautes, ecarts, jeu };
   }
 
   // ——— Exercice ———
@@ -388,9 +387,10 @@ export function afficherRepertoire(
     recommencer.addEventListener('click', () => void jouer(moduleId, titre, l, mode, niveau));
     changer.addEventListener('click', reglages);
 
-    const r = await reciterLigne(l, vivant, { statut, message, liste }, mode === 'surprise' ? pointDeSortie(l.coups.length, l.camp) : l.coups.length);
+    const sortie = mode === 'surprise' ? pointDeSortie(l.coups.length, l.camp) : l.coups.length;
+    const r = await reciterLigne(l, vivant, { statut, message, liste }, sortie);
     if (!r) return;
-    const { fautes, ecarts, jeu, sortie } = r;
+    const { fautes, ecarts, jeu } = r;
     const majListe = () => (liste.textContent = notationPartie(jeu));
 
     if (mode === 'reciter') {

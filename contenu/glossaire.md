@@ -357,3 +357,23 @@ Dans une [[majorite-de-pions|majorité de pions]], le pion qui n'a aucun pion ad
 ## Pion passé protégé
 
 [[Pion passé]] défendu par un pion de son camp (par exemple d5 protégé par c4). Aucune pièce ne peut le prendre sans perte, et en [[finale]] il immobilise le roi adverse, qui doit rester devant lui.
+
+## Roques opposés
+
+Situation où un camp a roqué côté roi et l'autre côté dame. Les pions qui attaquent le roi adverse ne sont plus ceux qui protègent le sien : chaque camp peut lancer une [[tempete-de-pions|tempête de pions]], et la partie devient une course.
+
+## Tempête de pions
+
+Avance groupée de plusieurs pions contre le roi roqué adverse, pour ouvrir des colonnes vers lui. Elle est naturelle avec les [[roques-opposes|roques opposés]] ; du même côté, elle dégarnit aussi son propre roi, et ne se tente guère que si le centre est fermé.
+
+## Crochet
+
+Pion avancé du roque adverse que les pions attaquants peuvent venir toucher pour ouvrir une colonne : le pion g6 du Dragon, que h4-h5 vient attaquer, ou un pion h6, que g4-g5 vient toucher.
+
+## Contre-jeu
+
+Jeu actif du camp qui subit une attaque, mené ailleurs que là où il est attaqué : au centre, sur l'autre aile ou contre le roi adverse. Un bon contre-jeu oblige l'attaquant à se défendre à son tour, et peut arriver avant que son plan aboutisse.
+
+## Surextension
+
+Situation d'un camp dont les pions ont avancé plus loin que ses pièces ne peuvent les soutenir. L'[[espace]] gagné devient une liste de cibles : les pions avancés sont attaqués, et les cases qu'ils ont laissées derrière eux ne seront plus jamais gardées par un pion.

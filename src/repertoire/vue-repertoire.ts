@@ -8,7 +8,7 @@ import { issuePartie, notationPartie } from '../jeu/partie';
 import { CLE_NIVEAU, lireNiveau } from '../jeu/vue-partie';
 import type { Progression } from '../progression/types';
 import { avancement, bilan, demarrerSerie, enregistrerPassage, prochaine, type EtatSerie, type Serie } from './repetitions';
-import { idRepertoire, jugerEcart, ligneDe, ouverturesProposees, pireCoup, pointDeSortie, verdict, type Ligne } from './repertoire';
+import { idRepertoire, jugerEcart, ligneDe, ouverturesProposees, pireCoup, pointDeSortie, verdict, type Ligne, type Proposee } from './repertoire';
 
 type Mode = 'reciter' | 'surprise' | 'repetitions';
 const PROFONDEUR = 10;
@@ -76,17 +76,95 @@ export function afficherRepertoire(
       echiquier.afficher({ fen: new Chess().fen() });
       return;
     }
-    const choix = el('select');
-    choix.id = 'repertoire-ouverture';
-    for (const p of proposees) {
-      const opt = el('option', '', `${p.marquee ? '★ ' : ''}${p.module.titre}${p.due ? ' · à revoir' : ''}`);
-      opt.value = p.module.id;
-      choix.appendChild(opt);
+    // ——— Choix de l'ouverture : liste rangée par couleur, filtrable ———
+    let choisie = proposees[0].module.id;
+    type Filtre = 'toutes' | 'etoiles' | 'dues';
+    let filtre: Filtre = 'toutes';
+    const visible = (p: Proposee) => filtre === 'toutes' || (filtre === 'etoiles' ? p.marquee : p.due);
+    const liste = el('ul', 'repertoire-liste');
+    liste.setAttribute('role', 'listbox');
+    liste.setAttribute('aria-label', 'Ouverture');
+    liste.tabIndex = 0;
+    const options = new Map<string, HTMLLIElement>();
+    for (const [camp, libelle] of [['white', 'Avec les Blancs'], ['black', 'Avec les Noirs']] as const) {
+      const duCamp = proposees.filter((p) => ligneDe(p.module)!.orientation === camp);
+      if (!duCamp.length) continue;
+      const titreGroupe = el('li', 'repertoire-groupe');
+      titreGroupe.setAttribute('role', 'presentation');
+      titreGroupe.append(el('span', `repertoire-pion repertoire-pion-${camp}`), libelle);
+      liste.appendChild(titreGroupe);
+      for (const p of duCamp) {
+        const li = el('li', 'repertoire-option');
+        li.setAttribute('role', 'option');
+        li.id = `repertoire-${p.module.id}`;
+        li.dataset.camp = camp;
+        li.append(el('span', 'repertoire-option-titre', p.module.titre));
+        const marques = el('span', 'repertoire-option-marques');
+        if (p.due) marques.appendChild(el('span', 'repertoire-due', 'à revoir'));
+        if (p.marquee) {
+          const etoile = el('span', 'repertoire-etoile', '★');
+          etoile.setAttribute('aria-label', 'dans ton répertoire');
+          marques.appendChild(etoile);
+        }
+        li.appendChild(marques);
+        li.addEventListener('click', () => choisir(p.module.id));
+        options.set(p.module.id, li);
+        liste.appendChild(li);
+      }
     }
-    const ligneChoix = el('div', 'entrainement-reglage');
-    const etiquette = el('label', 'entrainement-reglage-titre', 'Ouverture');
-    etiquette.htmlFor = choix.id;
-    ligneChoix.append(etiquette, choix);
+    const visibles = () => proposees.filter(visible).map((p) => p.module.id);
+    function majListe() {
+      for (const p of proposees) options.get(p.module.id)!.hidden = !visible(p);
+      for (const g of liste.querySelectorAll<HTMLElement>('.repertoire-groupe')) {
+        let suivant = g.nextElementSibling as HTMLElement | null;
+        let unVisible = false;
+        while (suivant && !suivant.classList.contains('repertoire-groupe')) {
+          if (!suivant.hidden) unVisible = true;
+          suivant = suivant.nextElementSibling as HTMLElement | null;
+        }
+        g.hidden = !unVisible;
+      }
+      if (!visibles().includes(choisie)) choisir(visibles()[0]);
+    }
+    const resume = el('span', 'repertoire-resume');
+    function choisir(id: string, defiler = true) {
+      choisie = id;
+      for (const [cle, li] of options) li.setAttribute('aria-selected', String(cle === id));
+      liste.setAttribute('aria-activedescendant', `repertoire-${id}`);
+      if (defiler) options.get(id)!.scrollIntoView({ block: 'nearest' });
+      const l = ligneDe(proposees.find((p) => p.module.id === id)!.module)!;
+      echiquier.afficher({ fen: l.fen }, l.orientation);
+      resume.textContent = `${l.coups.length} demi-coups · tu as les ${l.orientation === 'white' ? 'Blancs' : 'Noirs'}`;
+    }
+    liste.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const ids = visibles();
+      const i = ids.indexOf(choisie) + (e.key === 'ArrowDown' ? 1 : -1);
+      if (i >= 0 && i < ids.length) choisir(ids[i]);
+    });
+    const filtres = el('div', 'repertoire-filtres');
+    filtres.setAttribute('role', 'group');
+    filtres.setAttribute('aria-label', 'Filtrer les ouvertures');
+    for (const [f, libelle, vide] of [
+      ['toutes', 'Toutes', false],
+      ['etoiles', 'Mes ★', !proposees.some((p) => p.marquee)],
+      ['dues', 'À revoir', !proposees.some((p) => p.due)],
+    ] as const) {
+      const b = bouton(libelle, 'repertoire-filtre');
+      b.setAttribute('aria-pressed', String(f === filtre));
+      b.disabled = vide;
+      b.addEventListener('click', () => {
+        filtre = f;
+        for (const autre of filtres.querySelectorAll('button')) autre.setAttribute('aria-pressed', String(autre === b));
+        majListe();
+      });
+      filtres.appendChild(b);
+    }
+    const entete = el('div', 'repertoire-choix-entete');
+    entete.append(el('span', 'repertoire-choix-titre', 'Ouverture'), filtres);
+
+    // ——— Exercice : trois fiches ———
     let mode: Mode = 'reciter';
     let serieChoisie: Serie = 'toutes';
     const niveau = el('select');
@@ -123,30 +201,40 @@ export function afficherRepertoire(
     });
     groupeSerie.hidden = true;
     groupeSerie.appendChild(aideSerie);
+    aideSerie.hidden = !aucuneEtoile;
     if (aucuneEtoile) groupeSerie.querySelectorAll('button')[1].disabled = true;
     majAide();
-    const z = el('section', 'bloc entrainement-reglages');
-    z.append(
-      ligneChoix,
-      groupe<Mode>('Exercice', [['reciter', 'Réciter la ligne'], ['surprise', 'Surprise !'], ['repetitions', 'Répétitions']], mode, (v) => {
-        mode = v;
-        ligneNiveau.hidden = v !== 'surprise';
-        groupeSerie.hidden = v !== 'repetitions';
+    const exos = el('div', 'repertoire-exos');
+    exos.setAttribute('role', 'group');
+    exos.setAttribute('aria-label', 'Exercice');
+    for (const [m, titre, texte] of [
+      ['reciter', 'Réciter', 'La ligne du cours, coup par coup.'],
+      ['surprise', 'Surprise !', 'L’adversaire quitte la ligne quand tu ne t’y attends pas.'],
+      ['repetitions', 'Répétitions', 'Les lignes s’enchaînent en série.'],
+    ] as const) {
+      const b = bouton('', 'repertoire-exo');
+      b.append(el('strong', '', titre), el('span', '', texte));
+      b.setAttribute('aria-pressed', String(m === mode));
+      b.addEventListener('click', () => {
+        mode = m;
+        for (const autre of exos.querySelectorAll('button')) autre.setAttribute('aria-pressed', String(autre === b));
+        ligneNiveau.hidden = m !== 'surprise';
+        groupeSerie.hidden = m !== 'repetitions';
         majAide();
-      }),
-      groupeSerie,
-      ligneNiveau,
-    );
+      });
+      exos.appendChild(b);
+    }
+
     const lancer = bouton('Commencer', 'bouton bouton-principal');
-    zone.append(z, aide, lancer);
-    const apercu = () => {
-      const l = ligneDe(proposees.find((p) => p.module.id === choix.value)!.module)!;
-      echiquier.afficher({ fen: l.fen }, l.orientation);
-    };
-    choix.addEventListener('change', apercu);
-    apercu();
+    const pied = el('div', 'repertoire-lancer');
+    pied.append(lancer, resume);
+    const carte = el('section', 'repertoire-choix');
+    carte.append(entete, liste, exos, groupeSerie, ligneNiveau, aide, pied);
+    zone.append(carte);
+    choisir(choisie, false);
+    majListe();
     lancer.addEventListener('click', () => {
-      const m = proposees.find((p) => p.module.id === choix.value)!.module;
+      const m = proposees.find((p) => p.module.id === choisie)!.module;
       if (mode === 'repetitions') {
         const etat = demarrerSerie(serieChoisie, proposees.map((p) => ({ id: p.module.id, marquee: p.marquee })), m.id);
         if (etat) void serie(etat, proposees);

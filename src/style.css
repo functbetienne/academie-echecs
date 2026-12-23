@@ -1637,3 +1637,209 @@ kbd {
     transition: none;
   }
 }
+
+/* ——— Mon répertoire : choix de l'ouverture et de l'exercice ——— */
+.repertoire-choix {
+  margin-top: 8px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+.repertoire-choix-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.repertoire-choix-titre {
+  font: 12px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-2);
+}
+.repertoire-filtres {
+  display: flex;
+  gap: 6px;
+}
+.repertoire-filtre {
+  font: 13px var(--sans);
+  padding: 3px 10px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: none;
+  color: var(--texte-2);
+  cursor: pointer;
+}
+.repertoire-filtre[aria-pressed='true'] {
+  border-color: var(--texte);
+  background: var(--texte);
+  color: var(--surface);
+}
+.repertoire-filtre:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.repertoire-liste {
+  max-height: 300px;
+  margin: 0 -18px;
+  padding: 0 8px 6px;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid var(--bord);
+  border-bottom: 1px solid var(--bord);
+}
+.repertoire-liste:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.repertoire-groupe {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px 6px;
+  background: var(--surface);
+  font: 11px var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-2);
+}
+.repertoire-pion {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #8a8476;
+  border-radius: 50%;
+  background: #fffdf8;
+}
+.repertoire-pion-black {
+  background: #23211d;
+}
+.repertoire-option {
+  position: relative;
+  min-height: 38px;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.repertoire-option:hover {
+  background: var(--surface-2);
+}
+.repertoire-option[aria-selected='true'] {
+  background: var(--accent-doux);
+}
+.repertoire-option[aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.repertoire-option-titre {
+  font: 17px var(--serif);
+}
+.repertoire-option-marques {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.repertoire-etoile {
+  color: var(--or);
+  font-size: 15px;
+  line-height: 1;
+}
+.repertoire-due {
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 11px var(--sans);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.repertoire-exos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.repertoire-exo {
+  align-self: stretch;
+  padding: 10px 12px;
+  line-height: 1.3;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.repertoire-exo strong {
+  display: block;
+  margin-bottom: 3px;
+  font: 600 15px var(--serif);
+}
+.repertoire-exo span {
+  display: block;
+  font: 12.5px/1.35 var(--sans);
+  color: var(--texte-2);
+}
+.repertoire-exo:hover {
+  border-color: var(--texte-2);
+}
+.repertoire-exo[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.repertoire-choix .aveugle-aide {
+  margin: 10px 2px 0;
+}
+.repertoire-lancer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.repertoire-resume {
+  font-size: 13px;
+  color: var(--texte-2);
+}
+@media (max-width: 560px) {
+  .repertoire-exos {
+    grid-template-columns: 1fr;
+  }
+}
+.repertoire-choix select {
+  appearance: none;
+  padding: 6px 30px 6px 12px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b665b' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--texte);
+  font: 15px var(--serif);
+  cursor: pointer;
+  justify-self: start;
+}
+.repertoire-choix .entrainement-reglage {
+  margin-top: 10px;
+}
+.repertoire-choix .entrainement-reglage-titre {
+  font: 12px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

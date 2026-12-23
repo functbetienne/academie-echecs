@@ -31,7 +31,7 @@ async function main() {
       console.error('Usage : npm run testeurs -- liberer <pseudo>');
       process.exit(1);
     }
-    const r = await fetch(`${url}/api/admin/liberer`, { method: 'POST', headers: auth, body: JSON.stringify({ pseudo }) });
+    const r = await fetch(`${url}/api/admin/liberer`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify({ pseudo }) });
     console.log(r.status === 204 ? `« ${pseudo} » est de nouveau disponible.` : r.status === 404 ? `Pseudo inconnu : « ${pseudo} ».` : `Erreur ${r.status}.`);
     return;
   }

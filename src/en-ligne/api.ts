@@ -8,7 +8,8 @@ import type { Progression } from '../progression/types';
 
 export interface Magasin {
   get(cle: string): Promise<string | null>;
-  put(cle: string, valeur: string): Promise<void>;
+  /** `ttlSecondes` : la clé s'efface d'elle-même après ce délai (60 s au minimum chez Cloudflare). */
+  put(cle: string, valeur: string, ttlSecondes?: number): Promise<void>;
   delete(cle: string): Promise<void>;
   list(prefixe: string): Promise<string[]>;
 }
@@ -33,6 +34,8 @@ const TEXTE_MAX = 5000;
 const CHAMP_MAX = 500;
 const CORPS_MAX = 5 * 1024 * 1024;
 const RETOURS_PAR_MINUTE = 10;
+const PSEUDOS_PAR_HEURE = 5;
+const PROGRESSION_MAX = 256 * 1024;
 const ID_RETOUR = /^R-\d{8}-\d{6}-[a-z0-9]{4}$/;
 const CHAMPS_RETOUR = ['date', 'ou', 'route', 'bloc', 'extrait', 'fenBloc', 'fenEchiquier', 'exercice', 'fenetre'];
 
@@ -63,10 +66,17 @@ function nouveauJeton(): string {
 
 /** Requête mal formée (corps illisible ou trop grand) : 400 ; toute autre erreur est une panne (503). */
 class ErreurEntree extends Error {}
+/** Corps qui n'est pas déclaré comme du JSON : 415. */
+class ErreurType extends Error {}
 
-async function lireCorps(req: Request): Promise<unknown> {
+/** Corps trop volumineux : 413. */
+class ErreurTaille extends Error {}
+
+async function lireCorps(req: Request, max = CORPS_MAX): Promise<unknown> {
+  // Seul le JSON est accepté : un formulaire posté depuis un autre site ne passe pas.
+  if (!(req.headers.get('Content-Type') ?? '').startsWith('application/json')) throw new ErreurType();
   const texte = await req.text();
-  if (texte.length > CORPS_MAX) throw new ErreurEntree('trop grand');
+  if (texte.length > max) throw new ErreurTaille();
   try {
     return JSON.parse(texte);
   } catch {
@@ -119,6 +129,10 @@ function minute(d: Date): string {
   return d.toISOString().slice(0, 16).replace(/[-T:]/g, '');
 }
 
+function heure(d: Date): string {
+  return d.toISOString().slice(0, 13).replace(/[-T:]/g, '');
+}
+
 export async function traiter(
   req: Request,
   env: { magasin: Magasin; cleAdmin: string; maintenant?: () => Date },
@@ -131,6 +145,14 @@ export async function traiter(
   try {
     if (route === 'POST /api/pseudo') {
       const d = (await lireCorps(req)) as { pseudo?: unknown };
+      // Au plus quelques créations par heure et par adresse ; l'adresse n'est gardée que hachée, le temps de l'heure.
+      const ip = req.headers.get('CF-Connecting-IP');
+      if (ip) {
+        const cleLimite = `limite-ip:${(await hacher(`academie:${ip}`)).slice(0, 24)}:${heure(maintenant())}`;
+        const deja = Number((await m.get(cleLimite)) ?? 0);
+        if (deja >= PSEUDOS_PAR_HEURE) return json(429, { erreur: 'trop-de-pseudos' });
+        await m.put(cleLimite, String(deja + 1), 3600);
+      }
       if (typeof d?.pseudo !== 'string' || !pseudoValide(d.pseudo)) return json(400, { erreur: 'invalide' });
       const pseudo = d.pseudo.trim();
       const cle = cleDePseudo(pseudo);
@@ -142,7 +164,7 @@ export async function traiter(
       return json(201, { pseudo, jeton });
     }
 
-    if (chemin === '/api/progression' || route === 'POST /api/retours') {
+    if (chemin === '/api/progression' || route === 'POST /api/retours' || route === 'DELETE /api/moi') {
       const t = await testeur(req, m);
       if (!t) return json(401, { erreur: 'non-identifie' });
 
@@ -151,7 +173,7 @@ export async function traiter(
         return p ? new Response(p, { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }) : json(404);
       }
       if (route === 'PUT /api/progression') {
-        const recue = (await lireCorps(req)) as Progression;
+        const recue = (await lireCorps(req, PROGRESSION_MAX)) as Progression;
         if (!recue || typeof recue !== 'object' || recue.version !== 1 || typeof recue.majLe !== 'string') return json(400, { erreur: 'invalide' });
         const brut = await m.get(`progression:${t.cle}`);
         const fusion = brut ? fusionner(JSON.parse(brut) as Progression, recue) : recue;
@@ -162,7 +184,7 @@ export async function traiter(
         const cleLimite = `limite:${t.cle}:${minute(maintenant())}`;
         const deja = Number((await m.get(cleLimite)) ?? 0);
         if (deja >= RETOURS_PAR_MINUTE) return json(429, { erreur: 'trop-de-retours' });
-        await m.put(cleLimite, String(deja + 1));
+        await m.put(cleLimite, String(deja + 1), 120);
         const d = await lireCorps(req);
         if (!retourValide(d)) return json(400, { erreur: 'invalide' });
         if (await m.get(`retour-id:${d.id}`)) return json(200, { deja: true });
@@ -170,6 +192,19 @@ export async function traiter(
         await m.put(`retour:${recuLe}:${d.id}`, JSON.stringify({ ...d, pseudo: t.fiche.pseudo, recuLe }));
         await m.put(`retour-id:${d.id}`, recuLe);
         return json(201);
+      }
+      if (route === 'DELETE /api/moi') {
+        // Droit à l'effacement : pseudo, progression et retours du testeur ; le pseudo redevient libre.
+        for (const k of await m.list('retour:')) {
+          const brut = await m.get(k);
+          const r = brut ? (JSON.parse(brut) as { id?: string; pseudo?: string }) : null;
+          if (r?.pseudo !== t.fiche.pseudo) continue;
+          await m.delete(k);
+          if (r.id) await m.delete(`retour-id:${r.id}`);
+        }
+        await m.delete(`progression:${t.cle}`);
+        await m.delete(`pseudo:${t.cle}`);
+        return json(204);
       }
       return json(405);
     }
@@ -204,6 +239,8 @@ export async function traiter(
     return json(404);
   } catch (e) {
     // Une panne du stockage (quota dépassé…) n'est pas la faute du client : il doit garder et renvoyer.
+    if (e instanceof ErreurTaille) return json(413, { erreur: 'trop-grand' });
+    if (e instanceof ErreurType) return json(415, { erreur: 'json-attendu' });
     return e instanceof ErreurEntree ? json(400, { erreur: 'invalide' }) : json(503, { erreur: 'indisponible' });
   }
 }

@@ -173,18 +173,18 @@ describe('administration', () => {
   it('panne du stockage : 503 (pas 400), pour que le client garde le retour', async () => {
     const m = magasinMemoire();
     const auth = await (async () => {
-      const r = await traiter(new Request('https://x/api/pseudo', { method: 'POST', body: JSON.stringify({ pseudo: 'Paul' }) }), { magasin: m, cleAdmin: CLE_ADMIN });
+      const r = await traiter(new Request('https://x/api/pseudo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pseudo: 'Paul' }) }), { magasin: m, cleAdmin: CLE_ADMIN });
       const j = (await r.json()) as { pseudo: string; jeton: string };
       return `Pseudo ${j.pseudo}:${j.jeton}`;
     })();
     const enPanne: Magasin = { ...m, put: async () => { throw new Error('quota KV dépassé'); } };
     const r = await traiter(
-      new Request('https://x/api/retours', { method: 'POST', headers: { Authorization: auth }, body: JSON.stringify(retour('R-20261222-100000-abcd')) }),
+      new Request('https://x/api/retours', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: auth }, body: JSON.stringify(retour('R-20261222-100000-abcd')) }),
       { magasin: enPanne, cleAdmin: CLE_ADMIN },
     );
     expect(r.status).toBe(503);
     const illisible = await traiter(
-      new Request('https://x/api/retours', { method: 'POST', headers: { Authorization: auth }, body: '{pas du json' }),
+      new Request('https://x/api/retours', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: auth }, body: '{pas du json' }),
       { magasin: m, cleAdmin: CLE_ADMIN },
     );
     expect(illisible.status).toBe(400);
@@ -194,10 +194,10 @@ describe('administration', () => {
     const m = magasinMemoire();
     const sansListe: Magasin = { ...m, list: async (p) => { if (p.startsWith('retour')) throw new Error('list interdit'); return m.list(p); } };
     const env = { magasin: sansListe, cleAdmin: CLE_ADMIN };
-    const r0 = await traiter(new Request('https://x/api/pseudo', { method: 'POST', body: JSON.stringify({ pseudo: 'Paul' }) }), env);
+    const r0 = await traiter(new Request('https://x/api/pseudo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pseudo: 'Paul' }) }), env);
     const j = (await r0.json()) as { pseudo: string; jeton: string };
     const envoyer = () =>
-      traiter(new Request('https://x/api/retours', { method: 'POST', headers: { Authorization: `Pseudo ${j.pseudo}:${j.jeton}` }, body: JSON.stringify(retour('R-20261222-100000-abcd')) }), env);
+      traiter(new Request('https://x/api/retours', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Pseudo ${j.pseudo}:${j.jeton}` }, body: JSON.stringify(retour('R-20261222-100000-abcd')) }), env);
     expect((await envoyer()).status).toBe(201);
     expect((await envoyer()).status).toBe(200);
   });
@@ -214,5 +214,105 @@ describe('administration', () => {
   it('route inconnue : 404', async () => {
     const { appeler } = banc();
     expect((await appeler('GET', '/api/rien')).status).toBe(404);
+  });
+});
+
+describe('protections', () => {
+  const appelerDepuis = (magasin: Magasin, ip: string, pseudo: string, quand = new Date('2026-12-22T10:00:00Z')) =>
+    traiter(
+      new Request('https://x/api/pseudo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+        body: JSON.stringify({ pseudo }),
+      }),
+      { magasin, cleAdmin: CLE_ADMIN, maintenant: () => quand },
+    );
+
+  it('création de pseudos : 429 à la 6e dans l’heure pour une même adresse, sans gêner une autre', async () => {
+    const m = magasinMemoire();
+    for (let i = 1; i <= 5; i++) expect((await appelerDepuis(m, '1.2.3.4', `joueur${i}`)).status).toBe(201);
+    const r = await appelerDepuis(m, '1.2.3.4', 'joueur6');
+    expect(r.status).toBe(429);
+    expect(await r.json()).toEqual({ erreur: 'trop-de-pseudos' });
+    expect((await appelerDepuis(m, '5.6.7.8', 'joueur6')).status).toBe(201);
+    expect((await appelerDepuis(m, '1.2.3.4', 'joueur7', new Date('2026-12-22T11:00:00Z'))).status).toBe(201);
+  });
+
+  it('création de pseudos : l’adresse IP n’est jamais gardée en clair', async () => {
+    const m = magasinMemoire();
+    await appelerDepuis(m, '1.2.3.4', 'joueur1');
+    for (const cle of await m.list('')) {
+      expect(cle).not.toContain('1.2.3.4');
+      expect((await m.get(cle)) ?? '').not.toContain('1.2.3.4');
+    }
+  });
+
+  it('les compteurs de limite expirent d’eux-mêmes', async () => {
+    const vus: { cle: string; ttl?: number }[] = [];
+    const base = magasinMemoire();
+    const m: Magasin = { ...base, put: (c, v, ttl) => (vus.push({ cle: c, ttl }), base.put(c, v, ttl)) };
+    await appelerDepuis(m, '1.2.3.4', 'joueur1');
+    const r = await traiter(
+      new Request('https://x/api/retours', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: await (async () => {
+          const j = (await (await appelerDepuis(m, '1.2.3.4', 'joueur2')).json()) as { pseudo: string; jeton: string };
+          return `Pseudo ${j.pseudo}:${j.jeton}`;
+        })() },
+        body: JSON.stringify(retour('R-20261222-100000-aaaa')),
+      }),
+      { magasin: m, cleAdmin: CLE_ADMIN },
+    );
+    expect(r.status).toBe(201);
+    const limites = vus.filter((v) => v.cle.startsWith('limite'));
+    expect(limites.length).toBeGreaterThanOrEqual(2); // compteur d'adresse et compteur de retours
+    expect(limites.every((v) => (v.ttl ?? 0) >= 60)).toBe(true);
+  });
+
+  it('refuse une progression de plus de 256 Ko (413)', async () => {
+    const { appeler, inscrire } = banc();
+    const auth = await inscrire('Paul');
+    const grosse = { ...progression(), bourrage: 'x'.repeat(300 * 1024) };
+    expect((await appeler('PUT', '/api/progression', grosse, auth)).status).toBe(413);
+    expect((await appeler('PUT', '/api/progression', progression(), auth)).status).toBe(204);
+  });
+
+  it('refuse une requête qui n’est pas du JSON (formulaire d’un autre site)', async () => {
+    const m = magasinMemoire();
+    const r = await traiter(
+      new Request('https://x/api/pseudo', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '{"pseudo":"Paul"}' }),
+      { magasin: m, cleAdmin: CLE_ADMIN },
+    );
+    expect(r.status).toBe(415);
+  });
+});
+
+describe('effacer mes données', () => {
+  it('efface le pseudo, la progression et les retours du testeur, pas ceux des autres', async () => {
+    const { appeler, inscrire, magasin } = banc();
+    const paul = await inscrire('Paul');
+    const zoe = await inscrire('Zoe');
+    await appeler('PUT', '/api/progression', progression(), paul);
+    await appeler('PUT', '/api/progression', progression(), zoe);
+    await appeler('POST', '/api/retours', retour('R-20261222-100000-aaaa'), paul);
+    await appeler('POST', '/api/retours', retour('R-20261222-100001-bbbb'), zoe);
+
+    expect((await appeler('DELETE', '/api/moi', undefined, paul)).status).toBe(204);
+
+    const cles = await magasin.list('');
+    // Seul le compteur de limite des retours reste, le temps de s'effacer de lui-même (deux minutes).
+    expect(cles.filter((c) => !c.startsWith('limite')).some((c) => c.includes(':paul'))).toBe(false);
+    expect(cles.some((c) => c.includes('aaaa'))).toBe(false);
+    expect(cles).toContain('pseudo:zoe');
+    expect(cles).toContain('progression:zoe');
+    expect(cles.some((c) => c.includes('bbbb'))).toBe(true);
+    // Le jeton ne sert plus, et le pseudo redevient libre.
+    expect((await appeler('GET', '/api/progression', undefined, paul)).status).toBe(401);
+    expect((await appeler('POST', '/api/pseudo', { pseudo: 'Paul' })).status).toBe(201);
+  });
+
+  it('401 sans jeton', async () => {
+    const { appeler } = banc();
+    expect((await appeler('DELETE', '/api/moi')).status).toBe(401);
   });
 });

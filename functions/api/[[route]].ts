@@ -12,7 +12,7 @@ interface Env {
 function magasinKV(kv: KVNamespace): Magasin {
   return {
     get: (c) => kv.get(c),
-    put: (c, v) => kv.put(c, v),
+    put: (c, v, ttl) => kv.put(c, v, ttl ? { expirationTtl: Math.max(60, ttl) } : undefined),
     delete: (c) => kv.delete(c),
     async list(prefixe) {
       const cles: string[] = [];

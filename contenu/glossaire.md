@@ -305,3 +305,15 @@ Projet qui relie le jugement d'une position aux coups : un but (attaquer une fai
 ## Bon fou
 
 Fou dont les pions centraux sont sur les cases de l'autre couleur : ses diagonales restent libres, et ses pions tiennent les cases qu'il ne voit pas. Le contraire d'un [[mauvais-fou|mauvais fou]].
+
+## Trou
+
+Case de son propre camp qu'aucun pion ne peut plus défendre, parce que les pions voisins ont avancé ou disparu. Un pion ne reculant jamais, le trou est définitif : l'adversaire peut y installer une pièce, et il devient pour lui un [[avant-poste]].
+
+## Tours doublées
+
+Deux tours placées l'une derrière l'autre sur la même [[colonne]] (ou la même [[rangee|rangée]]). Elles se soutiennent : si l'adversaire en échange une, l'autre reprend et garde la ligne.
+
+## Septième rangée
+
+L'avant-dernière [[rangee|rangée]] du camp adverse : la septième pour les Blancs, la deuxième pour les Noirs. Une tour qui s'y installe attaque par le côté les pions restés sur leur case de départ, qu'aucun pion ne peut plus protéger. Quand le roi adverse est en plus enfermé sur sa dernière rangée, Nimzowitsch parle de septième rangée « absolue ».

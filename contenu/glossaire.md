@@ -376,4 +376,4 @@ Jeu actif du camp qui subit une attaque, mené ailleurs que là où il est attaq
 
 ## Surextension
 
-Situation d'un camp dont les pions ont avancé plus loin que ses pièces ne peuvent les soutenir. L'[[espace]] gagné devient une liste de cibles : les pions avancés sont attaqués, et les cases qu'ils ont laissées derrière eux ne seront plus jamais gardées par un pion.
+Situation d'un camp dont les pions ont avancé plus loin que ses pièces ne peuvent les soutenir. L'[[espace]] gagné devient une liste de cibles : les pions avancés sont attaqués, et les cases qu'ils ont laissées derrière eux ne sont plus gardées par ces pions.

@@ -5,7 +5,7 @@ ordre: 21
 ---
 # Histoire
 
-Les vieux récits aiment les petits contre les grands : le berger contre le géant, la poignée de défenseurs qui tient le défilé contre une armée entière. Aux échecs aussi, il arrive que le plus petit nombre attaque, et qu'il ait raison de le faire. Deux pions s'avancent contre trois. Ils ne veulent pas gagner : ils veulent abîmer. Quand ils auront disparu, l'adversaire gardera une blessure qui ne guérira pas.
+Les vieux récits aiment les petits contre les grands : le berger contre le géant, la poignée de défenseurs qui tient le défilé contre une armée entière. Aux échecs aussi, il arrive que le plus petit nombre attaque, et qu'il ait raison de le faire. Deux pions s'avancent contre trois. Ils ne veulent pas gagner : ils veulent abîmer. Quand ils auront disparu, l'adversaire gardera une faiblesse qui restera.
 
 ::: position fen="r1bqrnk1/pp3ppp/2pb1n2/3p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 b - - 0 12" cases="a2,b4,a7,b7,c6"
 Tu as découvert la structure de Carlsbad dans le module des structures types : pions blancs d4 et e3, pions noirs c6 et d5. Regarde l'aile dame. Les Blancs y ont deux pions, a2 et b4 ; les Noirs en ont trois, a7, b7 et c6. Les Blancs sont en minorité, et pourtant c'est leur pion b qui marche. Ce plan porte un nom qui sonne comme un paradoxe : l'[[attaque-de-minorite|attaque de minorité]].
@@ -25,11 +25,11 @@ Pourquoi parle-t-on d'attaque « de minorité » ?
 # Théorie
 
 ::: position fen="r1bqrnk1/pp3ppp/2pb1n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12" cases="c6" fleches="b2b4"
-**Quoi.** À l'aile dame, les Blancs ont deux pions (a2, b2) contre trois (a7, b7, c6). Le plan : pousser b4, puis b5, pour venir toucher le pion c6. Les pièces sont déjà prêtes : la tour b1 est derrière le pion b, la dame c2 regarde la [[colonne-a-moitie-ouverte|colonne à moitié ouverte]] *c*, qui mène tout droit au pion c6. Le but n'est pas de faire un [[pion-passe|pion passé]] : deux pions contre trois n'en feront jamais. Le but, c'est de laisser aux Noirs un pion faible.
+**Quoi.** À l'aile dame, les Blancs ont deux pions (a2, b2) contre trois (a7, b7, c6). Le plan : pousser b4, puis b5, pour venir toucher le pion c6. Les pièces sont déjà prêtes : la tour b1 est derrière le pion b, la dame c2 est sur la [[colonne-a-moitie-ouverte|colonne à moitié ouverte]] *c*, derrière le cavalier c3 ; quand ce cavalier partira (Ca4, puis c5), elle verra le pion c6. Le but n'est pas de faire un [[pion-passe|pion passé]] : deux pions contre trois n'en feront presque jamais. Le but, c'est de laisser aux Noirs un pion faible.
 :::
 
 ::: position fen="r2qr1k1/3b1ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 17" cases="c6,c5"
-**Pourquoi (1) : le pion c6 devient faible.** Les pions a et b ont disparu des deux côtés, après b5 et l'échange en c6. Il reste un pion noir en c6, derrière d5. Aucun pion noir ne peut plus le protéger : il n'y a plus de pion b, et le pion d5 est devant lui, pas derrière. Il est sur la colonne *c*, face à la dame c2. Et devant lui, la case c5 est devenue un [[trou]] : aucun pion noir ne pourra plus jamais la contrôler, et le pion d4 la garde pour les Blancs. Le matériel est égal. Les pions blancs ont disparu, mais ils ont laissé une cible qui restera là jusqu'en [[finale]].
+**Pourquoi (1) : le pion c6 devient faible.** Les pions a et b ont disparu des deux côtés, après b5 et l'échange en c6. Il reste un pion noir en c6, derrière d5. Aucun pion noir ne peut plus le protéger : il n'y a plus de pion b, et le pion d5 est devant lui, pas derrière. Il est sur la colonne *c*, où la dame c2 le visera dès que le cavalier c3 aura quitté la colonne. Et devant lui, la case c5 est devenue un [[trou]] : aucun pion noir ne pourra plus jamais la contrôler, et le pion d4 la garde pour les Blancs. Le matériel est égal. Les pions blancs ont disparu, mais ils ont laissé une cible qui restera là jusqu'en [[finale]].
 :::
 
 ::: position fen="r1bqr1k1/1p3ppp/p2b1nn1/1P1p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 b - - 0 15" cases="d5,a6" eval="+="
@@ -53,7 +53,7 @@ Quel est le but de l'attaque de minorité ?
 - [a] Créer un pion passé à l'aile dame, qui ira jusqu'à la promotion
 - [b] Laisser aux Noirs un pion faible, en c6 ou en d5
 - [c] Attaquer le roi noir
-> Deux pions contre trois ne feront jamais de pion passé ; ils servent à abîmer la structure adverse.
+> Deux pions contre trois ne feront presque jamais de pion passé ; ils servent à abîmer la structure adverse.
 :::
 
 # Démonstration
@@ -80,7 +80,7 @@ Quel est le but de l'attaque de minorité ?
 Pourquoi le pion c6 est-il faible dans cette position ?
 - [a] Parce qu'il est doublé, avec un autre pion noir juste derrière lui sur la colonne c
 - [b] Parce qu'il est passé
-- [c] Aucun pion noir ne peut plus le protéger, et il est sur la colonne c, face à la dame c2
+- [c] Aucun pion noir ne peut plus le protéger, et il est sur la colonne c, où les pièces blanches le viseront
 > Le pion b a disparu, et le pion d5 est devant lui : c6 ne peut compter que sur des pièces.
 :::
 
@@ -229,7 +229,7 @@ Tu as les Noirs, et ton attaque de minorité est lancée. Prépare …b4 : pouss
 :::
 
 ::: coup fen="r1bqrnk1/pp3ppp/2pb1n2/3p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 b - - 0 12" solution="c8g4" moteur="plan"
-Tu as les Noirs. Les Blancs ont lancé b4. Cherche ton contre-jeu du côté du roi blanc : cloue le cavalier f3 avec ton fou.
+Tu as les Noirs. Les Blancs ont lancé b4. Cherche ton contre-jeu du côté du roi blanc : place ton fou en g4, face au cavalier f3, qui défend d4 et le fou g5.
 :::
 
 ::: coup fen="r1bqrnk1/1p3ppp/p1pb1n2/1P1p2B1/3P4/2NBPN2/P1Q2PPP/1R3RK1 b - - 0 13" solution="a6b5" moteur="plan"
@@ -242,7 +242,7 @@ Tu as les Noirs. Les Blancs ont poussé e4 au lieu de poursuivre à l'aile dame.
 :::
 
 ::: coup fen="r2qr1k1/3b1ppp/2pb1nn1/3p2B1/3P4/2NBPN2/2Q2PPP/1R3RK1 w - - 0 17" solution="f1c1" moteur="plan"
-Place ta tour f1 sur la colonne c, face au pion c6.
+Place ta tour f1 sur la colonne c, derrière ta dame : les deux pièces viseront ensemble le pion c6 quand le cavalier c3 sera parti.
 :::
 
 ::: coup fen="r1bqrnk1/pp2bppp/2p5/3p2B1/3Pn3/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12" solution="g5f4" moteur="plan"
@@ -258,7 +258,7 @@ Dans quelle ouverture rencontre-t-on le plus souvent l'attaque de minorité des 
 :::
 
 ::: qcm reponse="c"
-Pourquoi deux pions contre trois ne peuvent-ils pas créer de pion passé ?
+Pourquoi deux pions contre trois ne créent-ils presque jamais de pion passé ?
 - [a] Parce que les pions de l'aile dame ne vont jamais à dame
 - [b] Parce que la règle l'interdit
 - [c] Il y a plus de pions adverses en face : chaque pion qui avance trouve un pion pour l'arrêter

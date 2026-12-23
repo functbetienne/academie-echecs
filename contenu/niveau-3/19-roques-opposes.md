@@ -36,7 +36,7 @@ Que veut dire « roques opposés » ?
 **Comment (1) : viser un crochet.** Une tempête de pions sert à **ouvrir des colonnes** vers le roi adverse. Pour cela, il faut qu'un pion attaquant puisse toucher un pion du roque. Ici, le pion noir g6 est une cible idéale : on l'appelle un [[crochet]]. Les Blancs menacent h5. Si les Noirs laissent faire, hxg6 suivra, et après la reprise …hxg6, la colonne *h* sera ouverte devant la tour h1. Si les pions noirs étaient restés en g7 et h7, le pion blanc n'aurait rien à mordre : arrivé en h6, il serait contourné par …g6, et la colonne resterait fermée.
 :::
 
-::: position fen="r2q1rk1/3nbppp/p2pb3/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13" cases="f6,c3" fleches="g4g5,b5b4"
+::: position fen="r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13" cases="f6,c3" fleches="g4g5,b5b4"
 **Comment (2) : chasser les défenseurs, avec un temps.** Dans cette Najdorf, les deux tempêtes viennent de frapper. Le pion g5 attaque le cavalier f6, qui gardait le roi noir et la case d5 ; le pion b4 attaque le cavalier c3, qui couvrait l'aile dame et gardait lui aussi la case d5. Chaque pion qui avance oblige une pièce à reculer : l'attaquant gagne des temps, le défenseur en perd. Dans une course, un temps vaut souvent plus qu'un pion.
 :::
 
@@ -45,7 +45,7 @@ Que veut dire « roques opposés » ?
 :::
 
 ::: position fen="r1bq1rk1/pp2ppbp/2n2np1/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" cases="d5,e4" fleches="d6d5"
-**Quand ça ne marche pas : le centre.** Une attaque sur une aile prend du temps. Si l'adversaire peut ouvrir le centre, ses pièces arrivent plus vite que les pions. Ici, les Blancs viennent de faire le grand roque, et les Noirs ont aussitôt frappé par …d5, avant même que la tempête blanche ait commencé. Le pion e4 est attaqué, les lignes s'ouvrent au milieu, et le roi blanc, qui comptait sur la lenteur de la partie, doit maintenant faire attention. Retiens la règle : on répond souvent à une attaque sur l'aile par une contre-attaque au centre.
+**Quand ça ne marche pas : le centre.** Une attaque sur une aile prend du temps. Si l'adversaire peut ouvrir le centre, ses pièces arrivent plus vite que les pions. Ici, les Blancs viennent de faire le grand roque, et les Noirs ont aussitôt frappé par …d5, avant même que la tempête blanche ait commencé. Le pion e4 est attaqué, les lignes s'ouvrent au milieu, et l'attaque blanche doit attendre : les Blancs gardent un léger avantage, mais c'est d'abord au centre qu'ils doivent répondre. Retiens la règle : on répond souvent à une attaque sur l'aile par une contre-attaque au centre.
 :::
 
 ::: qcm reponse="a" fen="2rq1rk1/pp1bppbp/3p1np1/4n3/3NP3/1BN1BP2/PPPQ2PP/2KR3R w - - 9 12"
@@ -64,7 +64,7 @@ Pourquoi les Blancs peuvent-ils pousser leurs pions g et h dans cette position ?
 - Les Noirs développent leur fou et libèrent la case c8 pour la tour.
 - La tempête commence avant même le roque : le pion h marche vers g6, le crochet.
 - La tour s'installe sur la colonne *c*, celle qui mènera au roi blanc.
-- Le fou se range en b3, hors de la colonne *c* : dès que le cavalier c6 bougera, la tour c8 la verra jusqu'en c2.
+- Le fou se range en b3, hors de la colonne *c* : dès que le cavalier c6 bougera, la tour c8 la verra jusqu'au cavalier c3.
 - Le cavalier part vers c4, une case de la colonne *c*.
 - Le grand roque : les rois sont maintenant sur des ailes opposées.
 - Le cavalier attaque la dame d2 et le fou e3.
@@ -142,7 +142,7 @@ Tu as les Noirs. Les Blancs ont poussé b3 contre ta tour. Gagne du matériel.
 # Limites
 
 ::: position fen="r1bq1rk1/pp2ppbp/2n2np1/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" cases="d5,e4"
-**Une course se perd aussi au centre.** Reprends la position où les Noirs ont frappé par …d5 juste après le grand roque. Les Blancs n'ont encore poussé aucun pion à l'aile roi : leur attaque est loin. Les Noirs, eux, ouvrent déjà des lignes au centre, où leurs pièces sont prêtes. Une tempête de pions est lente ; une rupture au centre est immédiate. Avant de lancer tes pions, demande-toi toujours si le centre est assez solide pour attendre.
+**Une course se joue aussi au centre.** Reprends la position où les Noirs ont frappé par …d5 juste après le grand roque. Les Blancs n'ont encore poussé aucun pion à l'aile roi : leur attaque est loin. Les Noirs, eux, ouvrent déjà des lignes au centre, où leurs pièces sont prêtes. Une tempête de pions est lente ; une rupture au centre est immédiate. Avant de lancer tes pions, demande-toi toujours si le centre est assez solide pour attendre.
 :::
 
 ::: position fen="2rq1rk1/pp1bppbp/3p1np1/4n3/3NP2P/1BN1BP2/PPPQ2P1/2KR3R b - - 0 12" cases="h5" fleches="h7h5"
@@ -152,7 +152,7 @@ Tu as les Noirs. Les Blancs ont poussé b3 contre ta tour. Gagne du matériel.
 ::: qcm reponse="c"
 Avec les roques opposés, quelle est souvent la meilleure réponse à une attaque de pions sur ton roi ?
 - [a] Mettre toutes tes pièces en défense devant ton roi, et attendre que l'orage passe
-- [b] Pousser les pions devant ton propre roi pour bloquer
+- [b] Échanger tout de suite les dames, quelle que soit la position
 - [c] Contre-attaquer, au centre ou sur l'autre aile
 > Défendre passivement donne du temps à l'adversaire ; une contre-attaque l'oblige à défendre à son tour.
 :::
@@ -169,7 +169,7 @@ Tu as les Noirs. Le roi blanc est en b1, derrière ses pions a2, b2 et c2. Détr
 > Indice : la tour c8 peut se donner pour le cavalier c3.
 :::
 
-::: coup fen="3q1rk1/pp1bppbp/3p1np1/6B1/2rNP2P/2N2P2/PPPQ2P1/2KR3R b - - 1 14" solution="f6e4"
+::: coup fen="3q1rk1/pp1bppbp/3p1np1/6B1/2rNP3/2N2P1P/PPPQ2P1/1K1R3R b - - 1 14" solution="f6e4"
 Tu as les Noirs. Le fou blanc a quitté e3 pour g5. Frappe au centre.
 > Indice : le cavalier d4 a perdu un défenseur, et derrière ton cavalier f6, le fou g7 le vise.
 :::
@@ -221,7 +221,7 @@ Tu as lancé ta tempête à l'aile roi, mais l'adversaire ouvre le centre. Que s
 **Le crochet.** Un pion avancé du roque adverse (ici g6) donne une cible aux pions attaquants : h4-h5 le touche pour ouvrir la colonne h.
 :::
 
-::: position fen="r2q1rk1/3nbppp/p2pb3/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13" fleches="g4g5,b5b4"
+::: position fen="r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13" fleches="g4g5,b5b4"
 **Le temps avant tout.** Chaque pion qui chasse un défenseur gagne un temps. On compte en temps et en lignes ouvertes, et un pion se donne volontiers pour ouvrir une colonne.
 :::
 

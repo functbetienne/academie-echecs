@@ -40,7 +40,7 @@ Qu'appelle-t-on l'espace, aux échecs ?
 :::
 
 ::: position fen="r2qkb1r/ppp2ppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP4PP/R2QKB1R b KQkq - 1 9" cases="d4,e4" eval="+="
-**Quand ça ne marche pas : la surextension.** Un pion avancé ne recule jamais. Dans cette Alekhine, les Blancs ont beaucoup d'espace, et Stockfish les préfère encore. Mais regarde ce qu'ils ont laissé derrière eux : la case e4 ne pourra plus jamais être gardée par un pion blanc, car il n'y a plus de pion blanc sur la colonne *f* et le pion d ne reviendra pas en d3. Le pion d4, lui, est déjà visé par le cavalier c6. Quand les pions avancent plus vite que les pièces ne peuvent les soutenir, on parle de [[surextension]] : l'espace devient une liste de cibles.
+**Quand ça ne marche pas : la surextension.** Un pion avancé ne recule jamais. Dans cette Alekhine, les Blancs ont beaucoup d'espace, et Stockfish les préfère encore. Mais regarde ce qu'ils ont laissé derrière eux : la case e4 n'a plus de pion blanc pour la garder : il n'y a plus de pion sur la colonne *f*, le pion d ne reviendra pas en d3, et seul un pion g qui prendrait un jour en f3 pourrait encore la protéger. Le pion d4, lui, est déjà visé par le cavalier c6. Quand les pions avancent plus vite que les pièces ne peuvent les soutenir, on parle de [[surextension]] : l'espace devient une liste de cibles.
 :::
 
 ::: qcm reponse="c" fen="r1b1kbnr/pp3ppp/1q2p3/n2pP3/2pP4/P1P2N2/1P1N1PPP/R1BQKB1R w KQkq - 2 8"
@@ -125,7 +125,7 @@ Tu as les Noirs. Les Blancs ont soutenu leur pion b4 par a3. Gagne du matériel.
 # Limites
 
 ::: position fen="r3kbnr/pp1b1ppp/1q2p3/n2pP3/2pP4/P1P2NP1/1P1N1P1P/1RBQKB1R b Kkq - 0 9" cases="e5,c4" eval="="
-**Moins d'espace n'est pas une défaite.** Dans cette française avance, les Noirs ont moins d'espace à l'aile roi, et leur cavalier g8 n'a pas encore de bonne case. Pourtant Stockfish juge la position égale. Leur pion c4 leur donne l'aile dame, et le pion blanc e5, très avancé, pourra être attaqué plus tard par …f6. Avoir moins d'espace oblige à jouer avec précision ; cela ne condamne pas.
+**Moins d'espace n'est pas une défaite.** Dans cette française avance, les Noirs ont moins d'espace à l'aile roi, et leur cavalier g8 n'a pas encore de bonne case. Pourtant Stockfish juge la position égale. Leur pion c4 leur donne l'aile dame, et le pion blanc e5, très avancé, pourra être attaqué plus tard par …f6. Avoir moins d'espace oblige à jouer avec précision ; cela ne perd pas.
 :::
 
 ::: position fen="r1bqr1k1/ppn2pbp/3p1np1/2pP4/P3P3/2N2P2/1P1NB1PP/R1BQ1RK1 b - - 0 12" cases="d5,e4,b5" fleches="b7b5"
@@ -142,7 +142,7 @@ Quel est le revers d'un espace gagné par des pions très avancés ?
 
 # Évaluation
 
-::: coup fen="r3kbnr/pp1b1ppp/q3p3/n2pP3/2pP4/P1P2NP1/1P1N1P1P/1RBQKB1R w Kkq - 1 10" solution="b2b4"
+::: coup fen="r3kb1r/pp1bnppp/q3p3/n2pP3/2pP4/P1P2N2/1P1N1PPP/1RBQKB1R w Kkq - 2 10" solution="b2b4"
 Le cavalier noir s'est aventuré en a5, au bord de l'échiquier. Il n'a presque plus de cases : gagne-le.
 > Indice : si les Noirs prennent en passant, la diagonale f1-a6 s'ouvre vers leur dame.
 :::

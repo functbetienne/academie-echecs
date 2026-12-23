@@ -152,9 +152,9 @@ Le pion noir c4 attaque ton fou d3. Le fou a mieux à faire que reculer.
 > Indice : si la dame noire prend un jour en g5, ton fou c1 reprendra.
 :::
 
-::: coup fen="r2q1rk1/1b2bppp/ppn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 0 14" solution="d4d5"
-Ta dame et ton fou c2 forment une batterie contre h7. Les Noirs viennent de jouer …a6, sans s'en soucier. Frappe au centre avec ton pion isolé.
-> Indice : si le pion e6 prend, la colonne e s'ouvre devant ta tour e1, face au fou e7.
+::: coup fen="r2qr1k1/1b2bppp/ppn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 0 14" solution="d4d5"
+Ta dame et ton fou c2 forment une batterie contre h7. Les Noirs viennent de placer leur tour en e8. Frappe au centre avec ton pion isolé.
+> Indice : le pion d5 attaquera le cavalier c6 ; si le pion e6 prend, la colonne e s'ouvre devant ta tour e1, face au fou e7, et ton fou c1 pourra venir en g5 contre le cavalier f6, qui défend h7.
 :::
 
 ::: coup fen="r1bq2k1/1pp2rbp/p2p1nn1/BNPPp1p1/4Pp2/3N1P2/PP2B1PP/2RQ1RK1 w - - 0 17" solution="b5d6"
@@ -162,7 +162,7 @@ Le centre est fermé, chaque camp joue sur son aile. Ton attaque à l'aile dame 
 > Indice : le pion c7 protège d6, mais s'il prend, ton fou a5 voit la dame d8.
 :::
 
-::: coup fen="r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 b - - 4 10" solution="f7f5" moteur="plan"
+::: coup fen="r1bq1rk1/pppnnpbp/3p2p1/3Pp3/1PP1P3/2N5/P2NBPPP/R1BQ1RK1 b - - 1 10" solution="f7f5" moteur="plan"
 Tu as les Noirs. Le centre est fermé. Prépare ton attaque à l'aile roi par une rupture contre le pion e4 : pousse ton pion f de deux cases.
 :::
 
@@ -245,7 +245,7 @@ Tu as les Noirs. Les Blancs ont poussé g4 devant leur roi. Commence par chasser
 :::
 
 ::: qcm reponse="c"
-D'où viendrait, dit-on, le nom du sacrifice grec ?
+Quelle explication donne-t-on souvent du nom « sacrifice grec » ?
 - [a] D'un tournoi disputé à Athènes, où il fut joué pour la première fois
 - [b] D'un joueur grec du XXᵉ siècle
 - [c] Du cheval de Troie, un cadeau des Grecs qu'il valait mieux refuser

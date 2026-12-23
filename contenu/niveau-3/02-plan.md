@@ -46,7 +46,7 @@ Stockfish juge la position égale : chaque camp a sa cible.
 :::
 
 ::: position fen="r1bqkb1r/5p1p/p1np1p2/1p2p3/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 10" cases="a3,d5" fleches="c3d5,c2c3" eval="="
-**La plus mauvaise pièce.** Dans cette sicilienne Svechnikov, le cavalier a3 est au bord, sans avenir immédiat : c'est la pire pièce blanche. Le plan blanc la ramène vers le centre : d'abord Cd5, qui occupe la case clé ; puis le pion c2 avancera pour libérer la case c2, et le cavalier a3 viendra en c2 et en e3, d'où il soutient d5. **Pourquoi c'est si efficace** : une pièce mal placée, c'est une pièce en moins. L'améliorer vaut souvent mieux que d'ajouter une menace avec une pièce déjà active. Stockfish juge la position égale.
+**La plus mauvaise pièce.** Dans cette sicilienne Svechnikov, le cavalier a3 est au bord, sans avenir immédiat : c'est la pire pièce blanche. Le plan blanc la ramène vers le centre : d'abord Cd5, qui occupe la case clé ; puis le pion c2 avancera pour libérer la case c2, et le cavalier a3 viendra en c2 et en e3, d'où il soutient d5. **Pourquoi c'est si efficace** : une pièce mal placée, c'est presque une pièce en moins. L'améliorer vaut souvent mieux que d'ajouter une menace avec une pièce déjà active. Stockfish juge la position égale.
 :::
 
 ::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9"
@@ -120,7 +120,7 @@ Pourquoi améliorer sa plus mauvaise pièce est-il souvent le meilleur plan ?
 # Pièges
 
 ::: position fen="r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8" cases="b3" eval="-+"
-**Suivre son plan sans regarder l'échiquier.** Les Blancs ont un plan raisonnable : centraliser la dame. Ils viennent de reprendre en d4 avec elle. Mais le fou b3 n'a presque plus de cases : a4 est contrôlé par le pion b5, a2 et c2 sont occupés par ses propres pions. Les Noirs vont jouer …c5, chasser la dame, puis …c4 enferme le fou. Ce piège a un nom ancien : **l'arche de Noé**. Les Noirs sont déjà gagnants.
+**Suivre son plan sans regarder l'échiquier.** Les Blancs ont un plan raisonnable : centraliser la dame. Ils viennent de reprendre en d4 avec elle. Mais le fou b3 risque de se retrouver sans case : a4 est contrôlé par le pion b5, a2 et c2 sont occupés par ses propres pions, et seule la diagonale vers c4 lui reste ouverte. Les Noirs vont jouer …c5, chasser la dame, puis …c4 enferme le fou. Ce piège a un nom ancien : **l'arche de Noé**. Les Noirs sont déjà gagnants.
 :::
 
 ::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9"

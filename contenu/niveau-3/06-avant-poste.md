@@ -11,8 +11,8 @@ Il est des conquêtes qui se défont au premier vent, et d'autres que rien n'eff
 Au XIXᵉ siècle déjà, **Wilhelm Steinitz** apprend à ses lecteurs à repérer les cases faibles : celles qu'aucun pion ne peut plus défendre. Une génération plus tard, **Aron Nimzowitsch** (1886-1935), joueur né à Riga et installé au Danemark, donne à l'idée sa forme moderne. Dans *Mon système*, paru en allemand à partir de 1925, il parle d'**[[avant-poste|avant-postes]]** : des cases avancées, soutenues par un pion, où une pièce s'installe pour de bon. Ici, une position d'école : le cavalier d5, appuyé par le pion e4, ne peut être chassé par aucun pion noir.
 :::
 
-::: position fen="4k3/8/3p4/3Np3/4P3/8/8/3RK3 w - - 0 1" cases="d5" fleches="d1d4"
-Un avant-poste sert aussi de point d'appui : sur une [[colonne-ouverte|colonne ouverte]], la tour qui avance a besoin d'une case sûre, et la pièce installée sur l'avant-poste la lui offre. Le livre de Nimzowitsch, au ton piquant et polémique, divise ses contemporains ; un siècle plus tard, on l'enseigne encore. Ses contradicteurs, eux, sont un peu moins lus.
+::: position fen="4k3/8/8/4p3/4P3/8/8/3RK3 w - - 0 1" cases="d5" fleches="d1d5"
+Un avant-poste sert aussi de point d'appui sur une [[colonne-ouverte|colonne ouverte]]. Ici, la colonne d n'a plus aucun pion : la tour peut s'installer en d5, soutenue par le pion e4, et aucun pion noir ne pourra l'en chasser. Le livre de Nimzowitsch, au ton piquant et polémique, divise ses contemporains ; un siècle plus tard, on l'enseigne encore. Ses contradicteurs, eux, sont un peu moins lus.
 :::
 
 ::: qcm reponse="b"
@@ -46,7 +46,7 @@ Ici, les Blancs jouent d'abord Fxf6, puis Cd5. Stockfish donne déjà l'avantage
 :::
 
 ::: position fen="rn1q1rk1/1p3ppp/p2pbb2/4p3/4P3/1NN5/PPP1BPPP/R2Q1RK1 w - - 0 11" cases="d5,e6"
-**Quand ça ne marche pas.** Dans cette sicilienne Najdorf, d5 est bien un trou. Mais le fou e6 noir la surveille encore. Si un cavalier blanc s'y installe, le fou le prendra, et les Blancs devront reprendre : avec le pion e4, l'avant-poste disparaît, puisqu'un pion blanc occupe désormais la case. Un avant-poste n'est vraiment à toi que lorsque l'adversaire n'a plus de pièce capable de s'échanger contre la tienne.
+**Quand ça ne marche pas.** Dans cette sicilienne Najdorf, d5 est bien un trou. Mais le fou e6 noir la surveille encore. Si un cavalier blanc s'y installe, le fou le prendra. Si les Blancs reprennent du pion e4, l'avant-poste disparaît, puisqu'un pion blanc occupe désormais la case ; s'ils reprennent de la dame, c'est la dame, et non plus un cavalier, qui occupe la case. Un avant-poste n'est vraiment à toi que lorsque l'adversaire n'a plus de pièce capable de s'échanger contre la tienne.
 :::
 
 ::: qcm reponse="c"
@@ -170,7 +170,7 @@ Les Noirs n'ont plus de pion g, et leur pion e est en e5 : la case f5 est un ava
 :::
 
 ::: coup fen="r1bq1rk1/ppp1npbp/2np2p1/4p3/2P1P3/2NP2P1/PP2NPBP/R1BQ1RK1 b - - 2 8" solution="c6d4" moteur="plan"
-Tu as les Noirs. Les pions blancs c4, d3 et e4 ne peuvent plus attaquer la case d4. Installe ton cavalier sur cet avant-poste.
+Tu as les Noirs. Les pions blancs c et e sont déjà passés en c4 et e4 : aucun pion blanc ne peut plus attaquer la case d4. Installe ton cavalier sur cet avant-poste.
 :::
 
 ::: qcm reponse="d"

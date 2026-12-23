@@ -12,7 +12,7 @@ Ici, une position d'école. Sur la [[septieme-rangee|septième rangée]], la tou
 :::
 
 ::: position fen="6k1/ppRR1ppp/8/8/8/8/8/6K1 w - - 0 1" cases="c7,d7"
-**Aron Nimzowitsch** consacre à la septième et à la huitième rangée un chapitre entier de *Mon système*. Il y distingue la septième rangée « absolue », celle où le roi adverse est prisonnier de sa dernière rangée. Les joueurs anglophones, moins solennels, ont donné aux deux tours qui s'installent côte à côte sur la septième un surnom affectueux : les « cochons ». Il paraît que les pions noirs n'apprécient pas l'humour.
+**Aron Nimzowitsch** consacre à la septième et à la huitième rangée un chapitre entier de *Mon système*. Il y distingue la septième rangée « absolue », celle où le roi adverse ne peut pas quitter sa dernière rangée. Les joueurs anglophones, moins solennels, ont donné aux deux tours qui s'installent côte à côte sur la septième un surnom affectueux : les « cochons ». Il paraît que les pions noirs n'apprécient pas l'humour.
 :::
 
 ::: qcm reponse="c"
@@ -173,7 +173,7 @@ Qu'appelle-t-on la septième rangée « absolue » ?
 - [b] Celle que l'on atteint par une colonne ouverte
 - [c] Celle où les deux camps ont une tour
 - [d] Celle où le roi adverse est enfermé sur sa dernière rangée
-> Le roi prisonnier de sa huitième rangée ne peut pas aider ses pions : la tour y règne.
+> Le roi bloqué sur sa huitième rangée ne peut pas aider ses pions : la tour y règne.
 :::
 
 ::: qcm reponse="b"

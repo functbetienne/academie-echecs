@@ -317,3 +317,15 @@ Deux tours placées l'une derrière l'autre sur la même [[colonne]] (ou la mêm
 ## Septième rangée
 
 L'avant-dernière [[rangee|rangée]] du camp adverse : la septième pour les Blancs, la deuxième pour les Noirs. Une tour qui s'y installe attaque par le côté les pions restés sur leur case de départ, qu'aucun pion ne peut plus protéger. Quand le roi adverse est en plus enfermé sur sa dernière rangée, Nimzowitsch parle de septième rangée « absolue ».
+
+## Centralisation
+
+Placement d'une pièce au [[centre]] ou près de lui, sur une case sûre d'où elle agit dans plusieurs directions. Une dame ou un cavalier centralisés surveillent les deux ailes à la fois.
+
+## Batterie
+
+Deux pièces à longue portée alignées sur la même ligne, qui attaquent ensemble : la dame et un fou sur une [[diagonale]], la dame et une tour, ou deux tours, sur une [[colonne]]. Quand la dame est devant, la pièce de derrière la soutient : c'est ainsi que la batterie dame-fou donne mat en h7.
+
+## Bouclier de pions
+
+Les pions placés devant le roi roqué (f2, g2 et h2 pour un petit roque blanc), qui l'abritent des pièces adverses. Chaque pion qui avance laisse derrière lui des cases qu'aucun pion ne défendra plus.

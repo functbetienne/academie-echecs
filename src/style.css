@@ -11,6 +11,12 @@
   --erreur: #b5443f;
   --erreur-doux: #f6dcd9;
   --or: #a77a1d;
+  /* Petits textes dorés : l'or assombri pour passer 4,5:1 sur la carte. */
+  --or-texte: #8a6414;
+  /* Texte posé sur --accent (bouton principal). */
+  --sur-accent: #fff;
+  /* Texte vert posé sur --accent-doux (pastille « à revoir » de l'option choisie). */
+  --accent-sur-doux: #2f6a47;
   --ombre: 0 1px 2px rgba(40, 30, 10, 0.06), 0 6px 24px rgba(40, 30, 10, 0.06);
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -31,6 +37,9 @@
     --erreur: #e0807a;
     --erreur-doux: #48292a;
     --or: #d8b25c;
+    --or-texte: #d8b25c;
+    --sur-accent: #1b1a17;
+    --accent-sur-doux: #7cc196;
     --ombre: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 24px rgba(0, 0, 0, 0.25);
     color-scheme: dark;
   }
@@ -48,10 +57,26 @@
   --erreur: #e0807a;
   --erreur-doux: #48292a;
   --or: #d8b25c;
+  --or-texte: #d8b25c;
+  --sur-accent: #1b1a17;
+  --accent-sur-doux: #7cc196;
+  --ombre: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 24px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
 }
 
 /* ——— Base ——— */
+/* Lu par les lecteurs d'écran, invisible à l'écran. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 *,
 *::before,
 *::after {
@@ -99,12 +124,7 @@ button {
 .bouton-principal {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
-}
-
-:root[data-theme='dark'] .bouton-principal,
-.bouton-principal {
-  color: var(--fond);
+  color: var(--sur-accent);
 }
 
 .bouton-principal:hover {
@@ -1558,7 +1578,7 @@ kbd {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--or);
+  color: var(--or-texte);
 }
 .presentation-titre {
   margin: 0 0 16px;
@@ -1625,12 +1645,15 @@ kbd {
   width: 7px;
   height: 7px;
   border-radius: 4px;
-  background: var(--bord);
+  /* Points inactifs : au moins 3:1 contre la carte, dans les deux thèmes. */
+  background: var(--texte-2);
+  opacity: 0.75;
   transition: width 0.2s;
 }
 .presentation-avancement i.actif {
   width: 20px;
   background: var(--accent);
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .presentation-avancement i {
@@ -1687,6 +1710,7 @@ kbd {
   margin: 0 -18px;
   padding: 0 8px 6px;
   overflow-y: auto;
+  scroll-padding-top: 40px;
   list-style: none;
   border-top: 1px solid var(--bord);
   border-bottom: 1px solid var(--bord);
@@ -1694,6 +1718,11 @@ kbd {
 .repertoire-liste:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
+}
+.repertoire-sous-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .repertoire-groupe {
   position: sticky;
@@ -1767,6 +1796,9 @@ kbd {
   font: 11px var(--sans);
   color: var(--accent);
   white-space: nowrap;
+}
+.repertoire-option[aria-selected='true'] .repertoire-due {
+  color: var(--accent-sur-doux);
 }
 .repertoire-exos {
   display: grid;

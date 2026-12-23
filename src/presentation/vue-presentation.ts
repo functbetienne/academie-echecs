@@ -23,8 +23,13 @@ export function afficherPresentation(
   document.title = 'Bienvenue à l’Académie';
   const scene = el('main', 'presentation');
   const carte = el('section', 'presentation-carte');
+  carte.setAttribute('role', 'region');
+  carte.setAttribute('aria-label', 'Bienvenue');
   carte.setAttribute('aria-roledescription', 'diaporama');
-  scene.append(carte);
+  // Annonce de l'écran affiché, créée une seule fois (la carte, elle, est reconstruite à chaque écran).
+  const annonce = el('p', 'sr-only');
+  annonce.setAttribute('role', 'status');
+  scene.append(carte, annonce);
   let n = 0;
   let fini = false;
 
@@ -52,7 +57,6 @@ export function afficherPresentation(
 
     const contenu = el('div', 'presentation-contenu');
     const entete = el('div', 'presentation-entete');
-    entete.setAttribute('aria-live', 'polite');
     entete.append(el('p', 'presentation-etiquette', s.etiquette), el('h1', 'presentation-titre', s.titre));
     contenu.append(entete);
 
@@ -61,7 +65,13 @@ export function afficherPresentation(
       // La légende des couleurs suit le paragraphe qui l'annonce (le premier).
       if (s.legende && i === 0) {
         const legende = el('p', 'presentation-legende');
-        legende.append(el('span', '', '🔒 fermé'), el('span', '', '● ouvert'), el('span', '', '✓ validé'));
+        for (const [symbole, mot] of [['🔒', 'fermé'], ['●', 'ouvert'], ['✓', 'validé']]) {
+          const item = el('span');
+          const signe = el('span', '', symbole);
+          signe.setAttribute('aria-hidden', 'true');
+          item.append(signe, ` ${mot}`);
+          legende.append(item);
+        }
         contenu.append(legende);
       }
     });
@@ -84,6 +94,7 @@ export function afficherPresentation(
 
     const bas = el('div', 'presentation-bas');
     const points = el('div', 'presentation-avancement');
+    points.setAttribute('role', 'img');
     points.setAttribute('aria-label', `Écran ${n + 1} sur ${o.slides.length}`);
     o.slides.forEach((_, i) => points.append(el('i', i === n ? 'actif' : '')));
     bas.append(points);
@@ -96,6 +107,7 @@ export function afficherPresentation(
     contenu.append(bas);
 
     carte.append(contenu);
+    annonce.textContent = `Écran ${n + 1} sur ${o.slides.length} : ${s.titre}`;
     principal.focus();
   };
 

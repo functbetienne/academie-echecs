@@ -68,13 +68,25 @@ export function afficherRepertoire(
   const echiquier = creerEchiquier(zoneEchiquier);
   texte.append(el('h1', '', 'Mon répertoire'), el('p', 'lecon-sous-titre', 'Tes ouvertures, jouées de mémoire'));
   const zone = el('div');
-  texte.appendChild(zone);
+  // Annonces pour les lecteurs d'écran (nombre d'ouvertures filtrées, ligne de la série), créée une seule fois.
+  const annonce = el('p', 'sr-only');
+  annonce.setAttribute('role', 'status');
+  texte.append(zone, annonce);
+  /** Après un changement de vue, place le focus sur `cible` (jamais au tout premier affichage). */
+  const focaliser = (cible: HTMLElement) => {
+    if (!cible.hasAttribute('tabindex')) cible.tabIndex = -1;
+    cible.focus();
+  };
+  let premierAffichage = true;
 
   // ——— Réglages ———
   function reglages() {
     generation++;
     adversaire?.annuler();
     zone.replaceChildren();
+    annonce.textContent = '';
+    const revenu = !premierAffichage;
+    premierAffichage = false;
     const proposees = ouverturesProposees(c, progression(), new Date());
     if (!proposees.length) {
       zone.appendChild(el('p', '', 'Aucune ouverture ouverte pour l’instant : elles arrivent au niveau 2.'));
@@ -91,13 +103,24 @@ export function afficherRepertoire(
     liste.setAttribute('aria-label', 'Ouverture');
     liste.tabIndex = 0;
     const options = new Map<string, HTMLLIElement>();
+    const camps: HTMLLIElement[] = [];
     for (const [camp, libelle] of [['white', 'Avec les Blancs'], ['black', 'Avec les Noirs']] as const) {
       const duCamp = proposees.filter((p) => ligneDe(p.module)!.orientation === camp);
       if (!duCamp.length) continue;
-      const titreGroupe = el('li', 'repertoire-groupe');
-      titreGroupe.setAttribute('role', 'presentation');
-      titreGroupe.append(el('span', `repertoire-pion repertoire-pion-${camp}`), libelle);
-      liste.appendChild(titreGroupe);
+      // Une couleur = un groupe d'options nommé par son titre (structure valide d'un listbox).
+      const blocCamp = el('li', 'repertoire-camp');
+      blocCamp.setAttribute('role', 'presentation');
+      const titreGroupe = el('span', 'repertoire-groupe');
+      titreGroupe.id = `repertoire-groupe-${camp}`;
+      const pion = el('span', `repertoire-pion repertoire-pion-${camp}`);
+      pion.setAttribute('aria-hidden', 'true');
+      titreGroupe.append(pion, libelle);
+      const sousListe = el('ul', 'repertoire-sous-liste');
+      sousListe.setAttribute('role', 'group');
+      sousListe.setAttribute('aria-labelledby', titreGroupe.id);
+      blocCamp.append(titreGroupe, sousListe);
+      liste.appendChild(blocCamp);
+      camps.push(blocCamp);
       for (const p of duCamp) {
         const li = el('li', 'repertoire-option');
         li.setAttribute('role', 'option');
@@ -108,46 +131,49 @@ export function afficherRepertoire(
         if (p.due) marques.appendChild(el('span', 'repertoire-due', 'à revoir'));
         if (p.marquee) {
           const etoile = el('span', 'repertoire-etoile', '★');
-          etoile.setAttribute('aria-label', 'dans ton répertoire');
-          marques.appendChild(etoile);
+          etoile.setAttribute('aria-hidden', 'true');
+          marques.append(etoile, el('span', 'sr-only', ', dans ton répertoire'));
         }
         li.appendChild(marques);
         li.addEventListener('click', () => choisir(p.module.id));
         options.set(p.module.id, li);
-        liste.appendChild(li);
+        sousListe.appendChild(li);
       }
     }
     const visibles = () => proposees.filter(visible).map((p) => p.module.id);
-    function majListe() {
+    function appliquerFiltre(annoncer = false) {
       for (const p of proposees) options.get(p.module.id)!.hidden = !visible(p);
-      for (const g of liste.querySelectorAll<HTMLElement>('.repertoire-groupe')) {
-        let suivant = g.nextElementSibling as HTMLElement | null;
-        let unVisible = false;
-        while (suivant && !suivant.classList.contains('repertoire-groupe')) {
-          if (!suivant.hidden) unVisible = true;
-          suivant = suivant.nextElementSibling as HTMLElement | null;
-        }
-        g.hidden = !unVisible;
-      }
-      if (!visibles().includes(choisie)) choisir(visibles()[0]);
+      for (const bloc of camps) bloc.hidden = ![...bloc.querySelectorAll<HTMLElement>('[role="option"]')].some((li) => !li.hidden);
+      const ids = visibles();
+      if (!ids.includes(choisie)) choisir(ids[0]);
+      if (annoncer) annonce.textContent = `${ids.length} ouverture${ids.length > 1 ? 's' : ''} affichée${ids.length > 1 ? 's' : ''}`;
+    }
+    /** Fait défiler la liste seule (jamais la page) pour montrer l'option, sous l'en-tête collant de sa couleur. */
+    function defilerVers(li: HTMLElement) {
+      const cadre = liste.getBoundingClientRect();
+      const r = li.getBoundingClientRect();
+      const enTete = li.closest('.repertoire-camp')?.querySelector<HTMLElement>('.repertoire-groupe')?.offsetHeight ?? 0;
+      if (r.top < cadre.top + enTete) liste.scrollTop -= cadre.top + enTete - r.top;
+      else if (r.bottom > cadre.bottom) liste.scrollTop += r.bottom - cadre.bottom;
     }
     const resume = el('span', 'repertoire-resume');
-    function choisir(id: string | undefined, defiler = true) {
+    function choisir(id: string | undefined) {
       if (!id) return;
       choisie = id;
       memoire.choisie = id;
       for (const [cle, li] of options) li.setAttribute('aria-selected', String(cle === id));
       liste.setAttribute('aria-activedescendant', `repertoire-${id}`);
-      if (defiler) options.get(id)!.scrollIntoView({ block: 'nearest' });
+      defilerVers(options.get(id)!);
       const l = ligneDe(proposees.find((p) => p.module.id === id)!.module)!;
       echiquier.afficher({ fen: l.fen }, l.orientation);
       resume.textContent = `${coupsDeLEleve(l)} coups à jouer · tu as les ${l.orientation === 'white' ? 'Blancs' : 'Noirs'}`;
     }
     liste.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
       e.preventDefault();
       const ids = visibles();
-      const i = ids.indexOf(choisie) + (e.key === 'ArrowDown' ? 1 : -1);
+      const i =
+        e.key === 'Home' ? 0 : e.key === 'End' ? ids.length - 1 : ids.indexOf(choisie) + (e.key === 'ArrowDown' ? 1 : -1);
       if (i >= 0 && i < ids.length) choisir(ids[i]);
     });
     const filtres = el('div', 'repertoire-filtres');
@@ -161,15 +187,18 @@ export function afficherRepertoire(
       const b = bouton(libelle, 'repertoire-filtre');
       b.setAttribute('aria-pressed', String(f === filtre));
       b.disabled = vide;
+      if (vide) b.title = 'Aucune ouverture dans ce filtre';
       b.addEventListener('click', () => {
         filtre = f;
         for (const autre of filtres.querySelectorAll('button')) autre.setAttribute('aria-pressed', String(autre === b));
-        majListe();
+        appliquerFiltre(true);
       });
       filtres.appendChild(b);
     }
-    const entete = el('div', 'repertoire-choix-entete');
-    entete.append(el('span', 'repertoire-choix-titre', 'Ouverture'), filtres);
+    const enteteChoix = el('div', 'repertoire-choix-entete');
+    const titreChoix = el('span', 'repertoire-choix-titre', 'Ouverture');
+    titreChoix.id = 'repertoire-choix-titre';
+    enteteChoix.append(titreChoix, filtres);
 
     // ——— Exercice : trois fiches ———
     const aucuneEtoile = !proposees.some((p) => p.marquee);
@@ -238,10 +267,12 @@ export function afficherRepertoire(
     const pied = el('div', 'repertoire-lancer');
     pied.append(lancer, resume);
     const carte = el('section', 'repertoire-choix');
-    carte.append(entete, liste, exos, groupeSerie, ligneNiveau, aide, pied);
+    carte.setAttribute('aria-labelledby', titreChoix.id);
+    carte.append(enteteChoix, liste, exos, groupeSerie, ligneNiveau, aide, pied);
     zone.append(carte);
-    choisir(choisie, false);
-    majListe();
+    choisir(choisie);
+    appliquerFiltre();
+    if (revenu) focaliser(liste);
     lancer.addEventListener('click', () => {
       const m = proposees.find((p) => p.module.id === choisie)!.module;
       if (mode === 'repetitions') {
@@ -341,6 +372,7 @@ export function afficherRepertoire(
     adversaire?.annuler();
     const vivant = () => moi === generation;
     zone.replaceChildren();
+    annonce.textContent = '';
     const titreEl = el('h2', '', mode === 'reciter' ? `Réciter : ${titre}` : `Surprise ! ${titre}`);
     const statut = el('p', 'partie-statut');
     statut.setAttribute('aria-live', 'polite');
@@ -352,6 +384,7 @@ export function afficherRepertoire(
     const changer = bouton('Changer d’ouverture');
     actions.append(recommencer, changer);
     zone.append(titreEl, statut, message, liste, actions);
+    focaliser(titreEl);
     recommencer.addEventListener('click', () => void jouer(moduleId, titre, l, mode, niveau));
     changer.addEventListener('click', reglages);
 
@@ -458,8 +491,11 @@ export function afficherRepertoire(
     let etat = depart;
     let courante: Ligne | null = null;
     zone.replaceChildren();
+    // L'avancement et le titre sont annoncés ensemble par `annonce` : leur affichage reste muet.
     const progres = el('p', 'repertoire-message');
+    progres.setAttribute('aria-hidden', 'true');
     const ouverture = el('p', 'partie-statut');
+    ouverture.setAttribute('aria-hidden', 'true');
     const statut = el('p', 'partie-statut');
     statut.setAttribute('aria-live', 'polite');
     const message = el('p', 'repertoire-message');
@@ -468,7 +504,9 @@ export function afficherRepertoire(
     const actions = el('div', 'bloc-actions');
     const arreter = bouton('Arrêter');
     actions.append(arreter);
-    zone.append(el('h2', '', 'Répétitions'), progres, ouverture, statut, message, liste, actions);
+    const titreSerie = el('h2', '', 'Répétitions');
+    zone.append(titreSerie, progres, ouverture, statut, message, liste, actions);
+    focaliser(titreSerie);
     arreter.addEventListener('click', () => {
       generation++;
       adversaire?.annuler();
@@ -483,6 +521,10 @@ export function afficherRepertoire(
       courante = l;
       progres.textContent = avancement(etat);
       ouverture.textContent = titreDe(id);
+      annonce.textContent =
+        etat.serie === 'une'
+          ? `Récitation ${(etat.passages[id] ?? 0) + 1} : ${titreDe(id)}`
+          : `Ligne ${etat.total - etat.file.length + 1} sur ${etat.total} : ${titreDe(id)}`;
       message.textContent = '';
       const r = await reciterLigne(l, vivant, { statut, message, liste }, l.coups.length);
       if (!r) return;
@@ -502,9 +544,11 @@ export function afficherRepertoire(
 
   function afficherBilan(etat: EtatSerie, titreDe: (id: string) => string, arretee: boolean, relancer: () => void) {
     zone.replaceChildren();
+    annonce.textContent = '';
     const b = bilan(etat);
     const terminee = !arretee || prochaine(etat) === null;
-    zone.appendChild(el('h2', '', terminee ? 'Série terminée' : 'Série arrêtée'));
+    const titreBilan = el('h2', '', terminee ? 'Série terminée' : 'Série arrêtée');
+    zone.appendChild(titreBilan);
     if (etat.serie === 'une') {
       const id = Object.keys(etat.passages)[0];
       const n = id ? etat.passages[id] : 0;
@@ -533,6 +577,7 @@ export function afficherRepertoire(
     zone.appendChild(actions);
     encore.addEventListener('click', relancer);
     changer.addEventListener('click', reglages);
+    focaliser(titreBilan);
   }
 
   reglages();

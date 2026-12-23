@@ -79,7 +79,7 @@ export async function verifierCatalogue(
       }
       // Une recherche restreinte peut, à profondeur égale, trouver mieux que le MultiPV : on trie l'ensemble.
       const toutes = [...meilleures, ...dediees].sort((a, b) => enCentipions(b.score) - enCentipions(a.score));
-      const regle = ex.moteur === 'ouverture' ? verifierCoupsOuverture : verifierCoupsAttendus;
+      const regle = ex.moteur === 'ouverture' || ex.moteur === 'plan' ? verifierCoupsOuverture : verifierCoupsAttendus;
       for (const raison of regle(toutes, attendus)) problemes.push({ ou, id: ex.id, fen, raison });
     }
   };

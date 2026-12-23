@@ -306,6 +306,13 @@ describe('attributs moteur et eval', () => {
     expect(a.moteur).toBe('ouverture');
   });
 
+  it('lit moteur="plan" sur un exercice', () => {
+    const m = analyserModule(module(`# Exercices\n::: coup fen="${DEPART}" solution="e2e4" moteur="plan"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE);
+    const [a] = m.etapes[0].blocs;
+    if (a.type !== 'exercice-coup') throw new Error();
+    expect(a.moteur).toBe('plan');
+  });
+
   it('refuse une valeur de moteur inconnue', () => {
     expect(() =>
       analyserModule(module(`# Exercices\n::: coup fen="${DEPART}" solution="e2e4" moteur="off"\nX\n:::\n${EVAL}`), 0, GLOSSAIRE),

@@ -56,8 +56,9 @@ export type Bloc =
       /**
        * « libre » : pas d'analyse moteur (exercice de notation, sans enjeu de calcul).
        * « ouverture » : ligne d'ouverture ; chaque coup de l'élève doit être sain, pas forcément le seul bon.
+       * « plan » : exercice de stratégie ; le coup demandé (idée nommée par la consigne) doit être sain, pas forcément le seul bon.
        */
-      moteur?: 'libre' | 'ouverture';
+      moteur?: 'libre' | 'ouverture' | 'plan';
       /** Thèmes tactiques détectés à la construction du catalogue (voir themes.ts). */
       themes?: Theme[];
     }

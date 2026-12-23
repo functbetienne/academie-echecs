@@ -33,6 +33,7 @@ Une notion importante prend plusieurs positions plutôt qu'un long paragraphe. L
 ## Vérification
 
 - `moteur="libre"` seulement pour un exercice sans enjeu de calcul (notation, mécanique d'un déplacement). Tout exercice tactique ou de mat passe par le moteur.
+- `moteur="plan"` pour un exercice de stratégie : la consigne nomme l'idée du coup demandé (« place le cavalier sur l'avant-poste »), et le coup doit seulement être sain (≤ 0,60 pion du meilleur), sans exigence d'unicité. Si deux coups réalisent l'idée, les deux figurent dans `solution`.
 - Le coup attendu doit être le meilleur (à 0,30 pion près) **et le seul bon** : tout autre coup à moins de 1,50 pion du meilleur doit figurer dans `solution`. Si une position a deux bonnes réponses, on les accepte toutes les deux ou on change la position — jamais `libre` pour contourner le moteur.
 - Tout texte qui juge une position (« gagnant », « égal », « les Blancs sont mieux ») porte `eval` (`=`, `+=`, `=+`, `+-`, `-+`, `#`, du point de vue des Blancs).
 

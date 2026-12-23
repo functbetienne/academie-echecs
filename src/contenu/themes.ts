@@ -78,8 +78,8 @@ function clouages(c: Chess, nous: Color): [Square, Square][] {
   return r;
 }
 
-export function detecterThemes(fen: string, ligne: string[], moteur?: 'libre' | 'ouverture'): Theme[] {
-  if (moteur === 'libre') return [];
+export function detecterThemes(fen: string, ligne: string[], moteur?: 'libre' | 'ouverture' | 'plan'): Theme[] {
+  if (moteur === 'libre' || moteur === 'plan') return [];
   if (moteur === 'ouverture') return ['ouverture'];
   const c = new Chess(fen);
   const nous = c.turn();

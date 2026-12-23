@@ -10,14 +10,15 @@ const ATTENDUS: Record<number, string[]> = {
   0: ['n0-echiquier', 'n0-deplacements', 'n0-regles-speciales', 'n0-echec-mat', 'n0-mats-elementaires'],
   1: ['n1-pion', 'n1-cavalier', 'n1-fou', 'n1-tour', 'n1-dame', 'n1-roi'],
   // Livré par parties (spec 2026-12-07) : partie A, les principes ; partie B, les ouvertures ouvertes ; partie C, les semi-ouvertes.
+  3: [],
   2: ['n2-centre', 'n2-developpement', 'n2-pions-ouverture', 'n2-pieces-mineures', 'n2-dame-tours', 'n2-roi-f7',
     'n2-italienne', 'n2-deux-cavaliers', 'n2-espagnole', 'n2-ecossaise', 'n2-gambit-roi', 'n2-viennoise', 'n2-petrov-philidor',
     'n2-sicilienne', 'n2-francaise', 'n2-caro-kann', 'n2-scandinave', 'n2-pirc-moderne', 'n2-alekhine',
     // Avancé de la partie G : choisir ses ouvertures et les marquer (révisées en priorité dans le Rappel).
     'n2-repertoire', 'n2-gambit-dame-refuse', 'n2-gambit-dame-accepte', 'n2-slave', 'n2-londres', 'n2-nimzo-indienne', 'n2-est-indienne', 'n2-grunfeld', 'n2-hollandaise', 'n2-benoni', 'n2-anglaise', 'n2-reti', 'n2-pieges-celebres'],
 };
-const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32 };
-const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24, 2: 64 };
+const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32, 3: 26 };
+const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24, 2: 64, 3: 52 };
 
 const catalogue = construire('contenu');
 const niveau = (n: number) => catalogue.niveaux.find((x) => x.numero === n);
@@ -55,7 +56,7 @@ describe('contenu réel', () => {
   });
 
   it('niveau 2 en ordre libre (toutes les ouvertures ouvertes avec le niveau), les autres non', () => {
-    expect(catalogue.niveaux.map((n) => [n.numero, n.ordreLibre === true])).toEqual([[0, false], [1, false], [2, true]]);
+    expect(catalogue.niveaux.map((n) => [n.numero, n.ordreLibre === true])).toEqual([[0, false], [1, false], [2, true], [3, false]]);
   });
 
   it('chaque étape contient un contrôle final', () => {
@@ -139,7 +140,7 @@ describe('contenu réel', () => {
   });
 
   it('chaque module a une fiche À retenir de 3 à 5 positions, sans exercice', () => {
-    const FICHES_NIVEAUX = [0, 1, 2];
+    const FICHES_NIVEAUX = [0, 1, 2, 3];
     const fautifs: string[] = [];
     for (const n of catalogue.niveaux.filter((x) => FICHES_NIVEAUX.includes(x.numero))) {
       for (const m of n.modules) {
@@ -169,10 +170,10 @@ describe('contenu réel', () => {
     expect(orientations.filter((o) => o.endsWith('black')).length).toBe(DEFENSES.length);
   });
 
-  it('niveau 2 : chaque module renvoie au glossaire (au moins 5 termes)', () => {
+  it('niveaux 2 et 3 : chaque module renvoie au glossaire (au moins 5 termes)', () => {
     const termes = (blocs: Bloc[]) =>
       new Set(JSON.stringify(blocs).match(/data-terme=\\"[^\\"]+/g) ?? []).size;
-    const fautifs = niveau(2)!.modules
+    const fautifs = [2, 3].flatMap((n) => niveau(n)?.modules ?? [])
       .map((m) => ({ id: m.id, n: termes([...m.etapes.flatMap((e) => e.blocs), ...m.bonus]) }))
       .filter((x) => x.n < 5)
       .map((x) => `${x.id} : ${x.n}`);
@@ -192,6 +193,7 @@ describe('contenu réel', () => {
     for (const n of catalogue.niveaux) {
       const blocs = [...n.modules.flatMap(tousLesBlocs), ...(n.examen?.blocs ?? [])];
       const { total, trahis } = reponsesLesPlusLongues(blocs);
+      if (total === 0) continue; // niveau encore sans QCM
       const { courtes } = reponsesLesPlusLongues(blocs);
       expect(trahis / total, `niveau ${n.numero} : ${trahis}/${total} bonnes réponses sont le choix le plus long`).toBeLessThanOrEqual(0.4);
       expect(courtes / total, `niveau ${n.numero} : ${courtes}/${total} bonnes réponses sont le choix le plus court`).toBeLessThanOrEqual(0.4);

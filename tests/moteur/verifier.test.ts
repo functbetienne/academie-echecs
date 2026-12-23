@@ -44,7 +44,7 @@ function catalogue(blocs: Bloc[], o: { bonus?: Bloc[]; examen?: Bloc[]; aRetenir
   };
 }
 
-const coup = (id: string, lignes: string[][], fen = DEPART, moteur?: 'libre' | 'ouverture'): Bloc => ({
+const coup = (id: string, lignes: string[][], fen = DEPART, moteur?: 'libre' | 'ouverture' | 'plan'): Bloc => ({
   type: 'exercice-coup',
   id,
   fen,
@@ -75,6 +75,18 @@ describe('verifierCatalogue', () => {
   it('exercice ouverture : coup qui perd plus de 0,60 pion signalé', async () => {
     const f = faux({ [DEPART]: [L('e2e4', 40)] }, { g2g4: -50 });
     const r = await verifierCatalogue(catalogue([coup('x', [['g2g4']], DEPART, 'ouverture')]), f.analyser, {});
+    expect(r.problemes).toHaveLength(1);
+  });
+
+  it('exercice plan : coup sain accepté malgré une alternative', async () => {
+    const f = faux({ [DEPART]: [L('e2e4', 40), L('d2d4', 38)] });
+    const r = await verifierCatalogue(catalogue([coup('x', [['d2d4']], DEPART, 'plan')]), f.analyser, {});
+    expect(r.problemes).toEqual([]);
+  });
+
+  it('exercice plan : coup qui perd plus de 0,60 pion signalé', async () => {
+    const f = faux({ [DEPART]: [L('e2e4', 40)] }, { g2g4: -50 });
+    const r = await verifierCatalogue(catalogue([coup('x', [['g2g4']], DEPART, 'plan')]), f.analyser, {});
     expect(r.problemes).toHaveLength(1);
   });
 

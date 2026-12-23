@@ -402,7 +402,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
         etat.reussi = false;
         etat.erreurs++;
         retourEx.className = 'bloc-retour retour-faux';
-        retourEx.textContent = b.moteur === 'ouverture' ? 'Ce n’est pas la ligne étudiée. Réessaie.' : 'Ce n’est pas le coup attendu. Réessaie.';
+        retourEx.textContent = b.moteur === 'ouverture' ? 'Ce n’est pas la ligne étudiée. Réessaie.' : b.moteur === 'plan' ? 'Ce n’est pas le coup demandé. Réessaie.' : 'Ce n’est pas le coup attendu. Réessaie.';
         if (etat.erreurs >= 2) solution?.classList.remove('bloc-masque');
         await attendre(400);
         if (moi !== jeton) return;

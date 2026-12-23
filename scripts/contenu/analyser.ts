@@ -34,7 +34,9 @@
  *   Stockfish (meilleur coup et seul bon coup), sauf avec moteur="libre"
  *   (exercice de notation, sans enjeu de calcul), et avec moteur="ouverture" :
  *   ligne d'ouverture, chaque coup de l'élève doit seulement être sain (≤ 0,60 pion
- *   du meilleur) ; les coups de l'app ne sont pas vérifiés.
+ *   du meilleur) ; les coups de l'app ne sont pas vérifiés. Avec moteur="plan" :
+ *   exercice de stratégie, la consigne nomme l'idée du coup ; même règle de
+ *   solidité (≤ 0,60 pion du meilleur), sans exigence d'unicité.
  *   > Indice : texte de l'indice
  *   > Pourquoi : explication affichée après la réponse (facultative)
  *   :::
@@ -310,8 +312,8 @@ function analyserBlocs(lignes: string[], prefixeId: string, ctx: Contexte): Bloc
       if (indice.trim()) ex.indiceHtml = rendre(indice.trim().replace(/^Indice\s*:\s*/i, ''), ctx, true);
       if (pourquoi?.trim()) ex.explicationHtml = rendre(pourquoi.trim(), ctx, true);
       if (attrs.moteur !== undefined) {
-        if (attrs.moteur !== 'libre' && attrs.moteur !== 'ouverture')
-          throw new ErreurContenu(`${ctx.source} : moteur="${attrs.moteur}" inconnu (valeurs : libre, ouverture)`);
+        if (attrs.moteur !== 'libre' && attrs.moteur !== 'ouverture' && attrs.moteur !== 'plan')
+          throw new ErreurContenu(`${ctx.source} : moteur="${attrs.moteur}" inconnu (valeurs : libre, ouverture, plan)`);
         ex.moteur = attrs.moteur;
       }
       ex.themes = detecterThemes(attrs.fen, lignesSolution[0], ex.moteur);

@@ -81,7 +81,7 @@ export function verifierCoupsOuverture(meilleures: Ligne[], attendus: Map<string
   for (const [coup, score] of attendus)
     if (meilleur - enCentipions(score) > ECART_OUVERTURE)
       problemes.push(
-        `Le coup d'ouverture ${coup} perd ${pions(meilleur - enCentipions(score))} pion par rapport au meilleur coup ${premier.coup} (${decrire(score)} contre ${decrire(premier.score)}).`,
+        `Le coup ${coup} perd ${pions(meilleur - enCentipions(score))} pion par rapport au meilleur coup ${premier.coup} (${decrire(score)} contre ${decrire(premier.score)}).`,
       );
   return problemes;
 }

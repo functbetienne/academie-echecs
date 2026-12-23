@@ -21,6 +21,12 @@ export interface Ligne {
   coups: string[];
 }
 
+/** Nombre de coups que l'élève joue dans la ligne (les demi-coups de son camp). */
+export function coupsDeLEleve(l: Ligne): number {
+  const premier = l.fen.split(' ')[1] === l.camp ? 0 : 1;
+  return Math.max(0, Math.ceil((l.coups.length - premier) / 2));
+}
+
 /** La ligne de référence d'un module d'ouverture (sa première ligne commentée). */
 export function ligneDe(m: Module): Ligne | null {
   for (const e of m.etapes)

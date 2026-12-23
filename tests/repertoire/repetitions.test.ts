@@ -82,7 +82,44 @@ describe('série une', () => {
   });
 });
 
+describe('série une : faute tardive', () => {
+  it('une faute au 3e passage remet tout à zéro sans compter pour l’espacement', () => {
+    let e = demarrerSerie('une', [a, b], 'b')!;
+    e = enregistrerPassage(e, 'b', true).etat;
+    e = enregistrerPassage(e, 'b', true).etat;
+    const troisieme = enregistrerPassage(e, 'b', false);
+    expect(troisieme.etat.enchaines).toBe(0);
+    expect(avancement(troisieme.etat)).toBe('○○○');
+    expect(prochaine(troisieme.etat)).toBe('b');
+    expect(troisieme.compteEspacement).toBe(false);
+  });
+});
+
+describe('série toutes : deux fautes puis réussite', () => {
+  it('trois passages, seul le premier compte pour l’espacement', () => {
+    let e = demarrerSerie('toutes', [a], 'a')!;
+    const comptes: boolean[] = [];
+    for (const reussi of [false, false, true]) {
+      const r = enregistrerPassage(e, 'a', reussi);
+      comptes.push(r.compteEspacement);
+      e = r.etat;
+    }
+    expect(comptes).toEqual([true, false, false]);
+    expect(e.passages.a).toBe(3);
+    expect(prochaine(e)).toBeNull();
+    expect(bilan(e)).toEqual({ duPremierCoup: [], plusieurs: [{ id: 'a', passages: 3 }] });
+  });
+});
+
 describe('pureté', () => {
+  it('enregistrerPassage ne modifie pas un état « une »', () => {
+    const e = enregistrerPassage(demarrerSerie('une', [a, b], 'b')!, 'b', true).etat;
+    const copie = structuredClone(e);
+    enregistrerPassage(e, 'b', false);
+    enregistrerPassage(e, 'b', true);
+    expect(e).toEqual(copie);
+  });
+
   it('enregistrerPassage ne modifie pas son argument', () => {
     const e = demarrerSerie('toutes', [a, b, c], 'a')!;
     const copie = structuredClone(e);

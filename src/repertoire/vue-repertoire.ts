@@ -7,8 +7,8 @@ import { creerAdversaire, NIVEAUX, type Adversaire } from '../jeu/adversaire';
 import { issuePartie, notationPartie } from '../jeu/partie';
 import { CLE_NIVEAU, lireNiveau } from '../jeu/vue-partie';
 import type { Progression } from '../progression/types';
-import { avancement, bilan, demarrerSerie, enregistrerPassage, prochaine, type EtatSerie, type Serie } from './repetitions';
-import { idRepertoire, jugerEcart, ligneDe, ouverturesProposees, pireCoup, pointDeSortie, verdict, type Ligne, type Proposee } from './repertoire';
+import { avancement, bilan, demarrerSerie, enregistrerPassage, prochaine, SANS_FAUTE_REQUIS, type EtatSerie, type Serie } from './repetitions';
+import { coupsDeLEleve, idRepertoire, jugerEcart, ligneDe, ouverturesProposees, pireCoup, pointDeSortie, verdict, type Ligne, type Proposee } from './repertoire';
 
 type Mode = 'reciter' | 'surprise' | 'repetitions';
 const PROFONDEUR = 10;
@@ -30,6 +30,8 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const fr = (san: string) => san.replace(/[KQRBN]/g, (l) => ({ K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' })[l]!);
 const pions = (cp: number) => `${cp > 0 ? '+' : cp < 0 ? '−' : ''}${(Math.abs(cp) / 100).toFixed(1).replace('.', ',')}`;
 const sanDe = (fen: string, uci: string) => new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san;
+const EN_LETTRES: Record<number, string> = { 2: 'deux', 3: 'trois', 4: 'quatre', 5: 'cinq' };
+const enLettres = (n: number) => EN_LETTRES[n] ?? String(n);
 const apres = (fen: string, uci: string) => {
   const j = new Chess(fen);
   j.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
@@ -47,6 +49,8 @@ export function afficherRepertoire(
   let generation = 0;
   let adversaire: Adversaire | null = null;
   const moteur = () => (adversaire ??= creerAdversaire());
+  /** Derniers choix des réglages, repris en revenant d'un exercice (pas de localStorage). */
+  const memoire: { choisie: string | null; mode: Mode; serie: Serie } = { choisie: null, mode: 'reciter', serie: 'toutes' };
 
   const entete = el('header', 'lecon-entete');
   const retour = bouton('← Parcours', 'bouton bouton-discret');
@@ -69,6 +73,7 @@ export function afficherRepertoire(
   // ——— Réglages ———
   function reglages() {
     generation++;
+    adversaire?.annuler();
     zone.replaceChildren();
     const proposees = ouverturesProposees(c, progression(), new Date());
     if (!proposees.length) {
@@ -77,7 +82,7 @@ export function afficherRepertoire(
       return;
     }
     // ——— Choix de l'ouverture : liste rangée par couleur, filtrable ———
-    let choisie = proposees[0].module.id;
+    let choisie = proposees.some((p) => p.module.id === memoire.choisie) ? memoire.choisie! : proposees[0].module.id;
     type Filtre = 'toutes' | 'etoiles' | 'dues';
     let filtre: Filtre = 'toutes';
     const visible = (p: Proposee) => filtre === 'toutes' || (filtre === 'etoiles' ? p.marquee : p.due);
@@ -127,14 +132,16 @@ export function afficherRepertoire(
       if (!visibles().includes(choisie)) choisir(visibles()[0]);
     }
     const resume = el('span', 'repertoire-resume');
-    function choisir(id: string, defiler = true) {
+    function choisir(id: string | undefined, defiler = true) {
+      if (!id) return;
       choisie = id;
+      memoire.choisie = id;
       for (const [cle, li] of options) li.setAttribute('aria-selected', String(cle === id));
       liste.setAttribute('aria-activedescendant', `repertoire-${id}`);
       if (defiler) options.get(id)!.scrollIntoView({ block: 'nearest' });
       const l = ligneDe(proposees.find((p) => p.module.id === id)!.module)!;
       echiquier.afficher({ fen: l.fen }, l.orientation);
-      resume.textContent = `${l.coups.length} demi-coups · tu as les ${l.orientation === 'white' ? 'Blancs' : 'Noirs'}`;
+      resume.textContent = `${coupsDeLEleve(l)} coups à jouer · tu as les ${l.orientation === 'white' ? 'Blancs' : 'Noirs'}`;
     }
     liste.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -165,8 +172,9 @@ export function afficherRepertoire(
     entete.append(el('span', 'repertoire-choix-titre', 'Ouverture'), filtres);
 
     // ——— Exercice : trois fiches ———
-    let mode: Mode = 'reciter';
-    let serieChoisie: Serie = 'toutes';
+    const aucuneEtoile = !proposees.some((p) => p.marquee);
+    let mode: Mode = memoire.mode;
+    let serieChoisie: Serie = memoire.serie === 'etoiles' && aucuneEtoile ? 'toutes' : memoire.serie;
     const niveau = el('select');
     niveau.id = 'repertoire-niveau';
     NIVEAUX.forEach((n, i) => {
@@ -180,9 +188,8 @@ export function afficherRepertoire(
     const etiquetteNiveau = el('label', 'entrainement-reglage-titre', 'Stockfish');
     etiquetteNiveau.htmlFor = niveau.id;
     ligneNiveau.append(etiquetteNiveau, niveau);
-    ligneNiveau.hidden = true;
+    ligneNiveau.hidden = mode !== 'surprise';
     const aide = el('p', 'aveugle-aide');
-    const aucuneEtoile = !proposees.some((p) => p.marquee);
     const aideSerie = el('p', 'aveugle-aide');
     const majAide = () => {
       aide.textContent =
@@ -191,15 +198,16 @@ export function afficherRepertoire(
           : mode === 'surprise'
             ? 'L’adversaire suit ta ligne, puis la quitte à un moment imprévu. Tu continues contre Stockfish jusqu’au 15ᵉ coup, puis il juge ta position.'
             : serieChoisie === 'une'
-              ? 'La même ligne jusqu’à trois récitations sans faute d’affilée.'
+              ? `La même ligne jusqu’à ${enLettres(SANS_FAUTE_REQUIS)} récitations sans faute d’affilée. Seule la première compte pour ses révisions.`
               : 'Les lignes s’enchaînent ; une ligne ratée revient en fin de série. Seule la première récitation de chaque ouverture compte pour ses révisions.';
       aideSerie.textContent = aucuneEtoile ? 'Marque une ouverture d’une ★ pour la réviser ici.' : '';
     };
     const groupeSerie = groupe<Serie>('Série', [['toutes', 'Toutes'], ['etoiles', 'Mes ★'], ['une', 'Une seule']], serieChoisie, (v) => {
       serieChoisie = v;
+      memoire.serie = v;
       majAide();
     });
-    groupeSerie.hidden = true;
+    groupeSerie.hidden = mode !== 'repetitions';
     groupeSerie.appendChild(aideSerie);
     aideSerie.hidden = !aucuneEtoile;
     if (aucuneEtoile) groupeSerie.querySelectorAll('button')[1].disabled = true;
@@ -217,6 +225,7 @@ export function afficherRepertoire(
       b.setAttribute('aria-pressed', String(m === mode));
       b.addEventListener('click', () => {
         mode = m;
+        memoire.mode = m;
         for (const autre of exos.querySelectorAll('button')) autre.setAttribute('aria-pressed', String(autre === b));
         ligneNiveau.hidden = m !== 'surprise';
         groupeSerie.hidden = m !== 'repetitions';
@@ -236,7 +245,9 @@ export function afficherRepertoire(
     lancer.addEventListener('click', () => {
       const m = proposees.find((p) => p.module.id === choisie)!.module;
       if (mode === 'repetitions') {
-        const etat = demarrerSerie(serieChoisie, proposees.map((p) => ({ id: p.module.id, marquee: p.marquee })), m.id);
+        // « Toutes » suit le filtre de la liste : seules les ouvertures affichées entrent dans la série.
+        const pool = serieChoisie === 'toutes' ? proposees.filter(visible) : proposees;
+        const etat = demarrerSerie(serieChoisie, pool.map((p) => ({ id: p.module.id, marquee: p.marquee })), m.id);
         if (etat) void serie(etat, proposees);
         return;
       }
@@ -276,6 +287,7 @@ export function afficherRepertoire(
         let jugement: 'jouable' | 'faible' | 'inconnu' = 'inconnu';
         try {
           const ligne = -(await moteur().evaluer(apres(fen, attendu), PROFONDEUR));
+          if (!vivant()) return null;
           const eleve = -(await moteur().evaluer(apres(fen, uci), PROFONDEUR));
           jugement = jugerEcart(ligne, eleve);
         } catch {
@@ -324,8 +336,9 @@ export function afficherRepertoire(
   }
 
   // ——— Exercice ———
-  async function jouer(moduleId: string, titre: string, l: Ligne, mode: Mode, niveau: number) {
+  async function jouer(moduleId: string, titre: string, l: Ligne, mode: Exclude<Mode, 'repetitions'>, niveau: number) {
     const moi = ++generation;
+    adversaire?.annuler();
     const vivant = () => moi === generation;
     zone.replaceChildren();
     const titreEl = el('h2', '', mode === 'reciter' ? `Réciter : ${titre}` : `Surprise ! ${titre}`);
@@ -418,6 +431,7 @@ export function afficherRepertoire(
       const evals: { san: string; avant: number; apres: number }[] = [];
       for (const j of joues) {
         const avant = await moteur().evaluer(j.fenAvant, PROFONDEUR);
+        if (!vivant()) return;
         const apresCoup = -(await moteur().evaluer(j.fenApres, PROFONDEUR));
         if (!vivant()) return;
         evals.push({ san: j.san, avant, apres: apresCoup });
@@ -438,6 +452,7 @@ export function afficherRepertoire(
   // ——— Répétitions ———
   async function serie(depart: EtatSerie, proposees: ReturnType<typeof ouverturesProposees>) {
     const moi = ++generation;
+    adversaire?.annuler();
     const vivant = () => moi === generation;
     const titreDe = (id: string) => proposees.find((p) => p.module.id === id)?.module.titre ?? id;
     let etat = depart;
@@ -456,6 +471,7 @@ export function afficherRepertoire(
     zone.append(el('h2', '', 'Répétitions'), progres, ouverture, statut, message, liste, actions);
     arreter.addEventListener('click', () => {
       generation++;
+      adversaire?.annuler();
       if (courante) echiquier.afficher({ fen: courante.fen }, courante.orientation);
       afficherBilan(etat, titreDe, true, () => void serie(depart, proposees));
     });
@@ -497,12 +513,14 @@ export function afficherRepertoire(
           'p',
           '',
           terminee
-            ? `${n} récitation${n > 1 ? 's' : ''} pour trois sans faute d’affilée.`
+            ? `${n} récitation${n > 1 ? 's' : ''} pour ${enLettres(SANS_FAUTE_REQUIS)} sans faute d’affilée.`
             : n === 0
               ? 'Aucune récitation.'
               : `${n} récitation${n > 1 ? 's' : ''}, dont ${etat.enchaines} sans faute d’affilée.`,
         ),
       );
+    } else if (!Object.keys(etat.passages).length) {
+      zone.appendChild(el('p', '', 'Aucune récitation.'));
     } else {
       zone.appendChild(el('p', '', `Du premier coup : ${b.duPremierCoup.length ? b.duPremierCoup.map(titreDe).join(', ') : 'aucune'}.`));
       if (b.plusieurs.length)

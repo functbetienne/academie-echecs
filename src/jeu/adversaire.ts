@@ -49,7 +49,7 @@ export interface Adversaire {
   choisir(fen: string, n: Niveau, parmi?: string[]): Promise<string | null>;
   /** Évaluation de la position en centipions, du point de vue du camp au trait. */
   evaluer(fen: string, profondeur: number): Promise<number>;
-  /** Arrête la recherche en cours (UCI « stop »). */
+  /** Arrête la recherche en cours (UCI « stop ») ; les demandes encore en file rendent null (coup) ou 0 (évaluation) sans chercher. */
   annuler(): void;
   terminer(): void;
 }
@@ -80,9 +80,13 @@ export function creerAdversaire(): Adversaire {
   worker.postMessage('uci');
   // Une seule recherche à la fois : chaque demande attend la précédente.
   let file: Promise<unknown> = pret;
+  // « annuler » change d'époque : une demande encore en file d'une époque passée ne lance rien.
+  let epoque = 0;
   return {
     choisir(fen, n, parmi) {
+      const mienne = epoque;
       const tache = file.then(async () => {
+        if (mienne !== epoque) return null;
         const reponse = attendre((l) => lireCoupMoteur(l) !== undefined);
         for (const c of commandesCoup(fen, n, parmi)) worker.postMessage(c);
         return lireCoupMoteur(await reponse) ?? null;
@@ -91,7 +95,9 @@ export function creerAdversaire(): Adversaire {
       return tache;
     },
     evaluer(fen, profondeur) {
+      const mienne = epoque;
       const tache = file.then(async () => {
+        if (mienne !== epoque) return 0;
         let score = 0;
         const fin = attendre((l) => {
           score = lireScore(l) ?? score;
@@ -105,7 +111,8 @@ export function creerAdversaire(): Adversaire {
       return tache;
     },
     annuler() {
-      // Écourte la recherche en cours : son coup sera ignoré, et la suivante n'attend plus.
+      // Écourte la recherche en cours (son coup sera ignoré) et abandonne celles en file.
+      epoque++;
       worker.postMessage('stop');
     },
     terminer() {

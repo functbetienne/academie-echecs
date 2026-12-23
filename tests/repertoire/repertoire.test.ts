@@ -3,6 +3,7 @@ import type { Catalogue, Module } from '../../src/contenu/types';
 import { progressionVide } from '../../src/progression/verrou';
 import {
   PERTE_JOUABLE,
+  coupsDeLEleve,
   idRepertoire,
   jugerEcart,
   ligneDe,
@@ -115,5 +116,20 @@ describe('écarts et verdicts', () => {
     // Évaluations (point de vue de l'élève) avant et après chacun de ses coups.
     expect(pireCoup([{ san: 'Cf3', avant: 30, apres: 25 }, { san: 'Dh5', avant: 20, apres: -150 }, { san: 'O-O', avant: -140, apres: -130 }])).toEqual({ san: 'Dh5', perte: 170 });
     expect(pireCoup([{ san: 'Cf3', avant: 30, apres: 25 }])).toBeNull();
+  });
+});
+
+describe('coupsDeLEleve', () => {
+  const l = (camp: 'w' | 'b', n: number, fen = DEPART) => ({ fen, camp, orientation: camp === 'w' ? ('white' as const) : ('black' as const), coups: Array(n).fill('e2e4') });
+  it('compte les demi-coups joués par le camp de l’élève', () => {
+    expect(coupsDeLEleve(l('w', 5))).toBe(3);
+    expect(coupsDeLEleve(l('b', 5))).toBe(2);
+    expect(coupsDeLEleve(l('w', 6))).toBe(3);
+    expect(coupsDeLEleve(l('b', 6))).toBe(3);
+  });
+  it('tient compte du camp au trait dans la position de départ', () => {
+    const fenNoirs = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+    expect(coupsDeLEleve(l('b', 3, fenNoirs))).toBe(2);
+    expect(coupsDeLEleve(l('w', 3, fenNoirs))).toBe(1);
   });
 });

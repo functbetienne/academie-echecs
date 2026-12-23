@@ -56,3 +56,55 @@ describe('évaluation', () => {
     expect(lireScore('bestmove e2e4')).toBeUndefined();
   });
 });
+
+describe('creerAdversaire : annuler', () => {
+  /** Faux moteur : répond à « uci » et « isready », garde les « go » en attente. */
+  class FauxWorker {
+    static dernier: FauxWorker;
+    recus: string[] = [];
+    onmessage: ((ev: { data: string }) => void) | null = null;
+    onerror: (() => void) | null = null;
+    constructor() {
+      FauxWorker.dernier = this;
+    }
+    postMessage(m: string) {
+      this.recus.push(m);
+      if (m === 'uci') queueMicrotask(() => this.repondre('uciok'));
+      if (m === 'isready') queueMicrotask(() => this.repondre('readyok'));
+    }
+    repondre(l: string) {
+      this.onmessage?.({ data: l });
+    }
+    terminate() {}
+  }
+  const attendre = () => new Promise((r) => setTimeout(r, 0));
+  const gos = (w: FauxWorker) => w.recus.filter((m) => m.startsWith('go')).length;
+
+  it('une évaluation en file avant « annuler » ne lance aucune recherche', async () => {
+    const avant = (globalThis as { Worker?: unknown }).Worker;
+    (globalThis as { Worker?: unknown }).Worker = FauxWorker;
+    try {
+      const { creerAdversaire } = await import('../../src/jeu/adversaire');
+      const a = creerAdversaire();
+      const w = FauxWorker.dernier;
+      const premiere = a.evaluer(FEN, 10);
+      const obsolete = a.evaluer(FEN, 10);
+      await attendre();
+      expect(gos(w)).toBe(1);
+      a.annuler();
+      expect(w.recus.at(-1)).toBe('stop');
+      const suivante = a.evaluer(FEN, 10);
+      w.repondre('info depth 3 score cp 30');
+      w.repondre('bestmove e7e5');
+      expect(await premiere).toBe(30);
+      expect(await obsolete).toBe(0);
+      await attendre();
+      expect(gos(w)).toBe(2);
+      w.repondre('info depth 3 score cp -12');
+      w.repondre('bestmove e7e5');
+      expect(await suivante).toBe(-12);
+    } finally {
+      (globalThis as { Worker?: unknown }).Worker = avant;
+    }
+  });
+});

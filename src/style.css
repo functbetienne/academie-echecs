@@ -2003,3 +2003,28 @@ kbd {
   gap: 8px;
   margin-top: 10px;
 }
+
+/* Bande des coups joués : le coup en cours en couleur, les précédents pâlissent puis sortent en fondu. */
+.bande-coups {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  min-height: 1.9em;
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.bande-coups .coup {
+  animation: coup-entree var(--duree-fondu, 300ms) ease-out;
+  transition: opacity var(--duree-fondu, 300ms) ease, transform var(--duree-fondu, 300ms) ease, color var(--duree-fondu, 300ms) ease;
+}
+.bande-coups .coup[data-age='0'] { color: var(--accent); font-weight: 600; }
+.bande-coups .coup[data-age='1'] { opacity: 0.6; }
+.bande-coups .coup[data-age='2'] { opacity: 0.32; }
+.bande-coups .coup-sortant { opacity: 0 !important; transform: translateX(-10px); }
+@keyframes coup-entree {
+  from { opacity: 0; transform: translateX(10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bande-coups .coup { animation: none; transition: none; }
+}

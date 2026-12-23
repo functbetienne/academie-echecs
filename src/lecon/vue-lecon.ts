@@ -12,6 +12,7 @@ import { monterSerie } from '../exercices/vue-reperage';
 import { ouvrirPartie } from '../jeu/vue-partie';
 import { animerCoups, reprise } from './animation';
 import { delaiCoup, vitesseCourante } from './vitesse';
+import { creerBande } from './bande-coups';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
 type Texte = Extract<Bloc, { type: 'texte' }>;
@@ -98,7 +99,10 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const zoneEchiquier = el('div');
   const legende = el('div', 'lecon-legende');
   legende.setAttribute('aria-live', 'polite');
-  collant.append(zoneEchiquier, legende);
+  const zoneBande = el('div');
+  collant.append(zoneEchiquier, zoneBande, legende);
+  // Coups joués sous l'échiquier ; les fondus suivent la vitesse choisie (aucun sans animation).
+  const bande = creerBande(zoneBande, () => Math.min(450, Math.round(delaiCoup(vitesseCourante()) * 0.45)));
   plateau.appendChild(collant);
   corps.append(texte, plateau);
   racine.append(entete, corps);
@@ -284,14 +288,16 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const moi = ++jeton;
     const perime = () => detruite || moi !== jeton;
     const annoncer = (c: { libelle: string } | null) => {
-      legende.textContent = c?.libelle ?? '';
+      if (c && !perime()) bande.ajouter(c.libelle);
     };
+    legende.textContent = '';
+    bande.vider();
     const delai = delaiCoup(vitesseCourante());
     marquerSuite(i, false);
     marquerEnCours(-1);
     if (quoi === 'suite' && p.suite) {
       marquerSuite(i, true);
-      if (await animerCoups(echiquier, p.fen, 'white', p.suite, delai, { perime, surCoup: annoncer })) annoncer(p.suite.at(-1)!);
+      await animerCoups(echiquier, p.fen, 'white', p.suite, delai, { perime, surCoup: annoncer });
       return;
     }
     if ((quoi === 'avant' || quoi === 'depuis-le-debut') && p.avant) {
@@ -307,7 +313,6 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     }
     if (perime()) return;
     echiquier.afficher(p);
-    annoncer(null);
   };
 
   // ——— Ligne commentée ———
@@ -317,8 +322,11 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const avant = demiCoups.get(i) ?? 0;
     demiCoups.set(i, cible);
     // Un pas en avant s'anime ; un saut réaffiche la position.
-    if (actif === i && cible === avant + 1 && cible > 0) echiquier.jouer(b.coups[cible - 1].uci);
-    else {
+    if (actif === i && cible === avant + 1 && cible > 0) {
+      echiquier.jouer(b.coups[cible - 1].uci);
+      bande.ajouter(b.coups[cible - 1].libelle);
+    } else {
+      bande.vider();
       const fen = cible === 0 ? b.fen : b.coups[cible - 1].fenApres;
       echiquier.afficher({ fen }, b.orientation);
     }
@@ -593,6 +601,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     actif = i;
     elements[i].classList.add('bloc-actif');
     marquerEnCours(-1);
+    bande.vider();
     const b = opts.blocs[i];
     // Une série de repérage en cours s'arrête dès qu'on passe à un autre bloc.
     if (serie) arreterSerie();

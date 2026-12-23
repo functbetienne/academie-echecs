@@ -157,9 +157,9 @@ Les Blancs ont la majorité à l'aile dame, mais leur roi a roqué de ce côté.
 
 # Évaluation
 
-::: coup fen="8/1p2k1pp/p4p2/1PP5/P6P/5KP1/8/8 w - - 0 1" solution="c5c6"
-Finale de pions, matériel égal. Ta majorité de l'aile dame peut créer un pion passé tout de suite. Trouve le coup.
-> Indice : une percée. Si un pion noir prend, un autre pion blanc prend à son tour.
+::: coup fen="8/1p4pp/p4p2/1PP1k3/P1K4P/6P1/8/8 w - - 0 1" solution="b5b6"
+Finale de pions, matériel égal. Ta majorité de l'aile dame, trois pions contre deux, peut créer un pion passé. Trouve le premier coup.
+> Indice : avance le pion b au contact du pion b7. Ensuite, le pion c se sacrifiera pour lui ouvrir la route.
 :::
 
 ::: coup fen="8/pp4pp/4pk2/5p2/5P2/4K3/PPP3PP/8 w - - 0 1" solution="e3d4"
@@ -177,11 +177,11 @@ Tu as les Noirs. Fais travailler ta majorité centrale : avance ton pion e d'une
 :::
 
 ::: qcm reponse="b"
-Les Blancs ont les pions a2, b2 et c2 ; les Noirs, a7 et b7. Quel pion blanc pousses-tu en tête ?
-- [a] Le pion a, pour ouvrir la colonne a
-- [b] Le pion c, qui n'a pas de pion noir en face
-- [c] Le pion b, pour l'échanger tout de suite
-> Le candidat est le pion sans adversaire sur sa colonne. Ses voisins le soutiennent.
+Les Blancs ont les pions a2 et b2 ; les Noirs, le seul pion a7. Quel pion blanc pousses-tu en tête ?
+- [a] Le pion a, pour attaquer tout de suite le pion a7
+- [b] Le pion b, qui n'a pas de pion noir en face
+- [c] Aucun : deux pions contre un ne font jamais de pion passé
+> Le candidat est le pion sans adversaire sur sa colonne : ici, le pion b. Le pion a le soutiendra.
 :::
 
 ::: qcm reponse="d"

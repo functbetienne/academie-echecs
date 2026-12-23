@@ -32,12 +32,12 @@ D'où vient le nom de la structure de Carlsbad ?
 **Ce que l'attaque de minorité laisse derrière elle.** Les pions a et b ont été échangés. Il reste un pion noir en c6, derrière d5 : aucun pion ne peut plus le protéger, et s'il avance en c5, le pion d4 le prend. C'est un [[pion-arriere|pion arriéré]] sur une colonne à moitié ouverte, avec devant lui un [[trou]] en c5. La dame c2 l'attaque déjà, et la case c5 attend un cavalier blanc. Le matériel est égal ; Stockfish préfère les Blancs.
 :::
 
-::: position fen="r2q1rk1/pp1bppbp/3p1np1/8/2PBP3/2N5/PP2BPPP/R2Q1RK1 w - - 1 11" cases="d5,b5" fleches="c4c5,e4e5" eval="+="
+::: position fen="r2q1rk1/pp1bppbp/3p1np1/8/2PBP3/2N5/PP2BPPP/R2Q1RK1 w - - 1 11" cases="d5,b5" fleches="c4d5,e4d5" eval="+="
 **L'étau Maróczy.** Les pions c4 et e4 contrôlent d5 : la case est trois fois aux mains des Blancs (c4, e4, Cc3) et une fois seulement à celles des Noirs (Cf6). Les ruptures habituelles des Noirs, …d5 et …b5, sont donc très difficiles. **Pourquoi c'est fort** : les Blancs ont de l'[[espace]], et leurs pièces jouent derrière les pions. **Comment le jouer** : avec les Blancs, garder l'étau (f3, b3, une tour en c1) et ne rien précipiter. Avec les Noirs, jouer avec les pièces : …a5 et un cavalier en c5, le fou en c6 sur la grande diagonale, et préparer patiemment une rupture. Le matériel est égal ; Stockfish préfère un peu les Blancs.
 :::
 
 ::: position fen="r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN2NP1/PB3PBP/R2R2K1 w - - 3 13" cases="a6,b6,d6,e6" fleches="b6b5,d6d5" eval="="
-**Le hérisson.** Les Noirs ont mis leurs pions sur a6, b6, d6 et e6, et leurs pièces derrière eux. Ils ont moins d'espace, mais leur position n'a pas de [[trou]] : chaque case de la cinquième rangée est surveillée. **Comment le jouer** avec les Noirs : attendre, regrouper les pièces, puis frapper par une [[rupture]], …b5 ou …d5, au moment où elle est assez soutenue. Avec les Blancs : empêcher ces ruptures, et chercher à l'aile roi. Stockfish juge la position égale.
+**Le hérisson.** Les Noirs ont mis leurs pions sur a6, b6, d6 et e6, et leurs pièces derrière eux. Ils ont moins d'espace, mais leur position n'a pas de [[trou]] : de a5 à f5, chaque case est tenue par un pion. **Comment le jouer** avec les Noirs : attendre, regrouper les pièces, puis frapper par une [[rupture]], …b5 ou …d5, au moment où elle est assez soutenue. Avec les Blancs : empêcher ces ruptures, et chercher à l'aile roi. Stockfish juge la position égale.
 :::
 
 **Les structures que tu connais déjà.** Le pion dame isolé, les pions pendants, les pions doublés, le pion arriéré de la sicilienne, les chaînes de l'Est-indienne et de la française, les majorités : ce sont aussi des structures types. Pour chacune, la même question vaut : où sont les faiblesses, quelles ruptures sont possibles, et de quel côté chaque camp doit-il jouer ? Les modules précédents y ont répondu ; ce module en ajoute trois à ta carte.
@@ -282,7 +282,7 @@ Pourquoi le hérisson a-t-il reçu ce nom ?
 ::: qcm reponse="c"
 Face à l'étau Maróczy, quelle case les Noirs cherchent-ils souvent pour un cavalier ?
 - [a] h5, au bord, d'où il surveille f4
-- [b] e5, attaquée par aucun pion
+- [b] d5, en plein centre, sous le feu des pions c4 et e4
 - [c] c5
 > En c5, le cavalier vise e4 et b3 ; …a5 l'empêche d'être chassé par b4.
 :::

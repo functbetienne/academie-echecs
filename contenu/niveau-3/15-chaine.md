@@ -25,7 +25,7 @@ Où Nimzowitsch conseille-t-il d'attaquer une chaîne de pions ?
 # Théorie
 
 ::: position fen="r1bq1rk1/pp1n1pbp/3p1np1/3Pp3/4P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 12" cases="e4,d6"
-**Quoi.** Une chaîne de pions, ce sont des pions d'un même camp alignés en diagonale, chacun protégeant le suivant. Ici, deux chaînes se font face. La chaîne blanche **e4-d5** : le pion e4 protège d5. La chaîne noire **d6-e5** : le pion d6 protège e5. Le pion le plus avancé s'appelle la **tête** (d5 pour les Blancs, e5 pour les Noirs) ; le pion le plus en arrière, la **base** (e4 et d6, en surbrillance). Les pions c ont disparu des deux côtés : aucune colonne voisine ne peut plus fournir de protecteur aux bases.
+**Quoi.** Une chaîne de pions, ce sont des pions d'un même camp alignés en diagonale, chacun protégeant le suivant. Ici, deux chaînes se font face. La chaîne blanche **e4-d5** : le pion e4 protège d5. La chaîne noire **d6-e5** : le pion d6 protège e5. Le pion le plus avancé s'appelle la **tête** (d5 pour les Blancs, e5 pour les Noirs) ; le pion le plus en arrière, la **base** (e4 et d6, en surbrillance). Les pions c ont disparu des deux côtés : plus aucun pion c ne peut venir protéger la base d6.
 :::
 
 ::: position fen="r1bq1rk1/pp4bp/1n1p2p1/3Pp3/8/5N2/PP2BPPP/R1BQ1RK1 w - - 0 14" cases="d5" fleches="b6d5"
@@ -133,15 +133,15 @@ Les Noirs ont mordu à l'appât. Gagne la dame.
 # Limites
 
 ::: position fen="r1b1kbnr/pp3ppp/1qn1p3/3pP3/2pP4/P1P2N2/1P3PPP/RNBQKB1R w KQkq - 0 7" cases="d4" eval="="
-**Quand la base n'est plus attaquable.** Ici, les Noirs ont poussé …c4 au lieu de prendre en d4. Plus aucun pion noir ne peut toucher la base d4 : la chaîne blanche respire. En échange, les Noirs gagnent de l'espace à l'aile dame : le pion c4 contrôle b3 et d3. Stockfish juge la position égale. Mais le plan change : sans rupture contre la base, il faudra chercher une autre cible.
+**Quand la base n'est plus attaquable.** Ici, les Noirs ont poussé …c4 au lieu de prendre en d4. La chaîne blanche s'étend maintenant de b2 à e5 : sa vraie base, b2, est hors d'atteinte, et plus aucun pion noir ne peut toucher d4. La chaîne respire. En échange, les Noirs gagnent de l'espace à l'aile dame : le pion c4 contrôle b3 et d3. Stockfish juge la position égale. Mais le plan change : sans rupture contre la base, il faudra chercher une autre cible.
 :::
 
 ::: position fen="r1bqkb1r/pp1n2pp/2n1pp2/3pP3/3P4/3B4/PP1NNPPP/R1BQK2R w KQkq - 0 9" cases="e5" fleches="f6e5" eval="="
-**Attaquer la tête.** La règle de Nimzowitsch n'est pas une loi. Dans cette française Tarrasch, les Noirs ont joué …f6 contre la tête e5. Ce coup ouvre la colonne *f* pour la tour noire et libère les pièces, mais si les pions s'échangent en f6, le pion e6 n'aura plus de pion pour le protéger. C'est un plan courant, et Stockfish juge la position égale. Attaquer la base est souvent le plus fort ; attaquer la tête est parfois le plus simple. Les deux se comptent.
+**Attaquer la tête.** La règle de Nimzowitsch n'est pas une loi. Dans cette française Tarrasch, les Noirs ont joué …f6 contre la tête e5. Ce coup ouvre la colonne *f* pour la tour noire et libère les pièces, mais il laisse le pion e6 sans aucun pion pour le protéger : après l'échange en f6, ce pion deviendra une cible. C'est un plan courant, et Stockfish juge la position égale. Attaquer la base est souvent le plus fort ; attaquer la tête est parfois le plus simple. Les deux se comptent.
 :::
 
 ::: qcm reponse="b"
-Les Noirs ont poussé …c4 et ne peuvent plus attaquer la base d4 avec un pion. Que font-ils le plus souvent ?
+Les Noirs ont poussé …c4 : la base de la chaîne blanche est désormais b2, hors d'atteinte, et aucun pion noir ne peut plus toucher d4. Que font-ils le plus souvent ?
 - [a] Ils attendent que les Blancs poussent d'eux-mêmes leur pion d4
 - [b] Ils cherchent une autre rupture, par exemple …f6 contre la tête e5
 - [c] Ils abandonnent toute idée de jouer au centre
@@ -150,7 +150,7 @@ Les Noirs ont poussé …c4 et ne peuvent plus attaquer la base d4 avec un pion.
 
 # Évaluation
 
-::: coup fen="r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2N1B1N1/PP2BPPP/R2Q1RK1 b - - 0 13" solution="f5f4"
+::: coup fen="r2q1rk1/pppbn1bp/3p1np1/3Ppp2/2P1P3/2N1B1N1/PPQ1BPPP/R4RK1 b - - 5 13" solution="f5f4"
 Tu as les Noirs. Ton pion f peut allonger ta chaîne vers l'aile roi. Gagne du matériel.
 > Indice : regarde les deux pièces blanches qui se tiennent en e3 et en g3.
 :::

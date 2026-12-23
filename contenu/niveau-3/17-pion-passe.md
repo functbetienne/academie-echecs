@@ -41,7 +41,7 @@ Quelle pièce Nimzowitsch jugeait-il la meilleure pour bloquer un pion passé ?
 :::
 
 ::: position fen="r1bq1rk1/pp2bppp/2n5/2p5/2PpP3/3N1B2/PP3PPP/R1BQ1RK1 b - - 0 12" cases="d4,d3" eval="="
-**Comment le combattre.** Change de camp : ici, c'est le pion noir d4 qui est passé et protégé, et c'est toi, avec les Blancs, qui dois l'arrêter. Le cavalier d3 bloque la case devant lui. Il y est parfait : de d3, il attaque c5 et vise b4, e5 et f4 ; aucun pion noir ne peut le chasser, puisque le pion c5 ne peut plus aller en c4 et qu'il n'y a plus de pion e noir. Un cavalier bloqueur reste actif ; une dame ou une tour à sa place deviendraient passives. **Quand ça ne marche pas** : un bloqueur solide arrête tout. Tant que le cavalier d3 tient, le pion d4 n'est qu'un pion de plus à garder, et Stockfish juge la position égale.
+**Comment le combattre.** Change de camp : ici, c'est le pion noir d4 qui est passé et protégé, et ce sont les Blancs qui doivent l'arrêter. Le cavalier d3 bloque la case devant lui. Il y est parfait : de d3, il attaque c5 et vise b4, e5 et f4 ; aucun pion noir ne peut le chasser, puisque le pion c5 ne peut plus aller en c4 et qu'il n'y a plus de pion e noir. Un cavalier bloqueur reste actif ; une dame ou une tour à sa place deviendraient passives. **Quand ça ne marche pas** : un bloqueur solide arrête tout. Tant que le cavalier d3 tient, le pion d4 n'est qu'un pion de plus à garder, et Stockfish juge la position égale.
 :::
 
 ::: qcm reponse="a" fen="r1bq1rk1/pp3ppp/3n1b2/2pPp3/2P5/2N5/PP2BPPP/R1BQ1RK1 w - - 0 12"
@@ -56,7 +56,7 @@ Pourquoi le pion d5 est-il un pion passé protégé ?
 
 ::: ligne fen="2r1r1k1/pp3ppp/3P4/8/8/8/PP3PPP/3R1RK1 w - - 0 1" coups="d6d7 h7h6 d7c8q e8c8"
 **Le pion qui fourchette.** Les Blancs ont un pion de plus : leur pion passé d6, soutenu par la tour d1, derrière lui comme le veut la règle de Tarrasch. Regarde ce qu'il fait quand il avance.
-- Le pion avance en d7 et attaque à la fois les tours c8 et e8. La tour d1 le protège : aucune tour noire ne peut le prendre.
+- Le pion avance en d7 et attaque à la fois les tours c8 et e8. Aucune tour noire ne peut le prendre : il n'est ni sur leur colonne ni sur leur rangée. La tour d1 le protégera si une tour vient en d8.
 - Les Noirs ne peuvent sauver les deux tours. Ils donnent de l'air à leur roi.
 - Le pion prend la tour c8 et devient dame.
 - La tour e8 reprend la nouvelle dame. Bilan : un pion contre une tour.
@@ -67,11 +67,11 @@ Pourquoi le pion d5 est-il un pion passé protégé ?
 :::
 
 ::: qcm reponse="c" fen="2r3k1/pp3pp1/7p/8/8/8/PP3PPP/3R1RK1 w - - 0 3"
-Pourquoi les tours noires n'ont-elles pas pu prendre le pion d7 ?
-- [a] Parce qu'un pion sur la septième rangée ne peut jamais être pris
-- [b] Parce que le roi blanc le protégeait
-- [c] La tour d1, derrière lui, le protégeait
-> La tour derrière le pion passé le soutient jusqu'au bout de son chemin.
+Pourquoi les Noirs n'ont-ils pas pu sauver leurs deux tours ?
+- [a] Parce que leur roi était en échec et devait d'abord se mettre à l'abri
+- [b] Parce que la tour blanche d1 attaquait déjà la tour e8 depuis le début
+- [c] Le pion d7 attaquait les deux, et aucune ne pouvait le prendre
+> Un pion qui attaque deux pièces à la fois fait une fourchette. La tour d1, derrière lui, l'a poussé jusque-là.
 :::
 
 # Exercices
@@ -113,7 +113,7 @@ Pourquoi une dame est-elle un mauvais bloqueur ?
 :::
 
 ::: position fen="2r3k1/pp1r1ppp/3P4/2p1n3/2P5/2N5/PP3PPP/2R1R1K1 b - - 1 22" cases="d3,c1,e1" fleches="e5d3"
-**La tour qui quitte son poste.** Les Blancs avaient une tour derrière leur pion passé d6. Ils viennent de la déplacer en e1. Non seulement le pion a perdu son soutien, mais la case d3 est maintenant un piège : le cavalier e5 y attaquerait les deux tours blanches à la fois.
+**La tour qui quitte son poste.** Les Blancs avaient une tour derrière leur pion passé d6. Ils ont un pion de plus, ce pion d6, et viennent de déplacer cette tour en e1. Non seulement le pion a perdu son soutien, mais la case d3 est maintenant un piège : le cavalier e5 y attaquerait les deux tours blanches à la fois.
 :::
 
 ::: coup fen="2r3k1/pp1r1ppp/3P4/2p1n3/2P5/2N5/PP3PPP/2R1R1K1 b - - 1 22" solution="e5d3"
@@ -143,7 +143,7 @@ Un pion passé est-il toujours un avantage ?
 
 ::: coup fen="8/pp3ppp/8/PPPk4/8/3K4/6PP/8 w - - 0 1" solution="c5c6"
 Finale de pions, matériel égal. Crée un pion passé qui ira à dame avant tout le monde.
-> Indice : une percée. Si un pion noir prend, un autre pion blanc prend à son tour.
+> Indice : une [[percee|percée]]. Si un pion noir prend, pousse le pion voisin.
 :::
 
 ::: coup fen="3r2k1/pp1r1ppp/3P4/2p5/2P1N3/8/PP3PPP/3R2K1 b - - 0 24" solution="f7f5"
@@ -156,8 +156,8 @@ Matériel égal. Ton pion b6 est passé. Trouve le coup qui gagne.
 > Indice : ensuite, ta tour rejoindra la huitième rangée par la colonne c.
 :::
 
-::: coup fen="r1nq1rk1/pp1b1ppp/5b2/2pPp3/2P5/2N5/PP2BPPP/R1BQ1RK1 b - - 0 13" solution="c8d6" moteur="plan"
-Tu as les Noirs. Bloque le pion passé d5 avec ton cavalier.
+::: coup fen="3r1nk1/pp1b2pp/2p5/3pP3/3P4/3B1N2/PP4PP/5RK1 b - - 0 20" solution="f8e6" moteur="plan"
+Tu as les Noirs. Le pion blanc e5 est passé, protégé par d4. Bloque-le avec ton cavalier.
 :::
 
 ::: qcm reponse="c"

@@ -134,7 +134,7 @@ Les Noirs ont une avance de développement, les Blancs un pion de plus. Qui doit
 :::
 
 ::: position fen="r1bq1rk1/pp1nbppp/1np1p3/3pP3/3P1P2/2PB1N2/PP4PP/RNBQ1RK1 w - - 0 10" fleches="d3h7" eval="+-"
-**Oublier un élément.** L'erreur inverse : faire une belle revue de la structure et de l'espace, et oublier le roi. Ici, les Noirs ont bloqué le centre, mais aucun cavalier noir n'est en f6 : personne ne défend h7. Le fou d3 vise h7, le cavalier f3 peut sauter en g5. Les Blancs sont nettement mieux, et la raison n'est pas l'espace : c'est le roi noir, laissé seul.
+**Oublier un élément.** L'erreur inverse : faire une belle revue de la structure et de l'espace, et oublier le roi. Ici, les Noirs ont bloqué le centre, mais aucun cavalier noir n'est en f6 pour défendre h7 : seul le roi le garde. Le fou d3 vise h7, le cavalier f3 peut sauter en g5. Les Blancs sont nettement mieux, et la raison n'est pas l'espace : c'est le roi noir, laissé seul.
 :::
 
 ::: qcm reponse="a" fen="r1b1k1nr/pppp1ppp/2n3q1/b3P3/2B5/1QN2N2/P4PPP/R1B2RK1 b kq - 0 10"
@@ -184,7 +184,7 @@ Les Noirs ont poussé leur pion f et menacent f2. Profite de la diagonale qui m�
 :::
 
 ::: coup fen="r1bq1rk1/pp1n1ppp/2pb1n2/8/3PP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 0 8" solution="e4e5"
-Les Noirs ont placé deux pièces côte à côte sur la sixième rangée. Gagne de l'espace et du matériel d'un seul coup.
+Les Noirs ont placé deux pièces sur la sixième rangée, en d6 et en f6. Gagne de l'espace et du matériel d'un seul coup.
 > Indice : un pion attaque deux pièces à la fois.
 :::
 
@@ -308,7 +308,7 @@ Lequel de ces éléments change le plus lentement ?
 Dans le gambit Evans vu dans les Pièges, que doivent faire les Noirs pour tenir ?
 - [a] Gagner un troisième pion le plus vite possible
 - [b] Finir leur développement et mettre leur roi à l'abri
-- [c] Échanger leur fou contre le cavalier c3, puis prendre le pion e5
+- [c] Lancer leurs pions de l'aile roi, le roi resté au centre
 > Avec deux pions de plus, le seul danger est dynamique : on sort ses pièces et on roque.
 :::
 

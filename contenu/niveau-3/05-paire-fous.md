@@ -8,7 +8,7 @@ ordre: 5
 Chaque fou, seul, est un demi-roi : il règne sur une couleur et ignore l'autre. Mais réunis, les deux fous forment un couple étrange et parfait. L'un tient les cases blanches, l'autre les noires ; ensemble, ils ne laissent aucune case dans l'ombre. Chacun possède ce qui manque à l'autre, comme les deux moitiés d'un même sceau.
 
 ::: position fen="4k3/8/8/8/8/2B2B2/8/4K3 w - - 0 1" cases="c3,f3"
-Au XIXᵉ siècle, **Wilhelm Steinitz** est l'un des premiers à le dire haut et fort : la [[paire-de-fous|paire de fous]] est un avantage, aussi réel qu'un pion de plus, même s'il ne se voit pas au premier regard. On sourit de cet entêtement. Steinitz échange ses cavaliers, garde ses fous, et attend que la position s'ouvre. Souvent, elle s'ouvre ; et ses fous balaient alors l'échiquier.
+Au XIXᵉ siècle, **Wilhelm Steinitz** est l'un des premiers à le dire haut et fort : la [[paire-de-fous|paire de fous]] est un avantage, aussi réel qu'un pion de plus, même s'il ne se voit pas au premier regard. On sourit de cet entêtement. Steinitz préfère souvent garder ses fous et échanger ses cavaliers, puis attendre que la position s'ouvre. Souvent, elle s'ouvre ; et ses fous balaient alors l'échiquier.
 :::
 
 ::: position fen="4k3/pp3ppp/2p1bn2/8/8/2B1PB2/PP3PPP/4K3 w - - 0 25" cases="c3,f3,e6,f6" eval="="
@@ -25,7 +25,7 @@ Combien vaut à peu près la paire de fous, selon les études modernes ?
 # Théorie
 
 ::: position fen="4k3/pp3ppp/2p1bn2/8/8/2B1PB2/PP3PPP/4K3 w - - 0 25" cases="c3,f3" eval="="
-**Quoi.** On a la paire de fous quand on a gardé ses deux fous et que l'adversaire en a perdu un, contre un cavalier. **Pourquoi c'est un avantage** : les deux fous se complètent. Un fou seul laisse l'autre couleur sans défense, et l'adversaire y installe ses pièces ; deux fous couvrent tout. Ici, le fou c3 tient la grande diagonale noire, le fou f3 la grande diagonale blanche ; le fou f3 enlève déjà au cavalier f6 les cases d5, e4 et g4. Le plus est réel, mais petit : la position reste égale.
+**Quoi.** On a la paire de fous quand on a encore ses deux fous et que l'adversaire n'en a plus qu'un, ou plus du tout : il a des cavaliers à la place. **Pourquoi c'est un avantage** : les deux fous se complètent. Un fou seul laisse l'autre couleur sans défense, et l'adversaire y installe ses pièces ; deux fous couvrent tout. Ici, le fou c3 tient la grande diagonale noire, le fou f3 la grande diagonale blanche ; le fou f3 enlève déjà au cavalier f6 les cases d5, e4 et g4. Le plus est réel, mais petit : la position reste égale.
 :::
 
 ::: position fen="r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9" cases="c8,f8" eval="="
@@ -126,7 +126,7 @@ Les Noirs ont la paire de fous, et pourtant la position est égale. Pourquoi ?
 :::
 
 ::: coup fen="rnbq1rk1/ppp1bppp/4p3/3p3n/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7" solution="f4e5" moteur="plan"
-Le cavalier h5 attaque ton fou f4. Recule-le sur une case où le cavalier ne pourra pas le prendre.
+Le cavalier h5 attaque ton fou f4. Recule-le au centre, sur une case où le cavalier ne pourra pas le prendre.
 > Indice : en g3, il serait pris ; cherche plus loin, au centre.
 :::
 
@@ -137,7 +137,7 @@ Le cavalier h5 attaque ton fou f4. Recule-le sur une case où le cavalier ne pou
 :::
 
 ::: position fen="8/5pk1/6p1/4b2p/4P2P/5BP1/5PK1/8 w - - 0 40" eval="="
-**Après un échange de fous.** Si un fou de la paire s'échange contre le fou adverse de même couleur, il reste des fous de couleurs opposées. En finale, ils annulent souvent même avec un pion de moins, comme ici. Un camp qui défend une finale difficile cherche parfois justement cet échange.
+**Quand il ne reste qu'un fou de chaque côté.** Si les cavaliers disparaissent et qu'il ne reste à chaque camp qu'un fou, l'un de cases blanches, l'autre de cases noires, ce sont des fous de couleurs opposées. En finale, ils annulent souvent même avec un pion de moins, comme ici. Un camp qui défend une finale difficile cherche parfois justement à y arriver.
 :::
 
 ::: qcm reponse="c"

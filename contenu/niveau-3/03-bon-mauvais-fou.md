@@ -5,18 +5,18 @@ ordre: 3
 ---
 # Histoire
 
-De toutes les pièces, le fou est la seule à porter une condamnation à vie. Le cavalier saute d'une couleur à l'autre, la tour et la dame vont partout, le roi lui-même change de couleur à chaque pas. Le fou, lui, naît sur une couleur et y meurt. Trente-deux cases lui sont promises ; les trente-deux autres lui seront à jamais interdites.
+De toutes les pièces, le fou est la seule à rester fidèle à une couleur. Le cavalier saute d'une couleur à l'autre, la tour et la dame vont partout, le roi lui-même change de couleur à chaque pas droit. Le fou, lui, commence la partie sur une couleur et la finit sur la même. Trente-deux cases lui sont promises ; les trente-deux autres lui resteront toujours étrangères.
 
 ::: position fen="4k3/8/8/8/3B4/8/8/4K3 w - - 0 1" cases="a1,b2,c3,e5,f6,g7,h8,a7,b6,c5,e3,f2,g1"
-Les joueurs ont longtemps vu là une simple curiosité. Puis, à mesure que l'on apprend à jouer avec les pions, on comprend que cette prison a une conséquence redoutable : si tes propres pions s'installent sur les cases de ton fou, ils lui ferment les routes. Les manuels classiques en tirent une règle, enseignée depuis plus d'un siècle : **place tes pions sur la couleur que ton fou ne peut pas atteindre**. Il gardera ses [[diagonale|diagonales]] libres, et tes pions tiendront les cases qu'il ne voit pas.
+Les joueurs ont longtemps vu là une simple curiosité. Puis, à mesure que l'on apprend à jouer avec les pions, on comprend que cette fidélité a une conséquence redoutable : si tes propres pions s'installent sur les cases de ton fou, ils lui ferment les routes. Les manuels classiques en tirent une règle, enseignée depuis plus d'un siècle : **place tes pions sur la couleur que ton fou ne peut pas atteindre**. Il gardera ses [[diagonale|diagonales]] libres, et tes pions tiendront les cases qu'il ne voit pas.
 :::
 
 ::: position fen="r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P1P2/2P2N2/PP1NB1PP/R1BQ1RK1 w - - 0 10" cases="c8,d5,e6"
-La défense française, jouée par des générations de champions, porte cette règle comme une cicatrice. Ses pions e6 et d5 sont sur des cases blanches, et le fou c8, fou de cases blanches, reste derrière eux comme derrière une grille. On l'appelle depuis longtemps le [[mauvais-fou|mauvais fou]] de la Française. Ses partisans le savent et la jouent quand même : ils ont leurs raisons, que tu verras dans les Limites.
+La défense française, jouée par des générations de champions, porte cette règle comme une marque de naissance. Ses pions e6 et d5 sont sur des cases blanches, et le fou c8, fou de cases blanches, reste derrière eux comme derrière une grille. On l'appelle depuis longtemps le [[mauvais-fou|mauvais fou]] de la Française. Ses partisans le savent et la jouent quand même : ils ont leurs raisons, que tu verras dans les Limites.
 :::
 
 ::: position fen="4k3/8/8/8/3B4/8/8/4K3 w - - 0 1"
-Car l'histoire a un dernier chapitre. À la fin du XXᵉ siècle, un grand maître roumain, **Mihai Suba**, résume en une phrase ce que les forts joueurs avaient fini par remarquer : les mauvais fous protègent les bons pions. Le fou que l'on dit mauvais est souvent celui qui défend tout. La règle classique reste vraie ; elle n'est simplement pas toute la vérité.
+Car l'histoire a un dernier chapitre. Vers 1990, un grand maître roumain, **Mihai Suba**, résume en une phrase ce que les forts joueurs avaient fini par remarquer : les mauvais fous protègent les bons pions. Le fou que l'on dit mauvais est souvent celui qui défend tout. La règle classique reste vraie ; elle n'est simplement pas toute la vérité.
 :::
 
 ::: qcm reponse="c"
@@ -33,7 +33,7 @@ Pourquoi un fou peut-il être gêné par ses propres pions ?
 :::
 
 ::: position fen="2r5/p2bkp1p/4p1p1/1pNpP3/1P1P1P2/P5P1/5K1P/2R5 w - - 0 30" cases="b5,d5,e6,f7,g6,h7" eval="+="
-**Pourquoi c'est grave.** Un fou attaque et défend sur sa couleur. Si ses pions occupent ces cases, il perd deux fois. D'abord, il a moins de cases pour bouger. Ensuite, les cases de l'autre couleur ne sont tenues par personne : ici, d4, c5, e5, f4 sont noires, et aucun pion noir, aucun fou noir ne peut les disputer. Le cavalier blanc s'est installé en c5, un [[avant-poste]] au cœur de ces trous, et le fou d7 ne peut que garder ses pions. Les Blancs sont mieux.
+**Pourquoi c'est grave.** Un fou attaque et défend sur sa couleur. Si ses pions occupent ces cases, il perd deux fois. D'abord, il a moins de cases pour bouger. Ensuite, les cases de l'autre couleur dans son propre camp restent sans gardien : ici, c5, b6 et d6 sont noires, aucun pion noir ne pourra plus jamais les protéger, et le fou d7 ne les voit pas. Le cavalier blanc s'est installé en c5, un [[avant-poste]] au cœur de ces trous, et le fou d7 ne peut que garder ses pions. Les Blancs sont mieux.
 :::
 
 ::: position fen="rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5" cases="f5" eval="="
@@ -51,7 +51,7 @@ Et pour l'adversaire, l'inverse : **fixe** ses pions sur la couleur de son fou, 
 :::
 
 ::: position fen="rnbqk2r/pppnbppp/4p3/3pP1B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 1 6" fleches="g5e7" cases="d4,e5"
-**Le même problème chez les Blancs.** Dans cette française classique, les pions blancs d4 et e5 sont sur des cases noires : le fou g5, fou de cases noires, est le mauvais fou des Blancs. Les Blancs l'échangent contre le fou e7 noir, qui est le bon fou des Noirs. Un échange qui débarrasse un camp de sa plus mauvaise pièce et l'autre de sa meilleure est presque toujours bon.
+**Choisir les fous qui restent.** Dans cette française classique, les pions blancs d4 et e5 sont sur des cases noires. Le fou g5, sorti devant la chaîne, est actif ; mais une fois la chaîne fermée, un fou de cases noires aurait peu d'avenir dans le camp blanc. Les Blancs l'échangent contre le fou e7 noir, le **bon** fou des Noirs. Ce qui compte, ce sont les fous qui restent : aux Blancs le bon fou f1, aux Noirs le mauvais fou c8.
 :::
 
 ::: position fen="8/p2bkp1p/4p1p1/1p1pP3/1P1P1P2/P2B2P1/5K1P/8 w - - 0 30" cases="b5,d5" eval="="
@@ -81,8 +81,8 @@ Quand dit-on qu'un fou est mauvais ?
 :::
 
 ::: ligne fen="rnbqk2r/pppnbppp/4p3/3pP1B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 1 6" coups="g5e7 d8e7 f2f4"
-**Échanger son mauvais fou.** Dans la française classique, les Blancs appliquent le deuxième remède.
-- Le mauvais fou blanc prend le bon fou noir.
+**Choisir les fous qui restent.** Dans la française classique, les Blancs appliquent une variante du deuxième remède.
+- Le fou g5 prend le bon fou noir, avant que la chaîne ne se referme sur lui.
 - La dame reprend.
 - Les Blancs renforcent leur chaîne d4-e5. Il leur reste le bon fou f1 ; il reste aux Noirs le mauvais fou c8.
 :::
@@ -107,7 +107,7 @@ Tu as les Noirs. Tu joueras bientôt …e6. Avant, sors ton fou c8 devant ta fut
 :::
 
 ::: coup fen="rnbqk2r/pppnbppp/4p3/3pP1B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 1 6" solution="g5e7" moteur="plan"
-Tes pions d4 et e5 sont sur des cases noires. Échange ton mauvais fou contre le bon fou noir.
+Tes pions d4 et e5 sont sur des cases noires. Échange ton fou de cases noires contre le bon fou noir : il te restera ton bon fou f1, et aux Noirs leur mauvais fou c8.
 > Indice : le fou g5 prend en e7.
 :::
 
@@ -270,8 +270,8 @@ Tu as les Noirs. Dans ce Stonewall, ton fou c8 est enfermé derrière d5 et e6. 
 :::
 
 ::: coup fen="r1b2rk1/pp1nqppp/2p1p3/8/2BP4/2R1PN2/PP3PPP/3Q1RK1 b - - 0 12" solution="e6e5" moteur="plan"
-Tu as les Noirs. Ton fou c8 étouffe derrière le pion e6. Change la structure pour lui ouvrir une diagonale.
-> Indice : le pion e avance.
+Tu as les Noirs. Ton fou c8 étouffe derrière le pion e6. Change la structure : avance ce pion, et la diagonale c8-h3 s'ouvrira dès que ton cavalier d7 aura bougé.
+> Indice : le pion e avance de deux cases.
 :::
 
 ::: qcm reponse="b"
@@ -279,7 +279,7 @@ Tu as les Noirs. Ton fou c8 étouffe derrière le pion e6. Change la structure p
 - [a] Philidor
 - [b] Mihai Suba
 - [c] Steinitz
-> Un grand maître roumain de la fin du XXᵉ siècle, qui nuançait la règle classique.
+> Un grand maître roumain qui, vers 1990, nuançait la règle classique.
 :::
 
 ::: qcm reponse="d"
@@ -293,10 +293,10 @@ Quelle règle classique permet d'éviter un mauvais fou ?
 
 ::: qcm reponse="a"
 Dans la française classique, pourquoi les Blancs jouent-ils Fxe7 ?
-- [a] Pour échanger leur mauvais fou contre le bon fou noir
+- [a] Pour éliminer le bon fou noir et garder leur bon fou f1 contre le mauvais fou c8
 - [b] Pour gagner un pion
 - [c] Parce que le fou g5 était attaqué par un pion
-> Les pions d4 et e5 sont sur des cases noires : le fou g5 est le mauvais fou des Blancs.
+> Après l'échange, les Blancs ont le bon fou f1 (leurs pions sont sur cases noires), les Noirs le mauvais fou c8 (leurs pions sont sur cases blanches).
 :::
 
 ::: qcm reponse="c"

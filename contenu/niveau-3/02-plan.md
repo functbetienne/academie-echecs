@@ -5,7 +5,7 @@ ordre: 2
 ---
 # Histoire
 
-Londres, 1749. Un jeune Français de vingt-deux ans publie un petit livre au titre modeste, *L'Analyse du jeu des échecs*. Il s'appelle **François-André Danican Philidor**. Le jour, il compose de la musique ; le soir, au café, il bat tout le monde. Ses contemporains ne savent pas s'ils doivent l'admirer pour ses opéras ou pour ses parties.
+Londres, 1749. Un jeune Français de vingt-deux ans publie un petit livre au titre modeste, *L'Analyse du jeu des échecs*. Il s'appelle **François-André Danican Philidor**. Musicien autant que joueur, il passe ses soirées au café, où il bat tout le monde. Plus tard, l'Europe hésitera à le célébrer pour sa musique ou pour ses parties.
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a2,b2,c2,d2,e2,f2,g2,h2,a7,b7,c7,d7,e7,f7,g7,h7"
 Dans ce livre, une formule traverse les siècles : **les pions sont l'âme des échecs**. À une époque où l'on ne voit dans les pions que du menu fretin à sacrifier en route vers le roi, Philidor affirme le contraire. Ce sont eux qui décident où les pièces doivent aller, où l'on attaque, où l'on se défend. Les pièces brillent ; les pions, eux, commandent.
@@ -45,8 +45,8 @@ Un [[plan]], c'est **un but et un chemin**. Le but vient du jugement : la plus g
 Stockfish juge la position égale : chaque camp a sa cible.
 :::
 
-::: position fen="r1bqkb1r/5p1p/p1np1p2/1p2p3/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 10" cases="a3,d5" fleches="c2c3,c3d5" eval="="
-**La plus mauvaise pièce.** Dans cette sicilienne Svechnikov, le cavalier a3 est au bord, sans avenir immédiat : c'est la pire pièce blanche. Le plan blanc la ramène vers le centre : le pion c2 avancera en c3 pour lui libérer la case c2, puis le cavalier viendra en c2 et en e3, d'où il surveille d5. **Pourquoi c'est si efficace** : une pièce mal placée, c'est une pièce en moins. L'améliorer vaut souvent mieux que d'ajouter une menace avec une pièce déjà active. Stockfish juge la position égale.
+::: position fen="r1bqkb1r/5p1p/p1np1p2/1p2p3/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 10" cases="a3,d5" fleches="c3d5,c2c3" eval="="
+**La plus mauvaise pièce.** Dans cette sicilienne Svechnikov, le cavalier a3 est au bord, sans avenir immédiat : c'est la pire pièce blanche. Le plan blanc la ramène vers le centre : d'abord Cd5, qui occupe la case clé ; puis le pion c2 avancera pour libérer la case c2, et le cavalier a3 viendra en c2 et en e3, d'où il soutient d5. **Pourquoi c'est si efficace** : une pièce mal placée, c'est une pièce en moins. L'améliorer vaut souvent mieux que d'ajouter une menace avec une pièce déjà active. Stockfish juge la position égale.
 :::
 
 ::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9"
@@ -175,9 +175,9 @@ Ta tour a pris la colonne ouverte. Finis le travail.
 > Indice : regarde la dernière rangée.
 :::
 
-::: coup fen="r1bqkb1r/5p1p/p1np4/1p1Npp2/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 0 11" solution="c2c3" moteur="plan"
+::: coup fen="r1bqkb1r/5p1p/p1np4/1p1Npp2/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 0 11" solution="c2c3|c2c4" moteur="plan"
 Ton cavalier a3 est ta plus mauvaise pièce. Prépare son retour vers le centre par la case c2.
-> Indice : libère la case c2 avec ton pion.
+> Indice : libère la case c2 en avançant ton pion c.
 :::
 
 ::: coup fen="r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 7 11" solution="a1b1" moteur="plan"

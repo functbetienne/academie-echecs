@@ -34,8 +34,8 @@ Sur quoi Steinitz et Tchigorine s'opposaient-ils ?
 **Le fou aime les [[position-ouverte|positions ouvertes]] et les pions sur les deux ailes.** Ici, [[finale]] fou contre cavalier, pions sur les deux ailes. Les pions noirs a5, b6, f6, g5 et h6 sont tous sur des cases noires, la couleur du fou e3 : ce sont des cibles. Le fou les attaque d'une aile à l'autre ; le cavalier ne peut pas défendre partout. Les Blancs sont mieux.
 :::
 
-::: position fen="8/1p3kbp/p2p2p1/2pPp3/2P1P3/1P1N2P1/P4PKP/8 w - - 0 35" cases="c5,d6,e5,g7" eval="+-"
-**Le cavalier aime les positions fermées et les points d'appui.** Ici, le centre est bloqué. Les pions noirs c5, d6 et e5 sont sur les cases noires du fou g7 : il ne voit que ses propres pions. Le cavalier d3, lui, saute par-dessus la chaîne et visera les pions noirs, sur toutes les couleurs. **Pourquoi** : dans une position fermée, la longue portée du fou ne sert à rien, car ses lignes sont bouchées ; le saut du cavalier, lui, ne craint aucun mur. Les Blancs sont gagnants.
+::: position fen="2r5/p2bkp1p/4p1p1/1pNpP3/1P1P1P2/P5P1/5K1P/2R5 w - - 0 30" cases="c5,b5,d5,e6" eval="+="
+**Le cavalier aime les positions fermées et les points d'appui.** Ici, le matériel est égal et le centre est bloqué par d4-e5 contre d5-e6. Les pions noirs b5, d5 et e6 sont sur les cases blanches du fou d7 : il ne voit que ses propres pions. Le cavalier c5, lui, est planté sur une case noire que rien ne peut lui disputer, et il attaque sur toutes les couleurs. **Pourquoi** : dans une position fermée, la longue portée du fou ne sert à rien, car ses lignes sont bouchées ; le saut du cavalier, lui, ne craint aucun mur. Les Blancs sont mieux.
 :::
 
 ::: position fen="8/3n4/1p1k1p1p/p5p1/P2K2P1/1P1B1P1P/8/8 w - - 0 40" cases="a4,b3,f3,g4,h3" eval="="
@@ -212,7 +212,7 @@ Tu as le cavalier contre un fou. Quelle structure cherches-tu ?
 **Le fou** aime les positions ouvertes, les pions sur les deux ailes et les cibles sur sa couleur. Ici, il attaque d'une aile à l'autre ce que le cavalier ne peut défendre.
 :::
 
-::: position fen="8/1p3kbp/p2p2p1/2pPp3/2P1P3/1P1N2P1/P4PKP/8 w - - 0 35" cases="c5,d6,e5"
+::: position fen="2r5/p2bkp1p/4p1p1/1pNpP3/1P1P1P2/P5P1/5K1P/2R5 w - - 0 30" cases="c5,d5,e6"
 **Le cavalier** aime les positions fermées et les avant-postes. Le centre bloqué rend la longue portée du fou inutile ; le cavalier saute par-dessus.
 :::
 
@@ -227,7 +227,7 @@ Tu as le cavalier contre un fou. Quelle structure cherches-tu ?
 # Bonus
 
 ::: coup fen="8/1p3kbp/p2p2p1/2pPp3/2P1P3/1P1N2P1/P4PKP/8 w - - 0 35" solution="f2f4" moteur="plan"
-Le fou noir est enfermé. Ouvre l'aile roi avec ton pion f pour créer une deuxième cible.
+Tu as un pion de plus, et le fou noir est enfermé derrière ses pions c5, d6 et e5. Ouvre l'aile roi en poussant ton pion f de deux cases, pour créer une deuxième cible.
 :::
 
 ::: coup fen="8/3n4/1p1k1p1p/p5p1/P2K2P1/1P2BP1P/8/8 w - - 0 40" solution="d4c4" moteur="plan"
@@ -263,7 +263,7 @@ Combien de cases contrôle un cavalier au centre, et dans un coin ?
 - [a] Quatre et deux
 - [b] Huit et deux
 - [c] Huit et quatre
-> Au centre, huit cases ; au bord, quatre ou six ; dans un coin, deux.
+> Au centre, huit cases ; au bord, quatre au plus ; dans un coin, deux.
 :::
 
 ::: qcm reponse="d"

@@ -341,3 +341,19 @@ Deux pions côte à côte (souvent en c4 et d4, ou en c5 et d5), sans pion de le
 ## Complexe de cases faibles
 
 Plusieurs cases faibles de la même couleur, voisines les unes des autres, qu'aucun pion ne peut plus garder. Il naît souvent quand un camp perd le fou de cette couleur alors que ses pions sont sur l'autre couleur (par exemple après …g6 et la disparition du fou g7). Il n'est dangereux que si l'adversaire a des pièces, surtout le fou de cette couleur, pour s'y installer.
+
+## Rupture
+
+Coup de pion qui vient toucher un pion adverse pour ouvrir des lignes ou ébranler une [[chaine-de-pions|chaîne de pions]] : …c5 contre d4 dans la française, …f5 contre e4 dans l'Est-indienne. Une rupture se prépare : les pièces doivent soutenir le pion qui avance, et la case où il arrive doit être assez contrôlée.
+
+## Pion candidat
+
+Dans une [[majorite-de-pions|majorité de pions]], le pion qui n'a aucun pion adverse en face, sur sa propre colonne. C'est lui qui deviendra [[pion-passe|passé]] : on le pousse en tête, soutenu par ses voisins.
+
+## Pion passé éloigné
+
+[[Pion passé]] situé loin des autres pions et des rois, souvent sur une aile où l'on a créé une [[majorite-de-pions|majorité]]. En finale, il attire le roi adverse à l'autre bout de l'échiquier, pendant que son propre roi va manger les pions restés sans défense.
+
+## Pion passé protégé
+
+[[Pion passé]] défendu par un pion de son camp (par exemple d5 protégé par c4). Aucune pièce ne peut le prendre sans perte, et en [[finale]] il immobilise le roi adverse, qui doit rester devant lui.

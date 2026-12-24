@@ -58,7 +58,7 @@ Les Blancs ont le fou, les Noirs le cavalier. En général, quelle pièce préf�
 
 ::: qcm reponse="a"
 Tu as un cavalier contre un fou, et tu peux choisir entre ouvrir le centre et le garder fermé. Quel est ton choix, en général ?
-- [a] Le garder fermé, et chercher un point d'appui
+- [a] Le garder fermé, et chercher un point d'appui pour mon cavalier
 - [b] L'ouvrir, pour que le cavalier traverse l'échiquier plus vite
 - [c] Peu importe : le fou et le cavalier valent tous deux trois pions
 > Les chaînes de pions arrêtent le fou, pas le cavalier, qui saute par-dessus.
@@ -81,7 +81,7 @@ La position est égale. Sur quel atout les Blancs peuvent-ils compter pour la su
 ::: coup moteur="plan" fen="r4rk1/pp1q1ppp/2npbb2/4p3/P3P3/2N1NB2/1PP2PPP/R2Q1RK1 w - - 0 15" solution="c3d5|e3d5"
 Aucun pion noir ne peut plus contrôler la case d5. Occupe cet avant-poste avec un cavalier.
 > Indice : Deux cavaliers peuvent y aller ; les deux réponses sont acceptées.
-> Pourquoi : En d5, le cavalier est soutenu par le pion e4, et les Noirs n'ont plus ni pion c ni pion e pour l'en chasser.
+> Pourquoi : En d5, le cavalier est soutenu par le pion e4. Les Noirs n'ont plus de pion c, et leur pion e est déjà passé en e5 : aucun pion ne peut l'en chasser.
 :::
 
 ::: qcm reponse="c"
@@ -93,9 +93,9 @@ Les Blancs ont un cavalier en e5, soutenu par le pion d4. Quel pion noir empêch
 :::
 
 ::: coup fen="rn6/pp4kp/4r3/2p1Np2/8/2P5/P5PP/3RR1K1 w - - 0 28" solution="d1d8"
-La colonne d est ouverte, et le cavalier b8 n'a pas encore joué. Trouve le coup qui gagne.
+Tu as un pion de moins, mais la colonne d est ouverte et le cavalier b8 n'a pas encore joué. Trouve le coup qui gagne.
 > Indice : Une colonne ouverte sert à entrer dans le camp adverse.
-> Pourquoi : Td8 cloue le cavalier b8 : s'il bouge, la tour a8 tombe. Les Blancs préparent Cd7, qui l'attaquera une deuxième fois.
+> Pourquoi : Td8 cloue le cavalier b8 : s'il bouge, la tour a8 tombe. Les Blancs joueront d'abord Rf2, pour protéger la tour e1, puis Cd7 attaquera le cavalier une deuxième fois.
 :::
 
 ::: coup moteur="plan" fen="r2q1rk1/pb2bppp/1pn1pn2/3p4/3P1B2/2NBPN1P/PP3PP1/R2Q1RK1 w - - 2 11" solution="a1c1"
@@ -107,7 +107,7 @@ Une seule colonne est ouverte. Occupe-la avec une tour.
 ::: qcm reponse="a"
 Les Blancs veulent doubler leurs tours sur une colonne ouverte, mais les Noirs contrôlent toutes les cases d'entrée. Que valent les tours doublées ?
 - [a] Peu de chose, tant qu'elles ne peuvent entrer nulle part
-- [b] Autant que d'habitude : c'est le nombre de tours qui compte
+- [b] Autant que d'habitude, car elles sont deux
 - [c] Un gain de matériel à coup sûr, car deux tours sont plus fortes qu'une
 > Une colonne sert à entrer. Sans case d'entrée, il faut d'abord en créer une, souvent par un pion.
 :::
@@ -121,15 +121,15 @@ Le fou c7 attaque ta tour. Trouve le coup qui gagne.
 ::: qcm reponse="b"
 Les pions noirs sont encore en f7, g7 et h7, et le roi noir est en g8. Que gagne une tour blanche en s'installant en d7 ?
 - [a] Un échec au roi, à chaque coup
-- [b] Des pions à attaquer de côté, et un roi retenu sur sa rangée
+- [b] Des pions à attaquer de côté, et un roi à l'étroit
 - [c] Une protection contre le mat du couloir
-> Le roi ne peut pas quitter la huitième rangée, et le pion f7 est attaqué. En revanche, le roi blanc, lui, reste à surveiller.
+> Le pion f7 est attaqué de côté, et le roi noir ne peut pas sortir tant que ses pions f, g et h n'ont pas bougé. En revanche, le roi blanc, lui, reste à surveiller.
 :::
 
 ::: coup fen="2rr4/1k6/3qp2p/1p4n1/1P2P1P1/P1N1Q3/2P5/K4B1R b - - 2 35" solution="d6e5"
 Tu as les Noirs, à matériel égal. Trouve la case idéale pour ta dame.
 > Indice : Le roi blanc est au bout d'une longue diagonale.
-> Pourquoi : …De5 centralise la dame et cloue le cavalier c3 au roi a1. La tour c8 attaque déjà ce cavalier.
+> Pourquoi : …De5 centralise la dame et cloue le cavalier c3 au roi a1. La tour c8 attaque déjà ce cavalier. Si Rb2, …Td1 renforce la pression.
 :::
 
 ::: qcm reponse="c"
@@ -178,7 +178,7 @@ Tu as les Noirs, avec des pions pendants en c5 et d5. Joue la percée qui ouvre 
 Les Blancs jouent contre des pions pendants en c5 et d5. Pourquoi aiment-ils les voir avancer au mauvais moment ?
 - [a] Parce qu'un pion pendant qui avance devient aussitôt un pion doublé
 - [b] Parce que les colonnes c et d se ferment pour toujours
-- [c] Parce qu'une case se libère pour bloquer les deux pions
+- [c] Parce qu'une case de blocus apparaît
 > Après …c4, la case d4 échappe aux pions noirs ; après …d4, c'est la case c4. Une pièce bien posée y arrête tout.
 :::
 
@@ -192,7 +192,7 @@ Tu as les Noirs. Le fou a6 et le cavalier a5 visent le pion doublé c4. Fixe cet
 Les Blancs ont des pions en f2, f3 et h2, et leur roi est en g1. Quel bien peuvent-ils tirer de leurs pions doublés ?
 - [a] Un bouclier plus solide que trois pions sur la deuxième rangée
 - [b] La colonne g à moitié ouverte pour une tour
-- [c] Un pion passé sur la colonne f
+- [c] Un pion passé sur la colonne f, prêt à courir
 > Le pion parti de g2 en f3 a ouvert la colonne g. Le roi va en h1, une tour en g1 ; mais l'abri du roi, lui, a souffert.
 :::
 
@@ -204,7 +204,7 @@ Le pion noir e6 est arriéré, et la case e5 est devant lui. Propose l'échange 
 
 ::: qcm reponse="a"
 Tu as un pion arriéré en d6. Tu peux jouer …d5 et l'échanger sans rien perdre. Qu'en penses-tu, en général ?
-- [a] C'est une bonne affaire : la faiblesse disparaît
+- [a] C'est une bonne affaire : la faiblesse disparaît, et mes pièces respirent
 - [b] Il vaut mieux garder ce pion, qui protège la case d5
 - [c] Il faut d'abord échanger toutes les pièces, puis avancer
 > La poussée …d5 est le rêve du camp qui a un pion arriéré. Un pion d6 ne garde pas d5 : il garde c5 et e5.
@@ -234,12 +234,12 @@ La chaîne blanche est c3-d4-e5. Quel pion en est la tête ?
 Chaque camp a une majorité : toi à l'aile dame, ton adversaire à l'aile roi. Les deux rois sont à l'aile roi. Pourquoi ta majorité est-elle souvent la plus gênante en finale ?
 - [a] Parce que les pions de l'aile dame ont moins de cases à parcourir
 - [b] Parce que son pion passé naîtra loin du roi adverse
-- [c] Parce qu'une majorité à l'aile roi ne peut pas créer de pion passé
+- [c] Parce qu'elle compte toujours plus de pions que l'autre
 > Le roi adverse devra courir pour arrêter ce pion, et laisser ses propres pions derrière lui.
 :::
 
 ::: coup fen="5b2/1k6/8/4p3/8/p6R/1P3N1p/2K5 b - - 0 40" solution="a3a2"
-Tu as les Noirs. La tour h3 surveille deux pions passés à la fois. Trouve le coup qui gagne.
+Tu as les Noirs. La tour h3 surveille deux pions avancés à la fois. Trouve le coup qui gagne.
 > Indice : Une seule tour ne peut pas être partout.
 > Pourquoi : Après …a2, les deux pions sont à un pas de la promotion. Si Txh2, …a1=D+.
 :::
@@ -247,7 +247,7 @@ Tu as les Noirs. La tour h3 surveille deux pions passés à la fois. Trouve le c
 ::: coup fen="5rk1/pQnR2pp/4p3/4qbN1/P7/2p1B3/5PPP/6K1 b - - 1 27" solution="c3c2"
 Tu as les Noirs. Ton cavalier c7 est attaqué deux fois. Trouve le coup qui gagne.
 > Indice : Ta meilleure pièce est peut-être un pion.
-> Pourquoi : …c2 menace la promotion et libère la diagonale de la dame. Si Txc7, …Da1+ et le pion passe.
+> Pourquoi : …c2 menace la promotion et libère la diagonale de la dame. Si Txc7, …Da1+ mène au mat.
 :::
 
 ::: qcm reponse="a"
@@ -266,7 +266,7 @@ Dans cette structure de Carlsbad, les Blancs peuvent aussi jouer au centre. Pré
 
 ::: qcm reponse="b" fen="2r1r1k1/1bqnbppp/pp1ppn2/8/2PNP3/1PN3P1/PB2QPBP/2R1R1K1 w - - 7 15"
 Regarde les pions noirs a6, b6, d6 et e6. Comment appelle-t-on cette structure ?
-- [a] La structure de Carlsbad
+- [a] Carlsbad
 - [b] Le hérisson
 - [c] La chaîne de l'Est-indienne
 > Quatre petits pions sur la sixième rangée, comme des piquants. Les ruptures …b5 et …d5 attendent derrière.
@@ -281,20 +281,20 @@ Tu as les Noirs, et les rois ont roqué sur des ailes opposées. Trouve le coup 
 ::: qcm reponse="c"
 Les roques sont opposés. Tu as le choix entre un coup d'attaque qui ouvre une colonne vers le roi adverse et le gain d'un pion loin des rois. Que regardes-tu d'abord ?
 - [a] Le nombre de pions, car le matériel décide de toutes les courses
-- [b] Si le pion à prendre deviendra utile en finale
-- [c] Qui arrivera le premier dans la course
+- [b] La valeur de ce pion en finale
+- [c] Qui atteindra le premier le roi adverse
 > Un pion de plus à l'autre bout de l'échiquier n'arrête pas une attaque. Dans une course, un temps pèse souvent davantage.
 :::
 
 ::: coup fen="r1b1qrk1/1p3ppp/4pn2/8/pb1PQ3/3B1N2/PP3PPP/R1B1R1K1 w - - 4 16" solution="e4h4"
 Les deux rois ont roqué du même côté : ce sont les pièces qui attaquent. Ta dame est menacée par le cavalier f6. Trouve le coup qui gagne.
 > Indice : Ta dame et ton fou regardent la même case.
-> Pourquoi : Dh4 garde la pression sur h7 et prépare Fg5, contre le cavalier qui défend ce pion.
+> Pourquoi : Dh4 garde la pression sur h7 et prépare Fg5, contre le cavalier qui défend ce pion. Si …Fxe1, Fg5 quand même : l'attaque vaut plus que la tour.
 :::
 
 ::: qcm reponse="a"
 Les deux rois ont roqué du côté roi et le centre est ouvert. Pourquoi l'attaque par les pions g et h est-elle risquée ?
-- [a] Ces pions protègent aussi ton propre roi
+- [a] Ces pions protègent aussi ton propre roi, qui perd son abri s'ils avancent
 - [b] Ces pions ne peuvent pas franchir le milieu de l'échiquier
 - [c] Ces pions sont les seuls à pouvoir créer un pion passé
 > Chaque pas en avant découvre ton roi, et le centre ouvert laisse aux pièces adverses un chemin vers lui.
@@ -324,7 +324,7 @@ Gagne de l'espace à l'aile dame et ferme le centre, d'un seul coup de pion.
 Tu as poussé tes pions très loin à l'aile dame, mais tes pièces sont restées derrière. Quel est le danger ?
 - [a] Tes pions vont se retrouver doublés
 - [b] Tes pièces auront trop de cases et se gêneront
-- [c] Tes pions avancés deviennent des cibles
+- [c] Tes pions avancés deviennent des cibles pour l'adversaire
 > C'est la surextension : l'espace n'est un atout que si les pièces peuvent le tenir.
 :::
 
@@ -370,7 +370,7 @@ Tu as donné un pion pour du développement, et le roi noir est encore au centre
 
 ::: qcm reponse="a"
 Tu as l'initiative. Deux coups te tentent : l'un gagne un pion, mais laisse ton adversaire roquer ; l'autre garde son roi au centre, sous la menace. Que préfères-tu, en général ?
-- [a] Le second, car il garde l'initiative
+- [a] Le second, car mes menaces obligent l'adversaire à répondre
 - [b] Le premier, car un pion vaut toujours plus qu'une menace
 - [c] Ni l'un ni l'autre : il faut d'abord échanger les dames
 > L'initiative ne se met pas de côté. Tant que l'adversaire répond à tes menaces, il ne joue pas ses propres idées.
@@ -386,6 +386,6 @@ Tu as une pièce de plus, et le pion b3 attaque ton fou. Trouve le seul coup qui
 Tu as un avantage gagnant, et ton adversaire n'a qu'une idée : une tour active. Deux coups se présentent. Lequel choisis-tu, en général ?
 - [a] Celui qui gagne un pion de plus et laisse la tour libre
 - [b] Celui qui échange deux paires de pions
-- [c] Celui qui échange cette tour et éteint le contre-jeu
+- [c] Celui qui échange cette tour et éteint ainsi tout le contre-jeu
 > Convertir, c'est d'abord supprimer le contre-jeu. Les échanges de pièces rapprochent du but, les échanges de pions en éloignent.
 :::

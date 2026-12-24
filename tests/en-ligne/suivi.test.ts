@@ -26,11 +26,23 @@ const testeurs: Testeur[] = [
 
 describe('suivi des testeurs', () => {
   it('une ligne par testeur, du plus récent au plus ancien', () => {
-    expect(lignesTesteurs(testeurs)).toEqual([
+    expect(lignesTesteurs(testeurs, 4)).toEqual([
       { pseudo: 'Léo', inscrit: '2026-12-22', depart: '—', etapes: 0, dernier: '—' },
       { pseudo: 'Anne', inscrit: '2026-12-21', depart: 'pas fait', etapes: 0, dernier: '—' },
       { pseudo: 'Paul', inscrit: '2026-12-20', depart: 'niveau 2', etapes: 2, dernier: '2026-12-21' },
     ]);
+  });
+
+  it('départ : « tout validé » quand le testeur a validé tous les niveaux existants, sinon le niveau de départ', () => {
+    const niveauxValides = [0, 1, 2, 3];
+    const fort: Testeur = {
+      pseudo: 'Zoé',
+      creeLe: '2026-12-23T09:00:00.000Z',
+      progression: { ...progressionVide(), positionnement: { date: '2026-12-23T09:10:00.000Z', niveauxValides, niveauStockfish: 3 } },
+    };
+    expect(lignesTesteurs([fort], 4)[0].depart).toBe('tout validé');
+    // Un cinquième niveau (le niveau 4) existe : ce testeur y commence.
+    expect(lignesTesteurs([fort], 5)[0].depart).toBe('niveau 4');
   });
 
   it('les exercices les plus ratés, tous testeurs confondus', () => {

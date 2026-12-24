@@ -19,16 +19,23 @@ export interface LigneTesteur {
 
 const jour = (iso: string) => iso.slice(0, 10);
 
-/** Une ligne par testeur, les inscrits les plus récents d'abord. */
-export function lignesTesteurs(t: Testeur[]): LigneTesteur[] {
+/** Niveau où commence un testeur après le test ; « tout validé » s'il n'en reste aucun à commencer. */
+function depart(p: Progression | null, nbNiveaux: number): string {
+  if (!p) return '—';
+  if (!p.positionnement) return 'pas fait';
+  const valides = p.positionnement.niveauxValides.length;
+  return valides >= nbNiveaux ? 'tout validé' : `niveau ${valides}`;
+}
+
+/** Une ligne par testeur, les inscrits les plus récents d'abord. nbNiveaux : niveaux du test de positionnement. */
+export function lignesTesteurs(t: Testeur[], nbNiveaux: number): LigneTesteur[] {
   return [...t]
     .sort((a, b) => b.creeLe.localeCompare(a.creeLe))
     .map(({ pseudo, creeLe, progression: p }) => {
-      const depart = !p ? '—' : p.positionnement ? `niveau ${p.positionnement.niveauxValides.length}` : 'pas fait';
       return {
         pseudo,
         inscrit: jour(creeLe),
-        depart,
+        depart: depart(p, nbNiveaux),
         etapes: p ? Object.values(p.etapes).filter((r) => r.validee).length : 0,
         // Une progression jamais modifiée garde la date de départ (1970) : rien à montrer.
         dernier: p && !p.majLe.startsWith('1970') ? jour(p.majLe) : '—',

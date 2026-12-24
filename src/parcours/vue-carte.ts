@@ -149,7 +149,7 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   if (o.testPositionnement && !p.positionnement) {
     const test = el('button', 'bouton bouton-principal entrainement-lien', '🎯 Test de positionnement');
     test.type = 'button';
-    test.title = 'Une quinzaine de minutes pour commencer à ton niveau';
+    test.title = 'Une quinzaine de minutes, un peu plus si tu vas loin, pour commencer à ton niveau';
     test.addEventListener('click', () => o.surOuvrir({ vue: 'positionnement' }));
     carte.appendChild(test);
   }

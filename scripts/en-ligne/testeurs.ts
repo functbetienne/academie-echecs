@@ -7,6 +7,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lignesTesteurs, plusRates, type Testeur } from '../../src/en-ligne/suivi';
+import { niveauxDuTest } from '../../src/positionnement/positionnement';
+import { construire } from '../contenu/construire';
 
 function configuration(): { url: string; cle: string } {
   // ACADEMIE_SAUVEGARDE : autre dossier (essais sans toucher à la vraie sauvegarde).
@@ -39,9 +41,10 @@ async function main() {
   const r = await fetch(`${url}/api/admin/testeurs`, { headers: auth });
   if (!r.ok) throw new Error(`Erreur ${r.status}`);
   const testeurs = (await r.json()) as Testeur[];
+  const nbNiveaux = niveauxDuTest(construire(join(import.meta.dirname, '..', '..', 'contenu'))).length;
   console.log(`${testeurs.length} testeur${testeurs.length > 1 ? 's' : ''}\n`);
   console.table(
-    lignesTesteurs(testeurs).map((l) => ({
+    lignesTesteurs(testeurs, nbNiveaux).map((l) => ({
       Pseudo: l.pseudo,
       'Inscrit le': l.inscrit,
       'Départ': l.depart,

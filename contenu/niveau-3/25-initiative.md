@@ -8,10 +8,10 @@ ordre: 25
 Ovide raconte, au dixième livre des *Métamorphoses*, la course d'**Atalante**. Nulle mortelle ne courait plus vite qu'elle, et elle n'épousait que celui qui la battrait à la course. Hippomène reçut de Vénus trois pommes d'or. Pendant la course, il les lança l'une après l'autre hors de la piste ; Atalante s'arrêta pour les ramasser, et il passa la ligne le premier. Elle n'avait pas perdu par lenteur : elle avait perdu en ramassant.
 
 ::: position fen="r1bqk1nr/pppp1ppp/2n5/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R b KQkq - 0 6" avant="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3 b4a5 d2d4" fleches="d4e5"
-Aux échecs, la pomme d'or s'appelle un pion. Dans les années 1820, le capitaine **William Evans** imagine un [[gambit]] qui porte son nom : après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5, il lance 4.b4. Le pion est pris, 4…Fxb4 ; 5.c3 chasse le fou, 5…Fa5 ; 6.d4 frappe au centre. Les Blancs ont un pion de moins ; ils ont gagné des [[temps]], et ce sont eux qui posent les questions.
+Aux échecs, la pomme d'or s'appelle un pion. Dans les années 1820, le capitaine **William Evans** imagine un [[gambit]] qui porte son nom : après 1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5, il lance 4.b4. Le pion est pris, 4…Fxb4 ; 5.c3 chasse le fou, 5…Fa5 ; 6.d4 frappe au centre. Les Blancs ont un pion de moins ; ils ont gagné des [[temps]], et ce sont eux qui posent les questions : ils ont l'[[initiative]].
 :::
 
-::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15" fleches="c4c3"
+::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15"
 Un siècle plus tard, le jeu de position a ses propres pommes d'or. **Tigran Petrossian**, que tu croises aussi dans le module sur la prophylaxie, était célèbre pour ses sacrifices de la [[qualite|qualité]] : une tour contre une pièce mineure, sans mat ni combinaison au bout, pour une case, une diagonale ou un roi plus sûr. Dans la sicilienne, le sacrifice …Txc3 est un thème classique ; ici, une position d'école du Dragon.
 :::
 
@@ -25,14 +25,14 @@ Que veut dire « avoir l'initiative » ?
 # Théorie
 
 ::: position fen="r1bqk1nr/pppp1ppp/2n5/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R b KQkq - 0 6" fleches="d4e5" cases="e5" eval="="
-**Quoi.** Avoir l'[[initiative]], c'est être celui qui pose les questions : tes coups créent des menaces, et l'adversaire passe ses coups à y répondre au lieu de jouer son propre plan. Dans ce gambit Evans, le pion d4 attaque e5, les Blancs ont un grand centre, leur fou c4 vise f7, et ils vont roquer. Les Noirs ont un pion de plus, mais ils doivent d'abord s'occuper de e5. Stockfish juge la position égale : un pion contre du temps.
+**Quoi.** Avoir l'initiative, c'est être celui qui pose les questions : tes coups créent des menaces, et l'adversaire passe ses coups à y répondre au lieu de jouer son propre plan. Dans ce gambit Evans, le pion d4 attaque e5, les Blancs ont un grand centre, leur fou c4 vise f7, et ils vont roquer. Les Noirs ont un pion de plus, mais ils doivent d'abord s'occuper de e5. Stockfish juge la position égale : un pion contre du temps.
 :::
 
 ::: position fen="r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7" fleches="b3f7,b3b7" cases="f7,b7" eval="="
 **Pourquoi l'initiative compte.** Les Noirs ont soutenu e5 par …d6. Les Blancs jouent Db3 : la dame et le fou c4 visent ensemble le pion f7, et la dame regarde aussi le pion b7. Chaque menace force une réponse ; pendant ce temps, le cavalier g8 et le roi noir attendent. Stockfish choisit …Dd7, qui défend f7, et juge toujours la position égale. Mais l'initiative s'use : si les Noirs finissent leur [[developpement|développement]] sans accident, il ne restera aux Blancs qu'un pion de moins.
 :::
 
-::: position fen="r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R w KQkq - 0 7" fleches="d1b3"
+::: position fen="r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R w KQkq - 0 7"
 **Comment garder l'initiative**, en trois règles :
 1. **Joue des coups qui menacent** : un échec, une attaque contre une pièce, une menace de mat. Ici, Db3 vise f7 et b7 à la fois.
 2. **Ouvre des lignes** vers le roi adverse, même au prix d'un pion : les pièces vont plus vite sur des lignes ouvertes.
@@ -43,7 +43,7 @@ Que veut dire « avoir l'initiative » ?
 **Le sacrifice positionnel.** Un sacrifice ne mène pas toujours au mat. Dans le gambit Benko, les Noirs donnent un pion dès le troisième coup, 3…b5. Ils ne reprendront peut-être jamais ce pion. En échange, ils ont deux colonnes [[colonne-a-moitie-ouverte|à moitié ouvertes]], *a* et *b*, où leurs tours et leur dame viendront presser les pions a2 et b2. C'est un [[sacrifice-positionnel|sacrifice positionnel]] : la compensation n'est pas un calcul, c'est une pression qui dure. Stockfish ne donne aux Blancs qu'un léger avantage, malgré leur pion de plus.
 :::
 
-::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15" fleches="c4c3,c7c3" cases="c3" eval="+="
+::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15" fleches="c7c3" cases="c3" eval="+="
 **Le sacrifice de qualité.** Dans ce Dragon, les Noirs jouent …Txc3 : une tour contre un cavalier. Si la dame d2 reprend, la dame c7 la prend à son tour, et le pion b2 doit reprendre : les Blancs se retrouvent avec des pions doublés en c2 et c3 devant leur roi. Stockfish choisit lui-même …Txc3 comme meilleur coup, et ne laisse aux Blancs qu'un léger avantage, malgré la qualité de plus.
 :::
 
@@ -101,8 +101,8 @@ Tu as les Noirs, dans le Benko. Fais jouer ta compensation : place ta dame sur l
 Tu as sacrifié un pion pour l'initiative. Ton adversaire t'offre de le reprendre, mais ta dame devra reculer. Que fais-tu, en général ?
 - [a] Je le reprends toujours : le matériel avant tout
 - [b] Je propose l'échange des dames pour simplifier
-- [c] J'attends qu'il me rende une pièce, puis je reprends tout le matériel d'un coup
-- [d] Je garde l'initiative et je continue à menacer : le pion peut attendre
+- [c] Je le reprends seulement s'il me rend aussi une pièce
+- [d] Je continue à menacer : le pion peut attendre
 > Reprendre le pion trop tôt, c'est laisser l'adversaire souffler.
 :::
 
@@ -120,7 +120,7 @@ Pourquoi l'initiative est-elle précieuse, mais fragile ?
 **Le sacrifice par imitation.** Voici le même Dragon, un coup plus tôt, avant …Dc7 et h4 : la dame noire est encore en d8. Le sacrifice …Txc3 a si bien marché ailleurs qu'on a envie de le rejouer. Mais un sacrifice positionnel vit de ce qui l'entoure : ici, si la dame d2 reprend en c3, aucune pièce noire ne la prend à son tour, et les pions blancs restent intacts.
 :::
 
-::: position fen="3q1rk1/pp1bppbp/3p1np1/8/3NP1P1/2r1BP2/PPPQ3P/1K1R3R w - - 0 15" fleches="d2c3" eval="+-"
+::: position fen="3q1rk1/pp1bppbp/3p1np1/8/3NP1P1/2r1BP2/PPPQ3P/1K1R3R w - - 0 15" eval="+-"
 **Ce qui se passe.** Les Noirs ont sacrifié. Les Blancs reprennent avec la dame, pas avec le pion b2 : leur structure reste saine, et ils ont une qualité de plus sans rien concéder. Stockfish juge les Blancs gagnants. Félicite la tour noire pour sa mémoire : elle se souvenait du coup, pas de la position.
 :::
 
@@ -135,7 +135,7 @@ Les Noirs ont sacrifié la qualité en c3. Reprends de la bonne façon.
 **L'initiative a un prix.** Au XIXᵉ siècle, les joueurs romantiques aimaient le gambit du roi, et même sa forme la plus folle, le gambit Muzio : 1.e4 e5 2.f4 exf4 3.Cf3 g5 4.Fc4 g4 5.0-0 gxf3 6.Dxf3. Les Blancs ont donné une pièce entière. Leur initiative est énorme : le fou c4 vise f7, la dame et la tour f1 le viseront aussi dès que le pion f4 tombera, et les Noirs n'ont encore rien développé. Pourtant Stockfish préfère légèrement les Noirs. L'initiative vaut beaucoup ; elle ne vaut pas toujours une pièce.
 :::
 
-::: position fen="r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7" fleches="d8d7" cases="f7"
+::: position fen="r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7" cases="f7"
 **Transformer l'initiative.** Reviens au gambit Evans après Db3. Si les Noirs trouvent …Dd7, finissent leur développement et roquent, les menaces blanches s'éteignent et le pion manque. Le joueur qui a l'initiative doit donc la **transformer** avant qu'elle ne fonde : en matériel repris au bon moment, en case conquise, en structure abîmée chez l'adversaire. Une initiative qui ne laisse rien derrière elle n'était qu'un prêt.
 :::
 
@@ -176,7 +176,7 @@ Quelle différence y a-t-il entre un sacrifice tactique et un sacrifice position
 Avant de sacrifier la qualité en c3 dans la sicilienne, que dois-tu vérifier ?
 - [a] Que la reprise la plus solide de l'adversaire te laisse quand même une compensation
 - [b] Que ta tour n'était pas utile ailleurs
-- [c] Que tu l'as déjà vu jouer par un champion du monde, dans une position qui ressemble
+- [c] Que tu l'as déjà vu jouer par un champion du monde, dans une position semblable
 > Un sacrifice vit de la position : si l'adversaire peut reprendre sans rien concéder, ce n'est qu'un cadeau.
 :::
 
@@ -184,16 +184,16 @@ Avant de sacrifier la qualité en c3 dans la sicilienne, que dois-tu vérifier ?
 Laquelle de ces règles aide à garder l'initiative ?
 - [a] Reprendre le matériel dès que possible
 - [b] Échanger les dames au plus vite
-- [c] Fermer le centre pour que l'adversaire ne puisse plus bouger ses pièces ni ses pions du tout
-- [d] Jouer des coups qui créent des menaces, et ouvrir des lignes vers le roi adverse
+- [c] Fermer le centre pour que l'adversaire ne puisse plus bouger
+- [d] Créer des menaces et ouvrir des lignes vers son roi
 > Chaque menace force une réponse : l'adversaire n'a pas le temps de jouer son plan.
 :::
 
 ::: qcm reponse="b"
 Dans le gambit Muzio, les Blancs donnent une pièce entière. Que dit Stockfish ?
 - [a] Que les Blancs gagnent à coup sûr
-- [b] Que les Noirs sont légèrement mieux : l'initiative ne compense pas tout à fait la pièce
-- [c] Que les Noirs gagnent facilement, l'initiative blanche ne valant presque rien du tout ici
+- [b] Que les Noirs sont légèrement mieux : la pièce pèse un peu plus
+- [c] Que les Noirs gagnent facilement : l'initiative blanche ne vaut presque rien
 > L'initiative vaut beaucoup, mais elle a un prix.
 :::
 

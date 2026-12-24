@@ -11,7 +11,7 @@ Au chant VI de l'*Iliade*, deux guerriers s'avancent l'un vers l'autre sous les 
 Aux échecs, on échange sans cesse : un fou contre un cavalier, une tour contre une tour. Sur le papier, chaque [[echange|échange]] est égal. Sur l'échiquier, il y a souvent un Glaucos. Dans cette position d'école, les Noirs ont échangé au fil de la partie leurs bonnes pièces, et il leur reste un fou qui se cogne contre ses propres pions, tous sur des cases blanches. Ils ont donné de l'or et gardé du bronze.
 :::
 
-::: position fen="rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4" fleches="f6e4"
+::: position fen="rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7" avant="d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4"
 **Emanuel Lasker**, champion du monde de 1894 à 1921, a laissé son nom à une défense du gambit dame. Après 1.d4 d5 2.c4 e6 3.Cc3 Cf6 4.Fg5 Fe7 5.e3 0-0 6.Cf3 h6 7.Fh4, les Noirs, un peu à l'étroit, jouent 7…Ce4 : le cavalier propose deux échanges de pièces mineures, et chacune qui disparaît rend un peu d'air à celles qui restent. L'échange n'est pas une façon de fuir le combat : c'est un choix, qui se calcule.
 :::
 
@@ -28,19 +28,19 @@ Comment juge-t-on un échange ?
 **Quoi.** Un échange fait disparaître deux pièces de même valeur. Mais il se juge à **ce qui reste**. Ici, les pions sont égaux, et il reste un cavalier blanc contre un fou noir. Tous les pions blancs sont sur des cases noires : le fou noir, qui ne va que sur les cases blanches, ne pourra jamais les attaquer. Tous les pions noirs sont sur des cases blanches : c'est un [[mauvais-fou|mauvais fou]], qui les défend sans pouvoir passer entre eux. Le cavalier, lui, va sur les cases des deux couleurs. Stockfish juge les Blancs gagnants. Quelques échanges plus tôt, les Noirs pouvaient encore choisir quel fou garder.
 :::
 
-::: position fen="r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9" fleches="g5f6,c3d5" cases="d5"
+::: position fen="r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9" cases="d5"
 **Pourquoi.** Chaque pièce a un travail : garder une case, défendre un pion, bloquer une ligne. L'échanger, c'est aussi supprimer ce travail. Dans cette sicilienne Svechnikov, le cavalier f6 est la seule pièce noire qui garde la case d5. Les Blancs échangent leur fou g5 contre lui : après Fxf6 gxf6, plus rien ne chasse le cavalier qui viendra en d5. Un fou contre un cavalier, valeur égale ; mais la case d5 a changé de propriétaire.
 :::
 
-::: position fen="2rq1rk1/pp1bppb1/3p1np1/4n2p/3NP2P/1BN1BP2/PPPQ2P1/2KR3R w - - 0 13" fleches="e3h6" cases="g7"
+::: position fen="2rq1rk1/pp1bppb1/3p1np1/4n2p/3NP2P/1BN1BP2/PPPQ2P1/2KR3R w - - 0 13" cases="g7"
 **Comment**, en trois questions :
 1. **Quelle pièce adverse fait le plus de travail ?** Échange-la. Ici, dans ce Dragon, le fou g7 garde les cases noires autour du roi noir. Les Blancs, qui attaquent de ce côté avec leur pion h4, proposent de l'échanger par Fh6.
 2. **Quelle est ma plus mauvaise pièce ?** Échange-la contre une bonne pièce adverse, jamais l'inverse.
 3. **Que reste-t-il après ?** Regarde la structure de pions, les cases faibles, et la finale qui se dessine.
 :::
 
-::: position fen="rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7" fleches="f6e4" cases="c8"
-**Qui gagne aux échanges ?** Dans cette défense Lasker, le fou c8 est enfermé derrière le pion e6, et les pièces noires ont 18 coups possibles, contre 26 aux blanches. Retiens quatre règles :
+::: position fen="rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7" cases="c8"
+**Qui gagne aux échanges ?** Dans cette défense Lasker, le fou c8 est enfermé derrière le pion e6, et les pièces noires, sans compter le roi ni les pions, ont 18 coups possibles, contre 26 aux blanches. Retiens quatre règles :
 - **Le camp à l'étroit** cherche les échanges : chaque pièce qui part libère des cases pour les autres.
 - **Le camp qui se défend** échange les pièces qui l'attaquent.
 - **Le camp qui a du matériel en plus** échange les pièces : moins il en reste, plus son pion de plus compte.
@@ -48,7 +48,7 @@ Comment juge-t-on un échange ?
 :::
 
 ::: position fen="r1bqkb1r/5p1p/p1np1p2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R b KQkq - 1 10" cases="d5,f6,f7" eval="="
-**Quand ça ne marche pas : tout échange a un prix.** Reprends la Svechnikov après Fxf6 gxf6 Cd5. Les Blancs ont leur cavalier en d5 ; mais ils ont donné leur fou de cases noires. Les Noirs ont la [[paire-de-fous|paire de fous]], des [[pions-doubles|pions doublés]] f6 et f7 qui contrôlent le centre, et bientôt la colonne *g* pour une tour. Stockfish juge la position égale : l'échange a donné une case aux Blancs, et autre chose aux Noirs.
+**Quand ça ne marche pas : tout échange a un prix.** Reprends la Svechnikov après Fxf6 gxf6 Cd5. Les Blancs ont leur cavalier en d5 ; mais ils ont donné leur fou de cases noires. Les Noirs ont la [[paire-de-fous|paire de fous]], des [[pions-doubles|pions doublés]] dont le premier, en f6, garde e5 et pourra attaquer e4 par …f5, et bientôt la colonne *g* pour une tour. Stockfish juge la position égale : l'échange a donné une case aux Blancs, et autre chose aux Noirs.
 :::
 
 ::: qcm reponse="b" fen="rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7"
@@ -118,7 +118,7 @@ Tu peux échanger ta plus mauvaise pièce contre la meilleure pièce adverse. Qu
 **L'échange qui oublie le [[coup intermédiaire]].** Les Blancs ont envie d'échanger leur fou g5 contre le cavalier f6. Ils attendent une reprise tranquille, …Dxf6. Mais avant de reprendre, les Noirs peuvent jouer autre chose : le cavalier e5 peut prendre en f3, avec échec. Avant d'échanger, regarde ce que l'adversaire peut faire **au lieu** de reprendre.
 :::
 
-::: position fen="r1bq1rk1/pp4pp/3b1B2/3pn3/8/3B1N2/PP2NPPP/R2Q1RK1 b - - 0 14" fleches="e5f3,d8f6" eval="-+"
+::: position fen="r1bq1rk1/pp4pp/3b1B2/3pn3/8/3B1N2/PP2NPPP/R2Q1RK1 b - - 0 14" fleches="d8f6" eval="-+"
 **Ce qui se passe.** Les Blancs ont pris en f6. …Cxf3+ ! Le cavalier e2 bouche la diagonale de la dame d1 : les Blancs ne peuvent reprendre en f3 qu'avec le pion g. Puis la dame noire reprend en f6. Le matériel est revenu à égalité, mais l'abri du roi blanc est brisé et le pion f3 est faible. Stockfish juge les Noirs gagnants. Remercie le fou g5 : il voulait un échange simple, il a offert un échec gratuit.
 :::
 
@@ -152,14 +152,14 @@ Gagne du matériel. Attention à l'ordre des échanges.
 > Indice : si tu prends tout de suite en e4, le fou e7 prendra ton fou g5.
 :::
 
-::: coup fen="r1b1r1k1/ppp2ppp/2n2n2/7q/P2N4/2P3P1/3PP1BP/R1BQ1RK1 b - - 0 13" solution="c6d4"
-Tu as les Noirs. Gagne du matériel : commence par un échange.
-> Indice : le pion e2 est attaqué deux fois et défendu deux fois. Supprime un de ses défenseurs.
+::: coup fen="3r1rk1/ppp1b1p1/1nnqb2p/4Np2/1P6/P1NP2P1/3BPPBP/2RQR1K1 b - - 0 14" solution="d6e5"
+Tu as les Noirs. Un cavalier blanc vient de prendre un pion en e5. Deux pièces peuvent le reprendre : trouve la bonne reprise.
+> Indice : si ton cavalier reprend, seule ta dame le gardera. Un saut de cavalier blanc pourrait alors la déranger.
 :::
 
-::: coup fen="3r4/4kppp/4p3/8/P7/8/5PPP/3R1K2 w - - 0 1" solution="d1d8"
-Trouve le coup qui gagne.
-> Indice : compte la finale de pions. Ton pion a est loin de tout.
+::: coup fen="8/p7/2p2p1k/3b4/1N6/2PK1P2/P7/8 w - - 0 1" solution="b4d5"
+Les pions sont à égalité, et ton roi est plus actif que le roi noir. Trouve le coup qui gagne.
+> Indice : imagine l'échange, puis cherche le pion noir que ton roi attaquera dès son premier pas.
 :::
 
 ::: coup fen="r3r1k1/pp2bppp/2npqn2/3Rp3/1P2P3/P1N1BN2/4QPPP/2R3K1 b - - 1 15" solution="f6e4"
@@ -206,7 +206,7 @@ Les Blancs prennent ton cavalier. Avant de reprendre, que regardes-tu ?
 **Ce qui reste.** Un échange se juge à ce qui reste après lui. Garde tes bonnes pièces, échange tes mauvaises : ici, le bon cavalier blanc domine le mauvais fou noir.
 :::
 
-::: position fen="r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9" fleches="g5f6,c3d5"
+::: position fen="r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9" fleches="g5f6"
 **Le travail des pièces.** Échanger une pièce, c'est supprimer son travail : Fxf6 retire le seul gardien noir de d5.
 :::
 
@@ -214,8 +214,8 @@ Les Blancs prennent ton cavalier. Avant de reprendre, que regardes-tu ?
 **Qui échange ?** Le camp à l'étroit, le camp qui se défend, le camp qui a du matériel en plus. Celui qui a l'espace ou l'attaque garde ses pièces.
 :::
 
-::: position fen="3r4/4kppp/8/p7/8/4P3/5PPP/3R1K2 w - - 0 1" fleches="d1d8"
-**Compter jusqu'au bout.** Avant un échange, regarde les coups intermédiaires de l'adversaire ; avant le dernier échange, compte la finale qui reste.
+::: position fen="3r4/4kppp/8/p7/8/4P3/5PPP/3R1K2 w - - 0 1" cases="a5"
+**Compter jusqu'au bout.** Avant un échange, regarde les coups intermédiaires de l'adversaire ; avant le dernier échange, compte la finale qui reste. Ici, Txd8 mène à une finale de pions perdue.
 :::
 
 # Bonus
@@ -272,8 +272,8 @@ Tu as plus d'espace. Pourquoi éviter les échanges ?
 ::: qcm reponse="c"
 Dans la Svechnikov, qu'ont reçu les Noirs en échange de la case d5, après Fxf6 gxf6 ?
 - [a] Un pion de plus
-- [b] Un roque plus sûr, et une dame déjà prête à attaquer le roi noir
-- [c] La paire de fous et des pions f qui contrôlent le centre
+- [b] Un roque plus sûr et une dame plus active
+- [c] La paire de fous et un pion f6 qui garde e5
 > Tout échange a un prix : les Blancs ont donné leur fou de cases noires.
 :::
 

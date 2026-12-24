@@ -28,19 +28,19 @@ Qu'est-ce que la prophylaxie ?
 
 # Théorie
 
-::: position fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9" fleches="c8g4,h2h3" cases="g4"
+::: position fen="r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9" fleches="c8g4" cases="g4"
 **Quoi.** Un coup prophylactique enlève à l'adversaire un coup qu'il aimerait jouer. Dans cette espagnole, le fou c8 voudrait venir en g4 : il clouerait le cavalier f3 devant la dame d1, car rien ne se trouve entre eux en e2. Les Blancs jouent h3 : le pion garde g4, et ni le fou c8 ni le cavalier f6 ne peuvent plus s'y poser sans être pris. Stockfish choisit lui-même h3 comme meilleur coup.
 :::
 
-::: position fen="rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5" fleches="a7a6" cases="b5"
+::: position fen="rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5" cases="b5"
 **Les Noirs aussi.** Dans la sicilienne, le cavalier d4 aimerait sauter en b5, et le fou f1 pourrait y venir avec échec. Avec …a6, le coup qui définit la variante Najdorf, les Noirs gardent b5 avec un pion : ni le cavalier ni le fou n'y viendront plus sans être pris.
 :::
 
-::: position fen="rnbqkb1r/pp3ppp/3p1n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" fleches="f1b5" cases="b5"
+::: position fen="rnbqkb1r/pp3ppp/3p1n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" cases="b5"
 **Pourquoi c'est utile.** Un coup prophylactique ne gagne rien tout de suite : il prépare la suite. Regarde ce qui se passe sans …a6. Si les Noirs poussent …e5 tout de suite pour chasser le cavalier d4, la case b5 est libre : le fou f1 y vient avec échec, et Stockfish choisit justement Fb5+. Avec …a6 joué d'abord, la même poussée …e5 se fait sans cet ennui. Moins l'adversaire a de bons coups, plus il risque d'en choisir un mauvais.
 :::
 
-::: position fen="r1bqr1k1/ppn2pbp/3p1np1/2pP4/4P3/2N2P2/PP1NB1PP/R1BQ1RK1 w - - 1 12" fleches="b7b5,a2a4" cases="b5"
+::: position fen="r1bqr1k1/ppn2pbp/3p1np1/2pP4/4P3/2N2P2/PP1NB1PP/R1BQ1RK1 w - - 1 12" fleches="b7b5" cases="b5"
 **Comment**, en trois temps :
 1. **Demande-toi ce que veut l'adversaire.** C'est la première des trois questions du module sur le [[plan]]. Ici, dans cette Benoni, les Noirs veulent pousser …b5 : leur [[rupture]] à l'aile dame, que le cavalier c7 soutient déjà.
 2. **Cherche le coup le plus simple qui l'en empêche** : un pion qui garde la case, une pièce qui la couvre. Ici, a4 : le pion garde b5. Stockfish choisit a4 comme meilleur coup.
@@ -122,11 +122,11 @@ Un coup prophylactique est bon quand…
 
 # Pièges
 
-::: position fen="r4rk1/1p1n1ppp/1qp2n2/p1b1p2b/P3P3/2P2NPP/1P1N1PB1/R1BQR1K1 w - - 2 13" fleches="c5f2,h5f3" cases="f2"
+::: position fen="r4rk1/1p1n1ppp/1qp2n2/p1b1p2b/P3P3/2P2NPP/1P1N1PB1/R1BQR1K1 w - - 2 13" fleches="h5f3" cases="f2,c5,b6"
 **Penser aux plans… et oublier la menace.** La prophylaxie regarde loin ; elle ne dispense pas de regarder tout près. Ici, le fou c5 et la dame b6 sont alignés vers f2, que seul le roi défend. Le fou h5 cloue le cavalier f3 devant la dame d1. Les Blancs ont envie de jouer b3, pour préparer Fa3. Mais ce coup ne fait rien contre la menace de …Fxf2+.
 :::
 
-::: position fen="r4rk1/1p1n1ppp/1qp2n2/p1b1p2b/P3P3/1PP2NPP/3N1PB1/R1BQR1K1 b - - 0 13" fleches="c5f2" eval="-+"
+::: position fen="r4rk1/1p1n1ppp/1qp2n2/p1b1p2b/P3P3/1PP2NPP/3N1PB1/R1BQR1K1 b - - 0 13" eval="-+"
 **Ce qui se passe.** Les Blancs ont joué b3. Après …Fxf2+, le roi ne peut pas reprendre : dès que le fou quitte c5, la dame b6 garde f2. Le roi doit fuir, et le fou peut ensuite prendre la tour e1. Stockfish juge les Noirs gagnants. Félicite le pion b3 pour ses projets d'avenir : il n'a simplement pas vu le présent.
 :::
 
@@ -142,7 +142,7 @@ Tu as les Noirs. Les Blancs ont joué b3 sans regarder f2. Gagne du matériel.
 :::
 
 ::: position fen="r1bqr1k1/ppn2pbp/3p1np1/2pP4/P3P3/2N2P2/1P1NB1PP/R1BQ1RK1 b - - 0 12" cases="b4"
-**Empêcher ne suffit pas.** Le pion a4 freine …b5, mais il a un prix : la case b4 n'est plus gardée par aucun pion blanc, et un cavalier noir pourra s'y installer un jour. La prophylaxie ne remplace pas le plan : une fois l'idée adverse empêchée, il faut encore savoir quoi faire de son temps.
+**Empêcher ne suffit pas.** Le pion a4 freine …b5, mais il a un prix : la case b4 ne pourra plus jamais être gardée par un pion blanc, et un cavalier noir pourra s'y installer un jour. La prophylaxie ne remplace pas le plan : une fois l'idée adverse empêchée, il faut encore savoir quoi faire de son temps.
 :::
 
 ::: qcm reponse="a"
@@ -165,9 +165,9 @@ Les Noirs ont mis leur dame en d7, sans surveiller la case b6. Gagne du matérie
 > Indice : aucun pion noir ne garde b6, et ton fou e3 la soutient.
 :::
 
-::: coup fen="r1bq1rk1/5pbp/pn1p2p1/1p1Pp3/P3P3/4BP2/1P1QN1PP/1K1R1B1R b - - 0 14" solution="b6c4"
-Tu as les Noirs. Les Blancs viennent de pousser a4 pour attaquer ton pion b5, sans regarder la case c4. Gagne du matériel.
-> Indice : un cavalier en c4 attaque deux pièces blanches à la fois.
+::: coup fen="r1bqk2r/p4pp1/2pb3p/n2nN3/3P1P2/4p3/PPP1B1PP/RNBQK2R w KQkq - 0 13" solution="e1g1"
+Tu aimerais développer ton cavalier b1. Mais demande-toi d'abord ce que veulent les Noirs : un seul coup pare leur idée et garde une position gagnante.
+> Indice : le pion e3 coupe la route de ton fou c1, et plus rien ne défend ton pion f4. Ton roi, lui, est encore au centre.
 :::
 
 ::: coup fen="r1bq1rk1/pp1nppbp/2pp1np1/8/P2PP3/2N2N2/1PP1BPPP/R1BQ1RK1 w - - 1 8" solution="h2h3" moteur="plan"
@@ -296,7 +296,7 @@ Les Noirs ont joué …a6 dans la Najdorf. Quelle case ont-ils gardée ?
 
 ::: qcm reponse="a"
 Le pion a4 freine la rupture …b5 dans la Benoni. Quel est son revers ?
-- [a] La case b4 n'est plus gardée par aucun pion blanc
+- [a] La case b4 ne pourra plus jamais être gardée par un pion blanc
 - [b] Le roi blanc ne peut plus roquer
 - [c] Le pion a4 sera pris tout de suite par le fou c8
 > Chaque pas de pion laisse une case derrière lui : b4 pourra accueillir un cavalier noir.

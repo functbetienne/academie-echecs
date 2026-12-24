@@ -5,14 +5,14 @@ ordre: 26
 ---
 # Histoire
 
-Exilé par l'empereur Auguste au bord de la mer Noire, Ovide continue d'écrire. Dans ses *Pontiques*, il glisse une image qui traversera les siècles : *gutta cavat lapidem*, la goutte creuse la pierre. Elle ne frappe pas fort ; elle tombe souvent, toujours au même endroit, et la pierre finit par céder.
+Exilé par l'empereur Auguste au bord de la mer Noire, Ovide continue d'écrire. Dans ses *Pontiques*, il glisse une image qui traversera les siècles : *gutta cavat lapidem*, la goutte creuse la pierre. Une goutte ne fait rien ; mille gouttes, toujours au même endroit, et la pierre finit par céder. Bien plus tard, on prolongera le vers d'Ovide : non par la force, mais en tombant souvent.
 
 ::: position fen="3r2k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/2R3K1 w - - 0 1" cases="a4,b3,a6"
 Aux échecs, la pierre s'appelle un avantage : un pion de plus, une meilleure structure, un roi plus actif. Personne ne gagne avec un avantage ; on gagne en le **convertissant**, coup après coup, jusqu'à la victoire. Dans cette position d'école, les Blancs ont un pion de plus, à l'aile dame. Il faudra encore beaucoup de gouttes pour qu'il devienne une dame.
 :::
 
 ::: position fen="6k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/6K1 w - - 0 1" cases="a4,b3"
-**José Raúl Capablanca**, champion du monde de 1921 à 1927, avait la réputation de gagner sans éclat apparent : un petit avantage, une simplification, une finale, et l'adversaire découvrait trop tard qu'il n'y avait plus rien à défendre. Son art tenait moins aux combinaisons qu'à la patience. Ici, les mêmes pions sans les tours : la goutte a déjà bien creusé.
+**José Raúl Capablanca**, champion du monde de 1921 à 1927, avait la réputation de gagner sans éclat apparent : un petit avantage, une [[simplification]], une finale, et l'adversaire découvrait trop tard qu'il n'y avait plus rien à défendre. Son art tenait moins aux combinaisons qu'à la patience. Ici, les mêmes pions sans les tours : la goutte a déjà bien creusé.
 :::
 
 ::: qcm reponse="c"
@@ -29,10 +29,10 @@ Que veut dire « convertir un avantage » ?
 :::
 
 ::: position fen="6k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/6K1 w - - 0 1" cases="a4,b3" eval="+-"
-**Pourquoi échanger les pièces.** Enlève les tours : il ne reste que les rois et les pions. Le roi noir ne peut pas à la fois arrêter le futur pion passé de l'aile dame et garder ses pions de l'aile roi. Plus il reste de pièces, plus le défenseur a de moyens de créer du contre-jeu ; moins il en reste, plus le pion de plus pèse. C'est la [[simplification]] : le camp qui a l'avantage matériel échange les pièces, et garde ses pions.
+**Pourquoi échanger les pièces.** Enlève les tours : il ne reste que les rois et les pions. Le roi noir ne peut pas à la fois arrêter le futur pion passé de l'aile dame et garder ses pions de l'aile roi. Plus il reste de pièces, plus le défenseur a de moyens de créer du contre-jeu ; moins il en reste, plus le pion de plus pèse. C'est la simplification : le camp qui a l'avantage matériel échange les pièces, et garde ses pions.
 :::
 
-::: position fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" fleches="c1d1,g1f1" cases="d3"
+::: position fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" cases="d3"
 **Comment**, en cinq règles :
 1. **Supprime d'abord le contre-jeu.** Ici, les Blancs ont un pion de plus, mais le pion noir d3 est passé et avancé. Avant de pousser leurs pions, ils l'arrêtent : Td1 le bloque, ou Rf1 rapproche le roi. Stockfish ne juge les Blancs gagnants qu'avec ces deux coups. C'est la [[prophylaxie]] au service de la conversion.
 2. **Active ton roi.** En finale, le roi devient une pièce d'attaque.
@@ -41,7 +41,7 @@ Que veut dire « convertir un avantage » ?
 5. **Ne te presse pas.** Un coup utile de plus vaut mieux qu'une poussée précipitée.
 :::
 
-::: position fen="6k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/6K1 w - - 0 1" fleches="b3b4,g1f1" cases="a6,f7,g7,h6"
+::: position fen="6k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/6K1 w - - 0 1" cases="a6,f7,g7,h6"
 **Le principe des deux faiblesses.** Une seule faiblesse se défend : on y met une pièce, et elle tient. Deux faiblesses éloignées l'une de l'autre, c'est trop pour un seul défenseur. Ici, le futur pion passé de l'aile dame sera la première faiblesse : le roi noir devra le surveiller. Pendant ce temps, le roi blanc ira chercher la deuxième, les pions noirs de l'aile roi. C'est le [[principe-des-deux-faiblesses|principe des deux faiblesses]] : quand l'adversaire tient bon sur une aile, ouvre un second front sur l'autre.
 :::
 
@@ -51,8 +51,8 @@ Que veut dire « convertir un avantage » ?
 
 ::: qcm reponse="b"
 Tu as un pion de plus. Dans quel ordre travailles-tu, en général ?
-- [a] Je pousse mon pion passé tout de suite, quoi que fasse l'adversaire avec ses tours et son roi
-- [b] J'arrête d'abord le contre-jeu adverse, puis j'active mon roi et j'échange les pièces
+- [a] Je pousse mon pion passé tout de suite, quoi que fasse l'adversaire
+- [b] J'arrête le contre-jeu, j'active mon roi, puis j'échange les pièces
 - [c] J'échange d'abord tous les pions, pour que la position soit plus claire
 :::
 
@@ -70,7 +70,7 @@ Tu as un pion de plus. Dans quel ordre travailles-tu, en général ?
 - Le roi noir se place en d6, pour barrer la route. Mais il ne peut plus revenir à temps vers l'aile roi.
 :::
 
-::: position fen="8/5pp1/p2kp3/7p/P1K5/1P2P2P/5PP1/8 w - - 0 5" fleches="b3b4,b4b5" cases="a6,f7,g7" eval="+-"
+::: position fen="8/5pp1/p2kp3/7p/P1K5/1P2P2P/5PP1/8 w - - 0 5" cases="a6,f7,g7" eval="+-"
 **Le bilan.** Le roi blanc est actif, le roi noir l'attend. Le plan est simple : b4, puis b5, pour créer un pion passé. Le roi noir devra courir après lui, et le roi blanc ira prendre les pions de l'aile roi. Deux faiblesses, un seul défenseur. Stockfish juge les Blancs gagnants.
 :::
 
@@ -118,8 +118,8 @@ Qu'est-ce que le principe des deux faiblesses ?
 **Attaquer le pion passé… de côté.** Les Blancs veulent se débarrasser du pion d3. La tour c1 peut l'attaquer de côté, en c3. C'est tentant : le pion semble perdu. Mais une tour qui attaque un pion de côté ne l'empêche pas d'avancer.
 :::
 
-::: position fen="3r2k1/5pp1/7p/8/1P6/P1Rp2PP/5P2/6K1 b - - 1 1" fleches="d3d2" eval="-+"
-**Ce qui se passe.** Les Blancs ont joué Tc3. Le pion avance en d2 et menace d'aller à dame. La tour c3 ne peut pas se placer devant lui, en d3 : la tour d8 garde cette case. Il ne lui reste qu'à se sacrifier pour le pion. Stockfish juge les Noirs gagnants. Félicite la tour c3 : elle a attaqué le pion avec beaucoup d'énergie, juste du mauvais côté.
+::: position fen="3r2k1/5pp1/7p/8/1P6/P1Rp2PP/5P2/6K1 b - - 1 1" eval="-+"
+**Ce qui se passe.** Les Blancs ont joué Tc3. Le pion avance en d2 et menace d'aller à dame. La case devant lui est d1, et la tour c3 ne peut plus l'atteindre en un coup. Td3 la placerait derrière le pion, où la tour d8 la prendrait. Et après Tc1, …d1=D+ Txd1 Txd1+ coûte la tour. Stockfish juge les Noirs gagnants. Félicite la tour c3 : elle a attaqué le pion avec beaucoup d'énergie, juste du mauvais côté.
 :::
 
 ::: coup fen="3r2k1/5pp1/7p/8/1P6/P1Rp2PP/5P2/6K1 b - - 1 1" solution="d3d2"
@@ -148,7 +148,7 @@ Tu as un pion de plus, mais il ne reste que des fous de couleurs opposées. Que 
 # Évaluation
 
 ::: coup fen="8/8/p2k2p1/1p3p1p/1P3P1P/P3K1P1/8/8 w - - 3 3" solution="e3d4"
-Les pions sont égaux, mais ton roi est mieux placé. Convertis cet avantage : trouve le seul coup qui gagne.
+Les pions sont égaux et les rois aussi actifs l'un que l'autre, mais c'est toi qui as le trait. Fais-en un avantage : trouve le seul coup qui gagne.
 > Indice : ton roi doit entrer avant celui de l'adversaire.
 :::
 
@@ -208,11 +208,11 @@ Avant d'échanger les dernières pièces pour aller en finale de pions, que dois
 **Convertir.** Un avantage ne gagne pas tout seul : on le transforme, coup après coup, en victoire.
 :::
 
-::: position fen="6k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/6K1 w - - 0 1" fleches="b3b4"
+::: position fen="6k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/6K1 w - - 0 1" cases="a4,b3"
 **Simplifier.** Avec du matériel en plus, échange les pièces, pas les pions : le défenseur perd ses moyens de contre-jeu, et le roi devient une pièce d'attaque. Puis crée une deuxième faiblesse.
 :::
 
-::: position fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" fleches="c1d1"
+::: position fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" cases="d3"
 **D'abord le contre-jeu.** Avant de pousser tes pions, arrête ceux de l'adversaire, et bloque un pion passé par devant, pas par le côté.
 :::
 
@@ -268,9 +268,9 @@ Quel champion du monde, de 1921 à 1927, était réputé pour sa technique de co
 
 ::: qcm reponse="a"
 Pourquoi le roi devient-il une pièce d'attaque en finale ?
-- [a] Parce qu'avec peu de pièces sur l'échiquier, il ne risque plus le mat et peut aller au centre
+- [a] Parce qu'il risque moins le mat et peut aller au centre
 - [b] Parce qu'il vaut plus qu'une dame en finale
-- [c] Parce que les règles changent en finale et donnent au roi le droit de bouger de deux cases
+- [c] Parce que les règles du roi changent dès qu'il n'y a plus de dames
 > Moins il y a de pièces, moins le roi craint : il peut aller soutenir ses pions ou attaquer ceux de l'adversaire.
 :::
 
@@ -292,9 +292,9 @@ Tu as un pion de plus et l'adversaire tient bon à l'aile dame. Que fais-tu ?
 
 ::: qcm reponse="d"
 Pourquoi ne pas échanger les pions quand on a un pion de plus ?
-- [a] Parce que les pions valent plus que les pièces en finale, et qu'il faut les garder pour plus tard
+- [a] Parce qu'en finale, un pion vaut toujours plus qu'une pièce, même une tour
 - [b] Parce que l'adversaire pourrait promouvoir
 - [c] Parce qu'on ne peut échanger un pion que contre une pièce
-- [d] Parce que chaque échange de pions rapproche une finale où il ne reste plus assez de pions pour gagner
+- [d] Parce qu'avec moins de pions, il en reste moins pour aller à dame
 > Sans pions, plus de pion de plus : avec une pièce seule, on ne fait souvent pas mat.
 :::

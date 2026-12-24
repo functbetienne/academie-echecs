@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { construire } from '../../scripts/contenu/construire';
 import type { Bloc, BlocExercice, Catalogue, Module } from '../../src/contenu/types';
 import {
   QUESTIONS_PAR_NIVEAU,
   appliquerPositionnement,
   niveauReussi,
   niveauStockfish,
+  niveauxDuTest,
   positionsDeJeu,
   questionsDuNiveau,
 } from '../../src/positionnement/positionnement';
@@ -38,6 +40,22 @@ function niveau(n: number) {
 const catalogue: Catalogue = { niveaux: [niveau(0), niveau(1), niveau(2)], glossaire: {} };
 const MAINTENANT = new Date('2026-12-22T10:00:00Z');
 
+describe('niveaux du test', () => {
+  it('tous les niveaux qui ont un examen, dans l’ordre du catalogue', () => {
+    expect(niveauxDuTest(catalogue)).toEqual([0, 1, 2]);
+    expect(niveauxDuTest({ ...catalogue, niveaux: [...catalogue.niveaux, niveau(3), niveau(4)] })).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it('un niveau en construction, sans examen, n’est pas proposé', () => {
+    const { examen: _, ...sansExamen } = niveau(3);
+    expect(niveauxDuTest({ ...catalogue, niveaux: [...catalogue.niveaux, { ...sansExamen, enConstruction: true }] })).toEqual([0, 1, 2]);
+  });
+
+  it('le vrai catalogue : les quatre niveaux', () => {
+    expect(niveauxDuTest(construire('contenu'))).toEqual([0, 1, 2, 3]);
+  });
+});
+
 describe('questions', () => {
   it("8 questions distinctes tirées de l'examen", () => {
     const q = questionsDuNiveau(catalogue, 1, () => 0.42);
@@ -68,6 +86,11 @@ describe('jeu', () => {
       expect(b.themes!.some((t) => ['mat', 'fourchette', 'clouage', 'gain'].includes(t))).toBe(true);
     }
     expect(positionsDeJeu(catalogue)).toEqual(p);
+  });
+
+  it('positionsDeJeu : un niveau de stratégie en plus ne change pas l’échelle (6 positions, les mêmes)', () => {
+    const complet = { ...catalogue, niveaux: [...catalogue.niveaux, niveau(3), niveau(4)] };
+    expect(positionsDeJeu(complet)).toEqual(positionsDeJeu(catalogue));
   });
 
   it('niveauStockfish par tranches', () => {

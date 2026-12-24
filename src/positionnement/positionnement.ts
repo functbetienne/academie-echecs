@@ -9,6 +9,16 @@ import type { Progression, Resultat } from '../progression/types';
 export const QUESTIONS_PAR_NIVEAU = 8;
 const THEMES_DE_JEU = ['mat', 'fourchette', 'clouage', 'gain'];
 const POSITIONS_PAR_NIVEAU = 2;
+/**
+ * Les positions à jouer mesurent la tactique, qui s'enseigne aux niveaux 0 à 2 ; à partir du niveau 3, c'est de la
+ * stratégie. L'échelle de niveauStockfish compte sur 6 positions : en ajouter la fausserait.
+ */
+const DERNIER_NIVEAU_DE_JEU = 2;
+
+/** Niveaux interrogés par le test de connaissances : tous ceux qui ont un examen (un niveau en construction n'en a pas). */
+export function niveauxDuTest(c: Catalogue): number[] {
+  return c.niveaux.filter((n) => n.examen).map((n) => n.numero);
+}
 
 /** 8 exercices tirés au hasard (sans répétition) dans l'examen du niveau. */
 export function questionsDuNiveau(c: Catalogue, niveau: number, hasard: () => number = Math.random): BlocExercice[] {
@@ -30,7 +40,7 @@ export function niveauReussi(nbReussis: number, nbQuestions: number): boolean {
  */
 export function positionsDeJeu(c: Catalogue): ExerciceCoup[] {
   const r: ExerciceCoup[] = [];
-  for (const n of c.niveaux.filter((x) => x.numero <= 2)) {
+  for (const n of c.niveaux.filter((x) => x.numero <= DERNIER_NIVEAU_DE_JEU)) {
     const candidates: ExerciceCoup[] = [];
     for (const m of n.modules)
       for (const b of [...m.etapes.flatMap((e) => e.blocs), ...m.bonus])

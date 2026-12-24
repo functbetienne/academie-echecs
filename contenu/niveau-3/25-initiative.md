@@ -43,7 +43,7 @@ Que veut dire « avoir l'initiative » ?
 **Le sacrifice positionnel.** Un sacrifice ne mène pas toujours au mat. Dans le gambit Benko, les Noirs donnent un pion dès le troisième coup, 3…b5. Ils ne reprendront peut-être jamais ce pion. En échange, ils ont deux colonnes [[colonne-a-moitie-ouverte|à moitié ouvertes]], *a* et *b*, où leurs tours et leur dame viendront presser les pions a2 et b2. C'est un [[sacrifice-positionnel|sacrifice positionnel]] : la compensation n'est pas un calcul, c'est une pression qui dure. Stockfish ne donne aux Blancs qu'un léger avantage, malgré leur pion de plus.
 :::
 
-::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15" fleches="c7c3" cases="c3" eval="+="
+::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15" cases="c3" eval="+="
 **Le sacrifice de qualité.** Dans ce Dragon, les Noirs jouent …Txc3 : une tour contre un cavalier. Si la dame d2 reprend, la dame c7 la prend à son tour, et le pion b2 doit reprendre : les Blancs se retrouvent avec des pions doublés en c2 et c3 devant leur roi. Stockfish choisit lui-même …Txc3 comme meilleur coup, et ne laisse aux Blancs qu'un léger avantage, malgré la qualité de plus.
 :::
 

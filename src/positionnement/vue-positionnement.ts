@@ -5,7 +5,7 @@
 import type { BlocExercice, Catalogue } from '../contenu/types';
 import { NIVEAUX } from '../jeu/adversaire';
 import { afficherSequence } from '../lecon/vue-lecon';
-import { niveauReussi, niveauStockfish, positionsDeJeu, questionsDuNiveau } from './positionnement';
+import { niveauReussi, niveauStockfish, niveauxDuTest, positionsDeJeu, questionsDuNiveau } from './positionnement';
 
 export interface ResultatPositionnement {
   niveauxValides: number[];
@@ -26,7 +26,7 @@ export function afficherPositionnement(
 ): () => void {
   let nettoyer: (() => void) | null = null;
   const niveauxValides: number[] = [];
-  const niveauxAvecExamen = c.niveaux.filter((n) => n.examen && n.numero <= 2).map((n) => n.numero);
+  const niveauxAvecExamen = niveauxDuTest(c);
 
   const vider = () => {
     nettoyer?.();
@@ -124,7 +124,7 @@ export function afficherPositionnement(
   ecran(
     'Test de positionnement',
     [
-      'Une quinzaine de minutes pour commencer à ton niveau : d’abord des questions, niveau par niveau, puis quelques positions à jouer.',
+      'Une quinzaine de minutes, un peu plus si tu vas loin, pour commencer à ton niveau : d’abord des questions, niveau par niveau, puis quelques positions à jouer.',
       'Tu peux t’arrêter quand tu veux : rien n’est validé tant que tu n’as pas fini.',
     ],
     'Commencer',

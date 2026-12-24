@@ -5,7 +5,7 @@ ordre: 21
 ---
 # Histoire
 
-Les vieux récits aiment les petits contre les grands : le berger contre le géant, la poignée de défenseurs qui tient le défilé contre une armée entière. Aux échecs aussi, il arrive que le plus petit nombre attaque, et qu'il ait raison de le faire. Deux pions s'avancent contre trois. Ils ne veulent pas gagner : ils veulent abîmer. Quand ils auront disparu, l'adversaire gardera une faiblesse qui restera.
+Chez La Fontaine, un moucheron déclare la guerre au lion. Il ne cherche pas à le terrasser : il pique, ici, puis là, et le roi des animaux s'épuise tout seul. Le vainqueur s'en va sonner sa victoire partout, et rencontre une araignée ; il faudra s'en souvenir. Aux échecs aussi, il arrive que le plus petit nombre attaque, et qu'il ait raison de le faire. Deux pions s'avancent contre trois. Ils ne veulent pas gagner : ils veulent abîmer. Quand ils auront disparu, l'adversaire gardera une faiblesse qui restera.
 
 ::: position fen="r1bqrnk1/pp3ppp/2pb1n2/3p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 b - - 0 12" cases="a2,b4,a7,b7,c6"
 Tu as découvert la structure de Carlsbad dans le module des structures types : pions blancs d4 et e3, pions noirs c6 et d5. Regarde l'aile dame. Les Blancs y ont deux pions, a2 et b4 ; les Noirs en ont trois, a7, b7 et c6. Les Blancs sont en minorité, et pourtant c'est leur pion b qui marche. Ce plan porte un nom qui sonne comme un paradoxe : l'[[attaque-de-minorite|attaque de minorité]].
@@ -138,7 +138,7 @@ Tu as les Noirs. Aucun cavalier blanc ne défend h2. Prends ce pion avec ton fou
 :::
 
 ::: position fen="r1bqrnk1/1p2bppp/2p2n2/p2p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 0 12" cases="a5,b4" fleches="a5b4" eval="="
-**Le frein …a5.** Ici, les Noirs ont poussé leur pion a avant que b4 soit joué. Si les Blancs poussent b4 maintenant, …axb4 ouvre la colonne *a* et le pion b disparaît. Les Blancs devront d'abord jouer a3 pour soutenir b4, et cela coûte un temps. Stockfish juge la position égale. L'attaque de minorité n'est pas une recette automatique : l'adversaire aussi connaît le plan.
+**Le frein …a5.** Ici, les Noirs ont poussé leur pion a avant que b4 soit joué. Si les Blancs poussent b4 maintenant, …axb4 ouvre la colonne *a* et le pion b disparaît. Les Blancs devront d'abord jouer a3 pour soutenir b4, et cela coûte un temps. Stockfish juge la position égale. L'attaque de minorité n'est pas une recette automatique : l'adversaire aussi connaît le plan. Ce n'est pas non plus le seul plan des Blancs dans cette structure : quand leur cavalier est en e2, ils peuvent préparer e4, au centre, par le petit coup f3. Ici, le cavalier f3 barre la route au pion f.
 :::
 
 ::: qcm reponse="c"

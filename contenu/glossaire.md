@@ -344,7 +344,7 @@ Plusieurs cases faibles de la même couleur, voisines les unes des autres, qu'au
 
 ## Rupture
 
-Coup de pion qui vient toucher un pion adverse pour ouvrir des lignes ou ébranler une [[chaine-de-pions|chaîne de pions]] : …c5 contre d4 dans la française, …f5 contre e4 dans l'Est-indienne. Une rupture se prépare : les pièces doivent soutenir le pion qui avance, et la case où il arrive doit être assez contrôlée.
+Coup de pion qui vient toucher un pion adverse pour ouvrir des lignes ou ébranler une [[chaine-de-pions|chaîne de pions]] : …c5 contre d4 dans la française, …f5 contre e4 dans l'Est-indienne. Une rupture se prépare : les pièces doivent soutenir le pion qui avance, et la case où il arrive doit être assez contrôlée. On dit aussi « percée » quand un pion central avance pour ouvrir le jeu, comme d5 avec un pion dame isolé.
 
 ## Pion candidat
 

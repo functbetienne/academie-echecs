@@ -129,7 +129,7 @@ Pourquoi une majorité à l'aile dame est-elle souvent précieuse en finale ?
 :::
 
 ::: position fen="r2qr1k1/pp1nbppp/2p1pn2/2P5/3P1B2/3Q1NN1/PP3PPP/R3R1K1 b - - 0 13" cases="c5,d4" fleches="d7c5"
-**Ce qui se passe.** Les Blancs ont poussé c5. Le pion est seul : le cavalier d7 le prend, et si dxc5, la dame noire prend la dame d3. Remercie les Blancs pour ce pion : ils l'ont avancé jusqu'à ton cavalier.
+**Ce qui se passe.** Les Blancs ont poussé c5. Le pion est seul : le cavalier d7 le prend, et si dxc5, la dame noire prend la dame d3. Le pion voulait voir du pays ; son voyage s'arrête chez ton cavalier.
 :::
 
 ::: coup fen="r2qr1k1/pp1nbppp/2p1pn2/2P5/3P1B2/3Q1NN1/PP3PPP/R3R1K1 b - - 0 13" solution="d7c5"

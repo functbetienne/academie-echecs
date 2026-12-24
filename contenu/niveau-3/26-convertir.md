@@ -32,9 +32,9 @@ Que veut dire « convertir un avantage » ?
 **Pourquoi échanger les pièces.** Enlève les tours : il ne reste que les rois et les pions. Le roi noir ne peut pas à la fois arrêter le futur pion passé de l'aile dame et garder ses pions de l'aile roi. Plus il reste de pièces, plus le défenseur a de moyens de créer du contre-jeu ; moins il en reste, plus le pion de plus pèse. C'est la simplification : le camp qui a l'avantage matériel échange les pièces, et garde ses pions.
 :::
 
-::: position fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" cases="d3"
+::: position fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" cases="d3" eval="+-"
 **Comment**, en cinq règles :
-1. **Supprime d'abord le contre-jeu.** Ici, les Blancs ont un pion de plus, mais le pion noir d3 est passé et avancé. Avant de pousser leurs pions, ils l'arrêtent : Td1 le bloque, ou Rf1 rapproche le roi. Stockfish ne juge les Blancs gagnants qu'avec ces deux coups. C'est la [[prophylaxie]] au service de la conversion.
+1. **Supprime d'abord le contre-jeu.** Ici, les Blancs ont un pion de plus, mais le pion noir d3 est passé et avancé. Avant de pousser leurs pions, ils l'arrêtent : Td1 le bloque, ou Rf1 rapproche le roi. Stockfish ne juge les Blancs gagnants qu'avec ces deux coups. D'habitude, une tour se place **derrière** un pion passé, même adverse : c'est la règle de Tarrasch. Mais ici, la place est prise : la tour d8 tient déjà la colonne derrière lui. Il reste à le bloquer par devant. C'est la [[prophylaxie]] au service de la conversion.
 2. **Active ton roi.** En finale, le roi devient une pièce d'attaque.
 3. **Échange les pièces**, pas les pions.
 4. **Crée un pion passé** et pousse-le, soutenu par tes pièces.
@@ -85,6 +85,7 @@ Dans cette finale de pions, pourquoi le roi blanc marche-t-il vers le centre ?
 
 ::: coup fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" solution="c1d1|g1f1" moteur="plan"
 Tu as un pion de plus, mais le pion noir d3 est passé et avancé. Arrête-le d'abord : place ta tour devant lui, ou rapproche ton roi de lui.
+> Indice : derrière le pion, la colonne appartient déjà à la tour d8.
 :::
 
 ::: coup fen="3r2k1/5pp1/p3p2p/8/P7/1P2P2P/5PP1/2R3K1 w - - 0 1" solution="g1f1" moteur="plan"
@@ -177,11 +178,11 @@ Dans la première finale de pions de cette évaluation, pourquoi Rd4 est-il le s
 :::
 
 ::: qcm reponse="c"
-Tu as un pion de plus et ta tour peut soit attaquer un pion passé adverse de côté, soit se placer devant lui. Que choisis-tu, en général ?
+Un pion passé adverse est très avancé, et une tour de son camp le soutient déjà par derrière. Ta tour peut l'attaquer de côté ou se placer devant lui. Que choisis-tu, en général ?
 - [a] De côté : la tour y est plus active et elle attaque le pion tout de suite
 - [b] Aucun des deux : je pousse mes propres pions
 - [c] Devant lui : la tour le bloque et il ne peut plus avancer
-> Attaqué de côté, le pion passé avance ; bloqué par devant, il est arrêté.
+> Attaqué de côté, le pion passé avance ; bloqué par devant, il est arrêté. Quand la place derrière lui est libre, c'est en général la meilleure : c'est la règle de Tarrasch.
 :::
 
 ::: qcm reponse="a"
@@ -213,7 +214,7 @@ Avant d'échanger les dernières pièces pour aller en finale de pions, que dois
 :::
 
 ::: position fen="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" cases="d3"
-**D'abord le contre-jeu.** Avant de pousser tes pions, arrête ceux de l'adversaire, et bloque un pion passé par devant, pas par le côté.
+**D'abord le contre-jeu.** Avant de pousser tes pions, arrête ceux de l'adversaire. Si ta tour ne peut pas passer derrière un pion passé, bloque-le par devant ; ne l'attaque pas de côté.
 :::
 
 ::: position fen="8/4kp2/6p1/p2b3p/P6P/1P2B1P1/5P2/4K3 w - - 0 1" cases="e3,d5"
@@ -275,11 +276,11 @@ Pourquoi le roi devient-il une pièce d'attaque en finale ?
 :::
 
 ::: qcm reponse="c"
-Un pion passé adverse avance vers ta première rangée. Comment ta tour l'arrête-t-elle le mieux ?
+Un pion passé adverse approche de ta première rangée, et une tour de son camp occupe déjà la colonne derrière lui. Comment ta tour peut-elle alors l'arrêter ?
 - [a] En l'attaquant de côté, sur la rangée où il se trouve
 - [b] En restant loin derrière tes propres pions
 - [c] En se plaçant devant lui, sur sa colonne
-> Une tour devant le pion le bloque ; une tour qui l'attaque de côté le laisse avancer.
+> Une tour devant le pion le bloque ; une tour qui l'attaque de côté le laisse avancer. Si la place derrière lui était libre, la règle de Tarrasch t'y enverrait.
 :::
 
 ::: qcm reponse="b"

@@ -169,7 +169,7 @@ Tu joues avec un pion isolé en d4 et des pièces actives. L'adversaire propose 
 :::
 
 ::: coup moteur="plan" fen="r1r3k1/1b1nqppp/p2b1n2/2pp4/N7/1P1BPN2/PBQ2PPP/2RR2K1 b - - 3 15" solution="d5d4"
-Tu as les Noirs, avec des pions pendants en c5 et d5. Joue la percée qui ouvre la diagonale de ton fou b7.
+Tu as les Noirs, avec des pions pendants en c5 et d5. Joue la rupture qui ouvre la diagonale de ton fou b7.
 > Indice : C'est le pion d qui ferme cette diagonale.
 > Pourquoi : Après …d4, le fou b7 vise le cavalier f3. Si exd4, …Fxf3 abîme les pions du roque.
 :::

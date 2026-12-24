@@ -68,7 +68,7 @@ Dans cette position, pourquoi le sacrifice grec Fxh7+ est-il possible ?
 :::
 
 ::: position fen="r1b2rk1/pppn1pp1/2n1p3/3pP1BQ/1b1P4/2N5/PPP2PPP/R4RK1 b - - 0 12" cases="h7" eval="+-"
-**Le bilan.** Les Blancs ont donné un fou et un cavalier, les Noirs leur dame : les Blancs ont une dame et un pion contre deux pièces mineures, et le roi noir reste nu. Stockfish juge les Blancs gagnants. Le cadeau des Grecs a coûté cher à celui qui l'a accepté… mais il n'avait pas vraiment le choix.
+**Le bilan.** Les Blancs ont donné un fou et un cavalier, les Noirs leur dame : les Blancs ont une dame et un pion contre deux pièces mineures, et le roi noir reste mal abrité. Stockfish juge les Blancs gagnants. Le cadeau des Grecs a coûté cher à celui qui l'a accepté… mais il n'avait pas vraiment le choix.
 :::
 
 ::: qcm reponse="a" fen="r1bq1rk1/pppn1pp1/2n1p3/3pP1NQ/1b1P4/2N5/PPP2PPP/R1B2RK1 b - - 3 11"
@@ -290,5 +290,5 @@ Que signifie qu'une condition du sacrifice grec « manque » ?
 - [a] Que le cadeau risque de se retourner contre celui qui l'offre
 - [b] Que le sacrifice gagne quand même, mais un peu plus lentement que d'habitude
 - [c] Que l'adversaire doit refuser le fou
-> Chaque condition compte : un seul défenseur de g5 ou de h7 suffit à tout faire échouer.
+> Chaque condition compte : une seule pièce qui garde h7, ou qui peut prendre en g5 sans perte, suffit souvent à tout faire échouer.
 :::

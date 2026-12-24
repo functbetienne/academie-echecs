@@ -84,8 +84,9 @@ Dans la défense Lasker, quelle pièce noire profite le plus des échanges ?
 
 # Exercices
 
-::: coup fen="r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9" solution="g5f6" moteur="plan"
-Le cavalier f6 est le seul gardien noir de la case d5. Supprime-le : échange ton fou g5 contre lui.
+::: coup fen="r1bq1rk1/1pp2ppp/p1nb1n2/1B2p3/8/P1NP1N1P/1PP2PP1/R1BQR1K1 w - - 0 11" solution="b5c6"
+Le pion a6 attaque ton fou b5. Reculer ? Demande-toi plutôt quelle pièce noire fait un travail utile, et trouve le coup qui gagne du matériel.
+> Indice : deux pièces noires gardent le pion e5. Que se passe-t-il s'il n'en reste qu'une ?
 :::
 
 ::: coup fen="rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7" solution="f6e4" moteur="plan"

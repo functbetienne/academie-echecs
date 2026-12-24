@@ -5,7 +5,7 @@ ordre: 22
 ---
 # Histoire
 
-Les conquérants des vieux récits mesuraient leur puissance en terres : plus on possède de plaines, plus on a de place pour faire manœuvrer ses armées, et moins l'ennemi en a pour se retourner. Aux échecs, ces terres s'appellent l'[[espace]]. On les gagne avec les pions, qui avancent comme des bornes que l'on plante ; derrière elles, les pièces circulent à leur aise.
+Débarquée sur la côte d'Afrique, Didon obtint, dit la légende, autant de terre qu'en pouvait couvrir une peau de bœuf. Marché modeste. Elle découpa la peau en lanières très fines, les mit bout à bout, et entoura toute une colline : Carthage était née. Elle savait ce que vaut la place. Aux échecs, cette terre s'appelle l'[[espace]]. On la gagne avec les pions, qui avancent comme des bornes que l'on plante ; derrière elles, les pièces circulent à leur aise.
 
 ::: position fen="r1b1kbnr/pp3ppp/1q2p3/n2pP3/2pP4/P1P2N2/1P1N1PPP/R1BQKB1R w KQkq - 2 8" cases="e5,d4,c4,d5"
 À la fin du XIXᵉ siècle, **Siegbert Tarrasch**, que tu as croisé plus tôt dans ce niveau, accordait à l'espace une très grande valeur : selon lui, une position à l'étroit se défend mal, car les pièces y manquent de cases. Dans cette française avance, une position d'école, chaque camp a planté ses bornes : les Blancs à l'aile roi avec le pion e5, les Noirs à l'aile dame avec le pion c4.
@@ -40,7 +40,7 @@ Qu'appelle-t-on l'espace, aux échecs ?
 :::
 
 ::: position fen="r2qkb1r/ppp2ppp/1nn1p3/4Pb2/2PP4/2N1BN2/PP4PP/R2QKB1R b KQkq - 1 9" cases="d4,e4" eval="+="
-**Quand ça ne marche pas : la surextension.** Un pion avancé ne recule jamais. Dans cette Alekhine, les Blancs ont beaucoup d'espace, et Stockfish les préfère encore. Mais regarde ce qu'ils ont laissé derrière eux : la case e4 n'a plus de pion blanc pour la garder : il n'y a plus de pion sur la colonne *f*, le pion d ne reviendra pas en d3, et seul un pion g qui prendrait un jour en f3 pourrait encore la protéger. Le pion d4, lui, est déjà visé par le cavalier c6. Quand les pions avancent plus vite que les pièces ne peuvent les soutenir, on parle de [[surextension]] : l'espace devient une liste de cibles.
+**Quand ça ne marche pas : la surextension.** Un pion avancé ne recule jamais. Dans cette Alekhine, les Blancs ont beaucoup d'espace, et Stockfish les préfère encore. Mais regarde ce qu'ils ont laissé derrière eux : la case e4 n'est plus gardée par aucun pion blanc, car la colonne *f* n'en a plus, et le pion d ne reviendra pas en d3. Le pion d4, lui, est déjà visé par le cavalier c6. Quand les pions avancent plus vite que les pièces ne peuvent les soutenir, on parle de [[surextension]] : l'espace devient une liste de cibles.
 :::
 
 ::: qcm reponse="c" fen="r1b1kbnr/pp3ppp/1q2p3/n2pP3/2pP4/P1P2N2/1P1N1PPP/R1BQKB1R w KQkq - 2 8"
@@ -114,7 +114,7 @@ Comment savoir sur quelle aile jouer quand le centre est bloqué ?
 :::
 
 ::: position fen="r1bq1rk1/1pp1npbp/3p1np1/p2Pp3/1PP1P3/P1N2N2/4BPPP/R1BQ1RK1 b - - 0 10" cases="b4,a1" fleches="a5b4" eval="-+"
-**Ce qui se passe.** Les Blancs ont joué a3. Les Noirs prennent en b4 : si axb4, la tour a8 prend la tour a1. Stockfish juge les Noirs gagnants. Remercie le pion a3 de son dévouement : il voulait soutenir son voisin, il a surtout ouvert la porte.
+**Ce qui se passe.** Les Blancs ont joué a3. Les Noirs prennent en b4 : si axb4, la tour a8 prend la tour a1. Stockfish juge les Noirs gagnants. Le pion a3 venait soutenir son voisin ; il a surtout ouvert la porte à la tour.
 :::
 
 ::: coup fen="r1bq1rk1/1pp1npbp/3p1np1/p2Pp3/1PP1P3/P1N2N2/4BPPP/R1BQ1RK1 b - - 0 10" solution="a5b4"

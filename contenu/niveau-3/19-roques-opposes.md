@@ -44,7 +44,7 @@ Que veut dire « roques opposés » ?
 **Comment (3) : ouvrir, quitte à payer.** Ici, les Blancs ont donné leur pion h pour ouvrir la colonne *h* : le matériel n'est plus égal, ils ont un pion de moins. Mais la tour h1 regarde maintenant jusqu'en h7, et le fou e3 peut venir en h6 pour échanger le fou g7, le meilleur défenseur du roi noir. Stockfish préfère les Blancs, malgré le pion de moins. Avec les roques opposés, on compte en temps et en lignes ouvertes, pas seulement en pions.
 :::
 
-::: position fen="r1bq1rk1/pp2ppbp/2n2np1/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" cases="d5,e4" fleches="d6d5"
+::: position fen="r1bq1rk1/pp2ppbp/2n2np1/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" cases="d5,e4" fleches="d6d5" eval="+="
 **Quand ça ne marche pas : le centre.** Une attaque sur une aile prend du temps. Si l'adversaire peut ouvrir le centre, ses pièces arrivent plus vite que les pions. Ici, les Blancs viennent de faire le grand roque, et les Noirs ont aussitôt frappé par …d5, avant même que la tempête blanche ait commencé. Le pion e4 est attaqué, les lignes s'ouvrent au milieu, et l'attaque blanche doit attendre : les Blancs gardent un léger avantage, mais c'est d'abord au centre qu'ils doivent répondre. Retiens la règle : on répond souvent à une attaque sur l'aile par une contre-attaque au centre.
 :::
 
@@ -131,7 +131,7 @@ Dans une course de roques opposés, que vaut souvent un temps ?
 :::
 
 ::: position fen="5rk1/p1qbppbp/3p1np1/1p5P/2rNP1P1/1PN1BP2/P1PQ4/2KR3R b - - 0 16" cases="c3" fleches="c4c3" eval="-+"
-**Ce qui se passe.** Les Blancs ont joué b3. La tour prend le cavalier c3, et si la dame reprend, la dame c7 prend à son tour. Stockfish juge les Noirs gagnants. Remercie le pion b pour sa vigilance : il a chassé la tour… vers le cavalier.
+**Ce qui se passe.** Les Blancs ont joué b3. La tour prend le cavalier c3, et si la dame reprend, la dame c7 prend à son tour. Stockfish juge les Noirs gagnants. Le pion b croyait chasser la tour ; il lui a montré le chemin du cavalier.
 :::
 
 ::: coup fen="5rk1/p1qbppbp/3p1np1/1p5P/2rNP1P1/1PN1BP2/P1PQ4/2KR3R b - - 0 16" solution="c4c3"
@@ -165,7 +165,7 @@ La tour noire c4 est attaquée par ton fou b3, mais la prendre tout de suite ne 
 :::
 
 ::: coup fen="2rq1rk1/1p1bpp2/3p1npQ/p3n2p/3NP2P/1BN2P2/PPP3P1/1K1R3R b - - 1 15" solution="c8c3"
-Tu as les Noirs. Le roi blanc est en b1, derrière ses pions a2, b2 et c2. Détruis son bouclier de pions par un sacrifice.
+Tu as les Noirs. Le roi blanc est en b1, derrière ses pions a2, b2 et c2. Ouvre son bouclier de pions par un sacrifice.
 > Indice : la tour c8 peut se donner pour le cavalier c3.
 :::
 
@@ -191,7 +191,7 @@ Dans le Dragon, pourquoi les Blancs cherchent-ils à échanger le fou g7 par Fh6
 - [a] C'est le meilleur défenseur du roi noir, et il vise aussi le roi blanc par la grande diagonale
 - [b] Pour gagner un pion
 - [c] Pour ouvrir la colonne c
-> Le fou g7 garde les cases noires autour du roi noir, et il regarde b2 de loin. Sans lui, le roi noir est bien plus nu.
+> Le fou g7 garde les cases noires autour du roi noir, et il regarde b2 de loin. Sans lui, le roi noir est bien moins à l'abri.
 :::
 
 ::: qcm reponse="d"
@@ -296,7 +296,7 @@ Ton adversaire a roqué du même côté que toi. Peux-tu lancer tes pions g et h
 - [a] Non : ces pions sont aussi le bouclier de ton propre roi
 - [b] Oui, c'est exactement la même chose
 - [c] Oui, mais seulement avec les Noirs, qui ont un temps de retard et rien à perdre
-> Au même côté, une colonne ouverte vers son roi l'est aussi vers le tien.
+> Du même côté, une colonne ouverte vers son roi l'est aussi vers le tien.
 :::
 
 ::: qcm reponse="c"

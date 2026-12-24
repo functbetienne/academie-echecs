@@ -121,7 +121,7 @@ Pourquoi l'initiative est-elle précieuse, mais fragile ?
 :::
 
 ::: position fen="3q1rk1/pp1bppbp/3p1np1/8/3NP1P1/2r1BP2/PPPQ3P/1K1R3R w - - 0 15" eval="+-"
-**Ce qui se passe.** Les Noirs ont sacrifié. Les Blancs reprennent avec la dame, pas avec le pion b2 : leur structure reste saine, et ils ont une qualité de plus sans rien concéder. Stockfish juge les Blancs gagnants. Félicite la tour noire pour sa mémoire : elle se souvenait du coup, pas de la position.
+**Ce qui se passe.** Les Noirs ont sacrifié. Les Blancs reprennent avec la dame, pas avec le pion b2 : leur structure reste saine, et ils ont une qualité de plus sans rien concéder. Stockfish juge les Blancs gagnants. La tour noire connaissait la réplique par cœur ; elle s'est seulement trompée de pièce.
 :::
 
 ::: coup fen="3q1rk1/pp1bppbp/3p1np1/8/3NP1P1/2r1BP2/PPPQ3P/1K1R3R w - - 0 15" solution="d2c3"

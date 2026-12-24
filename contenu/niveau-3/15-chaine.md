@@ -259,7 +259,7 @@ Comment appelle-t-on le pion le plus avancé d'une chaîne ?
 - [a] La base
 - [b] Le pivot
 - [c] La tête
-> La tête est protégée par le pion qui la précède ; la base, tout en arrière, ne l'est par personne.
+> La tête est protégée par le pion placé derrière elle, en diagonale ; la base, tout en arrière, ne l'est par personne.
 :::
 
 ::: qcm reponse="a"

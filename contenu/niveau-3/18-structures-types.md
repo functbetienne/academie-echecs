@@ -40,7 +40,9 @@ D'où vient le nom de la structure de Carlsbad ?
 **Le hérisson.** Les Noirs ont mis leurs pions sur a6, b6, d6 et e6, et leurs pièces derrière eux. Ils ont moins d'espace, mais leur position n'a pas de [[trou]] : de a5 à f5, chaque case est tenue par un pion. **Comment le jouer** avec les Noirs : attendre, regrouper les pièces, puis frapper par une [[rupture]], …b5 ou …d5, au moment où elle est assez soutenue. Avec les Blancs : empêcher ces ruptures, et chercher à l'aile roi. Stockfish juge la position égale.
 :::
 
-**Les structures que tu connais déjà.** Le pion dame isolé, les pions pendants, les pions doublés, le pion arriéré de la sicilienne, les chaînes de l'Est-indienne et de la française, les majorités : ce sont aussi des structures types. Pour chacune, la même question vaut : où sont les faiblesses, quelles ruptures sont possibles, et de quel côté chaque camp doit-il jouer ? Les modules précédents y ont répondu ; ce module en ajoute trois à ta carte.
+::: position fen="r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/P1NB1N2/1P3PPP/R1BQ1RK1 b - - 0 10" cases="d4,d5"
+**Les structures que tu connais déjà.** Reconnais-tu celle-ci ? C'est le pion dame isolé. Pose-lui les trois questions qui valent pour toutes. Où est la faiblesse ? En d4, un pion qu'aucun autre pion ne peut protéger. Quelle rupture est possible ? d5, que le cavalier noir empêche pour l'instant. Où chaque camp joue-t-il ? Les Blancs vers le roi noir, avec leurs pièces ; les Noirs contre le pion d4. Les pions pendants, les pions doublés, le pion arriéré de la sicilienne, les chaînes et les majorités sont aussi des structures types : les modules précédents ont répondu pour elles, et ce module en ajoute trois à ta carte.
+:::
 
 ::: qcm reponse="c" fen="r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 9 11"
 Dans la structure de Carlsbad, quel est le plan habituel des Blancs à l'aile dame ?
@@ -137,7 +139,7 @@ Les Noirs ont joué …d5 trop tôt. Prends en d5 avec le pion qui gagne.
 :::
 
 ::: position fen="rq2r1k1/1b1nbppp/pp1ppn2/8/P1PQP3/1PN3P1/1B1N1PBP/R2R2K1 w - - 1 15" cases="b5,d5" eval="="
-**Moins d'espace n'est pas moins bien.** Dans ce hérisson, les Blancs ont plus d'espace, et le pion a4 a même rendu …b5 plus difficile. Les Noirs n'ont pourtant aucune faiblesse à attaquer, et Stockfish juge la position égale. Une structure resserrée mais sans trou se défend bien ; c'est à celui qui a l'espace de prouver qu'il en fait quelque chose.
+**Moins d'espace n'est pas moins bien.** Dans ce hérisson, les Blancs ont plus d'espace, et le pion a4 a même rendu …b5 plus difficile. Le pion d6 ne peut compter que sur ses pièces, mais elles le gardent bien, et la position n'a pas de trou : Stockfish la juge égale. Une structure resserrée mais sans trou se défend bien ; c'est à celui qui a l'espace de prouver qu'il en fait quelque chose.
 :::
 
 ::: qcm reponse="a"

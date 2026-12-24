@@ -95,7 +95,7 @@ Les Blancs ont un cavalier en e5, soutenu par le pion d4. Quel pion noir empêch
 ::: coup fen="rn6/pp4kp/4r3/2p1Np2/8/2P5/P5PP/3RR1K1 w - - 0 28" solution="d1d8"
 Tu as un pion de moins, mais la colonne d est ouverte et le cavalier b8 n'a pas encore joué. Trouve le coup qui gagne.
 > Indice : Une colonne ouverte sert à entrer dans le camp adverse.
-> Pourquoi : Td8 cloue le cavalier b8 : s'il bouge, la tour a8 tombe. Les Blancs joueront d'abord Rf2, pour protéger la tour e1, puis Cd7 attaquera le cavalier une deuxième fois.
+> Pourquoi : Td8 cloue le cavalier b8 : s'il bouge, la tour a8 tombe. Et cette tour n'a plus une seule case : deux pièces noires ne jouent plus.
 :::
 
 ::: coup moteur="plan" fen="r2q1rk1/pb2bppp/1pn1pn2/3p4/3P1B2/2NBPN1P/PP3PP1/R2Q1RK1 w - - 2 11" solution="a1c1"

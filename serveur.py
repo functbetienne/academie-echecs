@@ -61,14 +61,52 @@ ERREURS_MAX = 30
 PALIER_ACQUIS = 3
 
 
-def _elements(doc, cle):
+def _textes(x, *cles):
+    return isinstance(x, dict) and all(isinstance(x.get(c), str) for c in cles)
+
+
+def _nombre(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _acceptes_valides(x):
+    return isinstance(x, list) and len(x) > 0 and all(isinstance(c, str) for c in x)
+
+
+def _moment_valide(m):
+    return (_textes(m, "fen", "joue", "sorte") and _acceptes_valides(m.get("acceptes"))
+            and _nombre(m.get("demiCoup")) and _nombre(m.get("valeur"))
+            and m["sorte"] in ("mat-permis", "mat-rate", "perte"))
+
+
+def _partie_propre(p):
+    """La partie sans ses moments ni ses coups repris abîmés, ou None si elle est illisible. Comme parties.ts."""
+    if not (_textes(p, "id", "debut", "maj", "coups") and p.get("camp") in ("w", "b") and _nombre(p.get("niveau"))):
+        return None
+    if "issue" in p and p["issue"] not in ("victoire", "defaite", "nulle", "abandon"):
+        return None
+    p = dict(p)
+    if not (isinstance(p.get("moments"), list) and all(_moment_valide(m) for m in p["moments"])):
+        p.pop("moments", None)
+    if isinstance(p.get("repris"), list):
+        p["repris"] = [r for r in p["repris"] if _textes(r, "fen", "coup")]
+    else:
+        p.pop("repris", None)
+    return p
+
+
+def _erreur_propre(e):
+    return e if _textes(e, "id", "fen", "joue", "cree") and _acceptes_valides(e.get("acceptes")) else None
+
+
+def _elements(doc, cle, propre):
     """Éléments bien formés d'une liste de la progression, ou None si le champ est absent."""
     liste = doc.get(cle)
     if liste is None:
         return None
     if not isinstance(liste, list):
         return []
-    return [x for x in liste if isinstance(x, dict) and isinstance(x.get("id"), str)]
+    return [x for x in map(propre, liste) if x is not None]
 
 
 def _ranger_parties(parties):
@@ -91,7 +129,8 @@ def _ranger_erreurs(erreurs, exercices):
         r = exercices.get(e["id"])
         if not isinstance(r, dict):
             return False
-        return r.get("palier", 1 if r.get("reussi") else 0) >= PALIER_ACQUIS
+        palier = r.get("palier")
+        return (palier if _nombre(palier) else 1 if r.get("reussi") else 0) >= PALIER_ACQUIS
 
     partantes = {e["id"] for e in [e for e in triees if acquise(e)][:en_trop]}
     return [e for e in triees if e["id"] not in partantes][:ERREURS_MAX]
@@ -154,7 +193,7 @@ def fusionner(ancien, nouveau):
     else:
         resultat.pop("presentationVue", None)
     # Parties : la version modifiée en dernier ; à la même date, la terminée, puis la plus avancée. Comme parties.ts.
-    a, n = _elements(ancien, "parties"), _elements(nouveau, "parties")
+    a, n = _elements(ancien, "parties", _partie_propre), _elements(nouveau, "parties", _partie_propre)
     if a is not None or n is not None:
         cle = lambda p: (str(p.get("maj", "")), bool(p.get("issue")), len(str(p.get("coups", ""))))
         par_id = {}
@@ -163,7 +202,7 @@ def fusionner(ancien, nouveau):
                 par_id[p["id"]] = p
         resultat["parties"] = _ranger_parties(list(par_id.values()))
     # Erreurs : union, puis limite selon les résultats déjà réunis.
-    a, n = _elements(ancien, "erreurs"), _elements(nouveau, "erreurs")
+    a, n = _elements(ancien, "erreurs", _erreur_propre), _elements(nouveau, "erreurs", _erreur_propre)
     if a is not None or n is not None:
         par_id = {e["id"]: e for e in (a or []) + (n or [])}
         resultat["erreurs"] = _ranger_erreurs(list(par_id.values()), resultat.get("exercices") or {})

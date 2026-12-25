@@ -1,4 +1,5 @@
 import type { Progression } from './types';
+import { assainir } from './assainir';
 import { fusionner } from './fusion';
 import { progressionVide } from './verrou';
 
@@ -107,7 +108,9 @@ export function creerStockage(deps: {
     planifier(delai);
   }
 
-  async function charger(): Promise<Progression> {
+  const charger = async (): Promise<Progression> => assainir(await lire());
+
+  async function lire(): Promise<Progression> {
     const local = lireCache(deps.cache);
     let distant: Progression | null = null;
     try {

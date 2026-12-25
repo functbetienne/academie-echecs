@@ -29,15 +29,48 @@ export function rangerErreurs(erreurs: ErreurPartie[], exercices: Record<string,
   return triees.filter((e) => !partantes.has(e)).slice(0, ERREURS_MAX);
 }
 
-/** Éléments bien formés d'une liste venue d'une sauvegarde. */
-const valides = <T extends { id: string }>(l: T[] | undefined): T[] =>
-  Array.isArray(l) ? l.filter((x) => !!x && typeof x === 'object' && typeof x.id === 'string') : [];
+// ——— Éléments bien formés d'une liste venue d'une sauvegarde. Mêmes règles que serveur.py. ———
+type Brut = Record<string, unknown>;
+const objet = (x: unknown): x is Brut => !!x && typeof x === 'object' && !Array.isArray(x);
+const textes = (x: Brut, ...cles: string[]) => cles.every((c) => typeof x[c] === 'string');
+const coupsAcceptesValides = (x: unknown) => Array.isArray(x) && x.length > 0 && x.every((c) => typeof c === 'string');
+const momentValide = (m: unknown) =>
+  objet(m) &&
+  textes(m, 'fen', 'joue') &&
+  coupsAcceptesValides(m.acceptes) &&
+  typeof m.demiCoup === 'number' &&
+  typeof m.valeur === 'number' &&
+  ['mat-permis', 'mat-rate', 'perte'].includes(m.sorte as string);
+const repriseValide = (r: unknown) => objet(r) && textes(r, 'fen', 'coup');
+const partieValide = (p: unknown): p is Brut =>
+  objet(p) &&
+  textes(p, 'id', 'debut', 'maj', 'coups') &&
+  (p.camp === 'w' || p.camp === 'b') &&
+  typeof p.niveau === 'number' &&
+  (!('issue' in p) || p.issue === undefined || ['victoire', 'defaite', 'nulle', 'abandon'].includes(p.issue as string));
+
+/** Des moments abîmés sont retirés en bloc : la partie s'analyse alors de nouveau. */
+export function partiesBienFormees(l: unknown): PartieJouee[] {
+  if (!Array.isArray(l)) return [];
+  return l.filter(partieValide).map((p) => {
+    const r = { ...p };
+    if (!Array.isArray(r.moments) || !r.moments.every(momentValide)) delete r.moments;
+    if (!Array.isArray(r.repris)) delete r.repris;
+    else r.repris = r.repris.filter(repriseValide);
+    return r as unknown as PartieJouee;
+  });
+}
+
+export function erreursBienFormees(l: unknown): ErreurPartie[] {
+  if (!Array.isArray(l)) return [];
+  return l.filter((e) => objet(e) && textes(e, 'id', 'fen', 'joue', 'cree') && coupsAcceptesValides(e.acceptes));
+}
 
 /** Pour chaque partie, la version modifiée en dernier. À la même date : la terminée, puis la plus avancée. */
 export function fusionnerParties(a: PartieJouee[] | undefined, b: PartieJouee[] | undefined): PartieJouee[] {
   const parId = new Map<string, PartieJouee>();
   const cle = (p: PartieJouee) => `${p.maj}|${p.issue ? 1 : 0}|${String(p.coups.length).padStart(6, '0')}`;
-  for (const p of [...valides(a), ...valides(b)]) {
+  for (const p of [...partiesBienFormees(a), ...partiesBienFormees(b)]) {
     const deja = parId.get(p.id);
     if (!deja || cle(p) > cle(deja)) parId.set(p.id, p);
   }
@@ -49,7 +82,7 @@ export function fusionnerErreurs(
   b: ErreurPartie[] | undefined,
   exercices: Record<string, ResultatExercice>,
 ): ErreurPartie[] {
-  return rangerErreurs([...new Map([...valides(a), ...valides(b)].map((e) => [e.id, e])).values()], exercices);
+  return rangerErreurs([...new Map([...erreursBienFormees(a), ...erreursBienFormees(b)].map((e) => [e.id, e])).values()], exercices);
 }
 
 export function partieEnCours(p: Progression): PartieJouee | undefined {

@@ -207,7 +207,7 @@ class TestServeur(unittest.TestCase):
 
     def test_fusion_des_parties_et_des_erreurs(self):
         base = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}
-        jouee = lambda i, maj, **o: dict({"id": i, "debut": "2026-12-01", "maj": maj, "coups": "e2e4"}, **o)
+        jouee = lambda i, maj, **o: dict({"id": i, "debut": "2026-12-01", "maj": maj, "camp": "w", "niveau": 1, "coups": "e2e4"}, **o)
         erreur = lambda n: {"id": "partie/a/%d" % n, "fen": "x", "joue": "e2e4", "acceptes": ["d2d4"], "cree": "2026-12-01T00:%02d" % n}
 
         def deux_sens(a, b, verifier):
@@ -234,6 +234,21 @@ class TestServeur(unittest.TestCase):
         self.assertNotIn("erreurs", vide)
         abimee = serveur.fusionner(dict(base, parties="x", erreurs=[3, {}]), dict(base, **un))
         self.assertEqual((abimee["parties"], abimee["erreurs"]), ([finie], [e[1]]))
+
+        # Éléments mal formés : écartés, dans les deux sens. Mêmes cas que tests/progression/assainir.test.ts.
+        sans = lambda d, cle: {k: v for k, v in d.items() if k != cle}
+        moment = {"fen": "x", "demiCoup": 0, "joue": "f2f3", "acceptes": ["e2e4"], "sorte": "perte", "valeur": 200}
+        for x in (None, sans(finie, "debut"), sans(finie, "maj"), sans(finie, "coups"),
+                  dict(finie, camp="x"), dict(finie, niveau="1"), dict(finie, issue="autre")):
+            deux_sens({"parties": [x]}, {"parties": [finie]}, lambda f: self.assertEqual(f["parties"], [finie]))
+        for x in (None, sans(e[1], "cree"), sans(e[1], "fen"), dict(e[1], acceptes=[])):
+            deux_sens({"erreurs": [x]}, {"erreurs": [e[1]]}, lambda f: self.assertEqual(f["erreurs"], [e[1]]))
+        for m in ("x", [None], [sans(moment, "acceptes")]):
+            deux_sens({"parties": [dict(finie, moments=m)]}, {}, lambda f: self.assertEqual(f["parties"], [finie]))
+        analysee = dict(finie, moments=[moment], repris=[{"fen": "x", "coup": "e2e4"}])
+        deux_sens({"parties": [analysee]}, {}, lambda f: self.assertEqual(f["parties"], [analysee]))
+        nul = {e[5]["id"]: {"reussi": True, "derniere": "2026-12-20", "palier": None}}
+        deux_sens({"erreurs": e}, {"exercices": nul}, lambda f: self.assertEqual(f["erreurs"], e[:30]))
 
     def test_le_positionnement_le_plus_recent_l_emporte(self):
         neuf = {"date": "2026-12-20T00:00:00.000Z", "niveauxValides": [0, 1], "niveauStockfish": 2}

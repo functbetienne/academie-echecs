@@ -64,6 +64,15 @@ describe('contenu réel', () => {
     expect(catalogue.niveaux.map((n) => [n.numero, n.ordreLibre === true])).toEqual([[0, false], [1, false], [2, true], [3, true]]);
   });
 
+  it('niveaux 2 et 3 : modules réunis en groupes', () => {
+    const tailles = (n: number) => niveau(n)!.groupes?.map((g) => [g.titre, g.modules.length]);
+    expect([tailles(0), tailles(1)]).toEqual([undefined, undefined]);
+    expect(tailles(2)).toEqual([
+      ['Les principes', 6], ['Ouvertures ouvertes', 7], ['Semi-ouvertes', 6], ['Fermées', 4], ['Indiennes', 5], ['Flanc', 2], ['Répertoire et pièges', 2],
+    ]);
+    expect(tailles(3)).toEqual([['Évaluer et planifier', 2], ['Les pièces', 8], ['Les structures de pions', 8], ['Les plans', 8]]);
+  });
+
   it('chaque étape contient un contrôle final', () => {
     for (const m of modules())
       for (const e of m.etapes) {

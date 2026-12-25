@@ -1,3 +1,13 @@
 titre: La stratégie
 # Comme aux ouvertures : tous les modules s'ouvrent avec le niveau, le parcours conseillé reste l'ordre des fichiers.
 ordreLibre: true
+# Titres de la page du niveau : chaque module y figure une seule fois.
+groupes:
+  - titre: Évaluer et planifier
+    modules: [n3-elements, n3-plan]
+  - titre: Les pièces
+    modules: [n3-bon-mauvais-fou, n3-fou-cavalier, n3-paire-fous, n3-avant-poste, n3-colonne-ouverte, n3-septieme-rangee, n3-dame, n3-roi-milieu]
+  - titre: Les structures de pions
+    modules: [n3-pion-isole, n3-pions-pendants, n3-pions-doubles, n3-pion-arriere, n3-chaine, n3-majorite, n3-pion-passe, n3-structures-types]
+  - titre: Les plans
+    modules: [n3-roques-opposes, n3-roques-meme-cote, n3-attaque-minorite, n3-jeu-aile, n3-prophylaxie, n3-echanges, n3-initiative, n3-convertir]

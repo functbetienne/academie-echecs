@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, copyFi
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
-import type { Catalogue, Niveau } from '../../src/contenu/types';
+import type { Catalogue, GroupeModules, Niveau } from '../../src/contenu/types';
 import { creerMoteur, type Moteur } from '../moteur/stockfish';
 import { verifierCatalogue, type Analyseur, type Cache } from '../moteur/verifier';
 import { analyserExamen, analyserGlossaire, analyserModule, ErreurContenu } from './analyser';
@@ -22,7 +22,7 @@ export function construire(dossierContenu: string): Catalogue {
   const idsVus = new Set<string>();
   for (const { nom, numero } of dossiersNiveaux) {
     const dossier = join(dossierContenu, nom);
-    const meta = (parseYaml(readFileSync(join(dossier, 'niveau.yaml'), 'utf8')) ?? {}) as { titre?: string; enConstruction?: boolean; ordreLibre?: boolean };
+    const meta = (parseYaml(readFileSync(join(dossier, 'niveau.yaml'), 'utf8')) ?? {}) as { titre?: string; enConstruction?: boolean; ordreLibre?: boolean; groupes?: unknown };
     if (!meta.titre) throw new ErreurContenu(`${nom}/niveau.yaml : titre manquant`);
     const modules = readdirSync(dossier)
       .filter((f) => f.endsWith('.md') && f !== 'examen.md')
@@ -32,18 +32,36 @@ export function construire(dossierContenu: string): Catalogue {
       if (idsVus.has(m.id)) throw new ErreurContenu(`identifiant de module en double : ${m.id}`);
       idsVus.add(m.id);
     }
+    const groupes = verifierGroupes(meta.groupes, modules.map((m) => m.id), nom);
+    const options = { ...(meta.ordreLibre === true ? { ordreLibre: true } : {}), ...(groupes ? { groupes } : {}) };
     const fichierExamen = join(dossier, 'examen.md');
     if (meta.enConstruction === true) {
       // Livré par parties : pas d'examen tant que le niveau n'est pas complet.
       if (existsSync(fichierExamen)) throw new ErreurContenu(`${nom} : un niveau en construction n'a pas d'examen`);
-      niveaux.push({ numero, titre: meta.titre, modules, enConstruction: true, ...(meta.ordreLibre === true ? { ordreLibre: true } : {}) });
+      niveaux.push({ numero, titre: meta.titre, modules, enConstruction: true, ...options });
       continue;
     }
     if (!existsSync(fichierExamen)) throw new ErreurContenu(`${nom} : examen.md manquant`);
     const examen = analyserExamen(readFileSync(fichierExamen, 'utf8'), numero, cles, `${nom}/examen.md`);
-    niveaux.push({ numero, titre: meta.titre, modules, examen, ...(meta.ordreLibre === true ? { ordreLibre: true } : {}) });
+    niveaux.push({ numero, titre: meta.titre, modules, examen, ...options });
   }
   return { niveaux, glossaire };
+}
+
+/** Groupes de `niveau.yaml` : un module oublié disparaîtrait de la page du niveau, donc chacun doit y être une seule fois. */
+export function verifierGroupes(groupes: unknown, ids: string[], source: string): GroupeModules[] | undefined {
+  if (groupes === undefined) return undefined;
+  const erreur = (m: string) => new ErreurContenu(`${source}/niveau.yaml : ${m}`);
+  if (!Array.isArray(groupes)) throw erreur('« groupes » doit être une liste');
+  const restants = new Set(ids);
+  const resultat = (groupes as Partial<GroupeModules>[]).map((g) => {
+    if (typeof g?.titre !== 'string' || !g.titre) throw erreur('groupe sans titre');
+    if (!Array.isArray(g.modules) || !g.modules.length) throw erreur(`groupe « ${g.titre} » sans module`);
+    for (const id of g.modules) if (!restants.delete(id)) throw erreur(`groupe « ${g.titre} » : module inconnu ou en double « ${id} »`);
+    return { titre: g.titre, modules: g.modules };
+  });
+  if (restants.size) throw erreur(`aucun groupe pour ${[...restants].map((id) => `« ${id} »`).join(', ')}`);
+  return resultat;
 }
 
 /** Cache JSON lisible : clés triées, une entrée par ligne (diffs git propres). */

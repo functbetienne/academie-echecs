@@ -1,3 +1,4 @@
+import { fusionnerErreurs, fusionnerParties } from './parties';
 import type { Progression, Resultat, ResultatExercice } from './types';
 
 function fusionnerResultat(a: Resultat | undefined, b: Resultat | undefined): Resultat {
@@ -57,5 +58,8 @@ export function fusionner(a: Progression, b: Progression): Progression {
   // Présentation d'accueil : vue dès qu'une copie l'a vue (on garde la première date). Même règle que serveur.py.
   const vues = [a.presentationVue, b.presentationVue].filter((d): d is string => !!d).sort();
   if (vues.length) r.presentationVue = vues[0];
+  if (a.parties || b.parties) r.parties = fusionnerParties(a.parties, b.parties);
+  // Après les exercices : la limite dépend de ce qui est acquis dans les résultats réunis.
+  if (a.erreurs || b.erreurs) r.erreurs = fusionnerErreurs(a.erreurs, b.erreurs, r.exercices ?? {});
   return r;
 }

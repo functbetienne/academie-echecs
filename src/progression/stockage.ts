@@ -1,4 +1,5 @@
 import type { Progression } from './types';
+import { assainir } from './assainir';
 import { fusionner } from './fusion';
 import { progressionVide } from './verrou';
 
@@ -7,6 +8,8 @@ export type EtatSauvegarde = 'synchronise' | 'en-attente' | 'hors-ligne';
 const CLE_CACHE = 'academie.progression';
 const URL_API = '/api/progression';
 const DELAI_NOUVEL_ESSAI_MS = 10_000;
+/** Les navigateurs refusent un envoi « keepalive » de plus de 64 Ko : au-delà, l'envoi part sans cette garantie. */
+export const KEEPALIVE_MAX = 60_000;
 
 export interface Stockage {
   charger(): Promise<Progression>;
@@ -66,12 +69,14 @@ export function creerStockage(deps: {
     const p = enAttente;
     if (!p || enVol) return;
     enVol = true;
+    const corps = JSON.stringify(p);
+    const garanti = keepalive && new TextEncoder().encode(corps).length <= KEEPALIVE_MAX;
     try {
       const r = await deps.fetch(URL_API, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(p),
-        ...(keepalive ? { keepalive: true } : {}),
+        body: corps,
+        ...(garanti ? { keepalive: true } : {}),
       });
       if (r.status === 413 || r.status === 415) {
         // Refus définitif (progression trop grande) : réessayer ne servirait qu'à user le quota.
@@ -103,7 +108,9 @@ export function creerStockage(deps: {
     planifier(delai);
   }
 
-  async function charger(): Promise<Progression> {
+  const charger = async (): Promise<Progression> => assainir(await lire());
+
+  async function lire(): Promise<Progression> {
     const local = lireCache(deps.cache);
     let distant: Progression | null = null;
     try {

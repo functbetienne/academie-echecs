@@ -12,6 +12,7 @@ export type Route =
   | { vue: 'revision' }
   | { vue: 'bilan' }
   | { vue: 'aveugle' }
+  | { vue: 'jouer'; partie?: string }
   | { vue: 'repertoire' }
   | { vue: 'apparence' }
   | { vue: 'positionnement' }
@@ -28,6 +29,8 @@ export function analyserRoute(hash: string): Route {
   if (parts[0] === 'revision' && parts.length === 1) return { vue: 'revision' };
   if (parts[0] === 'bilan' && parts.length === 1) return { vue: 'bilan' };
   if (parts[0] === 'aveugle' && parts.length === 1) return { vue: 'aveugle' };
+  if (parts[0] === 'jouer' && parts.length === 1) return { vue: 'jouer' };
+  if (parts[0] === 'jouer' && parts.length === 2 && /^[a-z0-9-]+$/.test(parts[1])) return { vue: 'jouer', partie: parts[1] };
   if (parts[0] === 'repertoire' && parts.length === 1) return { vue: 'repertoire' };
   if (parts[0] === 'apparence' && parts.length === 1) return { vue: 'apparence' };
   if (parts[0] === 'positionnement' && parts.length === 1) return { vue: 'positionnement' };
@@ -67,6 +70,8 @@ export function versHash(r: Route): string {
       return '#/bilan';
     case 'aveugle':
       return '#/aveugle';
+    case 'jouer':
+      return r.partie ? `#/jouer/${r.partie}` : '#/jouer';
     case 'repertoire':
       return '#/repertoire';
     case 'apparence':

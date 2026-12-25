@@ -18,15 +18,18 @@ export const NIVEAUX: Niveau[] = [
   { nom: 'Maximum', habilete: 20, profondeur: 16 },
 ];
 
+/** Remet le moteur sur un seul coup, après une analyse de plusieurs. */
+const UN_SEUL_COUP = 'setoption name MultiPV value 1';
+
 /** `parmi` : limite la recherche à ces coups (UCI « searchmoves »), pour forcer un écart. */
 export function commandesCoup(fen: string, n: Niveau, parmi?: string[]): string[] {
   const go = `go depth ${n.profondeur}${parmi?.length ? ` searchmoves ${parmi.join(' ')}` : ''}`;
-  return [`setoption name Skill Level value ${n.habilete}`, `position fen ${fen}`, go];
+  return [`setoption name Skill Level value ${n.habilete}`, UN_SEUL_COUP, `position fen ${fen}`, go];
 }
 
 /** Évaluation à pleine force (habileté 20), à la profondeur demandée. */
 export function commandesEvaluation(fen: string, profondeur: number): string[] {
-  return ['setoption name Skill Level value 20', `position fen ${fen}`, `go depth ${profondeur}`];
+  return ['setoption name Skill Level value 20', UN_SEUL_COUP, `position fen ${fen}`, `go depth ${profondeur}`];
 }
 
 /** Score d'une ligne « info … score » en centipions, du point de vue du camp au trait ; un mat vaut ±10000. */
@@ -35,6 +38,34 @@ export function lireScore(ligne: string): number | undefined {
   if (!m) return undefined;
   if (m[1] === 'cp') return Number(m[2]);
   return Number(m[2]) > 0 ? 10000 : -10000;
+}
+
+/** Analyse à pleine force des `nombre` meilleurs coups. */
+export function commandesAnalyse(fen: string, profondeur: number, nombre: number): string[] {
+  return ['setoption name Skill Level value 20', `setoption name MultiPV value ${nombre}`, `position fen ${fen}`, `go depth ${profondeur}`];
+}
+
+/**
+ * Un coup et sa valeur en centipions, du point de vue du camp au trait.
+ * Mat en n : 10000 − n s'il le donne, −10000 + n s'il le subit.
+ */
+export interface LigneMoteur {
+  coup: string;
+  valeur: number;
+}
+
+export const estMat = (v: number): boolean => Math.abs(v) >= 9000;
+export const coupsAvantMat = (v: number): number => 10000 - Math.abs(v);
+
+/** Ligne « info … multipv … score … pv … » ; undefined pour toute autre ligne ou une borne provisoire. */
+export function lireLigne(ligne: string): (LigneMoteur & { rang: number }) | undefined {
+  if (!ligne.startsWith('info ') || / (upper|lower)bound/.test(ligne)) return undefined;
+  const score = /\bscore (cp|mate) (-?\d+)/.exec(ligne);
+  const pv = / pv (\S+)/.exec(ligne);
+  if (!score || !pv) return undefined;
+  const n = Number(score[2]);
+  const valeur = score[1] === 'cp' ? n : n > 0 ? 10000 - n : -10000 - n;
+  return { rang: Number(/ multipv (\d+)/.exec(ligne)?.[1] ?? 1), coup: pv[1], valeur };
 }
 
 /** Coup UCI d'une ligne « bestmove » ; null s'il n'y en a pas ; undefined pour toute autre ligne. */
@@ -49,6 +80,8 @@ export interface Adversaire {
   choisir(fen: string, n: Niveau, parmi?: string[]): Promise<string | null>;
   /** Évaluation de la position en centipions, du point de vue du camp au trait. */
   evaluer(fen: string, profondeur: number): Promise<number>;
+  /** Les `nombre` meilleurs coups (un par défaut), le meilleur d'abord ; [] si la demande est annulée avant de partir. */
+  analyser(fen: string, profondeur: number, nombre?: number): Promise<LigneMoteur[]>;
   /** Arrête la recherche en cours (UCI « stop ») ; les demandes encore en file rendent null (coup) ou 0 (évaluation) sans chercher. */
   annuler(): void;
   terminer(): void;
@@ -106,6 +139,23 @@ export function creerAdversaire(): Adversaire {
         for (const c of commandesEvaluation(fen, profondeur)) worker.postMessage(c);
         await fin;
         return score;
+      });
+      file = tache.catch(() => undefined);
+      return tache;
+    },
+    analyser(fen, profondeur, nombre = 1) {
+      const mienne = epoque;
+      const tache = file.then(async () => {
+        if (mienne !== epoque) return [];
+        const parRang = new Map<number, LigneMoteur>();
+        const fin = attendre((l) => {
+          const lue = lireLigne(l);
+          if (lue) parRang.set(lue.rang, { coup: lue.coup, valeur: lue.valeur });
+          return lireCoupMoteur(l) !== undefined;
+        });
+        for (const c of commandesAnalyse(fen, profondeur, nombre)) worker.postMessage(c);
+        await fin;
+        return [...parRang].sort((a, b) => a[0] - b[0]).map(([, l]) => l);
       });
       file = tache.catch(() => undefined);
       return tache;

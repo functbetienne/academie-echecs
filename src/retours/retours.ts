@@ -40,6 +40,7 @@ export function decrireOu(c: Catalogue, r: Route): string {
   if (r.vue === 'revision') return 'Révision';
   if (r.vue === 'bilan') return 'Bilan';
   if (r.vue === 'aveugle') return 'À l’aveugle';
+  if (r.vue === 'jouer') return 'Jouer';
   if (r.vue === 'repertoire') return 'Mon répertoire';
   if (r.vue === 'apparence') return 'Apparence';
   if (r.vue === 'positionnement') return 'Test de positionnement';

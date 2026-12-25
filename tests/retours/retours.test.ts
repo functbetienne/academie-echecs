@@ -21,6 +21,7 @@ describe('creerIdRetour', () => {
 
 describe('decrireOu', () => {
   it('carte', () => expect(decrireOu(catalogue, { vue: 'carte' })).toBe('Parcours'));
+  it('jouer', () => expect(decrireOu(catalogue, { vue: 'jouer', partie: 'a-1' })).toBe('Jouer'));
   it('présentation', () => expect(decrireOu(catalogue, { vue: 'presentation' })).toBe('Présentation'));
   it('étape', () => expect(decrireOu(catalogue, { vue: 'etape', moduleId: 'n1-cavalier', etape: 'theorie' })).toBe('Niveau 1 › Le cavalier › Théorie'));
   it('examen', () => expect(decrireOu(catalogue, { vue: 'examen', niveau: 1 })).toBe('Niveau 1 › Examen'));

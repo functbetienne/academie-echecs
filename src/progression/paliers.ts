@@ -7,6 +7,8 @@ import type { ResultatExercice } from './types';
 /** Délai avant la prochaine révision, en jours, pour chaque palier. */
 export const INTERVALLES_JOURS = [0, 3, 7, 21, 60, 150];
 export const PALIER_MAX = INTERVALLES_JOURS.length - 1;
+/** Palier à partir duquel un exercice est considéré comme acquis (3 semaines). */
+export const PALIER_ACQUIS = 3;
 const JOUR_MS = 86_400_000;
 
 /** Palier d'un résultat ; les résultats d'avant les paliers valent 1 (réussi) ou 0 (raté). */

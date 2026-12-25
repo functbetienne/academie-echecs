@@ -22,6 +22,7 @@ import { libelleFin, slides } from './presentation/slides';
 import { afficherPresentation } from './presentation/vue-presentation';
 import { afficherLicences } from './licences/vue-licences';
 import { afficherConfidentialite } from './licences/vue-confidentialite';
+import { afficherJouer } from './jeu/vue-jouer';
 import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
 import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
@@ -247,6 +248,20 @@ async function demarrer(identite: Identite | null) {
 
     if (route.vue === 'repertoire') {
       nettoyer = afficherRepertoire(racine, catalogue, () => progression, { surQuitter: () => aller({ vue: 'carte' }), surExercice });
+      return;
+    }
+
+    if (route.vue === 'jouer') {
+      nettoyer = afficherJouer(racine, {
+        progression: () => progression,
+        enregistrer,
+        partie: route.partie,
+        // Sans « hashchange » : l'écran est déjà le bon.
+        surPartie: (partie) => history.replaceState(null, '', versHash({ vue: 'jouer', partie })),
+        surQuitter: () => aller({ vue: 'carte' }),
+        surTheme: (theme) => aller({ vue: 'retravail', cible: { theme } }),
+        surEchiquier,
+      });
       return;
     }
 

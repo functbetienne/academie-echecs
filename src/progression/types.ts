@@ -37,6 +37,61 @@ export interface Progression {
   positionnement?: Positionnement;
   /** ISO 8601 — date à laquelle la présentation d'accueil a été vue ou passée ; absente tant qu'elle ne l'a pas été. */
   presentationVue?: string;
+  /** Parties jouées depuis la page « Jouer », la plus récente d'abord (limites : parties.ts) ; facultatif. */
+  parties?: PartieJouee[];
+  /** Erreurs de ces parties, à retrouver dans la Révision ; leurs résultats sont dans « exercices ». */
+  erreurs?: ErreurPartie[];
+}
+
+/** Coup joué puis repris par l'élève : il compte quand même dans l'analyse. */
+export interface CoupRepris {
+  /** Position avant le coup. */
+  fen: string;
+  coup: string;
+}
+
+/** Moment clé d'une partie : une position où l'élève aurait pu jouer nettement mieux. */
+export interface Moment {
+  /** Position avant le coup. */
+  fen: string;
+  /** Numéro du demi-coup dans la partie (0 = premier). */
+  demiCoup: number;
+  joue: string;
+  /** Coups acceptés (UCI), le meilleur d'abord. */
+  acceptes: string[];
+  sorte: 'mat-permis' | 'mat-rate' | 'perte';
+  /** Centipions pour « perte » ; nombre de coups du mat pour les deux autres. */
+  valeur: number;
+  repris?: boolean;
+  /** Première réponse de l'élève : trouvé du premier coup, sans indice ? Absent tant qu'il n'a pas répondu. */
+  trouve?: boolean;
+}
+
+export interface PartieJouee {
+  id: string;
+  /** ISO 8601 */
+  debut: string;
+  /** ISO 8601 — dernière modification ; départage deux copies à la fusion. */
+  maj: string;
+  camp: 'w' | 'b';
+  /** Indice du niveau de Stockfish dans NIVEAUX. */
+  niveau: number;
+  /** Coups joués depuis la position de départ : UCI séparés par des espaces. */
+  coups: string;
+  repris?: CoupRepris[];
+  /** Absent : partie en cours. */
+  issue?: 'victoire' | 'defaite' | 'nulle' | 'abandon';
+  /** Absent : pas encore analysée ; vide : aucune erreur nette. */
+  moments?: Moment[];
+}
+
+export interface ErreurPartie {
+  id: string;
+  fen: string;
+  joue: string;
+  acceptes: string[];
+  /** ISO 8601 */
+  cree: string;
 }
 
 export interface Positionnement {

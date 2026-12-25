@@ -58,3 +58,13 @@ describe('analyserRoute', () => {
     expect(versHash({ vue: 'retravail', cible: { module: 'n1-fou' } })).toBe('#/retravail/module/n1-fou');
   });
 });
+
+describe('page Jouer', () => {
+  it('aller et retour, avec ou sans partie', () => {
+    expect(analyserRoute('#/jouer')).toEqual({ vue: 'jouer' });
+    expect(analyserRoute('#/jouer/mabc-12')).toEqual({ vue: 'jouer', partie: 'mabc-12' });
+    expect(versHash({ vue: 'jouer' })).toBe('#/jouer');
+    expect(versHash({ vue: 'jouer', partie: 'mabc-12' })).toBe('#/jouer/mabc-12');
+    expect(analyserRoute('#/jouer/a%20b')).toEqual({ vue: 'carte' });
+  });
+});

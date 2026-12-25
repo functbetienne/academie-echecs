@@ -38,6 +38,11 @@ export function prochaineDuNiveau(c: Catalogue, p: Progression, numero: number):
   return libelleProchaine({ ...c, niveaux: c.niveaux.filter((n) => n.numero === numero) }, p);
 }
 
+/** « Continuer » en fin de leçon : d'abord la suite du même niveau, puis celle du parcours. */
+export function suiteApres(c: Catalogue, p: Progression, numero: number): { titre: string; route: Route } | null {
+  return prochaineDuNiveau(c, p, numero) ?? libelleProchaine(c, p);
+}
+
 export function resumeNiveau(c: Catalogue, p: Progression, numero: number): ResumeNiveau {
   const modules = c.niveaux.find((n) => n.numero === numero)?.modules ?? [];
   const etapes = modules.flatMap((m) => m.etapes.map((e) => etatEtape(c, p, m.id, e.id)));

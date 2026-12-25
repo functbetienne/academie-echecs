@@ -1037,7 +1037,9 @@ kbd {
   text-align: center;
 }
 
-.module-nom {
+.module > summary > .module-nom {
+  margin: 0;
+  font: inherit;
   font-weight: 600;
 }
 

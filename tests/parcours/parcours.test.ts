@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Catalogue, IdEtape, Module, Niveau } from '../../src/contenu/types';
-import { groupesDe, libelleProchaine, niveauDe, prochaineDuNiveau, resumeNiveau, retourVers } from '../../src/parcours/parcours';
+import { groupesDe, libelleProchaine, niveauDe, prochaineDuNiveau, resumeNiveau, retourVers, suiteApres } from '../../src/parcours/parcours';
 import type { Progression } from '../../src/progression/types';
 import { enregistrerTentative, progressionVide } from '../../src/progression/verrou';
 
@@ -78,3 +78,10 @@ describe('groupesDe', () => {
 
 it('retourVers : les mots du bouton de fin selon la page où il mène', () =>
   expect(['Accueil', 'Bilan', 'Niveau 2'].map(retourVers)).toEqual(['Retour à l’accueil', 'Retour au bilan', 'Retour au niveau 2']));
+
+describe('suiteApres : « Continuer » en fin de leçon', () => {
+  it('reste dans le niveau commencé, même si un niveau d’avant n’est pas fini', () =>
+    expect(suiteApres(c, etape(vide, 'c', 'theorie'), 2)?.route).toEqual({ vue: 'etape', moduleId: 'c', etape: 'exercices' }));
+  it('niveau terminé : la suite du parcours', () =>
+    expect(suiteApres(c, passe(vide, 2), 2)?.route).toEqual({ vue: 'etape', moduleId: 'a', etape: 'theorie' }));
+});

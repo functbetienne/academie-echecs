@@ -77,6 +77,7 @@ function cartesNiveaux(o: OptionsCarte, numeroSuivant: number | undefined): HTML
     const enCours = r.etat === 'en-cours';
     const bouton = el('button', n.numero === numeroSuivant ? 'niveau-carte suivant' : 'niveau-carte');
     bouton.type = 'button';
+    if (n.numero === numeroSuivant) bouton.setAttribute('aria-current', 'step');
     const noms = el('span', 'niveau-carte-noms');
     noms.append(
       el('span', 'niveau-carte-detail', `Niveau ${n.numero}`),
@@ -148,7 +149,7 @@ function pratiquer(o: OptionsCarte, maintenant: Date): HTMLElement {
 /** Temps et étapes, puis le bilan ; `null` tant qu'il n'y a rien à montrer. */
 function etude(o: OptionsCarte, maintenant: Date): HTMLElement | null {
   const { catalogue: c, progression: p } = o;
-  const avecTemps = bilanTemps(p, maintenant).total > 0;
+  const avecTemps = bilanTemps(p, maintenant).total >= 60;
   const avecBilan = Object.keys(p.exercices ?? {}).length > 0;
   if (!avecTemps && !avecBilan) return null;
   const section = el('section');

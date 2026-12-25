@@ -25,7 +25,7 @@ import { afficherConfidentialite } from './licences/vue-confidentialite';
 import { afficherJouer } from './jeu/vue-jouer';
 import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
-import { libelleProchaine } from './parcours/parcours';
+import { libelleProchaine, suiteApres } from './parcours/parcours';
 import { afficherNiveau } from './parcours/vue-niveau';
 import { afficherCarte, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
@@ -118,8 +118,8 @@ async function demarrer(identite: Identite | null) {
     echiquier: () => fenAffichee?.(),
   });
 
-  const allerSuivante = () => {
-    const p = libelleProchaine(catalogue, progression);
+  const allerSuivante = (niveau: number) => {
+    const p = suiteApres(catalogue, progression, niveau);
     aller(p ? p.route : { vue: 'carte' });
   };
 
@@ -312,7 +312,7 @@ async function demarrer(identite: Identite | null) {
           enregistrer(enregistrerTentative(progression, { moduleId: module.id, etape: etape.id }, score, new Date())),
         surQuitter: () => aller({ vue: 'niveau', niveau: niveau.numero }),
         retour: `Niveau ${niveau.numero}`,
-        surSuivante: allerSuivante,
+        surSuivante: () => allerSuivante(niveau.numero),
         surRevoir: precedente ? () => aller({ vue: 'etape', moduleId: module.id, etape: precedente }) : undefined,
         surBonus: module.bonus.length ? () => aller({ vue: 'bonus', moduleId: module.id }) : undefined,
         surExercice,
@@ -336,7 +336,7 @@ async function demarrer(identite: Identite | null) {
         surTermine: (score) => enregistrer(enregistrerTentative(progression, { niveau: niveau.numero }, score, new Date())),
         surQuitter: () => aller({ vue: 'niveau', niveau: niveau.numero }),
         retour: `Niveau ${niveau.numero}`,
-        surSuivante: allerSuivante,
+        surSuivante: () => allerSuivante(niveau.numero),
         surExercice,
         surSignaler: retours.ouvrir,
         surEchiquier,

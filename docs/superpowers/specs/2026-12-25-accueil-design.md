@@ -43,7 +43,7 @@ Nouveau contenu, sauvegarde, règles de déverrouillage, examens, présentation 
    La carte du niveau où mène « Continuer » est soulignée. Un clic ouvre la page du niveau.
 
 **Colonne droite**
-1. « Pratiquer » : la Révision, mise en avant avec le nombre d'exercices à reprendre ; sinon « Prochaine révision demain », ou rien si rien n'est prévu. Puis Jouer une partie (ou Reprendre la partie), Mon répertoire (avec le nombre à revoir, seulement si des ouvertures sont proposées, comme aujourd'hui), Entraînement aux cases et À l'aveugle, avec une courte description.
+1. « Pratiquer » : la Révision, mise en avant avec le nombre d'exercices à reprendre ; sinon « Prochaine révision demain », ou rien si rien n'est prévu. Puis Jouer une partie (ou Reprendre la partie), Mon répertoire (si des ouvertures sont proposées ; le nombre à revoir ne compte que les ★ ou les ouvertures déjà récitées), Entraînement aux cases et À l'aveugle, avec une courte description.
 2. « Ton étude », dès qu'il y a du temps d'étude : temps du jour, jours de suite, étapes validées, graphique des 30 jours. Le Bilan suit, dès qu'un exercice a été fait.
 
 **Pied** : Apparence, Présentation, Licences, Mentions légales, et le rappel de la touche D.
@@ -84,6 +84,8 @@ Français, tutoiement, « dame », apostrophe ’, thèmes clair et sombre, clav
 
 ## Mes choix, à corriger si besoin
 
+- En fin de leçon, « Continuer » reste dans le niveau commencé tant qu'il y reste quelque chose à faire, puis suit le parcours.
+- « Ton étude » apparaît après une minute d'étude.
 - Les niveaux à venir ne sont pas affichés tant qu'ils n'existent pas.
 - « 231 étapes sur 480 » quitte le haut de page pour « Ton étude ».
 - Apparence passe en pied de page.

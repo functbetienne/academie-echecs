@@ -62,7 +62,7 @@ export function afficherNiveau(racine: HTMLElement, o: OptionsNiveau): void {
       : resume.modulesFaits === resume.modules
         ? `${nombre(resume.modules, 'module')}, tous validés`
         : `${nombre(resume.modulesFaits, 'module')} sur ${resume.modules}`;
-  page.append(titre, el('p', 'page-niveau-resume', n.ordreLibre ? `${avancement} · dans l’ordre que tu veux` : avancement));
+  page.append(titre, el('p', 'page-niveau-resume', n.ordreLibre && resume.modulesFaits < resume.modules ? `${avancement} · dans l’ordre que tu veux` : avancement));
 
   if (n.numero >= 2 && avisEchiquier(c, p)) page.appendChild(avisDebutant(c, o));
   if (suite) page.appendChild(boutonContinuer(resume.etat === 'a-decouvrir' ? 'Commencer ce niveau' : 'Continuer ce niveau', suite, o.surOuvrir));
@@ -74,7 +74,7 @@ export function afficherNiveau(racine: HTMLElement, o: OptionsNiveau): void {
     const section = el('section', 'page-niveau-groupe');
     if (g.titre) section.appendChild(el('h2', '', g.titre));
     for (const m of g.modules) {
-      const ligne = ligneModule(o, m, m.id === aOuvrir);
+      const ligne = ligneModule(o, m, m.id === aOuvrir, g.titre ? 'h3' : 'h2');
       if (m.id === quitte) ligneQuittee = ligne;
       section.appendChild(ligne);
     }
@@ -101,7 +101,7 @@ export function afficherNiveau(racine: HTMLElement, o: OptionsNiveau): void {
   } else titre.focus({ preventScroll: true });
 }
 
-function ligneModule(o: OptionsNiveau, m: Module, ouvert: boolean): HTMLDetailsElement {
+function ligneModule(o: OptionsNiveau, m: Module, ouvert: boolean, rang: 'h2' | 'h3'): HTMLDetailsElement {
   const { catalogue: c, progression: p } = o;
   const em = etatModule(c, p, m.id);
   const etats = m.etapes.map((e) => etatEtape(c, p, m.id, e.id));
@@ -113,7 +113,7 @@ function ligneModule(o: OptionsNiveau, m: Module, ouvert: boolean): HTMLDetailsE
   const icone = em === 'valide' ? signe('module-etat', '✓', 'Validé :') : em === 'verrouille' ? signe('module-etat', '🔒', 'Verrouillé :') : el('span', 'module-etat');
   const etoile = signe('module-etoile', '★', 'dans ton répertoire');
   etoile.hidden = !(p.repertoire ?? []).includes(m.id);
-  resume.append(icone, el('span', 'module-nom', m.titre), etoile);
+  resume.append(icone, el(rang, 'module-nom', m.titre), etoile);
   if (em === 'ouvert' && faites) {
     const avancement = el('span', 'module-avancement');
     const points = el('span', 'module-points');

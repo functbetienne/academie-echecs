@@ -30,6 +30,20 @@ describe('slides de présentation', () => {
     }
   });
 
+  it('présente un outil pour le long terme, sans première personne, et invite à signaler', () => {
+    for (const o of [{ enLigne: true, pseudo: 'Ada', testAFaire: true }, { enLigne: false, testAFaire: false }]) {
+      const s = slides(o);
+      expect(s[0].paragraphes[0]).toContain('sur le long terme');
+      expect(s[4].paragraphes[0]).toContain('fausse, peu claire ou incomplète');
+      expect(s[4].paragraphes[0]).toContain('Signaler');
+      expect(JSON.stringify(s)).not.toMatch(/(^|[^\p{L}])(je|j’|nous|notre|mes)(?=[^\p{L}]|$)/iu);
+    }
+  });
+
+  it('le test de niveau est annoncé comme facultatif', () => {
+    expect(slides({ enLigne: true, pseudo: 'Ada', testAFaire: true })[2].paragraphes.some((p) => p.includes('test de niveau, facultatif'))).toBe(true);
+  });
+
   it('on écrit « dame », jamais « reine »', () => {
     for (const o of [{ enLigne: true, pseudo: 'Ada', testAFaire: true }, { enLigne: false, testAFaire: false }]) {
       expect(JSON.stringify(slides(o)).toLowerCase()).not.toContain('reine');

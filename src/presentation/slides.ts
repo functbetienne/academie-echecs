@@ -37,12 +37,15 @@ export function slides(o: OptionsSlides): Slide[] {
       ...vide,
       etiquette: o.enLigne && o.pseudo ? `Bienvenue, ${o.pseudo}` : 'Bienvenue',
       titre: 'Bienvenue à l’Académie',
-      paragraphes: ['Une école d’échecs encore en construction. Voici comment elle fonctionne.'],
+      paragraphes: [
+        'Cet outil est conçu pour apprendre les échecs sur le long terme : le jeu, et surtout ses dynamiques. Prends ton temps, ta progression est sauvegardée.',
+        'Voici une petite présentation. Tu peux la passer si tu préfères découvrir par toi-même.',
+      ],
       image: true,
     },
     {
       ...vide,
-      etiquette: 'Notre façon d’apprendre',
+      etiquette: 'La méthode',
       titre: 'Comprendre, puis s’exercer',
       points: [
         { icone: '💡', titre: 'Une idée à la fois', texte: 'Chaque leçon explique un seul principe.' },
@@ -53,12 +56,12 @@ export function slides(o: OptionsSlides): Slide[] {
     },
     {
       ...vide,
-      etiquette: 'Le parcours',
+      etiquette: 'À ton rythme',
       titre: 'Des niveaux, dans l’ordre ou non',
       paragraphes: [
         'Suis le parcours pas à pas, ou commence au niveau de ton choix. Un examen valide chaque niveau.',
         'Tu débutes ? Commence par L’échiquier : dès le niveau 2, les explications nomment les cases (e4, f3…).',
-        ...(o.enLigne && o.testAFaire ? ['Un court test de niveau t’évite de refaire ce que tu sais déjà.'] : []),
+        ...(o.enLigne && o.testAFaire ? ['Tu joues déjà ? Un test de niveau, facultatif, valide ce que tu sais et t’indique où commencer.'] : []),
       ],
       legende: true,
     },
@@ -73,20 +76,14 @@ export function slides(o: OptionsSlides): Slide[] {
         { icone: '♞', titre: 'Cases, À l’aveugle, Apparence', texte: 'Voir l’échiquier, et le régler à ton goût.' },
       ],
     },
-    o.enLigne
-      ? {
-          ...vide,
-          etiquette: 'Tu es testeur',
-          titre: 'Tes retours nous aident',
-          paragraphes: [
-            'L’Académie a encore des défauts. Le bouton «\u00a0Signaler\u00a0» nous les fait connaître, avec l’endroit où tu te trouves. Merci pour ton aide.',
-          ],
-        }
-      : {
-          ...vide,
-          etiquette: 'Tes retours',
-          titre: 'Tes retours nous aident',
-          paragraphes: ['Le bouton «\u00a0Signaler\u00a0» note un problème ou une idée, avec l’endroit où tu te trouves.'],
-        },
+    {
+      ...vide,
+      etiquette: 'Tes retours',
+      titre: 'Tes retours font avancer l’Académie',
+      paragraphes: [
+        'L’Académie s’améliore chaque jour. Une information te semble fausse, peu claire ou incomplète ? Clique sur «\u00a0Signaler\u00a0», là où tu la vois : l’endroit est noté avec ton message.',
+        'Merci, et bon apprentissage !',
+      ],
+    },
   ];
 }

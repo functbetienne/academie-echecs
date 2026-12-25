@@ -80,6 +80,10 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
         analyser: (fen, profondeur, nombre) => o.adversaire().analyser(fen, profondeur, nombre),
         continuer: () => moi === generation,
         surAvancement: (fait, total) => (barre.value = fait / total),
+        surVerification: () => {
+          statut.textContent = 'Stockfish vérifie les moments trouvés…';
+          barre.removeAttribute('value'); // la barre bouge sans annoncer de durée
+        },
       });
       if (!moments || moi !== generation) return;
       o.partie = { ...o.partie, moments };
@@ -126,6 +130,8 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
     retour.setAttribute('role', 'status');
     const actions = el('div', 'bloc-actions');
     let propre = true; // du premier coup, sans indice ni réponse affichée
+    let indice = false;
+    const decorer = () => o.echiquier.decorer({ fleches: [m.joue], cases: indice ? [meilleur.slice(0, 2)] : [] });
 
     const dire = (texte: string, ton = '') => {
       retour.className = `jouer-retour ${ton}`;
@@ -150,7 +156,8 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
     actions.append(
       bouton('Indice', () => {
         propre = false;
-        o.echiquier.decorer({ fleches: [m.joue], cases: [meilleur.slice(0, 2)] });
+        indice = true;
+        decorer();
         dire('Le meilleur coup part de la case en vert.');
       }),
       bouton('Voir la réponse', () => {
@@ -167,7 +174,7 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
       while (moi === generation) {
         const attente = o.echiquier.attendreCoup();
         // Après « attendreCoup », qui efface les flèches.
-        o.echiquier.decorer({ fleches: [m.joue] });
+        decorer();
         const uci = await attente;
         if (moi !== generation) return;
         if (m.acceptes.includes(uci)) {
@@ -178,7 +185,8 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
         }
         propre = false;
         o.echiquier.signaler('faux');
-        dire(uci === m.joue ? 'C’est le coup de la partie. Cherche mieux.' : 'Il y a mieux. Essaie encore, ou demande un indice.', 'faux');
+        const suite = indice ? 'Le meilleur coup part de la case en vert.' : 'Essaie encore, ou demande un indice.';
+        dire(uci === m.joue ? 'C’est le coup de la partie. Cherche mieux.' : `Il y a mieux. ${suite}`, 'faux');
         // La pièce revient d'elle-même : rappeler l'échiquier plus tôt annulerait son retour.
         await attendre(PAUSE_ERREUR_MS);
       }

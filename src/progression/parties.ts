@@ -64,6 +64,11 @@ export function enregistrerPartie(p: Progression, partie: PartieJouee, maintenan
 /** Une position est la même quels que soient les compteurs de coups. */
 const position = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
 
+/** Cette position est-elle parmi les erreurs à réviser ? */
+export function dansLaRevision(p: Progression, fen: string): boolean {
+  return !!p.erreurs?.some((e) => position(e.fen) === position(fen));
+}
+
 /** Première réponse de l'élève à un moment clé : elle est notée, et l'erreur entre dans la Révision s'il y a de la place. */
 export function repondreMoment(p: Progression, partieId: string, indice: number, trouve: boolean, maintenant: Date): Progression {
   const partie = p.parties?.find((x) => x.id === partieId);

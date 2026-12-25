@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ErreurPartie, Moment, PartieJouee, Progression, ResultatExercice } from '../../src/progression/types';
-import { ERREURS_MAX, enregistrerPartie, partieEnCours, rangerErreurs, rangerParties, repondreMoment } from '../../src/progression/parties';
+import { ERREURS_MAX, enregistrerPartie, partieEnCours, dansLaRevision, rangerErreurs, rangerParties, repondreMoment } from '../../src/progression/parties';
 import { progressionVide } from '../../src/progression/verrou';
 
 const date = (n: number) => new Date(Date.UTC(2026, 11, 1, 0, n)).toISOString();
@@ -88,5 +88,7 @@ describe('repondreMoment', () => {
     expect(p.erreurs).toHaveLength(30);
     expect(p.erreurs!.some((e) => e.id === 'partie/p-99/0')).toBe(false);
     expect(p.exercices ?? {}).toEqual({});
+    expect(dansLaRevision(p, fen(60))).toBe(false);
+    expect(dansLaRevision(p, fen(3).replace('0 1', '5 12'))).toBe(true);
   });
 });

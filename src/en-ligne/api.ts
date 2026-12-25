@@ -37,7 +37,7 @@ const CHAMP_MAX = 500;
 const CORPS_MAX = 5 * 1024 * 1024;
 const RETOURS_PAR_MINUTE = 10;
 const PSEUDOS_PAR_HEURE = 5;
-const PROGRESSION_MAX = 256 * 1024;
+const PROGRESSION_MAX = 1024 * 1024;
 /** Durée de conservation après la dernière activité, annoncée sur la page « Mentions légales et confidentialité ». */
 const CONSERVATION_S = 180 * 86400;
 const PROLONGER_FICHE_MS = 7 * 86400 * 1000;

@@ -136,6 +136,24 @@ describe('stockage', () => {
     expect(inits.filter((i) => i.method === 'PUT').length).toBe(1);
   });
 
+  it('envoyerMaintenant : sans keepalive au-delà de la limite des navigateurs, comptée en octets', async () => {
+    const envoi = async (cle: string) => {
+      const inits: RequestInit[] = [];
+      const f = (async (_u: string, init?: RequestInit) => {
+        inits.push(init ?? {});
+        return new Response(null, { status: 204 });
+      }) as unknown as typeof fetch;
+      const s = creerStockage({ fetch: f, cache: fauxCache(), delaiMs: 120_000, espacer: true });
+      s.enregistrer(prog('2026-12-05T10:00:00.000Z', cle));
+      s.envoyerMaintenant();
+      await vi.advanceTimersByTimeAsync(0);
+      return inits.filter((i) => i.method === 'PUT').map((i) => i.keepalive ?? false);
+    };
+    expect(await envoi('x'.repeat(59_000))).toEqual([true]);
+    expect(await envoi('x'.repeat(61_000))).toEqual([false]);
+    expect(await envoi('é'.repeat(31_000))).toEqual([false]);
+  });
+
   it('échec du PUT : cache écrit, état hors-ligne, nouvel essai réussi après 10 s', async () => {
     const cache = fauxCache();
     const { f, appels } = fauxFetch(['erreur', { status: 204 }]);

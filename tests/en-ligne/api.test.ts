@@ -269,10 +269,11 @@ describe('protections', () => {
     expect(limites.every((v) => (v.ttl ?? 0) >= 60)).toBe(true);
   });
 
-  it('refuse une progression de plus de 256 Ko (413)', async () => {
+  it('accepte 300 Ko, refuse une progression de plus de 1 Mo (413)', async () => {
     const { appeler, inscrire } = banc();
     const auth = await inscrire('Paul');
-    const grosse = { ...progression(), bourrage: 'x'.repeat(300 * 1024) };
+    expect((await appeler('PUT', '/api/progression', { ...progression(), bourrage: 'x'.repeat(300 * 1024) }, auth)).status).toBe(204);
+    const grosse = { ...progression(), bourrage: 'x'.repeat(1100 * 1024) };
     expect((await appeler('PUT', '/api/progression', grosse, auth)).status).toBe(413);
     expect((await appeler('PUT', '/api/progression', progression(), auth)).status).toBe(204);
   });

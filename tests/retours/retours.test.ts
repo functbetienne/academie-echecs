@@ -20,7 +20,8 @@ describe('creerIdRetour', () => {
 });
 
 describe('decrireOu', () => {
-  it('carte', () => expect(decrireOu(catalogue, { vue: 'carte' })).toBe('Parcours'));
+  it('accueil', () => expect(decrireOu(catalogue, { vue: 'carte' })).toBe('Accueil'));
+  it('page d’un niveau', () => expect(decrireOu(catalogue, { vue: 'niveau', niveau: 2 })).toBe('Niveau 2'));
   it('jouer', () => expect(decrireOu(catalogue, { vue: 'jouer', partie: 'a-1' })).toBe('Jouer'));
   it('présentation', () => expect(decrireOu(catalogue, { vue: 'presentation' })).toBe('Présentation'));
   it('étape', () => expect(decrireOu(catalogue, { vue: 'etape', moduleId: 'n1-cavalier', etape: 'theorie' })).toBe('Niveau 1 › Le cavalier › Théorie'));

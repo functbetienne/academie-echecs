@@ -13,6 +13,11 @@ describe('analyserRoute', () => {
     expect(analyserRoute('#/n importe')).toEqual({ vue: 'carte' });
   });
   it('étape inconnue → carte', () => expect(analyserRoute('#/module/x/dessert')).toEqual({ vue: 'carte' }));
+  it('page d’un niveau, aller-retour', () => {
+    expect(versHash({ vue: 'niveau', niveau: 2 })).toBe('#/niveau/2');
+    expect(analyserRoute('#/niveau/2')).toEqual({ vue: 'niveau', niveau: 2 });
+    for (const h of ['#/niveau', '#/niveau/', '#/niveau/abc', '#/niveau/2/x']) expect(analyserRoute(h)).toEqual({ vue: 'carte' });
+  });
   it('examen non numérique → carte', () => expect(analyserRoute('#/examen/abc')).toEqual({ vue: 'carte' }));
   it('versHash fait l\'aller-retour', () => {
     for (const h of ['#/', '#/module/n0-echiquier/evaluation', '#/examen/2', '#/bonus/m']) expect(versHash(analyserRoute(h))).toBe(h);

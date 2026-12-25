@@ -34,7 +34,8 @@ export function creerIdRetour(d: Date, hasard: () => number = Math.random): stri
 
 /** « Niveau 1 › Le cavalier › Théorie » ; la route brute si le module est inconnu. */
 export function decrireOu(c: Catalogue, r: Route): string {
-  if (r.vue === 'carte') return 'Parcours';
+  if (r.vue === 'carte') return 'Accueil';
+  if (r.vue === 'niveau') return `Niveau ${r.niveau}`;
   if (r.vue === 'examen') return `Niveau ${r.niveau} › Examen`;
   if (r.vue === 'entrainement') return 'Entraînement aux cases';
   if (r.vue === 'revision') return 'Révision';

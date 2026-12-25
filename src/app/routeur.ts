@@ -4,6 +4,7 @@ import { ORDRE_ETAPES, type IdEtape } from '../contenu/types';
 
 export type Route =
   | { vue: 'carte' }
+  | { vue: 'niveau'; niveau: number }
   | { vue: 'etape'; moduleId: string; etape: IdEtape }
   | { vue: 'examen'; niveau: number }
   | { vue: 'bonus'; moduleId: string }
@@ -41,6 +42,7 @@ export function analyserRoute(hash: string): Route {
     if (parts[1] === 'module') return { vue: 'retravail', cible: { module: parts[2] } };
     if (parts[1] === 'theme' && parts[2] in NOMS_THEMES) return { vue: 'retravail', cible: { theme: parts[2] as Theme } };
   }
+  if (parts[0] === 'niveau' && parts.length === 2 && /^\d+$/.test(parts[1])) return { vue: 'niveau', niveau: Number(parts[1]) };
   if (parts[0] === 'examen' && parts.length === 2 && /^\d+$/.test(parts[1])) return { vue: 'examen', niveau: Number(parts[1]) };
   if (parts[0] === 'bonus' && parts.length === 2 && parts[1]) return { vue: 'bonus', moduleId: parts[1] };
   if (parts[0] === 'rappel' && (parts.length === 2 || parts.length === 3) && parts[1]) {
@@ -56,6 +58,8 @@ export function versHash(r: Route): string {
   switch (r.vue) {
     case 'carte':
       return '#/';
+    case 'niveau':
+      return `#/niveau/${r.niveau}`;
     case 'etape':
       return `#/module/${encodeURIComponent(r.moduleId)}/${r.etape}`;
     case 'examen':

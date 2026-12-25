@@ -176,6 +176,17 @@ describe('analyserPartie', () => {
     await expect(analyserPartie(partie(EXEMPLE), { analyser: async () => [], ...toujours })).rejects.toThrow();
   });
 
+  it('annonce la vérification une seule fois, barre pleine, et seulement s’il y a de quoi vérifier', async () => {
+    const vus: string[] = [];
+    const suivre = { surAvancement: (f: number, t: number) => vus.push(`${f}/${t}`), surVerification: () => vus.push('vérification') };
+    await analyserPartie(partie(EXEMPLE), { ...moteur(tableExemple), ...toujours, ...suivre });
+    expect(vus.slice(-2)).toEqual(['14/14', 'vérification']);
+    vus.length = 0;
+    await analyserPartie(partie(LONGUE), { ...moteur(), ...toujours, ...suivre });
+    expect(vus.at(-1)).toBe('10/10');
+    expect(vus).not.toContain('vérification');
+  });
+
   it('l’avancement monte jusqu’au total', async () => {
     const vus: [number, number][] = [];
     await analyserPartie(partie(EXEMPLE), { ...moteur(tableExemple), ...toujours, surAvancement: (f, t) => vus.push([f, t]) });

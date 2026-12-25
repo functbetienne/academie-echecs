@@ -144,14 +144,16 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
       enregistrer();
       relancer();
     });
+    let reessayer: HTMLButtonElement | undefined;
     const abandonner = bouton('Abandonner', () => {
+      const boutons = [...actions.children];
       const oui = bouton('Oui, abandonner', () => {
         partie = { ...partie, issue: 'abandon' };
         enregistrer();
         apres(partie);
       });
       const non = bouton('Non, continuer', () => {
-        actions.replaceChildren(reprendre, abandonner);
+        actions.replaceChildren(...boutons);
         abandonner.focus();
       });
       const question = el('span', 'jouer-question', 'Abandonner la partie ?');
@@ -209,10 +211,7 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
           if (!uci) {
             jeterAdversaire();
             statut.textContent = 'Stockfish n’a pas répondu. Ta partie est gardée.';
-            const reessayer = bouton('Réessayer', () => {
-              reessayer.remove();
-              relancer();
-            }, 'bouton bouton-principal');
+            reessayer = bouton('Réessayer', relancer, 'bouton bouton-principal');
             actions.prepend(reessayer);
             return;
           }
@@ -222,6 +221,7 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
       }
     }
     function relancer() {
+      reessayer?.remove();
       generation++;
       moteur?.annuler();
       const jeu = rejouer(partie);

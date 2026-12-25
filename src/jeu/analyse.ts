@@ -93,13 +93,16 @@ export async function analyserPartie(
   o: {
     analyser: (fen: string, profondeur: number, nombre?: number) => Promise<LigneMoteur[]>;
     continuer: () => boolean;
+    /** Première passe, coup par coup. */
     surAvancement?: (fait: number, total: number) => void;
+    /** Début de la vérification des moments trouvés, dont la durée ne se prévoit pas. */
+    surVerification?: () => void;
   },
 ): Promise<Moment[] | null> {
   const coups = coupsDeLEleve(p);
-  const total = 2 * coups.length + MOMENTS_MAX;
+  const total = 2 * coups.length;
   let fait = 0;
-  const avancer = (n = 1) => o.surAvancement?.((fait = Math.min(total, fait + n)), total);
+  const avancer = () => o.surAvancement?.(++fait, total);
   /** Lignes du moteur, ou null si l'analyse a été interrompue pendant la recherche. */
   const demander = async (fen: string, nombre: number) => {
     if (!o.continuer()) return null;
@@ -131,6 +134,7 @@ export async function analyserPartie(
     if (k && k.rang > (suspects.get(c.fen)?.rang ?? 0)) suspects.set(c.fen, { c, rang: k.rang });
   }
 
+  if (suspects.size) o.surVerification?.();
   const moments: Moment[] = [];
   for (const { c } of [...suspects.values()].sort((a, b) => b.rang - a.rang)) {
     if (moments.length === MOMENTS_MAX) break;
@@ -140,10 +144,8 @@ export async function analyserPartie(
     const k = joue === undefined ? null : classer(Math.max(...lignes.map((l) => l.valeur)), joue);
     const acceptes = coupsAcceptes(lignes).filter((u) => u !== c.joue);
     if (!k || !acceptes.length) continue;
-    avancer();
     moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes, sorte: k.sorte, valeur: k.valeur, ...(c.repris && { repris: true }) });
   }
-  avancer(total);
   return moments.sort((a, b) => a.demiCoup - b.demiCoup);
 }
 

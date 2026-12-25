@@ -1,10 +1,12 @@
 /*
- * Révision par répétition espacée : les exercices déjà faits arrivés à échéance, tous modules confondus.
+ * Révision par répétition espacée : les exercices déjà faits arrivés à échéance, tous modules confondus,
+ * et les erreurs des parties jouées.
  * D'abord les ratés (le plus ancien d'abord), puis les réussis, les plus en retard d'abord.
  */
 import { estExercice, type BlocExercice, type Catalogue, type Module } from '../contenu/types';
 import { echeance, palierDe } from '../progression/paliers';
 import type { Progression, ResultatExercice } from '../progression/types';
+import { exercicesDesErreurs } from './erreurs';
 
 /** Exercices révisables : ceux des étapes (sauf l'Histoire, simple question de lecture) et des Bonus. */
 export function revisables(c: Catalogue): Map<string, BlocExercice> {
@@ -17,7 +19,7 @@ export function revisables(c: Catalogue): Map<string, BlocExercice> {
 }
 
 function faits(c: Catalogue, p: Progression): { blocs: Map<string, BlocExercice>; liste: [string, ResultatExercice][] } {
-  const blocs = revisables(c);
+  const blocs = new Map<string, BlocExercice>([...revisables(c), ...exercicesDesErreurs(p)]);
   return { blocs, liste: Object.entries(p.exercices ?? {}).filter(([id]) => blocs.has(id)) };
 }
 

@@ -53,7 +53,7 @@ export function afficherRepertoire(
   const memoire: { choisie: string | null; mode: Mode; serie: Serie } = { choisie: null, mode: 'reciter', serie: 'toutes' };
 
   const entete = el('header', 'lecon-entete');
-  const retour = bouton('← Parcours', 'bouton bouton-discret');
+  const retour = bouton('← Accueil', 'bouton bouton-discret');
   retour.addEventListener('click', o.surQuitter);
   entete.append(retour, el('div', 'lecon-ariane', 'Mon répertoire'));
   const corps = el('div', 'lecon-corps');

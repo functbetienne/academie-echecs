@@ -66,3 +66,6 @@ export function groupesDe(n: Niveau): { titre?: string; modules: Module[] }[] {
 
 /** « 1 module », « 0 module », « 32 modules ». */
 export const nombre = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+
+/** Fin de leçon : « Retour au niveau 2 », « Retour à l’accueil »… */
+export const retourVers = (page: string) => (page === 'Accueil' ? 'Retour à l’accueil' : `Retour au ${page.toLowerCase()}`);

@@ -55,7 +55,7 @@ export function afficherConfidentialite(
 ): () => void {
   document.title = 'Mentions légales et confidentialité';
   const page = el('main', 'carte licences');
-  const retour = el('button', 'bouton', o.libelleRetour ?? '← Parcours');
+  const retour = el('button', 'bouton', o.libelleRetour ?? '← Accueil');
   retour.type = 'button';
   retour.addEventListener('click', o.surQuitter);
   page.append(retour, el('h1', '', 'Mentions légales et confidentialité'));

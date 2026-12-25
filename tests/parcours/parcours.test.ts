@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Catalogue, IdEtape, Module, Niveau } from '../../src/contenu/types';
-import { groupesDe, libelleProchaine, niveauDe, prochaineDuNiveau, resumeNiveau } from '../../src/parcours/parcours';
+import { groupesDe, libelleProchaine, niveauDe, prochaineDuNiveau, resumeNiveau, retourVers } from '../../src/parcours/parcours';
 import type { Progression } from '../../src/progression/types';
 import { enregistrerTentative, progressionVide } from '../../src/progression/verrou';
 
@@ -75,3 +75,6 @@ describe('groupesDe', () => {
   it('avec groupes : leur ordre, pas celui du niveau', () =>
     expect(ids({ ...n, groupes: [{ titre: 'Un', modules: ['d'] }, { titre: 'Deux', modules: ['c'] }] })).toEqual([['Un', ['d']], ['Deux', ['c']]]));
 });
+
+it('retourVers : les mots du bouton de fin selon la page où il mène', () =>
+  expect(['Accueil', 'Bilan', 'Niveau 2'].map(retourVers)).toEqual(['Retour à l’accueil', 'Retour au bilan', 'Retour au niveau 2']));

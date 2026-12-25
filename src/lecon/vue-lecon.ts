@@ -1,3 +1,4 @@
+import { retourVers } from '../parcours/parcours';
 import type { Bloc, ExerciceCoup, Position, Qcm, Reperage } from '../contenu/types';
 import { estExercice } from '../contenu/types';
 import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/echiquier';
@@ -28,6 +29,8 @@ export interface OptionsSequence {
   /** Appelé quand l'élève termine ; le score est la part d'exercices réussis du premier coup, sans indice. */
   surTermine: (score: number) => void;
   surQuitter: () => void;
+  /** Nom de la page où mène `surQuitter` (« Niveau 2 ») ; « Accueil » par défaut. */
+  retour?: string;
   /** Boutons de l'écran de fin (facultatifs). */
   surSuivante?: () => void;
   surRevoir?: () => void;
@@ -76,7 +79,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
 
   // ——— Squelette ———
   const entete = el('header', 'lecon-entete');
-  const retour = el('button', 'bouton bouton-discret', '← Parcours');
+  const retour = el('button', 'bouton bouton-discret', `← ${opts.retour ?? 'Accueil'}`);
   retour.type = 'button';
   retour.addEventListener('click', () => opts.surQuitter());
   const ariane = el('div', 'lecon-ariane');
@@ -761,7 +764,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       if (opts.surRevoir) bouton('Revoir la leçon', opts.surRevoir);
       if (opts.surBonus) bouton('Exercices supplémentaires', opts.surBonus);
     }
-    bouton('Retour au parcours', opts.surQuitter);
+    bouton(retourVers(opts.retour ?? 'Accueil'), opts.surQuitter);
     fin.appendChild(actions);
     fin.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }

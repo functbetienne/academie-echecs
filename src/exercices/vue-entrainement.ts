@@ -65,7 +65,7 @@ export function afficherEntrainement(racine: HTMLElement, o: { surQuitter: () =>
   let minuteur: ReturnType<typeof setInterval> | null = null;
 
   const entete = el('header', 'lecon-entete');
-  const retour = el('button', 'bouton bouton-discret', '← Parcours');
+  const retour = el('button', 'bouton bouton-discret', '← Accueil');
   retour.type = 'button';
   retour.addEventListener('click', o.surQuitter);
   entete.append(retour, el('div', 'lecon-ariane', 'Entraînement aux cases'));

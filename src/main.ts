@@ -25,7 +25,9 @@ import { afficherConfidentialite } from './licences/vue-confidentialite';
 import { afficherJouer } from './jeu/vue-jouer';
 import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
-import { afficherCarte, libelleProchaine, majIndicateurSauvegarde } from './parcours/vue-carte';
+import { libelleProchaine } from './parcours/parcours';
+import { afficherNiveau } from './parcours/vue-niveau';
+import { afficherCarte, majIndicateurSauvegarde } from './parcours/vue-carte';
 import { creerStockage } from './progression/stockage';
 import { ajouterTemps, minuteurEtude } from './progression/temps';
 import type { Progression } from './progression/types';
@@ -65,6 +67,8 @@ async function demarrer(identite: Identite | null) {
   let progression: Progression = await stockage.charger();
   let nettoyer: (() => void) | null = null;
   let message: string | undefined;
+  /** Le module de la dernière leçon : la page du niveau le rouvre. Oublié en repassant par l'accueil. */
+  let dernierModule: string | undefined;
 
   installerGlossaire(racine, catalogue.glossaire);
   stockage.surChangementEtat(majIndicateurSauvegarde);
@@ -124,6 +128,7 @@ async function demarrer(identite: Identite | null) {
     nettoyer = null;
     const route = analyserRoute(location.hash);
     document.title = 'Académie d’échecs';
+    if (route.vue !== 'niveau') dernierModule = 'moduleId' in route ? route.moduleId : undefined;
 
     if (route.vue === 'carte') {
       afficherCarte(racine, {
@@ -133,17 +138,28 @@ async function demarrer(identite: Identite | null) {
         testPositionnement: EN_LIGNE,
         message,
         surOuvrir: aller,
-        surRepertoire: (moduleId) => {
-          const y = window.scrollY;
-          enregistrer(basculerRepertoire(progression, moduleId, new Date()));
-          afficher();
-          window.scrollTo(0, y);
-          // La carte est reconstruite : le focus revient sur le même bouton.
-          document.querySelector<HTMLElement>(`[data-repertoire="${moduleId}"]`)?.focus({ preventScroll: true });
-        },
       });
       message = undefined;
       window.scrollTo(0, 0);
+      return;
+    }
+
+    if (route.vue === 'niveau') {
+      const niveau = catalogue.niveaux.find((n) => n.numero === route.niveau);
+      if (!niveau) return aller({ vue: 'carte' });
+      document.title = `Niveau ${niveau.numero} — ${niveau.titre}`;
+      afficherNiveau(racine, {
+        catalogue,
+        progression,
+        niveau: niveau.numero,
+        moduleOuvert: dernierModule,
+        surOuvrir: aller,
+        surRepertoire: (moduleId) => {
+          enregistrer(basculerRepertoire(progression, moduleId, new Date()));
+          return (progression.repertoire ?? []).includes(moduleId);
+        },
+        surQuitter: () => aller({ vue: 'carte' }),
+      });
       return;
     }
 

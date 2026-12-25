@@ -1,14 +1,13 @@
 import type { Route } from '../app/routeur';
 import type { Catalogue } from '../contenu/types';
+import { aReprendre } from '../jeu/coups-partie';
 import type { EtatSauvegarde } from '../progression/stockage';
 import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progression/temps';
-import type { Etat, Progression } from '../progression/types';
-import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '../progression/verrou';
-import { modulePrecedent } from '../rappel/rappel';
-import { avisEchiquier, MODULE_ECHIQUIER } from './avis-echiquier';
-import { aReviser, prochaineRevision } from '../revision/revision';
-import { aReprendre } from '../jeu/coups-partie';
+import type { Progression } from '../progression/types';
 import { ouverturesProposees } from '../repertoire/repertoire';
+import { aReviser, prochaineRevision } from '../revision/revision';
+import { boutonContinuer } from './bouton-continuer';
+import { libelleProchaine, niveauDe, nombre, resumeNiveau } from './parcours';
 
 export interface OptionsCarte {
   catalogue: Catalogue;
@@ -16,39 +15,15 @@ export interface OptionsCarte {
   etatSauvegarde: EtatSauvegarde;
   message?: string;
   surOuvrir: (r: Route) => void;
-  /** Ajoute une ouverture au répertoire de l'élève, ou l'en retire. */
-  surRepertoire?: (moduleId: string) => void;
   /** Version en ligne seulement : bouton du test de positionnement tant qu'il n'est pas fait. */
   testPositionnement?: boolean;
 }
 
-const ICONES: Record<Etat, string> = { verrouille: '🔒', ouvert: '●', valide: '✓' };
 const LIBELLES_SAUVEGARDE: Record<EtatSauvegarde, string> = {
   synchronise: 'Progression sauvegardée',
   'en-attente': 'Sauvegarde…',
   'hors-ligne': 'Sauvegarde hors ligne — conservée dans le navigateur',
 };
-
-/** Libellé lisible de la prochaine étape du parcours. */
-export function libelleProchaine(c: Catalogue, p: Progression): { titre: string; route: Route } | null {
-  const suivante = prochaineEtape(c, p);
-  if (!suivante) return null;
-  if ('examen' in suivante) {
-    const n = c.niveaux.find((x) => x.numero === suivante.examen)!;
-    return { titre: `Examen de passage — ${n.titre}`, route: { vue: 'examen', niveau: suivante.examen } };
-  }
-  for (const n of c.niveaux) {
-    const m = n.modules.find((x) => x.id === suivante.moduleId);
-    if (m) {
-      const e = m.etapes.find((x) => x.id === suivante.etape)!;
-      return {
-        titre: `${m.titre} — ${e.titre}`,
-        route: { vue: 'etape', moduleId: m.id, etape: e.id },
-      };
-    }
-  }
-  return null;
-}
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, texte?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -86,18 +61,131 @@ function evolutionDuTemps(p: Progression, maintenant: Date): HTMLElement {
   const legende = el('p', 'legende-temps');
   legende.append(
     el('span', '', '30 derniers jours · pointillés : 1 h'),
-    el('span', '', `7 derniers jours : ${formaterDuree(semaine)} · Depuis le début : ${formaterDuree(total)} · Record : ${formaterDuree(record)}`),
+    el('span', '', `7 derniers jours : ${formaterDuree(semaine)}`),
+    el('span', '', `Depuis le début : ${formaterDuree(total)} · Record : ${formaterDuree(record)}`),
   );
   section.append(barres, legende);
   return section;
 }
 
+/** « Le parcours » : une carte par niveau, qui ouvre sa page. */
+function cartesNiveaux(o: OptionsCarte, numeroSuivant: number | undefined): HTMLElement {
+  const { catalogue: c, progression: p } = o;
+  const liste = el('ul', 'niveaux');
+  for (const n of c.niveaux) {
+    const r = resumeNiveau(c, p, n.numero);
+    const enCours = r.etat === 'en-cours';
+    const bouton = el('button', n.numero === numeroSuivant ? 'niveau-carte suivant' : 'niveau-carte');
+    bouton.type = 'button';
+    const noms = el('span', 'niveau-carte-noms');
+    noms.append(
+      el('span', 'niveau-carte-detail', `Niveau ${n.numero}`),
+      el('span', 'niveau-carte-titre', n.titre),
+      el('span', 'niveau-carte-detail', enCours ? `${nombre(r.modulesFaits, 'module')} sur ${r.modules}` : nombre(r.modules, 'module')),
+    );
+    bouton.append(noms, el('span', `niveau-carte-etat ${r.etat}`, { termine: '✓ Terminé', 'en-cours': 'En cours', 'a-decouvrir': 'À découvrir' }[r.etat]));
+    if (enCours) {
+      const jauge = el('span', 'niveau-carte-jauge');
+      const plein = el('span');
+      plein.style.width = `${(100 * r.etapesFaites) / r.etapes}%`;
+      jauge.appendChild(plein);
+      bouton.appendChild(jauge);
+    }
+    bouton.addEventListener('click', () => o.surOuvrir({ vue: 'niveau', niveau: n.numero }));
+    const li = el('li');
+    li.appendChild(bouton);
+    liste.appendChild(li);
+  }
+  return liste;
+}
+
+/** « Prochaine révision demain » : écart en jours de calendrier, à l'heure locale. */
+function quandRevision(prochaine: Date, maintenant: Date): string {
+  const minuit = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const jours = Math.round((minuit(prochaine) - minuit(maintenant)) / 86_400_000);
+  return jours <= 0 ? 'plus tard aujourd’hui' : jours === 1 ? 'demain' : `dans ${jours} jours`;
+}
+
+function pratiquer(o: OptionsCarte, maintenant: Date): HTMLElement {
+  const { catalogue: c, progression: p } = o;
+  const section = el('section');
+  section.appendChild(el('h2', '', 'Pratiquer'));
+  const outil = (classe: string, icone: string, nom: string, detail: string, route: Route) => {
+    const b = el('button', classe);
+    b.type = 'button';
+    const symbole = el('span', 'outil-icone', icone);
+    symbole.setAttribute('aria-hidden', 'true');
+    const textes = el('span');
+    textes.append(el('span', 'outil-nom', nom), el('span', 'outil-detail', detail));
+    b.append(symbole, textes);
+    b.addEventListener('click', () => o.surOuvrir(route));
+    return b;
+  };
+
+  const aRevoir = aReviser(c, p, maintenant);
+  const prochaine = prochaineRevision(c, p, maintenant);
+  if (aRevoir) section.appendChild(outil('outil revision-due', '↻', 'Révision', `${nombre(aRevoir, 'exercice')} à reprendre`, { vue: 'revision' }));
+  else if (prochaine) section.appendChild(el('p', 'revision-prevue', `↻ Prochaine révision ${quandRevision(prochaine, maintenant)}`));
+
+  const liste = el('ul', 'outils');
+  const ajouter = (...args: [string, string, string, Route]) => {
+    const li = el('li');
+    li.appendChild(outil('outil', ...args));
+    liste.appendChild(li);
+  };
+  const partie = aReprendre(p);
+  ajouter('♞', partie ? 'Reprendre la partie' : 'Jouer une partie', 'Contre Stockfish, puis tes moments clés', { vue: 'jouer', partie: partie?.id });
+  const ouvertures = ouverturesProposees(c, p, maintenant);
+  if (ouvertures.length) {
+    // Avec un répertoire ★, seules ses ouvertures comptent ; sinon, toutes celles déjà ouvertes.
+    const suivies = ouvertures.some((x) => x.marquee) ? ouvertures.filter((x) => x.marquee) : ouvertures;
+    const dues = suivies.filter((x) => x.due).length;
+    ajouter('★', 'Mon répertoire', dues ? `${nombre(dues, 'ouverture')} à revoir` : 'Réciter tes ouvertures de mémoire', { vue: 'repertoire' });
+  }
+  ajouter('♟', 'Entraînement aux cases', 'Trouver et nommer les cases, en 30 secondes', { vue: 'entrainement' });
+  ajouter('🙈', 'À l’aveugle', 'Visualiser sans voir les pièces', { vue: 'aveugle' });
+  section.appendChild(liste);
+  return section;
+}
+
+/** Temps et étapes, puis le bilan ; `null` tant qu'il n'y a rien à montrer. */
+function etude(o: OptionsCarte, maintenant: Date): HTMLElement | null {
+  const { catalogue: c, progression: p } = o;
+  const avecTemps = bilanTemps(p, maintenant).total > 0;
+  const avecBilan = Object.keys(p.exercices ?? {}).length > 0;
+  if (!avecTemps && !avecBilan) return null;
+  const section = el('section');
+  section.appendChild(el('h2', '', 'Ton étude'));
+  if (avecTemps) {
+    const resumes = c.niveaux.map((n) => resumeNiveau(c, p, n.numero));
+    const somme = (cle: 'etapes' | 'etapesFaites') => resumes.reduce((x, r) => x + r[cle], 0);
+    const chiffres = el('p', 'etude-chiffres');
+    const chiffre = (valeur: string, libelle: string) => {
+      const s = el('span');
+      s.append(el('strong', '', valeur), ` ${libelle}`);
+      chiffres.appendChild(s);
+    };
+    chiffre(formaterDuree(tempsDuJour(p, maintenant)), 'aujourd’hui');
+    chiffre(nombre(serieDeJours(p, maintenant), 'jour'), 'de suite');
+    chiffre(`${somme('etapesFaites')} / ${somme('etapes')}`, 'étapes validées');
+    section.append(chiffres, evolutionDuTemps(p, maintenant));
+  }
+  if (avecBilan) {
+    const bilan = el('button', 'bouton', '📊 Bilan');
+    bilan.type = 'button';
+    bilan.title = 'Tes points forts et tes points faibles, par thème tactique et par module';
+    bilan.addEventListener('click', () => o.surOuvrir({ vue: 'bilan' }));
+    section.appendChild(bilan);
+  }
+  return section;
+}
+
 export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   const { catalogue: c, progression: p } = o;
+  const maintenant = new Date();
   racine.replaceChildren();
   const carte = el('main', 'carte');
 
-  // ——— En-tête ———
   const entete = el('header', 'carte-entete');
   const titres = el('div');
   titres.append(el('h1', '', 'Académie d’échecs'), el('p', 'devise', 'Comprendre la logique du jeu, une étape après l’autre.'));
@@ -106,239 +194,50 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   sauvegarde.setAttribute('role', 'status');
   entete.append(titres, sauvegarde);
   carte.appendChild(entete);
-
   if (o.message) carte.appendChild(el('p', 'message-flash', o.message));
 
-  // ——— Statistiques ———
-  let total = 0;
-  let validees = 0;
-  for (const n of c.niveaux)
-    for (const m of n.modules)
-      for (const e of m.etapes) {
-        total++;
-        if (etatEtape(c, p, m.id, e.id) === 'valide') validees++;
-      }
-  const maintenant = new Date();
-  const stats = el('section', 'carte-stats');
-  stats.setAttribute('aria-label', 'Progression');
-  const stat = (valeur: string, libelle: string) => {
-    const s = el('div', 'stat');
-    s.append(el('div', 'stat-valeur', valeur), el('div', 'stat-libelle', libelle));
-    stats.appendChild(s);
-  };
-  stat(formaterDuree(tempsDuJour(p, maintenant)), 'étudiées aujourd’hui');
-  const serie = serieDeJours(p, maintenant);
-  stat(`${serie} ${serie > 1 ? 'jours' : 'jour'}`, 'de suite');
-  stat(`${validees} / ${total}`, 'étapes validées');
-  carte.appendChild(stats);
-  carte.appendChild(evolutionDuTemps(p, maintenant));
-
-  // ——— Continuer ———
-  const prochaine = libelleProchaine(c, p);
-  const continuer = el('button', 'continuer');
-  continuer.type = 'button';
-  const texteContinuer = el('div');
-  texteContinuer.append(
-    el('div', 'continuer-libelle', prochaine ? 'Continuer' : 'Parcours disponible terminé'),
-    el('div', 'continuer-titre', prochaine ? prochaine.titre : 'De nouveaux niveaux arrivent bientôt.'),
+  // ——— À gauche : continuer, puis les niveaux ———
+  const suite = libelleProchaine(c, p);
+  const commence = c.niveaux.some((n) => resumeNiveau(c, p, n.numero).etat !== 'a-decouvrir');
+  const gauche = el('div', 'carte-parcours');
+  gauche.appendChild(
+    suite
+      ? boutonContinuer(commence ? 'Continuer' : 'Commencer', suite, o.surOuvrir)
+      : boutonContinuer('Parcours disponible terminé', { titre: 'De nouveaux niveaux arrivent bientôt.' }, o.surOuvrir),
   );
-  continuer.append(texteContinuer, el('span', 'continuer-fleche', prochaine ? '→' : '✓'));
-  if (prochaine) continuer.addEventListener('click', () => o.surOuvrir(prochaine.route));
-  else continuer.disabled = true;
-  carte.appendChild(continuer);
-  const partie = aReprendre(p);
-  const jouer = el('button', 'bouton entrainement-lien', partie ? '♞ Reprendre la partie' : '♞ Jouer une partie');
-  jouer.type = 'button';
-  jouer.title = 'Une partie complète contre Stockfish, puis tes moments clés à revoir';
-  jouer.addEventListener('click', () => o.surOuvrir({ vue: 'jouer', partie: partie?.id }));
-  carte.appendChild(jouer);
-  // Entraînement libre, ouvert à tout moment : le nom des cases doit devenir un réflexe.
   if (o.testPositionnement && !p.positionnement) {
-    const test = el('button', 'bouton bouton-principal entrainement-lien', '🎯 Test de positionnement');
+    const test = el('button', 'bouton bouton-principal', '🎯 Test de positionnement');
     test.type = 'button';
     test.title = 'Une quinzaine de minutes, un peu plus si tu vas loin, pour commencer à ton niveau';
     test.addEventListener('click', () => o.surOuvrir({ vue: 'positionnement' }));
-    carte.appendChild(test);
+    gauche.appendChild(test);
   }
-  const entrainement = el('button', 'bouton entrainement-lien', '♟ Entraînement aux cases');
-  entrainement.type = 'button';
-  entrainement.title = 'Trouver, nommer ou colorer les cases en 30 secondes';
-  entrainement.addEventListener('click', () => o.surOuvrir({ vue: 'entrainement' }));
-  carte.appendChild(entrainement);
-  const nbOuvertures = ouverturesProposees(c, p, maintenant);
-  if (nbOuvertures.length) {
-    // Avec un répertoire ★, seules ses ouvertures comptent ; sinon, toutes celles déjà ouvertes.
-    const suivies = nbOuvertures.some((x) => x.marquee) ? nbOuvertures.filter((x) => x.marquee) : nbOuvertures;
-    const dues = suivies.filter((x) => x.due).length;
-    const rep = el('button', 'bouton entrainement-lien', `★ Mon répertoire${dues ? ` (${dues} à revoir)` : ''}`);
-    rep.type = 'button';
-    rep.title = 'Réciter tes ouvertures de mémoire, ou les jouer jusqu’à ce que l’adversaire en sorte';
-    rep.addEventListener('click', () => o.surOuvrir({ vue: 'repertoire' }));
-    carte.appendChild(rep);
-  }
-  const apparence = el('button', 'bouton entrainement-lien', '🎨 Apparence');
-  apparence.type = 'button';
-  apparence.title = 'Choisir le damier et les pièces';
-  apparence.addEventListener('click', () => o.surOuvrir({ vue: 'apparence' }));
-  const aveugle = el('button', 'bouton entrainement-lien', '🙈 À l’aveugle');
-  aveugle.type = 'button';
-  aveugle.title = 'Questions de visualisation, puis partie sans échiquier contre Stockfish';
-  aveugle.addEventListener('click', () => o.surOuvrir({ vue: 'aveugle' }));
-  carte.appendChild(aveugle);
-  if (Object.keys(p.exercices ?? {}).length) {
-    const bilan = el('button', 'bouton entrainement-lien', '📊 Bilan');
-    bilan.type = 'button';
-    bilan.title = 'Tes points forts et tes points faibles, par thème tactique et par module';
-    bilan.addEventListener('click', () => o.surOuvrir({ vue: 'bilan' }));
-    carte.appendChild(bilan);
-  }
-  const nbARevoir = aReviser(c, p, maintenant);
-  if (nbARevoir > 0) {
-    const revision = el('button', 'bouton entrainement-lien', `↻ Révision (${nbARevoir} à reprendre)`);
-    revision.type = 'button';
-    revision.title = 'Les exercices ratés, puis ceux arrivés à échéance : plus tu les réussis, plus ils reviennent tard';
-    revision.addEventListener('click', () => o.surOuvrir({ vue: 'revision' }));
-    carte.appendChild(revision);
-  } else {
-    const prochaine = prochaineRevision(c, p, maintenant);
-    if (prochaine) {
-      // Écart en jours de calendrier, à l'heure locale.
-      const minuit = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-      const jours = Math.round((minuit(prochaine) - minuit(maintenant)) / 86_400_000);
-      const quand = jours <= 0 ? 'plus tard aujourd’hui' : jours === 1 ? 'demain' : `dans ${jours} jours`;
-      const info = el('span', 'entrainement-info', `↻ Prochaine révision ${quand}`);
-      carte.appendChild(info);
-    }
-  }
+  const parcours = el('section');
+  parcours.append(el('h2', '', 'Le parcours'), cartesNiveaux(o, suite ? niveauDe(c, suite.route) : undefined));
+  gauche.appendChild(parcours);
 
-  carte.appendChild(apparence);
+  // ——— À droite : pratiquer, puis le temps d'étude ———
+  const droite = el('div', 'carte-pratique');
+  droite.appendChild(pratiquer(o, maintenant));
+  const sectionEtude = etude(o, maintenant);
+  if (sectionEtude) droite.appendChild(sectionEtude);
 
-  // ——— Niveaux ———
-  const avis = avisEchiquier(c, p);
-  for (const n of c.niveaux) {
-    if (avis && n.numero === 2) carte.appendChild(avisDebutant(c, o));
-    const en = etatNiveau(c, p, n.numero);
-    const section = el('section', `niveau ${en}`);
-    const h = el('h2', 'niveau-titre');
-    h.append(el('span', 'niveau-numero', `Niveau ${n.numero}`), document.createTextNode(n.titre), el('span', 'etat-icone', en === 'valide' ? '✓' : en === 'verrouille' ? '🔒' : ''));
-    section.appendChild(h);
+  const colonnes = el('div', 'carte-colonnes');
+  colonnes.append(gauche, droite);
+  carte.appendChild(colonnes);
 
-    for (const m of n.modules) {
-      const em = etatModule(c, p, m.id);
-      const bloc = el('div', `module ${em}`);
-      const titre = el('h3', 'module-titre');
-      titre.append(el('span', 'etat-icone', ICONES[em]), document.createTextNode(m.titre));
-      const precedent = modulePrecedent(c, m.id);
-      const avecRappel = em !== 'verrouille' && !!precedent?.aRetenir.length;
-      const avecRepertoire = em !== 'verrouille' && !!m.repertoire && !!o.surRepertoire;
-      if (em !== 'verrouille' && (m.bonus.length || avecRappel || avecRepertoire)) {
-        const actions = el('span', 'module-actions');
-        if (avecRepertoire) {
-          const marque = (p.repertoire ?? []).includes(m.id);
-          // Libellé fixe : seul l'état « enfoncé » change (la forme de l'étoile est cachée aux lecteurs d'écran).
-          const etoile = el('button', marque ? 'bouton bouton-discret repertoire marque' : 'bouton bouton-discret repertoire');
-          const symbole = el('span', '', marque ? '★ ' : '☆ ');
-          symbole.setAttribute('aria-hidden', 'true');
-          etoile.append(symbole, 'Répertoire');
-          etoile.dataset.repertoire = m.id;
-          etoile.type = 'button';
-          etoile.setAttribute('aria-pressed', String(marque));
-          etoile.title = marque
-            ? 'Retirer cette ouverture de ton répertoire'
-            : 'Ajouter cette ouverture à ton répertoire : le Rappel te la fera réviser en priorité';
-          etoile.addEventListener('click', () => o.surRepertoire!(m.id));
-          actions.appendChild(etoile);
-        }
-        if (avecRappel) {
-          const rappel = el('button', 'bouton bouton-discret', 'Rappel');
-          rappel.type = 'button';
-          rappel.title = `Revoir le module précédent : ${precedent!.titre}`;
-          rappel.addEventListener('click', () => o.surOuvrir({ vue: 'rappel', moduleId: m.id }));
-          actions.appendChild(rappel);
-        }
-        if (m.bonus.length) {
-          const bonus = el('button', 'bouton bouton-discret', 'Exercices +');
-          bonus.type = 'button';
-          bonus.title = 'Exercices supplémentaires';
-          bonus.addEventListener('click', () => o.surOuvrir({ vue: 'bonus', moduleId: m.id }));
-          actions.appendChild(bonus);
-        }
-        titre.appendChild(actions);
-      }
-      bloc.appendChild(titre);
-      const etapes = el('ul', 'etapes');
-      for (const e of m.etapes) {
-        const ee = etatEtape(c, p, m.id, e.id);
-        const li = el('li');
-        const bouton = el('button', `etape ${ee}`);
-        bouton.type = 'button';
-        bouton.append(el('span', 'etat-icone', ICONES[ee]), document.createTextNode(e.titre));
-        bouton.setAttribute('aria-label', `${m.titre} — ${e.titre} (${{ verrouille: 'verrouillée', ouvert: 'à faire', valide: 'validée' }[ee]})`);
-        if (ee === 'verrouille') bouton.disabled = true;
-        else bouton.addEventListener('click', () => o.surOuvrir({ vue: 'etape', moduleId: m.id, etape: e.id }));
-        li.appendChild(bouton);
-        etapes.appendChild(li);
-      }
-      bloc.appendChild(etapes);
-      section.appendChild(bloc);
-    }
-
-    if (!n.examen) {
-      section.appendChild(el('p', 'niveau-en-construction', 'Niveau en construction : la suite arrive.'));
-      carte.appendChild(section);
-      continue;
-    }
-    const ex = etatExamen(c, p, n.numero);
-    const examen = el('button', `examen ${ex}`);
-    examen.type = 'button';
-    examen.append(
-      el('span', 'etat-icone', ICONES[ex]),
-      document.createTextNode(n.examen.titre),
-      el('span', 'examen-aide', ex === 'valide' ? 'Niveau validé' : 'Valide tout le niveau d’un coup'),
-    );
-    if (ex === 'verrouille') examen.disabled = true;
-    else examen.addEventListener('click', () => o.surOuvrir({ vue: 'examen', niveau: n.numero }));
-    section.appendChild(examen);
-    carte.appendChild(section);
-  }
-
-  const pied = el('p', 'pied-carte');
-  pied.innerHTML = 'Appuie sur <kbd>D</kbd> pour ouvrir la bibliothèque à tout moment.';
+  const pied = el('footer', 'carte-pied');
+  const liens = el('p');
+  [['apparence', 'Apparence'], ['presentation', 'Présentation'], ['licences', 'Licences et code source'], ['confidentialite', 'Mentions légales et confidentialité']].forEach(([page, nom], i) => {
+    const a = el('a', '', nom);
+    a.href = `#/${page}`;
+    liens.append(i ? ' · ' : '', a);
+  });
+  const astuce = el('p');
+  astuce.innerHTML = 'Appuie sur <kbd>D</kbd> pour ouvrir la bibliothèque à tout moment.';
+  pied.append(liens, astuce);
   carte.appendChild(pied);
-  const piedLicences = el('footer', 'carte-pied');
-  const presentation = el('a', '', 'Présentation');
-  presentation.href = '#/presentation';
-  const licences = el('a', '', 'Licences et code source');
-  licences.href = '#/licences';
-  const confidentialite = el('a', '', 'Mentions légales et confidentialité');
-  confidentialite.href = '#/confidentialite';
-  piedLicences.append(presentation, ' · ', licences, ' · ', confidentialite);
-  carte.appendChild(piedLicences);
   racine.appendChild(carte);
-}
-
-/** Invitation aux débutants, juste avant le niveau 2 : le nom des cases d'abord. */
-function avisDebutant(c: Catalogue, o: OptionsCarte): HTMLElement {
-  const avis = el('aside', 'avis-debutant');
-  avis.setAttribute('aria-label', 'Conseil aux débutants');
-  avis.appendChild(el('p', 'avis-debutant-titre', 'Tu débutes ?'));
-  avis.appendChild(
-    el('p', '', 'À partir du niveau 2, les explications nomment les cases : « le cavalier va en f3 », « le pion e4 ». Commence par les exercices sur l’échiquier pour lire ces noms sans effort.'),
-  );
-  const actions = el('div', 'avis-debutant-actions');
-  const module = c.niveaux.flatMap((n) => n.modules).find((m) => m.id === MODULE_ECHIQUIER);
-  if (module) {
-    const b = el('button', 'bouton bouton-principal', `♟ ${module.titre}`);
-    b.type = 'button';
-    b.addEventListener('click', () => o.surOuvrir({ vue: 'etape', moduleId: module.id, etape: module.etapes[0].id }));
-    actions.appendChild(b);
-  }
-  const cases = el('button', 'bouton', 'Entraînement aux cases');
-  cases.type = 'button';
-  cases.addEventListener('click', () => o.surOuvrir({ vue: 'entrainement' }));
-  actions.appendChild(cases);
-  avis.appendChild(actions);
-  return avis;
 }
 
 export function majIndicateurSauvegarde(etat: EtatSauvegarde): void {

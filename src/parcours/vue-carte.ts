@@ -142,7 +142,7 @@ function pratiquer(o: OptionsCarte, maintenant: Date): HTMLElement {
     const dues = suivies.filter((x) => x.due).length;
     ajouter('★', 'Mon répertoire', dues ? `${nombre(dues, 'ouverture')} à revoir` : 'Réciter tes ouvertures de mémoire', { vue: 'repertoire' });
   }
-  ajouter('♟', 'Entraînement aux cases', 'Trouver et nommer les cases, en 30 secondes', { vue: 'entrainement' });
+  ajouter('♟', 'Entraînement aux cases', 'Trouver et nommer les cases', { vue: 'entrainement' });
   ajouter('🙈', 'À l’aveugle', 'Visualiser sans voir les pièces', { vue: 'aveugle' });
   section.appendChild(liste);
   return section;

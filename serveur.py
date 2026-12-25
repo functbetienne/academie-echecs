@@ -56,6 +56,47 @@ def _fusionner_resultat(a, b):
     }
 
 
+PARTIES_MAX = 20
+ERREURS_MAX = 30
+PALIER_ACQUIS = 3
+
+
+def _elements(doc, cle):
+    """Éléments bien formés d'une liste de la progression, ou None si le champ est absent."""
+    liste = doc.get(cle)
+    if liste is None:
+        return None
+    if not isinstance(liste, list):
+        return []
+    return [x for x in liste if isinstance(x, dict) and isinstance(x.get("id"), str)]
+
+
+def _ranger_parties(parties):
+    """Les dernières parties terminées et une seule partie en cours. Même règle que parties.ts."""
+    par_debut = lambda p: (str(p.get("debut", "")), p["id"])
+    terminees = sorted((p for p in parties if p.get("issue")), key=par_debut, reverse=True)[:PARTIES_MAX]
+    en_cours = sorted((p for p in parties if not p.get("issue")),
+                      key=lambda p: (str(p.get("maj", "")), p["id"]), reverse=True)[:1]
+    return sorted(en_cours + terminees, key=par_debut, reverse=True)
+
+
+def _ranger_erreurs(erreurs, exercices):
+    """30 erreurs au plus : les acquises les plus anciennes partent, sinon les plus récentes n'entrent pas."""
+    triees = sorted(erreurs, key=lambda e: (str(e.get("cree", "")), e["id"]))
+    en_trop = len(triees) - ERREURS_MAX
+    if en_trop <= 0:
+        return triees
+
+    def acquise(e):
+        r = exercices.get(e["id"])
+        if not isinstance(r, dict):
+            return False
+        return r.get("palier", 1 if r.get("reussi") else 0) >= PALIER_ACQUIS
+
+    partantes = {e["id"] for e in [e for e in triees if acquise(e)][:en_trop]}
+    return [e for e in triees if e["id"] not in partantes][:ERREURS_MAX]
+
+
 def fusionner(ancien, nouveau):
     """Fusionne deux progressions sans jamais rien perdre : une étape validée le reste,
     on garde les meilleurs scores, le plus grand nombre de tentatives et, pour chaque jour,
@@ -112,6 +153,20 @@ def fusionner(ancien, nouveau):
         resultat["presentationVue"] = vues[0]
     else:
         resultat.pop("presentationVue", None)
+    # Parties : la version modifiée en dernier ; à la même date, la terminée, puis la plus avancée. Comme parties.ts.
+    a, n = _elements(ancien, "parties"), _elements(nouveau, "parties")
+    if a is not None or n is not None:
+        cle = lambda p: (str(p.get("maj", "")), bool(p.get("issue")), len(str(p.get("coups", ""))))
+        par_id = {}
+        for p in (a or []) + (n or []):
+            if p["id"] not in par_id or cle(p) > cle(par_id[p["id"]]):
+                par_id[p["id"]] = p
+        resultat["parties"] = _ranger_parties(list(par_id.values()))
+    # Erreurs : union, puis limite selon les résultats déjà réunis.
+    a, n = _elements(ancien, "erreurs"), _elements(nouveau, "erreurs")
+    if a is not None or n is not None:
+        par_id = {e["id"]: e for e in (a or []) + (n or [])}
+        resultat["erreurs"] = _ranger_erreurs(list(par_id.values()), resultat.get("exercices") or {})
     if "majLe" in ancien or "majLe" in nouveau:
         resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
     return resultat

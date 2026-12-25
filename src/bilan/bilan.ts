@@ -4,7 +4,7 @@
  */
 import { NOMS_THEMES, type Theme } from '../contenu/themes';
 import { estExercice, type BlocExercice, type Catalogue, type Module } from '../contenu/types';
-import { echeance, palierDe } from '../progression/paliers';
+import { echeance, PALIER_ACQUIS, palierDe } from '../progression/paliers';
 import type { Progression } from '../progression/types';
 import { etatModule } from '../progression/verrou';
 import { revisables } from '../revision/revision';
@@ -28,8 +28,6 @@ export interface Bilan {
   modulesFragiles: { module: Module; rates: number; faits: number }[];
 }
 
-/** Palier à partir duquel un exercice est considéré comme acquis (3 semaines). */
-export const PALIER_ACQUIS = 3;
 const THEMES_HORS_BILAN: Theme[] = ['ouverture', 'autre'];
 
 function typeDe(b: BlocExercice): TypeExercice {

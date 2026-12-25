@@ -87,4 +87,34 @@ describe('fusionner', () => {
     expect(fusionner(plusTard, vue).presentationVue).toBe('2026-12-20T10:00:00.000Z');
     expect(fusionner(progressionVide(), progressionVide()).presentationVue).toBeUndefined();
   });
+
+  describe('parties et erreurs', () => {
+    const jouee = (id: string, maj: string, o = {}) => ({ id, debut: '2026-12-01', maj, camp: 'w' as const, niveau: 1, coups: 'e2e4', ...o });
+    const erreur = (n: number) => ({ id: `partie/a/${n}`, fen: 'x', joue: 'e2e4', acceptes: ['d2d4'], cree: `2026-12-01T00:${String(n).padStart(2, '0')}` });
+    const deuxSens = (a: object, b: object, verifier: (f: ReturnType<typeof fusionner>) => void) => {
+      verifier(fusionner({ ...progressionVide(), ...a }, { ...progressionVide(), ...b }));
+      verifier(fusionner({ ...progressionVide(), ...b }, { ...progressionVide(), ...a }));
+    };
+
+    it('la version modifiée en dernier l’emporte, même terminée ailleurs', () => {
+      const finie = jouee('a', '2026-12-03', { coups: 'e2e4 e7e5', issue: 'abandon' });
+      deuxSens({ parties: [jouee('a', '2026-12-02')] }, { parties: [finie] }, (f) => expect(f.parties).toEqual([finie]));
+    });
+    it('jamais deux parties en cours', () => {
+      deuxSens({ parties: [jouee('a', '2026-12-02')] }, { parties: [jouee('b', '2026-12-04')] }, (f) =>
+        expect(f.parties!.map((x) => x.id)).toEqual(['b']));
+    });
+    it('erreurs : union, puis limite selon les résultats réunis', () => {
+      const e = Array.from({ length: 31 }, (_, n) => erreur(n));
+      const acquis = { [e[5].id]: { reussi: true, derniere: '2026-12-20', palier: 3 } };
+      deuxSens({ erreurs: e.slice(0, 20) }, { erreurs: e.slice(10), exercices: acquis }, (f) =>
+        expect(f.erreurs).toEqual(e.filter((_, n) => n !== 5)));
+    });
+    it('une copie sans ces champs n’efface rien ; deux copies sans : ils restent absents', () => {
+      const a = { parties: [jouee('a', '2026-12-02')], erreurs: [erreur(1)] };
+      deuxSens(a, {}, (f) => expect(f).toMatchObject(a));
+      const vide = fusionner(progressionVide(), progressionVide());
+      expect('parties' in vide || 'erreurs' in vide).toBe(false);
+    });
+  });
 });

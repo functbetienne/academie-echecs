@@ -56,7 +56,12 @@ export function afficherNiveau(racine: HTMLElement, o: OptionsNiveau): void {
   const page = el('main', 'page-niveau');
   const titre = el('h1', '', n.titre);
   titre.tabIndex = -1;
-  const avancement = resume.modulesFaits === resume.modules ? `${nombre(resume.modules, 'module')}, tout est validé` : `${nombre(resume.modulesFaits, 'module')} sur ${resume.modules}`;
+  const avancement =
+    resume.etat === 'a-decouvrir'
+      ? nombre(resume.modules, 'module')
+      : resume.modulesFaits === resume.modules
+        ? `${nombre(resume.modules, 'module')}, tous validés`
+        : `${nombre(resume.modulesFaits, 'module')} sur ${resume.modules}`;
   page.append(titre, el('p', 'page-niveau-resume', n.ordreLibre ? `${avancement} · dans l’ordre que tu veux` : avancement));
 
   if (n.numero >= 2 && avisEchiquier(c, p)) page.appendChild(avisDebutant(c, o));

@@ -4,7 +4,7 @@ import { aReprendre } from '../jeu/coups-partie';
 import type { EtatSauvegarde } from '../progression/stockage';
 import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progression/temps';
 import type { Progression } from '../progression/types';
-import { ouverturesProposees } from '../repertoire/repertoire';
+import { ouverturesARevoir, ouverturesProposees } from '../repertoire/repertoire';
 import { aReviser, prochaineRevision } from '../revision/revision';
 import { boutonContinuer } from './bouton-continuer';
 import { libelleProchaine, niveauDe, nombre, resumeNiveau } from './parcours';
@@ -135,11 +135,8 @@ function pratiquer(o: OptionsCarte, maintenant: Date): HTMLElement {
   };
   const partie = aReprendre(p);
   ajouter('♞', partie ? 'Reprendre la partie' : 'Jouer une partie', 'Contre Stockfish, puis tes moments clés', { vue: 'jouer', partie: partie?.id });
-  const ouvertures = ouverturesProposees(c, p, maintenant);
-  if (ouvertures.length) {
-    // Avec un répertoire ★, seules ses ouvertures comptent ; sinon, toutes celles déjà ouvertes.
-    const suivies = ouvertures.some((x) => x.marquee) ? ouvertures.filter((x) => x.marquee) : ouvertures;
-    const dues = suivies.filter((x) => x.due).length;
+  if (ouverturesProposees(c, p, maintenant).length) {
+    const dues = ouverturesARevoir(c, p, maintenant);
     ajouter('★', 'Mon répertoire', dues ? `${nombre(dues, 'ouverture')} à revoir` : 'Réciter tes ouvertures de mémoire', { vue: 'repertoire' });
   }
   ajouter('♟', 'Entraînement aux cases', 'Trouver et nommer les cases', { vue: 'entrainement' });

@@ -63,6 +63,16 @@ export function ouverturesProposees(c: Catalogue, p: Progression, maintenant: Da
     .sort((a, b) => Number(b.marquee) - Number(a.marquee) || cle(a.module) - cle(b.module));
 }
 
+/**
+ * Combien annoncer « à revoir » sur l'accueil : avec un répertoire ★, ses ouvertures dues ; sinon,
+ * celles déjà récitées et dues. Une ouverture jamais apprise n'est pas à revoir.
+ */
+export function ouverturesARevoir(c: Catalogue, p: Progression, maintenant: Date): number {
+  const proposees = ouverturesProposees(c, p, maintenant);
+  const avecRepertoire = proposees.some((x) => x.marquee);
+  return proposees.filter((x) => x.due && (avecRepertoire ? x.marquee : !!p.exercices?.[idRepertoire(x.module.id)])).length;
+}
+
 /** Écart à la ligne : `ligne` et `eleve` sont les évaluations après chacun des deux coups, du point de vue de l'élève. */
 export function jugerEcart(ligne: number, eleve: number): 'jouable' | 'faible' {
   return ligne - eleve <= PERTE_JOUABLE ? 'jouable' : 'faible';

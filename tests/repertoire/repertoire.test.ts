@@ -8,6 +8,7 @@ import {
   idRepertoire,
   jugerEcart,
   ligneDe,
+  ouverturesARevoir,
   ouverturesProposees,
   pireCoup,
   pointDeSortie,
@@ -38,6 +39,18 @@ const catalogue: Catalogue = {
 };
 const MAINTENANT = new Date('2026-12-11T12:00:00Z');
 const jour = (j: number) => new Date(MAINTENANT.getTime() - j * 86_400_000).toISOString();
+
+describe('ouverturesARevoir', () => {
+  const ok = { validee: true, meilleurScore: 1, tentatives: 1, derniere: MAINTENANT.toISOString() };
+  const ouvert = { ...progressionVide(), etapes: { 'a/evaluation': ok, 'b/evaluation': ok, 'c/evaluation': ok } };
+  const recitee = (id: string) => ({ [idRepertoire(id)]: { reussi: false, derniere: jour(9), palier: 0 } });
+
+  it('jamais récitées et sans ★ : rien à revoir', () => expect(ouverturesARevoir(catalogue, ouvert, MAINTENANT)).toBe(0));
+  it('déjà récitée et arrivée à échéance : comptée', () =>
+    expect(ouverturesARevoir(catalogue, { ...ouvert, exercices: recitee('b') }, MAINTENANT)).toBe(1));
+  it('avec un répertoire ★ : ses ouvertures seulement, même jamais récitées', () =>
+    expect(ouverturesARevoir(catalogue, { ...ouvert, repertoire: ['d'], exercices: recitee('b') }, MAINTENANT)).toBe(1));
+});
 
 describe('ouverturesProposees', () => {
   // a, b et c validés : d est ouvert aussi ; c n'est pas une ouverture de répertoire.

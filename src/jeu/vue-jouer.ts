@@ -1,11 +1,11 @@
 /* Page « Jouer » : choisir une partie, la jouer contre Stockfish, puis la revoir (vue-moments.ts). */
 import type { Theme } from '../contenu/themes';
 import { creerEchiquier } from '../echiquier/echiquier';
-import { dansLaRevision, enregistrerPartie, partieEnCours, repondreMoment } from '../progression/parties';
+import { dansLaRevision, enregistrerPartie, repondreMoment } from '../progression/parties';
 import type { PartieJouee, Progression } from '../progression/types';
 import { creerAdversaire, NIVEAUX, type Adversaire } from './adversaire';
 import { rejouer } from './analyse';
-import { aJoue, avecCoup, lisible, nouvellePartie, peutReprendre, reprendreCoup, resumePartie, terminee } from './coups-partie';
+import { aJoue, aReprendre, avecCoup, lisible, nouvellePartie, peutReprendre, reprendreCoup, resumePartie, terminee } from './coups-partie';
 import { notationPartie } from './partie';
 import { afficherMoments, bouton, el, titreEcran } from './vue-moments';
 import { CLE_NIVEAU, lireNiveau } from './vue-partie';
@@ -83,7 +83,7 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
     o.surPartie(undefined);
     const p = o.progression();
     const parties = (p.parties ?? []).filter(lisible);
-    const enCours = parties.find((x) => !x.issue);
+    const enCours = aReprendre(p);
     echiquier.afficher({ fen: enCours ? rejouer(enCours).fen() : DEPART }, enCours?.camp === 'b' ? 'black' : 'white');
 
     const contenu: HTMLElement[] = [el('p', 'doux', 'Une partie complète contre Stockfish. Ensuite, tu revois tes moments clés.')];
@@ -267,10 +267,4 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
     echiquier.detruire();
     racine.replaceChildren();
   };
-}
-
-/** Bouton de l'accueil : la partie en cours si elle existe et se relit. */
-export function partieAReprendre(p: Progression): PartieJouee | undefined {
-  const x = partieEnCours(p);
-  return x && lisible(x) ? x : undefined;
 }

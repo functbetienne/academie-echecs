@@ -72,6 +72,9 @@ function coupsDeLEleve(p: PartieJouee): Candidat[] {
     jeu.move(deUci(joue));
     if (eleve) r.push({ fen, demiCoup, joue, fenApres: jeu.fen(), finale: finale(jeu) });
   });
+  // Nulle amenée par la réponse de Stockfish (répétition, cinquante coups) : le moteur, qui ne voit qu'une position,
+  // l'ignore. Elle compte pour le dernier coup de l'élève.
+  if (r.length && jeu.turn() === p.camp && jeu.isDraw()) r[r.length - 1].finale = 0;
   for (const { fen, coup } of p.repris ?? []) {
     const j = new Chess(fen);
     const demiCoup = 2 * (j.moveNumber() - 1) + (j.turn() === 'w' ? 0 : 1);

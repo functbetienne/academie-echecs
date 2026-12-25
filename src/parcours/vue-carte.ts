@@ -7,7 +7,7 @@ import { etatEtape, etatExamen, etatModule, etatNiveau, prochaineEtape } from '.
 import { modulePrecedent } from '../rappel/rappel';
 import { avisEchiquier, MODULE_ECHIQUIER } from './avis-echiquier';
 import { aReviser, prochaineRevision } from '../revision/revision';
-import { partieAReprendre } from '../jeu/vue-jouer';
+import { aReprendre } from '../jeu/coups-partie';
 import { ouverturesProposees } from '../repertoire/repertoire';
 
 export interface OptionsCarte {
@@ -146,7 +146,7 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   if (prochaine) continuer.addEventListener('click', () => o.surOuvrir(prochaine.route));
   else continuer.disabled = true;
   carte.appendChild(continuer);
-  const partie = partieAReprendre(p);
+  const partie = aReprendre(p);
   const jouer = el('button', 'bouton entrainement-lien', partie ? '♞ Reprendre la partie' : '♞ Jouer une partie');
   jouer.type = 'button';
   jouer.title = 'Une partie complète contre Stockfish, puis tes moments clés à revoir';

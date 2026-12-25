@@ -143,6 +143,17 @@ describe('analyserPartie', () => {
     expect(r!.map((x) => [x.demiCoup, x.joue, x.valeur])).toEqual([[7, 'f6g8', 900]]);
   });
 
+  it('la triple répétition amenée par la réponse de Stockfish compte pour le dernier coup de l’élève', async () => {
+    const coups = 'g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8';
+    const analyser = async (fen: string, _p: number, nombre = 1) => {
+      const j = new Chess(fen);
+      const v = j.turn() === 'w' ? 900 : -900;
+      return j.moves({ verbose: true }).map((m) => ({ coup: m.from + m.to, valeur: v })).slice(0, nombre);
+    };
+    const r = await analyserPartie(partie(coups, { issue: 'nulle' }), { analyser, ...toujours });
+    expect(r!.map((x) => [x.demiCoup, x.joue, x.valeur])).toEqual([[6, 'f3g1', 900]]);
+  });
+
   it('le coup qui donne mat n’est jamais une erreur', async () => {
     const coups = 'f2f3 e7e5 g2g4 d8h4';
     const t = { [avantCoup(coups, 3)]: l(['d8h4', 9999]) };

@@ -1,6 +1,6 @@
 /* Une partie jouée depuis la page « Jouer » : ajouter un coup, en reprendre un, reconnaître la fin. */
-import { REPRIS_MAX } from '../progression/parties';
-import type { PartieJouee } from '../progression/types';
+import { partieEnCours, REPRIS_MAX } from '../progression/parties';
+import type { PartieJouee, Progression } from '../progression/types';
 import { rejouer } from './analyse';
 import { issuePartie } from './partie';
 
@@ -49,6 +49,12 @@ export function lisible(p: PartieJouee): boolean {
   } catch {
     return false;
   }
+}
+
+/** La partie en cours, si l'élève y a joué au moins un coup : sinon, il peut encore choisir sa couleur et la force. */
+export function aReprendre(p: Progression): PartieJouee | undefined {
+  const x = partieEnCours(p);
+  return x && lisible(x) && aJoue(x) ? x : undefined;
 }
 
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;

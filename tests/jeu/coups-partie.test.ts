@@ -1,6 +1,8 @@
 import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
-import { avecCoup, lisible, nouvellePartie, peutReprendre, reprendreCoup, resumePartie, terminee } from '../../src/jeu/coups-partie';
+import { aReprendre, avecCoup, lisible, nouvellePartie, peutReprendre, reprendreCoup, resumePartie, terminee } from '../../src/jeu/coups-partie';
+import type { Progression } from '../../src/progression/types';
+import { progressionVide } from '../../src/progression/verrou';
 
 const T = new Date('2026-12-25T10:00:00.000Z');
 const partie = (camp: 'w' | 'b', coups = '') => ({ ...nouvellePartie(camp, 1, T, () => 0.5), coups });
@@ -52,6 +54,16 @@ describe('partie jouée', () => {
     expect(terminee(partie('b', TROIS)).issue).toBe('nulle');
     const enCours = partie('w', 'e2e4');
     expect(terminee(enCours)).toBe(enCours);
+  });
+
+  it('aReprendre : la partie en cours, sauf si l’élève n’y a aucun coup', () => {
+    const p = (x: object) => ({ ...progressionVide(), parties: [x] }) as Progression;
+    const cours = partie('w', 'e2e4');
+    expect(aReprendre(p(cours))).toBe(cours);
+    expect(aReprendre(p(partie('w', '')))).toBeUndefined();
+    expect(aReprendre(p(partie('b', 'e2e4')))).toBeUndefined();
+    expect(aReprendre(p({ ...cours, issue: 'abandon' }))).toBeUndefined();
+    expect(aReprendre(progressionVide())).toBeUndefined();
   });
 
   it('lisible : faux si un coup est impossible', () => {

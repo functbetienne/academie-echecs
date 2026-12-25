@@ -81,7 +81,7 @@ export function afficherConfidentialite(
       paragraphe('L’Académie garde le moins possible :'),
       liste(
         [el('strong', '', 'ton pseudo'), ', pour te reconnaître ;'],
-        [el('strong', '', 'ta progression'), ' (leçons, exercices, ouvertures, temps passé), pour que tu la retrouves ;'],
+        [el('strong', '', 'ta progression'), ' (leçons, exercices, ouvertures, parties jouées, temps passé), pour que tu la retrouves ;'],
         [el('strong', '', 'tes retours'), ' envoyés avec «\u00a0Signaler\u00a0», pour corriger et améliorer les leçons.'],
       ),
       paragraphe(

@@ -4,6 +4,7 @@ import { afficherAccueil } from './en-ligne/vue-accueil';
 import { cleDePseudo } from './en-ligne/api';
 import { installerRetours } from './retours/vue-retour';
 import './style.css';
+import { creerNavigation } from './app/navigation';
 import { analyserRoute, versHash, type Route } from './app/routeur';
 import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/types';
 import { installerGlossaire } from './lecon/glossaire';
@@ -86,16 +87,17 @@ async function demarrer(identite: Identite | null) {
 
   minuteurEtude((s) => enregistrer(ajouterTemps(progression, s, new Date())));
 
-  const aller = (r: Route) => {
-    const h = versHash(r);
-    if (location.hash === h) afficher();
-    else location.hash = h;
-  };
+  const { aller, rediriger } = creerNavigation({
+    hash: () => location.hash,
+    ajouter: (h) => (location.hash = h),
+    remplacer: (h) => history.replaceState(null, '', h),
+    afficher: () => afficher(),
+  });
 
   const refuser = () => {
     const p = libelleProchaine(catalogue, progression);
     message = p ? `Cette étape est encore verrouillée. Termine d’abord : ${p.titre}.` : 'Cette étape est verrouillée.';
-    aller({ vue: 'carte' });
+    rediriger({ vue: 'carte' });
   };
 
   const trouverModule = (id: string) => {
@@ -146,7 +148,7 @@ async function demarrer(identite: Identite | null) {
 
     if (route.vue === 'niveau') {
       const niveau = catalogue.niveaux.find((n) => n.numero === route.niveau);
-      if (!niveau) return aller({ vue: 'carte' });
+      if (!niveau) return rediriger({ vue: 'carte' });
       document.title = `Niveau ${niveau.numero} — ${niveau.titre}`;
       afficherNiveau(racine, {
         catalogue,
@@ -167,7 +169,7 @@ async function demarrer(identite: Identite | null) {
       const blocs = exercicesARevoir(catalogue, progression, new Date());
       if (!blocs.length) {
         message = 'Rien à réviser pour l’instant : chaque exercice revient ici à son échéance, de plus en plus espacée.';
-        return aller({ vue: 'carte' });
+        return rediriger({ vue: 'carte' });
       }
       document.title = 'Révision';
       nettoyer = afficherSequence(racine, {
@@ -204,7 +206,7 @@ async function demarrer(identite: Identite | null) {
           : `S’entraîner : ${NOMS_THEMES[cible.theme].toLowerCase()}`;
       if (!blocs.length) {
         message = 'Aucun exercice disponible pour cet entraînement.';
-        return aller({ vue: 'bilan' });
+        return rediriger({ vue: 'bilan' });
       }
       document.title = titre;
       nettoyer = afficherSequence(racine, {
@@ -295,10 +297,10 @@ async function demarrer(identite: Identite | null) {
     if (route.vue === 'etape') {
       const t = trouverModule(route.moduleId);
       const etape = t?.module.etapes.find((e) => e.id === route.etape);
-      if (!t || !etape) return aller({ vue: 'carte' });
+      if (!t || !etape) return rediriger({ vue: 'carte' });
       if (etatEtape(catalogue, progression, route.moduleId, route.etape) === 'verrouille') return refuser();
       if (rappelAutomatique(catalogue, progression, route.moduleId))
-        return aller({ vue: 'rappel', moduleId: route.moduleId, etape: route.etape });
+        return rediriger({ vue: 'rappel', moduleId: route.moduleId, etape: route.etape });
       const { niveau, module } = t;
       const rang = module.etapes.indexOf(etape);
       const precedente: IdEtape | undefined = module.etapes[rang - 1]?.id;
@@ -324,7 +326,7 @@ async function demarrer(identite: Identite | null) {
 
     if (route.vue === 'examen') {
       const niveau = catalogue.niveaux.find((n) => n.numero === route.niveau);
-      if (!niveau?.examen) return aller({ vue: 'carte' });
+      if (!niveau?.examen) return rediriger({ vue: 'carte' });
       const examen = niveau.examen;
       if (etatExamen(catalogue, progression, niveau.numero) === 'verrouille') return refuser();
       document.title = examen.titre;
@@ -346,7 +348,7 @@ async function demarrer(identite: Identite | null) {
 
     if (route.vue === 'bonus') {
       const t = trouverModule(route.moduleId);
-      if (!t || !t.module.bonus.length) return aller({ vue: 'carte' });
+      if (!t || !t.module.bonus.length) return rediriger({ vue: 'carte' });
       if (etatModule(catalogue, progression, route.moduleId) === 'verrouille') return refuser();
       const blocs: Bloc[] = exercicesSupplementaires(t.module, progression, melanger);
       nettoyer = afficherSequence(racine, {
@@ -366,7 +368,7 @@ async function demarrer(identite: Identite | null) {
 
     if (route.vue === 'rappel') {
       const t = trouverModule(route.moduleId);
-      if (!t) return aller({ vue: 'carte' });
+      if (!t) return rediriger({ vue: 'carte' });
       if (etatModule(catalogue, progression, route.moduleId) === 'verrouille') return refuser();
       const ensuite = () => aller(destinationApresRappel(catalogue, progression, route.moduleId, route.etape));
       const precedent = modulePrecedent(catalogue, route.moduleId);

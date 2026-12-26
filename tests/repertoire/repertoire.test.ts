@@ -48,8 +48,12 @@ describe('ouverturesARevoir', () => {
   it('jamais récitées et sans ★ : rien à revoir', () => expect(ouverturesARevoir(catalogue, ouvert, MAINTENANT)).toBe(0));
   it('déjà récitée et arrivée à échéance : comptée', () =>
     expect(ouverturesARevoir(catalogue, { ...ouvert, exercices: recitee('b') }, MAINTENANT)).toBe(1));
-  it('avec un répertoire ★ : ses ouvertures seulement, même jamais récitées', () =>
-    expect(ouverturesARevoir(catalogue, { ...ouvert, repertoire: ['d'], exercices: recitee('b') }, MAINTENANT)).toBe(1));
+  it('avec un répertoire ★ : ses ouvertures seulement', () => {
+    const exercices = { ...recitee('b'), ...recitee('d') };
+    expect(ouverturesARevoir(catalogue, { ...ouvert, repertoire: ['d'], exercices }, MAINTENANT)).toBe(1);
+  });
+  it('une ★ jamais récitée n’est pas à revoir', () =>
+    expect(ouverturesARevoir(catalogue, { ...ouvert, repertoire: ['d'], exercices: recitee('b') }, MAINTENANT)).toBe(0));
 });
 
 describe('ouverturesProposees', () => {
@@ -81,7 +85,7 @@ describe('ouverturesProposees', () => {
       },
     };
     expect(ouverturesProposees(catalogue, p, MAINTENANT).map((o) => [o.module.id, o.due])).toEqual([
-      ['d', true],
+      ['d', false], // en tête, mais pas « à revoir » : elle n'a jamais été récitée
       ['b', true],
       ['a', false],
     ]);

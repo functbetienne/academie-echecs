@@ -20,7 +20,7 @@ export function issuePartie(jeu: Chess, campEleve: 'w' | 'b'): Issue | null {
   return null;
 }
 
-const LETTRES_FR: Record<string, string> = { K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' };
+export const LETTRES_FR: Record<string, string> = { K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' };
 
 /** Coups joués depuis la position de départ, en notation française : « 1.e4 e5 2.Cf3 », « 1…c5 2.Cf3 ». */
 export function notationPartie(jeu: Chess): string {

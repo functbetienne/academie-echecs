@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BlocExercice, Catalogue, Module } from '../../src/contenu/types';
-import { aReviser, exercicesARevoir, exercicesSupplementaires, prochaineRevision } from '../../src/revision/revision';
+import { annonceRevision, aReviser, exercicesARevoir, exercicesSupplementaires, prochaineRevision } from '../../src/revision/revision';
 import { progressionVide } from '../../src/progression/verrou';
 
 const qcm = (id: string): BlocExercice => ({ type: 'qcm', id, questionHtml: 'Q', choix: [{ id: 'a', html: 'A' }, { id: 'b', html: 'B' }], reponse: 'a' });
@@ -57,9 +57,41 @@ describe('révision', () => {
     expect(r.map((b) => b.id)).not.toContain('disparu/x/0');
   });
 
-  it('les exercices d’histoire et ceux des examens ne sont pas révisés', () => {
-    const p = { ...progressionVide(), exercices: { 'a/histoire/0': { reussi: false, derniere: jour(1) }, 'examen-0/3': { reussi: false, derniere: jour(1) } } };
+  it('les exercices d’histoire ne sont pas révisés', () => {
+    const p = { ...progressionVide(), exercices: { 'a/histoire/0': { reussi: false, derniere: jour(1) } } };
     expect(exercicesARevoir(catalogue, p, MAINTENANT)).toEqual([]);
+  });
+
+  it('une erreur d’examen revient ; une réussite d’examen, non', () => {
+    const c: Catalogue = { ...catalogue, niveaux: [{ ...catalogue.niveaux[0], examen: { niveau: 0, titre: 'Examen', blocs: [qcm('examen-0/0'), qcm('examen-0/1')] } }] };
+    const p = {
+      ...progressionVide(),
+      exercices: { 'examen-0/0': { reussi: false, derniere: jour(1) }, 'examen-0/1': { reussi: true, derniere: jour(90), palier: 1 } },
+    };
+    expect(exercicesARevoir(c, p, MAINTENANT).map((b) => b.id)).toEqual(['examen-0/0']);
+    expect(aReviser(c, p, MAINTENANT)).toBe(1);
+  });
+
+  it('à statut égal, les positions passent avant les questions', () => {
+    const coup = (id: string): BlocExercice => ({ type: 'exercice-coup', id, fen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1', lignes: [['e1e2']], consigneHtml: 'C' });
+    const m = { ...module('a', 1), bonus: [qcm('q-rate'), coup('c-rate'), qcm('q-reussi'), coup('c-reussi')] };
+    const c: Catalogue = { niveaux: [{ numero: 0, titre: 'N0', modules: [m] }], glossaire: {} };
+    const p = {
+      ...progressionVide(),
+      exercices: {
+        'q-rate': { reussi: false, derniere: jour(9) },
+        'c-rate': { reussi: false, derniere: jour(1) },
+        'q-reussi': { reussi: true, derniere: jour(30) },
+        'c-reussi': { reussi: true, derniere: jour(10) },
+      },
+    };
+    expect(exercicesARevoir(c, p, MAINTENANT).map((b) => b.id)).toEqual(['c-rate', 'q-rate', 'c-reussi', 'q-reussi']);
+  });
+
+  it('l’annonce : une série courte à l’accueil, le total dans la Révision', () => {
+    expect(annonceRevision(1)).toEqual({ accueil: '1 exercice à reprendre', page: '1 exercice à reprendre' });
+    expect(annonceRevision(10)).toEqual({ accueil: '10 exercices à reprendre', page: '10 exercices à reprendre' });
+    expect(annonceRevision(281)).toEqual({ accueil: 'Une série de 10 exercices', page: '10 exercices sur 281 à reprendre' });
   });
 
   it('un palier plus haut revient plus tard', () => {

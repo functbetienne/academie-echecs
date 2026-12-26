@@ -3,6 +3,7 @@ import type { Bloc, BlocExercice, BlocPlan, ExerciceCoup, Position, Qcm, Reperag
 import { estExercice } from '../contenu/types';
 import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/echiquier';
 import { evaluerCoup } from '../exercices/coup';
+import { ligneFrancaise } from '../exercices/notation';
 import { evaluerQcm, ordreDesChoix } from '../exercices/qcm';
 import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
 import type { ContexteBloc } from '../retours/vue-retour';
@@ -25,6 +26,8 @@ export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel
 export interface OptionsSequence {
   titre: string;
   filAriane: string;
+  /** Remplace le sous-titre habituel du mode. */
+  sousTitre?: string;
   blocs: Bloc[];
   mode: ModeSequence;
   /** Appelé quand l'élève termine ; le score est la part d'exercices réussis du premier coup, sans indice. */
@@ -117,7 +120,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const titre = el('h1');
   titre.textContent = opts.titre;
   const sousTitre = el('p', 'lecon-sous-titre');
-  sousTitre.textContent = {
+  sousTitre.textContent = opts.sousTitre ?? {
     etape: 'Leçon',
     evaluation: `Évaluation — ${Math.round(SEUIL_REUSSITE * 100)} % requis`,
     examen: `Examen de passage — ${Math.round(SEUIL_REUSSITE * 100)} % requis`,
@@ -580,7 +583,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     echiquier.afficher({ fen: b.fen }, couleur(b.fen));
     const retourEx = elements[i].querySelector<HTMLElement>('.bloc-retour')!;
     retourEx.className = 'bloc-retour';
-    retourEx.textContent = 'Solution : ' + b.lignes[0].join(' ');
+    retourEx.textContent = `Solution : ${ligneFrancaise(b.fen, b.lignes[0])}`;
     for (const c of b.lignes[0]) {
       await attendre(650);
       if (moi !== jeton) return;

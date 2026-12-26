@@ -10,7 +10,7 @@ import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/
 import { installerGlossaire } from './lecon/glossaire';
 import { afficherSequence } from './lecon/vue-lecon';
 import { afficherEntrainement } from './exercices/vue-entrainement';
-import { exercicesARevoir, exercicesSupplementaires } from './revision/revision';
+import { annonceRevision, aReviser, exercicesARevoir, exercicesSupplementaires } from './revision/revision';
 import { serieRetravail } from './bilan/bilan';
 import { afficherBilan } from './bilan/vue-bilan';
 import { serieDePlans } from './plans/plans';
@@ -183,6 +183,7 @@ async function demarrer(identite: Identite | null) {
       document.title = 'Révision';
       nettoyer = afficherSequence(racine, {
         titre: 'Révision',
+        sousTitre: annonceRevision(aReviser(catalogue, progression, new Date())).page,
         filAriane: 'Révision',
         blocs,
         mode: 'revision',

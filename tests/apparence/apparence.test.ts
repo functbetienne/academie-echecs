@@ -39,6 +39,23 @@ describe('pièces', () => {
 });
 
 describe('cssApparence et réglages', () => {
+  it('chiffres et lettres : jamais la couleur de leur propre case', () => {
+    // Chiffres sur la colonne de gauche, lettres sur la rangée du bas ; a1 est une case foncée.
+    const { clair, fonce } = DAMIERS.brun;
+    const regles = cssApparence({ damier: 'brun', pieces: 'classique' }, CBURNETT).split('\n');
+    const couleurDe = (camp: string, sorte: string, parite: string) =>
+      regles.find((r) => r.includes(`.orientation-${camp} .${sorte} :nth-child(${parite})`))?.match(/color: ([^;]+);/)?.[1];
+    // Blancs en bas : a1 foncée, a2 claire, b1 claire. Noirs en bas : h1 claire, h2 foncée ; a8 claire, b8 foncée.
+    expect(couleurDe('white', 'ranks', 'odd')).toBe(clair);
+    expect(couleurDe('white', 'ranks', 'even')).toBe(fonce);
+    expect(couleurDe('white', 'files', 'odd')).toBe(clair);
+    expect(couleurDe('white', 'files', 'even')).toBe(fonce);
+    expect(couleurDe('black', 'ranks', 'odd')).toBe(fonce);
+    expect(couleurDe('black', 'ranks', 'even')).toBe(clair);
+    expect(couleurDe('black', 'files', 'odd')).toBe(fonce);
+    expect(couleurDe('black', 'files', 'even')).toBe(clair);
+  });
+
   it('fond du damier, coordonnées et pièces', () => {
     const css = cssApparence({ damier: 'vert', pieces: 'ivoire' }, CBURNETT);
     expect(css).toContain('.echiquier cg-board');

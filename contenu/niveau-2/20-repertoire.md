@@ -40,7 +40,7 @@ Si tu préfères les positions fermées, où l'on manœuvre longtemps derrière 
 
 **Troisième critère : la cohérence.** Si tes ouvertures, avec les Blancs et avec les Noirs, mènent à des structures voisines, tes plans servent deux fois.
 
-**Marquer ton répertoire.** Sur le parcours, chaque ouverture porte un bouton **☆ Répertoire**. Choisis-en une avec les Blancs et une contre 1.e4. Le **Rappel** te fera alors rejouer d'abord une ligne de ces ouvertures : il s'ouvre de lui-même au début d'un nouveau module, et à tout moment par le bouton « Rappel » du parcours.
+**Marquer ton répertoire.** Sur la page du niveau 2, ouvre une ouverture : tu y trouves le bouton **☆ Répertoire**. Choisis-en une avec les Blancs et une contre 1.e4. Le **Rappel** te fera alors rejouer d'abord une ligne de ces ouvertures : il s'ouvre de lui-même au début d'un nouveau module, et à tout moment par le bouton « Rappel » de chaque module.
 
 ::: qcm reponse="c"
 Tu aimes les positions calmes et tu n'as pas envie d'apprendre beaucoup de théorie. Quelle défense contre 1.e4 te convient le mieux ?

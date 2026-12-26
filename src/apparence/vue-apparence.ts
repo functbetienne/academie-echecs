@@ -45,7 +45,7 @@ export function afficherApparence(racine: HTMLElement, o: { surQuitter: () => vo
   const reglage = lireApparence(localStorage.getItem(CLE_APPARENCE));
 
   const entete = el('header', 'lecon-entete');
-  const retour = el('button', 'bouton bouton-discret', '← Parcours');
+  const retour = el('button', 'bouton bouton-discret', '← Accueil');
   retour.type = 'button';
   retour.addEventListener('click', o.surQuitter);
   entete.append(retour, el('div', 'lecon-ariane', 'Apparence'));

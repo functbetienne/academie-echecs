@@ -48,7 +48,7 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
   window.scrollTo(0, 0);
   document.title = 'Jouer';
   const entete = el('header', 'lecon-entete');
-  entete.append(bouton('← Parcours', o.surQuitter, 'bouton bouton-discret'), el('div', 'lecon-ariane', 'Jouer'));
+  entete.append(bouton('← Accueil', o.surQuitter, 'bouton bouton-discret'), el('div', 'lecon-ariane', 'Jouer'));
   const corps = el('main', 'jouer');
   const plateau = el('div', 'jouer-plateau');
   const zoneEchiquier = el('div');

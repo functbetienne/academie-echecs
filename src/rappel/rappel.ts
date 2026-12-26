@@ -66,12 +66,12 @@ export function exercicesDuRappel(c: Catalogue, precedent: Module, p: Progressio
   return [...trier(surEchiquier, p, hasard).slice(0, DU_REPERTOIRE), ...choisirExercices(precedent, p, hasard)];
 }
 
-/** Après le rappel : l'étape demandée si elle est accessible, sinon la première étape ouverte, sinon la carte. */
+/** Après le rappel : l'étape demandée si elle est accessible, sinon la première étape ouverte, sinon la page du niveau. */
 export function destinationApresRappel(c: Catalogue, p: Progression, moduleId: string, etape?: IdEtape): Route {
   const module = c.niveaux.flatMap((n) => n.modules).find((m) => m.id === moduleId);
   if (!module || etatModule(c, p, moduleId) === 'verrouille') return { vue: 'carte' };
   const versEtape = (e: IdEtape): Route => ({ vue: 'etape', moduleId, etape: e });
   if (etape && module.etapes.some((e) => e.id === etape) && etatEtape(c, p, moduleId, etape) !== 'verrouille') return versEtape(etape);
   const ouverte = module.etapes.find((e) => etatEtape(c, p, moduleId, e.id) === 'ouvert');
-  return ouverte ? versEtape(ouverte.id) : { vue: 'carte' };
+  return ouverte ? versEtape(ouverte.id) : { vue: 'niveau', niveau: module.niveau };
 }

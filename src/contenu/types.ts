@@ -142,6 +142,13 @@ export interface Examen {
   blocs: Bloc[];
 }
 
+/** Modules réunis sous un titre dans la page du niveau. */
+export interface GroupeModules {
+  titre: string;
+  /** Identifiants, dans l'ordre d'affichage. */
+  modules: string[];
+}
+
 export interface Niveau {
   numero: number;
   titre: string;
@@ -151,6 +158,8 @@ export interface Niveau {
   enConstruction?: boolean;
   /** Ordre libre : tous les modules s'ouvrent avec le niveau (les ouvertures se choisissent selon ce qu'on joue). */
   ordreLibre?: boolean;
+  /** Absents : une seule liste. Présents : chaque module y figure exactement une fois. */
+  groupes?: GroupeModules[];
 }
 
 export interface Catalogue {

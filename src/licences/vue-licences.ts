@@ -39,7 +39,7 @@ function lien(texte: string, url: string): HTMLAnchorElement {
 export function afficherLicences(racine: HTMLElement, o: { surQuitter: () => void }): () => void {
   document.title = 'Licences et code source';
   const page = el('main', 'carte licences');
-  const retour = el('button', 'bouton', '← Parcours');
+  const retour = el('button', 'bouton', '← Accueil');
   retour.type = 'button';
   retour.addEventListener('click', o.surQuitter);
   page.append(retour, el('h1', '', 'Licences et code source'));

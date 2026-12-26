@@ -1,3 +1,19 @@
 titre: Les ouvertures
 # Les ouvertures se choisissent selon ce qu'on joue : tous les modules s'ouvrent avec le niveau.
 ordreLibre: true
+# Titres de la page du niveau : chaque module y figure une seule fois.
+groupes:
+  - titre: Les principes
+    modules: [n2-centre, n2-developpement, n2-pions-ouverture, n2-pieces-mineures, n2-dame-tours, n2-roi-f7]
+  - titre: Ouvertures ouvertes
+    modules: [n2-italienne, n2-deux-cavaliers, n2-espagnole, n2-ecossaise, n2-gambit-roi, n2-viennoise, n2-petrov-philidor]
+  - titre: Semi-ouvertes
+    modules: [n2-sicilienne, n2-francaise, n2-caro-kann, n2-scandinave, n2-pirc-moderne, n2-alekhine]
+  - titre: Fermées
+    modules: [n2-gambit-dame-refuse, n2-gambit-dame-accepte, n2-slave, n2-londres]
+  - titre: Indiennes
+    modules: [n2-nimzo-indienne, n2-est-indienne, n2-grunfeld, n2-hollandaise, n2-benoni]
+  - titre: Flanc
+    modules: [n2-anglaise, n2-reti]
+  - titre: Répertoire et pièges
+    modules: [n2-repertoire, n2-pieges-celebres]

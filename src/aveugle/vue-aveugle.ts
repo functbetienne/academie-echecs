@@ -67,7 +67,7 @@ export function afficherAveugle(racine: HTMLElement, c: Catalogue, o: { surQuitt
 
   // ——— Cadre ———
   const entete = el('header', 'lecon-entete');
-  const retour = bouton('← Parcours', 'bouton bouton-discret');
+  const retour = bouton('← Accueil', 'bouton bouton-discret');
   retour.addEventListener('click', o.surQuitter);
   entete.append(retour, el('div', 'lecon-ariane', 'À l’aveugle'));
   const corps = el('div', 'lecon-corps');

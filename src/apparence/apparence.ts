@@ -132,9 +132,9 @@ export function cssApparence(a: Apparence, cburnett: string): string {
   const fond = `url("data:image/svg+xml;base64,${btoa(svgDamier(d))}")`;
   return [
     `.echiquier cg-board { background-color: ${d.clair}; background-image: ${fond}; }`,
-    // Coordonnées : la couleur de la case voisine opposée, comme le damier d'origine.
-    `.echiquier .orientation-white .ranks :nth-child(odd), .echiquier .orientation-white .files :nth-child(even), .echiquier .orientation-black .ranks :nth-child(even), .echiquier .orientation-black .files :nth-child(odd) { color: ${d.fonce}; }`,
-    `.echiquier .orientation-white .ranks :nth-child(even), .echiquier .orientation-white .files :nth-child(odd), .echiquier .orientation-black .ranks :nth-child(odd), .echiquier .orientation-black .files :nth-child(even) { color: ${d.clair}; }`,
+    // Coordonnées : la couleur opposée à celle de leur case. Les chiffres sont sur la colonne de gauche, les lettres en bas.
+    `.echiquier .orientation-white .ranks :nth-child(even), .echiquier .orientation-white .files :nth-child(even), .echiquier .orientation-black .ranks :nth-child(odd), .echiquier .orientation-black .files :nth-child(odd) { color: ${d.fonce}; }`,
+    `.echiquier .orientation-white .ranks :nth-child(odd), .echiquier .orientation-white .files :nth-child(odd), .echiquier .orientation-black .ranks :nth-child(even), .echiquier .orientation-black .files :nth-child(even) { color: ${d.clair}; }`,
     recolorerPieces(cburnett, FINITIONS[a.pieces]),
   ].join('\n');
 }

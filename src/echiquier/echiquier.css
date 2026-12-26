@@ -130,5 +130,14 @@
 .echiquier coords {
   font-size: clamp(10px, 1.6vw, 13px);
   font-weight: 600;
+  opacity: 1;
+}
+
+/* Les lettres restent dans leur case, sans déborder sous le damier. */
+.echiquier coords.files {
+  bottom: 2px;
+}
+
+.echiquier coords coord {
   text-transform: lowercase; /* la notation s'écrit en minuscules : e4, pas E4 */
 }

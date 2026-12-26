@@ -1,7 +1,8 @@
 /*
  * Révision par répétition espacée : les exercices déjà faits arrivés à échéance, tous modules confondus,
- * et les erreurs des parties jouées.
- * D'abord les ratés (le plus ancien d'abord), puis les réussis, les plus en retard d'abord.
+ * les erreurs d'examen et celles des parties jouées.
+ * D'abord les ratés (le plus ancien d'abord), puis les réussis, les plus en retard d'abord ;
+ * dans chaque groupe, les positions passent avant les questions.
  */
 import { estExercice, type BlocExercice, type Catalogue, type Module } from '../contenu/types';
 import { echeance, palierDe } from '../progression/paliers';
@@ -19,8 +20,17 @@ export function revisables(c: Catalogue): Map<string, BlocExercice> {
   return r;
 }
 
+/** Exercices d'examen encore ratés : ils reviennent jusqu'à la première réussite. Les réussis n'allongent pas la Révision. */
+function erreursDExamen(c: Catalogue, p: Progression): [string, BlocExercice][] {
+  return c.niveaux
+    .flatMap((n) => n.examen?.blocs ?? [])
+    .filter(estExercice)
+    .filter((b) => p.exercices?.[b.id] && palierDe(p.exercices[b.id]) === 0)
+    .map((b) => [b.id, b]);
+}
+
 function faits(c: Catalogue, p: Progression): { blocs: Map<string, BlocExercice>; liste: [string, ResultatExercice][] } {
-  const blocs = new Map<string, BlocExercice>([...revisables(c), ...exercicesDesErreurs(p)]);
+  const blocs = new Map<string, BlocExercice>([...revisables(c), ...erreursDExamen(c, p), ...exercicesDesErreurs(p)]);
   return { blocs, liste: Object.entries(p.exercices ?? {}).filter(([id]) => blocs.has(id)) };
 }
 
@@ -29,14 +39,25 @@ function candidats(c: Catalogue, p: Progression, maintenant: Date): BlocExercice
   const dus = liste.filter(([, r]) => echeance(r).getTime() <= maintenant.getTime());
   const rates = dus.filter(([, r]) => palierDe(r) === 0).sort((a, b) => a[1].derniere.localeCompare(b[1].derniere));
   const autres = dus.filter(([, r]) => palierDe(r) > 0).sort((a, b) => echeance(a[1]).getTime() - echeance(b[1]).getTime());
-  return [...rates, ...autres].map(([id]) => blocs.get(id)!);
+  const positionsDAbord = (l: BlocExercice[]) => [...l.filter((b) => b.type !== 'qcm'), ...l.filter((b) => b.type === 'qcm')];
+  return [rates, autres].flatMap((l) => positionsDAbord(l.map(([id]) => blocs.get(id)!)));
 }
 
-export function exercicesARevoir(c: Catalogue, p: Progression, maintenant: Date, n = 10): BlocExercice[] {
+/** Longueur d'une série de révision. */
+const SERIE = 10;
+
+/** À l'accueil, une tâche qu'on peut finir ; dans la Révision, le total sans rien cacher. */
+export function annonceRevision(total: number): { accueil: string; page: string } {
+  const aReprendre = `${total} exercice${total > 1 ? 's' : ''} à reprendre`;
+  if (total <= SERIE) return { accueil: aReprendre, page: aReprendre };
+  return { accueil: `Une série de ${SERIE} exercices`, page: `${SERIE} exercices sur ${total} à reprendre` };
+}
+
+export function exercicesARevoir(c: Catalogue, p: Progression, maintenant: Date, n = SERIE): BlocExercice[] {
   return candidats(c, p, maintenant).slice(0, n);
 }
 
-/** Nombre d'exercices en attente de révision (affiché sur le parcours). */
+/** Nombre d'exercices en attente de révision. */
 export function aReviser(c: Catalogue, p: Progression, maintenant: Date): number {
   return candidats(c, p, maintenant).length;
 }

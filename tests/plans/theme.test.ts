@@ -20,16 +20,31 @@ describe('objectifs d’une partie à thème', () => {
     expect(atteint('4k3/8/8/8/1p6/8/1P6/4K3 b - - 0 1', 'b', passe)).toBe(false);
   });
   it('tenir : une pièce à toi sur la case, pas un pion', () => {
-    const tenir: ButTheme = { type: 'tenir', case: 'd5' };
+    const tenir: ButTheme = { type: 'tenir', cases: ['d5'] };
     expect(atteint('4k3/8/8/3n4/8/8/8/4K3 b - - 0 1', 'b', tenir)).toBe(true);
     expect(atteint('4k3/8/8/3p4/8/8/8/4K3 b - - 0 1', 'b', tenir)).toBe(false);
     expect(atteint('4k3/8/8/3n4/8/8/8/4K3 b - - 0 1', 'w', tenir)).toBe(false);
   });
+  it('tenir et placer : pièces précises, plusieurs cases, colonne ou rangée entière', () => {
+    const fen = '4k3/3R4/8/8/4P3/8/8/4K3 b - - 0 1';
+    const sur = (cases: string[], pieces?: string): ButTheme => ({ type: 'placer', cases, ...(pieces ? { pieces } : {}) });
+    expect(atteint(fen, 'w', sur(['*7'], 'r'))).toBe(true);
+    expect(atteint(fen, 'w', sur(['d*'], 'r'))).toBe(true);
+    expect(atteint(fen, 'w', sur(['d*'], 'q'))).toBe(false);
+    expect(atteint(fen, 'w', sur(['e4', 'f4'], 'p'))).toBe(true);
+    expect(atteint(fen, 'w', sur(['e4', 'f4']))).toBe(false); // sans précision, un pion ne compte pas
+    expect(atteint(fen, 'b', sur(['*7'], 'r'))).toBe(false);
+  });
+  it('placer s’arrête dès que la pièce a survécu à la réponse', () => {
+    const fen = '4k3/8/8/3n4/8/8/8/4K3 b - - 0 1';
+    expect(themeFini(fen, 'b', { type: 'placer', cases: ['d5'] }, 3)).toBe(true);
+    expect(themeFini(fen, 'b', { type: 'placer', cases: ['d4'] }, 3)).toBe(false);
+  });
   it('fin : dès l’objectif atteint, sauf « tenir », qui dure dix coups', () => {
     const cavalier = '4k3/8/8/3n4/8/8/8/4K3 b - - 0 1';
     expect(COUPS_PAR_THEME).toBe(10);
-    expect(themeFini(cavalier, 'b', { type: 'tenir', case: 'd5' }, 3)).toBe(false);
-    expect(themeFini(cavalier, 'b', { type: 'tenir', case: 'd5' }, 10)).toBe(true);
+    expect(themeFini(cavalier, 'b', { type: 'tenir', cases: ['d5'] }, 3)).toBe(false);
+    expect(themeFini(cavalier, 'b', { type: 'tenir', cases: ['d5'] }, 10)).toBe(true);
     expect(themeFini(cavalier, 'b', sansPion('b'), 0)).toBe(false);
     expect(themeFini(cavalier, 'b', sansPion('b'), 1)).toBe(true);
   });

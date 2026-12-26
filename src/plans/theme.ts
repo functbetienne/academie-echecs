@@ -13,9 +13,10 @@ const PLAFOND = 1000;
 
 export function atteint(fen: string, camp: Color, but: ButTheme): boolean {
   const jeu = new Chess(fen);
-  if (but.type === 'tenir') {
-    const p = jeu.get(but.case as Square);
-    return p?.color === camp && p.type !== 'p';
+  if ('cases' in but) {
+    const { cases, pieces = 'nbrqk' } = but;
+    const couvre = (motif: string, s: Square) => [0, 1].every((i) => motif[i] === '*' || motif[i] === s[i]);
+    return jeu.board().flat().some((p) => p?.color === camp && pieces.includes(p.type) && cases.some((c) => couvre(c, p.square)));
   }
   const pions = (c: Color) =>
     jeu.board().flat().filter((p): p is { square: Square; type: PieceSymbol; color: Color } => p?.type === 'p' && p.color === c).map((p) => p.square);

@@ -15,6 +15,7 @@
 > Le pion a7 a l’air gratuit. Les Noirs prennent d’abord ton cavalier en c3 avec la tour, puis jouent b6 : ton fou est enfermé en a7.
 - [bon] Occuper la case d5 avec une pièce. | c3d5 d1d5
 > Les Noirs n’ont plus de pion c ni de pion e capable d’attaquer d5 : c’est un [[avant-poste]]. Un cavalier posé là, soutenu par le pion e4, domine le centre : pour s’en défaire, les Noirs devront l’échanger. La dame peut aussi s’y installer, mais une pièce noire la chassera plus facilement.
+= Occuper l’avant-poste : une de tes pièces doit être en d5 après ton dixième coup. | tenir:d5
 :::
 
 ::: plan module="n3-colonne-ouverte" fen="r4rk1/ppp1qppp/2n1bn2/4p3/4P3/2N1BN2/PPP1QPPP/R4RK1 b - - 0 12"
@@ -24,6 +25,7 @@
 > La case attire, mais elle est surveillée : les Blancs échangent en d4, puis leur fou prend le pion qui a repris. Le saut coûte un pion.
 - [jouable] Clouer le cavalier f3 pour renforcer le contrôle de d4. | e6g4
 > Le clouage gêne le cavalier f3, qui surveille d4 et e5. L’idée se défend, mais la colonne d reste libre, et les Blancs peuvent la prendre avant toi.
+= Garder la colonne d : une de tes tours doit s’y trouver après ton dixième coup. | tenir:T@d*
 :::
 
 ::: plan module="n3-pion-isole" fen="r2q1rk1/ppp1bppp/2n1bn2/8/3P4/2N1BN2/PP2BPPP/R2Q1RK1 b - - 0 11"
@@ -53,6 +55,7 @@
 > L’idée est bonne, mais elle oublie le fou d6 : il prend en b4, et tu as donné un pion pour en viser un autre.
 - [non] Centraliser la dame en d4. | d1d4
 > La case est belle, mais pas sûre. Les Noirs peuvent jouer c5 : leur pion faible avance avec gain de temps, et ta dame repart.
+= Viser les pions de la colonne c : une de tes pièces doit s’installer en c5 ou en c6 sans être prise aussitôt. | placer:c5,c6
 :::
 
 ::: plan module="n3-plan" fen="r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP1NBPPP/R2Q1RK1 w - - 0 11"
@@ -62,6 +65,7 @@
 > C’est la bonne aile et la bonne rupture, au mauvais moment. Le cavalier d7 prend en c5, et aucun pion ne peut reprendre. Prépare d’abord avec b4.
 - [bon] Gagner de l’espace à l’aile dame avec le pion b. | b2b4
 > Le centre est bloqué, et tes pions pointent vers l’aile dame : c’est là que tu joues. b4 prépare c5, la [[rupture]] contre le pion d6. Les Noirs joueront de l’autre côté, avec f5.
+= Ouvrir l’aile dame : ton pion b doit quitter sa colonne. | sans-pion:b
 :::
 
 ::: plan module="n3-bon-mauvais-fou" fen="r1bq1rk1/p2nbppp/1p2p3/2ppP3/3P4/2PB1N2/PP3PPP/R1BQR1K1 b - - 0 12"
@@ -71,6 +75,7 @@
 > Ton fou c8 est enfermé derrière d5 et e6, alors que le fou d3 vise ton roi. En avançant, le pion a dégage la tour a8, qui défend maintenant a6. Tu pourras y proposer l’échange.
 - [jouable] Attaquer le pion e5 avec le pion f. | f7f6
 > Changer la structure est un autre remède : si e5 disparaît, tes pièces respirent. Mais e6 perd son soutien, et le fou c8 reste derrière lui.
+= Proposer l’échange des fous : une de tes pièces doit s’installer en a6 sans être prise aussitôt. | placer:a6
 :::
 
 ::: plan module="n3-fou-cavalier" fen="8/p4kpp/1pn2p2/8/3P4/4BKP1/PP3P1P/8 w - - 0 32"
@@ -80,6 +85,7 @@
 > Le pion chasse le cavalier, mais celui-ci saute en b4, d’où il attaque d5 et a2. Tu devras défendre le pion avec le roi : autant commencer par là.
 - [bon] Centraliser le roi pour soutenir le pion d. | f3e4
 > En e4, ton roi garde d5 et prépare l’avance du pion passé. Il y a des pions sur les deux ailes : ton fou agit de loin des deux côtés, alors que le cavalier doit choisir le sien. Si tu attends, le roi noir vient bloquer le pion.
+= Faire avancer ton pion passé : il doit être en d5 ou plus loin après ton dixième coup. | tenir:PD@d5,d6,d7,d8
 :::
 
 ::: plan module="n3-paire-fous" fen="r2q1rk1/pp1nbppp/2p1pn2/3p4/3P4/2PBP3/PP1N1PPP/R1BQ1RK1 w - - 0 11"
@@ -89,6 +95,7 @@
 > Tu as la [[paire de fous]] contre un fou et un cavalier. Elle aime les lignes ouvertes : e4 ou c4 provoque des échanges de pions au centre. Avec e4, le pion e3 ne gêne plus le fou c1 : il ne reste qu’à déplacer le cavalier d2.
 - [non] Sacrifier un fou en h7 pour attaquer le roi. | d3h7
 > Le cavalier f6 protège h7 : il prend le fou. Il te faudrait un cavalier prêt à bondir en g5, et tu n’en as pas. Tu as perdu une pièce, et la paire avec.
+= Ouvrir le centre pour tes fous : une pièce, et non plus un pion, doit s’installer en e4 sans être prise aussitôt. | placer:e4
 :::
 
 ::: plan module="n3-septieme-rangee" fen="r4rk1/pp3ppp/2p2n2/8/8/1BP5/PP3PPP/3RR1K1 w - - 0 20"
@@ -98,6 +105,7 @@
 > La prudence est sage, mais rien ne presse sur ta dernière rangée. Les Noirs, eux, en profitent pour jouer Tfe8 et te disputer la colonne e.
 - [bon] Entrer avec une tour dans le camp noir. | e1e7
 > La case e7 est libre et aucune pièce noire ne la garde. Sur la [[septième rangée]], ta tour attaque b7 et f7, et f7 est déjà visé par le fou b3. Un coup plus tard, Tfe8 fermait la porte.
+= Garder la septième rangée : une de tes tours doit s’y trouver après ton dixième coup. | tenir:T@*7
 :::
 
 ::: plan module="n3-dame" fen="r1b1kb1r/pp2pppp/1qn2n2/3p4/3P1B2/P1N1P3/1P2NPPP/R2QKB1R b KQkq - 0 9"
@@ -107,6 +115,7 @@
 > La dame est bien en b6 : elle regarde b2 et d4 sans être attaquée. Le travail urgent est ailleurs. e6 soutient d5 et libère le fou f8, avant le roque.
 - [non] Clouer le cavalier c3 avec la dame pour gêner les Blancs. | b6a5
 > Le clouage ne dure pas : les Blancs jouent b4, avec le soutien du pion a3, et ta dame doit repartir. Tu as joué deux coups de dame, et ils ont gagné de l’espace.
+= Finir le développement de l’aile roi : ton roi doit avoir roqué, et se trouver en g8, h8, c8 ou b8 après ton dixième coup. | tenir:R@g8,h8,c8,b8
 :::
 
 ::: plan module="n3-roi-milieu" fen="r1bqk2r/pp2bppp/2n1pn2/8/2BP4/2N2N2/PP3PPP/R1BQR1K1 b kq - 0 10"
@@ -134,6 +143,7 @@
 > Les pions c3 et c4 sont [[pions doublés|doublés]] : aucun pion ne peut défendre c4. Ton cavalier l’attaque depuis a5, et le fou pourra s’y joindre par a6. Les Blancs devront garder des pièces à la défense.
 - [non] Avancer le pion e de deux cases. | e6e5
 > Le cavalier f3 et le pion d4 surveillent e5. Les Blancs prennent le pion. La cible était en c4, pas au milieu de leurs pièces.
+= Gagner le pion c4 : une de tes pièces ou un de tes pions doit s’installer en c4 sans être pris aussitôt. | placer:PCFTD@c4
 :::
 
 ::: plan module="n3-pion-arriere" fen="r2q1rk1/pp2bppp/2npbn2/4p3/4P3/1NN1B2P/PPP1BPP1/R2Q1RK1 b - - 0 10"
@@ -143,6 +153,7 @@
 > Le pion b5 n’est pas défendu : le fou e2 ou le cavalier c3 le prend. Et pendant ce temps, d6 n’a pas bougé.
 - [jouable] Placer d’abord une tour sur la colonne c. | a8c8
 > La tour est utile sur cette colonne à moitié ouverte. Mais d5 est déjà prêt : si tu attends, les Blancs peuvent renforcer leur contrôle de la case.
+= Te libérer du pion arriéré : une de tes pièces doit s’installer en d5 sans être prise aussitôt. | placer:d5
 :::
 
 ::: plan module="n3-chaine" fen="r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N2N2/PP1BBPPP/R2Q1RK1 b - - 0 10"
@@ -152,6 +163,7 @@
 > Le fou d2 voit g5 : il prend le pion. Le pion g aura son heure, une fois f5 et f4 joués.
 - [bon] Attaquer le pion e4 avec le pion f. | f7f5
 > Dans la [[chaîne de pions]] blanche e4-d5, e4 est la base, le point faible. f5 la touche directement. Si elle tombe, d5 ne tient plus que par c4 ; si les Blancs la renforcent, tu gagnes de l’espace vers leur roi.
+= Attaquer la base de la chaîne : un de tes pions doit s’installer en e4 ou en f4 sans être pris aussitôt. | placer:P@e4,f4
 :::
 
 ::: plan module="n3-majorite" fen="8/1p3pp1/p3pk1p/8/2P5/4K3/PP3PPP/8 w - - 0 30"
@@ -181,6 +193,7 @@
 > C’est la rupture dont les Noirs rêvent, et que l’étau surveille. Les Blancs ont c4, e4 et le cavalier c3 pour prendre en d5 : tu perds au moins un pion.
 - [jouable] Préparer l’avance du pion b. | a7a6 a8b8
 > La rupture b5 est un vrai plan contre cette structure, et tu peux la préparer. Mais elle demande du temps. L’échange des cavaliers aide dès maintenant, et b5 viendra ensuite.
+= Te donner de l’air : ton pion b doit s’installer en b5 sans être pris aussitôt. | placer:P@b5
 :::
 
 ::: plan module="n3-roques-meme-cote" fen="r2q1rk1/pb1nbppp/1p2pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 0 10"
@@ -190,6 +203,7 @@
 > Quand les rois sont du même côté, on attaque avec les pièces. En e5, le cavalier est soutenu par d4 et par le fou f4. Il vise f7, et il ouvre à ta dame la route de f3 ou de h5.
 - [jouable] Gagner de l’espace à l’aile dame avec le pion a. | a2a4
 > L’avance a4-a5 peut gêner le pion b6, et ta position reste bonne. Mais tes pièces regardent déjà l’aile roi : le fou d3 vise h7. Autant suivre leur regard.
+= Attaquer avec les pièces : ta dame doit rejoindre l’aile roi, en f3, g4, h3 ou h5, sans être prise aussitôt. | placer:D@f3,g4,h3,h5
 :::
 
 ::: plan module="n3-jeu-aile" fen="r1bq1rk1/pp1nbppp/2p1pn2/2Pp4/3P1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 9"
@@ -199,6 +213,7 @@
 > Le coup est sain : il faudra bien roquer. Mais les Noirs peuvent attaquer c5 avec b6, et ton pion b n’est pas encore là pour le soutenir.
 - [bon] Soutenir le pion c5 avec les pions de l’aile dame. | b2b4 a2a3
 > Le pion c5 te donne de l’[[espace]] à l’aile dame : c’est là que tu joues. b4 le soutient, et a3 prépare b4. Si les Noirs attaquent avec b6, tu pourras garder ta chaîne.
+= Ouvrir l’aile dame : ton pion a ou ton pion b doit quitter sa colonne. | sans-pion:ab
 :::
 
 ::: plan module="n3-prophylaxie" fen="r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1B3/PPPQBPPP/R4RK1 w - - 0 10"

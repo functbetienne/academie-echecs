@@ -226,9 +226,9 @@ describe('contenu réel', () => {
     it('une position par module du niveau 3', () => {
       expect(plans.map((b) => b.moduleId).sort()).toEqual([...ATTENDUS[3]].sort());
     });
-    it('« Joue ce plan » : cinq objectifs, jamais atteints au départ', () => {
+    it('« Joue ce plan » : vingt objectifs, jamais atteints au départ', () => {
       const avec = plans.filter((b) => b.objectif);
-      expect(avec).toHaveLength(5);
+      expect(avec).toHaveLength(20);
       for (const b of avec) expect(atteint(b.fen, b.fen.split(' ')[1] as 'w' | 'b', b.objectif!.but), b.id).toBe(false);
     });
     it('des positions jamais montrées ailleurs', () => {

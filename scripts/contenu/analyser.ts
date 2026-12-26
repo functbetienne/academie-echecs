@@ -72,7 +72,7 @@
  *   > Pourquoi.
  *   - [non] Un plan qui ne convient pas ici. | e3a7
  *   > Pourquoi.
- *   = Objectif de « Joue ce plan » (facultatif). | tenir:d5   (ou sans-pion:gh, passe:abcd)
+ *   = Objectif de « Joue ce plan » (facultatif). | tenir:d5   (ou placer:D@f3,h5, tenir:T@d*, sans-pion:gh, passe:abcd)
  *   :::
  *   Trois plans ; après « | », les coups UCI qui lancent le plan (le premier est montré par « Voir la réponse »). Stockfish vérifie : bon et
  *   jouable à 0,60 pion au plus du meilleur coup (dont un coup de chaque bon plan à 0,30), non au-delà.
@@ -483,9 +483,13 @@ export function analyserExamen(source: string, niveau: number, glossaire: Set<st
 
 /** « sans-pion:gh », « passe:abc » ou « tenir:d5 ». */
 function lireBut(texte: string, source: string): ButTheme {
-  const m = texte.match(/^(?:(sans-pion|passe):([a-h]+)|tenir:([a-h][1-8]))$/);
+  const colonnes = texte.match(/^(sans-pion|passe):([a-h]+)$/);
+  if (colonnes) return { type: colonnes[1] as 'sans-pion' | 'passe', colonnes: colonnes[2] };
+  const motif = '(?:[a-h][1-8]|[a-h]\\*|\\*[1-8])';
+  const m = texte.match(new RegExp(`^(tenir|placer):(?:([PCFTDR]+)@)?(${motif}(?:,${motif})*)$`));
   if (!m) throw new ErreurContenu(`${source} : objectif illisible « ${texte} »`);
-  return m[3] ? { type: 'tenir', case: m[3] } : { type: m[1] as 'sans-pion' | 'passe', colonnes: m[2] };
+  const pieces = m[2]?.replace(/./g, (l) => 'pnbrqk'['PCFTDR'.indexOf(l)]);
+  return { type: m[1] as 'tenir' | 'placer', cases: m[3].split(','), ...(pieces ? { pieces } : {}) };
 }
 
 export function analyserPlans(source: string, glossaire: Set<string>, modules: Set<string>, nomFichier = 'plans.md'): BlocPlan[] {

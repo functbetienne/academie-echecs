@@ -37,8 +37,10 @@ describe('analyse de plans.md', () => {
     const objectif = (l: string) => lire(corps([...ok, l]))[0].objectif;
     expect(objectif('= Ouvrir la colonne g ou h. | sans-pion:gh')).toEqual({ html: 'Ouvrir la colonne g ou h.', but: { type: 'sans-pion', colonnes: 'gh' } });
     expect(objectif('= Créer un pion passé. | passe:abc')!.but).toEqual({ type: 'passe', colonnes: 'abc' });
-    expect(objectif('= Tenir d5. | tenir:d5')!.but).toEqual({ type: 'tenir', case: 'd5' });
-    for (const faux of ['tenir:z9', 'passe:', 'danser:d5', '']) expect(() => objectif(`= Texte. | ${faux}`)).toThrow(/objectif/);
+    expect(objectif('= Tenir d5. | tenir:d5')!.but).toEqual({ type: 'tenir', cases: ['d5'] });
+    expect(objectif('= Tenir la colonne. | tenir:T@d*')!.but).toEqual({ type: 'tenir', cases: ['d*'], pieces: 'r' });
+    expect(objectif('= Viser le roi. | placer:DC@f3,h5')!.but).toEqual({ type: 'placer', cases: ['f3', 'h5'], pieces: 'qn' });
+    for (const faux of ['tenir:z9', 'tenir:**', 'placer:X@d5', 'placer:d5,', 'passe:', 'danser:d5', '']) expect(() => objectif(`= Texte. | ${faux}`)).toThrow(/objectif/);
   });
   it.each([
     ['module inconnu', source({ module: 'm9' }), /module inconnu/],

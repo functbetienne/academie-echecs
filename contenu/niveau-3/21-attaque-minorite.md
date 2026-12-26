@@ -123,7 +123,7 @@ Si les Noirs répondent à b5 en prenant avec leur pion c, quelle faiblesse leur
 **Le roi oublié.** Ici, les Blancs ont développé leur cavalier en e2, pas en f3. Tout semble prêt pour b5. Mais regarde l'aile roi : le fou d6 vise h2, et aucun cavalier blanc ne garde plus ce pion. Les cavaliers noirs g6 et f6 sont tout près. Pendant que les Blancs regardent c6, les Noirs regardent leur roi.
 :::
 
-::: position fen="r1bqr1k1/1p3ppp/2pb1nn1/1P1p2B1/3P4/2NBP3/2Q1NPPP/1R3RK1 b - - 0 15" cases="h2" fleches="d6h2" eval="=+"
+::: position fen="r1bqr1k1/1p3ppp/2pb1nn1/1P1p2B1/3P4/2NBP3/2Q1NPPP/1R3RK1 b - - 0 15" depart="r1bqr1k1/1p3ppp/p1pb1nn1/3p2B1/PP1P4/2NBP3/2Q1NPPP/1R3RK1 w - - 0 14" avant="b4b5 a6b5 a4b5" suite="d6h2" cases="h2" fleches="d6h2" eval="=+"
 **Ce qui se passe.** Les Blancs ont poussé b5, et après …axb5 axb5, c'est aux Noirs de jouer. Le fou prend en h2 avec échec, et le roi blanc doit choisir entre perdre un pion et ouvrir son abri. Stockfish préfère maintenant les Noirs. Félicite les Blancs pour leur belle attaque à l'aile dame : elle a laissé tout le reste de l'échiquier sans surveillance.
 :::
 
@@ -137,7 +137,7 @@ Tu as les Noirs. Aucun cavalier blanc ne défend h2. Prends ce pion avec ton fou
 **Le cavalier e4 et l'échange des fous.** Dans cette structure de Carlsbad, les Noirs n'ont pas attendu : leur cavalier est en e4, et leur fou e7 propose l'échange du fou g5. Chaque échange réduit le nombre de pièces qui pourront attaquer le futur pion faible, et le cavalier e4 vise c3 et l'aile roi. L'attaque de minorité reste possible, mais elle aura moins de force. Un plan lent laisse toujours du temps à l'adversaire.
 :::
 
-::: position fen="r1bqrnk1/1p2bppp/2p2n2/p2p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 0 12" cases="a5,b4" fleches="a5b4" eval="="
+::: position fen="r1bqrnk1/1p2bppp/2p2n2/p2p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 0 12" suite="b2b4 a5b4" cases="a5,b4" fleches="a5b4" eval="="
 **Le frein …a5.** Ici, les Noirs ont poussé leur pion a avant que b4 soit joué. Si les Blancs poussent b4 maintenant, …axb4 ouvre la colonne *a* et le pion b disparaît. Les Blancs devront d'abord jouer a3 pour soutenir b4, et cela coûte un temps. Stockfish juge la position égale. L'attaque de minorité n'est pas une recette automatique : l'adversaire aussi connaît le plan. Ce n'est pas non plus le seul plan des Blancs dans cette structure : quand leur cavalier est en e2, ils peuvent préparer e4, au centre, par le petit coup f3. Ici, le cavalier f3 barre la route au pion f.
 :::
 

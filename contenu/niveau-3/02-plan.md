@@ -138,7 +138,7 @@ Tu as les Noirs. La dame blanche s'est installée au centre avec beaucoup d'assu
 **Un plan n'est pas un avantage.** Dans la Najdorf, les Blancs visent d5, les Noirs visent l'aile dame. Les deux plans sont bons, et la position est égale. Avoir un plan ne garantit rien : il faut encore que celui de l'adversaire soit moins bon, ou plus lent.
 :::
 
-::: position fen="r1b1kbnr/pp3ppp/1qn1p3/3pP3/2pP4/P1P2N2/1P3PPP/RNBQKB1R w KQkq - 0 7" cases="c4,d4" eval="="
+::: position fen="r1b1kbnr/pp3ppp/1qn1p3/3pP3/2pP4/P1P2N2/1P3PPP/RNBQKB1R w KQkq - 0 7" depart="r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6" avant="c5c4" cases="c4,d4" eval="="
 **Quand la structure change, le plan change.** Dans cette française avance, les Noirs attaquaient le pion d4. Ils viennent de jouer …c4 : la pression sur d4 disparaît. Les Noirs jouent maintenant pour l'espace à l'aile dame et la poussée …f6 ; les Blancs n'ont plus à défendre d4 et peuvent préparer leur propre jeu. Même position de départ, nouveaux plans. Stockfish juge la position égale.
 :::
 

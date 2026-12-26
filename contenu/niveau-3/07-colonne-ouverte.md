@@ -113,7 +113,7 @@ Tu as une tour sur une colonne ouverte. L'adversaire y oppose sa tour, et tu n'e
 **Contester la colonne sans regarder sa dernière rangée.** Les Blancs ont doublé leurs tours. La position est égale, et les Noirs veulent opposer une tour en d8. Avant, regarde le roi g8 : ses pions f7, g7 et h7 n'ont pas bougé. Il n'a aucune case de fuite, aucune [[luft]].
 :::
 
-::: position fen="2rr2k1/pp3ppp/8/8/8/8/PP1R1PPP/3R2K1 w - - 1 25" cases="d8,g8" eval="#"
+::: position fen="2rr2k1/pp3ppp/8/8/8/8/PP1R1PPP/3R2K1 w - - 1 25" suite="d2d8 c8d8 d1d8" cases="d8,g8" eval="#"
 Les Noirs ont joué …Tfd8. Deux tours blanches attaquent la tour d8, qui n'est défendue qu'une fois, par la tour c8. Après les échanges, la dernière tour blanche arrivera en d8 avec échec, et le roi n'aura aucune case. Les Blancs ont un mat forcé : c'est le [[mat-du-couloir|mat du couloir]].
 :::
 

@@ -134,7 +134,7 @@ Ton adversaire a un mauvais fou de cases blanches. Que fais-tu de ton propre fou
 
 # Pièges
 
-::: position fen="rnbqkbnr/pp3ppp/2p1p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4" cases="c8,d5,e6" eval="+="
+::: position fen="rnbqkbnr/pp3ppp/2p1p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4" depart="rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3" avant="e7e6" cases="c8,d5,e6" eval="+="
 **Fermer la porte avec le fou dedans.** Même Caro-Kann avance, mais les Noirs ont joué …e6 **avant** de sortir leur fou. Le fou c8 est enfermé derrière d5 et e6, comme dans une française, mais sans les avantages de la française. Un seul coup dans le mauvais ordre, et Stockfish donne déjà l'avantage aux Blancs.
 :::
 

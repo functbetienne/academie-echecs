@@ -36,7 +36,7 @@ Qu'est-ce que la prophylaxie ?
 **Les Noirs aussi.** Dans la sicilienne, le cavalier d4 aimerait sauter en b5, et le fou f1 pourrait y venir avec échec. Avec …a6, le coup qui définit la variante Najdorf, les Noirs gardent b5 avec un pion : ni le cavalier ni le fou n'y viendront plus sans être pris.
 :::
 
-::: position fen="rnbqkb1r/pp3ppp/3p1n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" cases="b5"
+::: position fen="rnbqkb1r/pp3ppp/3p1n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6" depart="rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 0 5" avant="e7e5" suite="f1b5" cases="b5"
 **Pourquoi c'est utile.** Un coup prophylactique ne gagne rien tout de suite : il prépare la suite. Regarde ce qui se passe sans …a6. Si les Noirs poussent …e5 tout de suite pour chasser le cavalier d4, la case b5 est libre : le fou f1 y vient avec échec, et Stockfish choisit justement Fb5+. Avec …a6 joué d'abord, la même poussée …e5 se fait sans cet ennui. Moins l'adversaire a de bons coups, plus il risque d'en choisir un mauvais.
 :::
 
@@ -126,7 +126,7 @@ Un coup prophylactique est bon quand…
 **Penser aux plans… et oublier la menace.** La prophylaxie regarde loin ; elle ne dispense pas de regarder tout près. Ici, le fou c5 et la dame b6 sont alignés vers f2, que seul le roi défend. Le fou h5 cloue le cavalier f3 devant la dame d1. Les Blancs ont envie de jouer b3, pour préparer Fa3. Mais ce coup ne fait rien contre la menace de …Fxf2+.
 :::
 
-::: position fen="r4rk1/1p1n1ppp/1qp2n2/p1b1p2b/P3P3/1PP2NPP/3N1PB1/R1BQR1K1 b - - 0 13" eval="-+"
+::: position fen="r4rk1/1p1n1ppp/1qp2n2/p1b1p2b/P3P3/1PP2NPP/3N1PB1/R1BQR1K1 b - - 0 13" depart="r4rk1/1p1n1ppp/1qp2n2/p1b1p2b/P3P3/2P2NPP/1P1N1PB1/R1BQR1K1 w - - 0 13" avant="b2b3" suite="c5f2" eval="-+"
 **Ce qui se passe.** Les Blancs ont joué b3. Après …Fxf2+, le roi ne peut pas reprendre : dès que le fou quitte c5, la dame b6 garde f2. Le roi doit fuir, et le fou peut ensuite prendre la tour e1. Stockfish juge les Noirs gagnants. Félicite le pion b3 pour ses projets d'avenir : il n'a simplement pas vu le présent.
 :::
 
@@ -137,7 +137,7 @@ Tu as les Noirs. Les Blancs ont joué b3 sans regarder f2. Gagne du matériel.
 
 # Limites
 
-::: position fen="rnbq1rk1/1p2bpp1/p2ppn1p/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" fleches="g2g4" cases="h6,f6"
+::: position fen="rnbq1rk1/1p2bpp1/p2ppn1p/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" depart="rnbq1rk1/1p2bppp/p2ppn2/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 9" avant="h7h6" suite="g2g4" fleches="g2g4" cases="h6,f6"
 **Un coup prophylactique peut affaiblir.** Reprends la course des roques opposés. Les Noirs ont joué …h6 pour empêcher Fg5. Les Blancs répondent g4 : le pion ira en g5, attaquera le cavalier f6 et le pion h6, et ouvrira la colonne *g*. Un pion qui avance pour empêcher une idée laisse derrière lui des cases qu'il ne gardera plus, et peut devenir une cible.
 :::
 

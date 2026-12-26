@@ -128,7 +128,7 @@ Pourquoi une majorité à l'aile dame est-elle souvent précieuse en finale ?
 **Avancer sans compter.** Les Blancs veulent lancer leur majorité de l'aile dame, et c5 paraît naturel : le pion d4 protège c5. Mais regarde la colonne *d* : la dame d3 et la dame d8 s'y font face, avec entre elles le pion d4 et le cavalier d7. Si le cavalier d7 prend en c5, seul le pion d4 sépare encore les deux dames : s'il quitte la colonne pour reprendre en c5, la dame d3 tombe. Le protecteur n'en est pas un.
 :::
 
-::: position fen="r2qr1k1/pp1nbppp/2p1pn2/2P5/3P1B2/3Q1NN1/PP3PPP/R3R1K1 b - - 0 13" cases="c5,d4" fleches="d7c5"
+::: position fen="r2qr1k1/pp1nbppp/2p1pn2/2P5/3P1B2/3Q1NN1/PP3PPP/R3R1K1 b - - 0 13" suite="d7c5 d4c5 d8d3" cases="c5,d4" fleches="d7c5"
 **Ce qui se passe.** Les Blancs ont poussé c5. Le pion est seul : le cavalier d7 le prend, et si dxc5, la dame noire prend la dame d3. Le pion voulait voir du pays ; son voyage s'arrête chez ton cavalier.
 :::
 

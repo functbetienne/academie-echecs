@@ -113,7 +113,7 @@ Comment savoir sur quelle aile jouer quand le centre est bloqué ?
 **Soutenir un pion avancé… sans compter.** Les Noirs ont attaqué le pion b4 avec …a5. Il paraît naturel de le soutenir par a3. Mais regarde la colonne *a* : si les Noirs prennent en b4 et que le pion a3 reprend, la colonne s'ouvre entre la tour a8 et la tour a1. Et la tour a1 n'est défendue par personne : la dame d1 en est séparée par le fou c1.
 :::
 
-::: position fen="r1bq1rk1/1pp1npbp/3p1np1/p2Pp3/1PP1P3/P1N2N2/4BPPP/R1BQ1RK1 b - - 0 10" cases="b4,a1" fleches="a5b4" eval="-+"
+::: position fen="r1bq1rk1/1pp1npbp/3p1np1/p2Pp3/1PP1P3/P1N2N2/4BPPP/R1BQ1RK1 b - - 0 10" depart="r1bq1rk1/1pp1npbp/3p1np1/p2Pp3/1PP1P3/2N2N2/P3BPPP/R1BQ1RK1 w - - 0 10" avant="a2a3" suite="a5b4 a3b4 a8a1" cases="b4,a1" fleches="a5b4" eval="-+"
 **Ce qui se passe.** Les Blancs ont joué a3. Les Noirs prennent en b4 : si axb4, la tour a8 prend la tour a1. Stockfish juge les Noirs gagnants. Le pion a3 venait soutenir son voisin ; il a surtout ouvert la porte à la tour.
 :::
 

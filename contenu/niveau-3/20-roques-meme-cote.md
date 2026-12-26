@@ -129,7 +129,7 @@ Tu as les Noirs. Les Blancs ont poussé g4 trop tôt, devant leur propre roi. Ga
 **Le sacrifice grec qui échoue.** Cette position ressemble beaucoup à celle de la Théorie : fou en d3, cavalier en f3, cavalier noir chassé de f6. Mais une condition manque : le fou noir est en e7, et il garde la case g5. Stockfish juge la position égale, à condition que les Blancs ne se jettent pas en h7.
 :::
 
-::: position fen="r1bq1r2/pp1nbppk/2n1p3/2ppP1N1/3P4/2P5/PP3PPP/RNBQ1RK1 b - - 1 10" cases="g5" fleches="e7g5" eval="-+"
+::: position fen="r1bq1r2/pp1nbppk/2n1p3/2ppP1N1/3P4/2P5/PP3PPP/RNBQ1RK1 b - - 1 10" depart="r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w - - 0 9" avant="d3h7 g8h7 f3g5" suite="e7g5" cases="g5" fleches="e7g5" eval="-+"
 **Ce qui se passe si on joue quand même Fxh7+.** Après Fxh7+ Rxh7 Cg5+, le fou e7 prend le cavalier. Les Blancs ont donné deux pièces pour un pion, et Stockfish juge les Noirs gagnants. Avant d'offrir le cadeau, vérifie chaque condition, une par une.
 :::
 

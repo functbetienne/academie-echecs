@@ -63,6 +63,19 @@
  * SYNTAXE D'UN EXAMEN (contenu/niveau-N/examen.md) : frontmatter « titre », puis
  * des blocs comme ci-dessus, sans titres d'étapes.
  *
+ * SYNTAXE DES PLANS (contenu/niveau-N/plans.md, « Que jouerais-tu ? ») : des blocs, sans frontmatter.
+ *
+ *   ::: plan module="n3-avant-poste" fen="…"
+ *   - [bon] Énoncé du plan. | c3d5 d1d5
+ *   > Pourquoi, affiché après la réponse.
+ *   - [jouable] Un autre plan valable, accepté aussi. | d1d3
+ *   > Pourquoi.
+ *   - [non] Un plan qui ne convient pas ici. | e3a7
+ *   > Pourquoi.
+ *   :::
+ *   Trois plans ; après « | », les coups UCI qui lancent le plan (le premier est montré par « Voir la réponse »). Stockfish vérifie : bon et
+ *   jouable à 0,60 pion au plus du meilleur coup (dont un coup de chaque bon plan à 0,30), non au-delà.
+ *
  * SYNTAXE DU GLOSSAIRE (contenu/glossaire.md) : « ## Terme » puis sa définition.
  * La clé d'un terme est son titre sans accents, en minuscules, espaces → tirets.
  */
@@ -76,6 +89,9 @@ import {
   type Application,
   type Bloc,
   type BlocExercice,
+  type BlocPlan,
+  type PlanPropose,
+  type ValeurPlan,
   type Catalogue,
   type CoupNote,
   type Etape,
@@ -460,6 +476,50 @@ export function analyserExamen(source: string, niveau: number, glossaire: Set<st
   const blocs = analyserBlocs(lignes, `examen-${niveau}`, ctx);
   if (!blocs.some(estExercice)) throw new ErreurContenu(`${nomFichier} : l'examen ne contient aucun exercice`);
   return { niveau, titre: entete.titre, blocs };
+}
+
+export function analyserPlans(source: string, glossaire: Set<string>, modules: Set<string>, nomFichier = 'plans.md'): BlocPlan[] {
+  const lignes = source.split(/\r?\n/);
+  const blocs: BlocPlan[] = [];
+  const parModule = new Map<string, number>();
+  for (let i = 0; i < lignes.length; i++) {
+    if (!lignes[i].trim()) continue;
+    const ouverture = lignes[i].match(/^:::\s*plan\s(.*)$/);
+    if (!ouverture) throw new ErreurContenu(`${nomFichier} : texte hors d'un bloc plan « ${lignes[i]} »`);
+    const attrs = lireAttributs(ouverture[1]);
+    if (!attrs.module || !attrs.fen) throw new ErreurContenu(`${nomFichier} : bloc plan sans module ou fen`);
+    const ctx: Contexte = { glossaire, source: `${nomFichier} [${attrs.module}]` };
+    if (!modules.has(attrs.module)) throw new ErreurContenu(`${ctx.source} : module inconnu`);
+    const bruts: { valeur: ValeurPlan; texte: string; coups: string[]; raison: string[] }[] = [];
+    for (i++; i < lignes.length && lignes[i].trim() !== ':::'; i++) {
+      const l = lignes[i];
+      if (!l.trim()) continue;
+      const p = l.match(/^-\s*\[(bon|jouable|non)\]\s*([^|]+)(?:\|(.*))?$/);
+      if (p) bruts.push({ valeur: p[1] as ValeurPlan, texte: p[2].trim(), coups: (p[3] ?? '').trim().split(/\s+/).filter(Boolean), raison: [] });
+      else if (l.startsWith('>') && bruts.length) bruts.at(-1)!.raison.push(l.replace(/^>\s?/, ''));
+      else throw new ErreurContenu(`${ctx.source} : ligne inattendue « ${l} »`);
+    }
+    if (i >= lignes.length) throw new ErreurContenu(`${ctx.source} : bloc plan non fermé`);
+    if (bruts.length !== 3) throw new ErreurContenu(`${ctx.source} : il faut trois plans (${bruts.length} trouvé(s))`);
+    for (const v of ['bon', 'non'] as const)
+      if (!bruts.some((p) => p.valeur === v)) throw new ErreurContenu(`${ctx.source} : il faut au moins un « ${v} »`);
+    const vus = new Set<string>();
+    const plans = bruts.map((p, k): PlanPropose => {
+      if (/\[\[/.test(p.texte)) throw new ErreurContenu(`${ctx.source} : pas de lien de glossaire dans l'énoncé d'un plan (c'est un bouton)`);
+      if (!p.coups.length) throw new ErreurContenu(`${ctx.source} : plan sans coup « ${p.texte} »`);
+      if (!p.raison.length) throw new ErreurContenu(`${ctx.source} : raison manquante pour « ${p.texte} »`);
+      for (const uci of p.coups) {
+        verifierLigne(attrs.fen, [uci], ctx);
+        if (vus.has(uci)) throw new ErreurContenu(`${ctx.source} : ${uci} sert deux plans`);
+        vus.add(uci);
+      }
+      return { id: 'abc'[k], html: rendre(p.texte, ctx, true), valeur: p.valeur, coups: p.coups, pourquoiHtml: rendre(p.raison.join('\n'), ctx, true) };
+    });
+    const rang = parModule.get(attrs.module) ?? 0;
+    parModule.set(attrs.module, rang + 1);
+    blocs.push({ type: 'plan', id: `plan/${attrs.module}/${rang}`, moduleId: attrs.module, fen: attrs.fen, plans, couts: {} });
+  }
+  return blocs;
 }
 
 export function analyserGlossaire(source: string): Catalogue['glossaire'] {

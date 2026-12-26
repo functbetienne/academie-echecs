@@ -4,6 +4,7 @@
  */
 import { Chess } from 'chess.js';
 import type { Bloc, Catalogue, ExerciceCoup, Position } from '../../src/contenu/types';
+import { MULTIPV_PLAN, PROFONDEUR_PLAN, verifierPlans } from './plans';
 import { enCentipions, verifierCoupsAttendus, verifierCoupsOuverture, verifierEval, type Ligne, type Score } from './regles';
 
 export type Analyseur = (
@@ -32,13 +33,13 @@ export async function verifierCatalogue(
   const utilise: Cache = {};
   let analyses = 0;
 
-  const analyse = async (fen: string, multipv: number, coups: string[] = []): Promise<Ligne[]> => {
-    const cle = `${fen}|p${PROFONDEUR}|m${multipv}|${coups.join(',') || '*'}`;
+  const analyse = async (fen: string, multipv: number, coups: string[] = [], profondeur = PROFONDEUR): Promise<Ligne[]> => {
+    const cle = `${fen}|p${profondeur}|m${multipv}|${coups.join(',') || '*'}`;
     if (!(cle in utilise)) {
       if (cle in cache) utilise[cle] = cache[cle];
       else {
         analyses++;
-        utilise[cle] = await analyser(fen, { profondeur: PROFONDEUR, multipv, ...(coups.length ? { coups } : {}) });
+        utilise[cle] = await analyser(fen, { profondeur, multipv, ...(coups.length ? { coups } : {}) });
       }
     }
     return utilise[cle];
@@ -105,6 +106,10 @@ export async function verifierCatalogue(
       for (const e of m.etapes) await verifierBlocs(`${m.id} › ${e.id}`, e.blocs);
       await verifierBlocs(`${m.id} › bonus`, m.bonus);
       await verifierBlocs(`${m.id} › a-retenir`, m.aRetenir ?? []);
+    }
+    for (const b of n.plans ?? []) {
+      const lignes = await analyse(b.fen, MULTIPV_PLAN, [], PROFONDEUR_PLAN);
+      for (const raison of verifierPlans(b, lignes)) problemes.push({ ou: `${b.moduleId} › plan`, id: b.id, fen: b.fen, raison });
     }
     if (n.examen) await verifierBlocs(`examen ${n.numero}`, n.examen.blocs);
   }

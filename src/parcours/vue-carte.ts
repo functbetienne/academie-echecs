@@ -136,6 +136,7 @@ function pratiquer(o: OptionsCarte, maintenant: Date): HTMLElement {
   };
   const partie = aReprendre(p);
   ajouter('♞', partie ? 'Reprendre la partie' : 'Jouer une partie', 'Contre Stockfish, puis tes moments clés', { vue: 'jouer', partie: partie?.id });
+  if (c.niveaux.some((n) => n.plans?.length)) ajouter('🧭', 'Que jouerais-tu ?', 'Trouver un plan, puis le lancer', { vue: 'plans' });
   if (ouverturesProposees(c, p, maintenant).length) {
     const dues = ouverturesARevoir(c, p, maintenant);
     ajouter('★', 'Mon répertoire', dues ? `${nombre(dues, 'ouverture')} à revoir` : 'Réciter tes ouvertures de mémoire', { vue: 'repertoire' });

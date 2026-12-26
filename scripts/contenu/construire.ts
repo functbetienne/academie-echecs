@@ -6,7 +6,8 @@ import { parse as parseYaml } from 'yaml';
 import type { Catalogue, GroupeModules, Niveau } from '../../src/contenu/types';
 import { creerMoteur, type Moteur } from '../moteur/stockfish';
 import { verifierCatalogue, type Analyseur, type Cache } from '../moteur/verifier';
-import { analyserExamen, analyserGlossaire, analyserModule, ErreurContenu } from './analyser';
+import { appliquerCouts } from '../moteur/plans';
+import { analyserExamen, analyserGlossaire, analyserModule, analyserPlans, ErreurContenu } from './analyser';
 
 export function construire(dossierContenu: string): Catalogue {
   const fichierGlossaire = join(dossierContenu, 'glossaire.md');
@@ -25,7 +26,7 @@ export function construire(dossierContenu: string): Catalogue {
     const meta = (parseYaml(readFileSync(join(dossier, 'niveau.yaml'), 'utf8')) ?? {}) as { titre?: string; enConstruction?: boolean; ordreLibre?: boolean; groupes?: unknown };
     if (!meta.titre) throw new ErreurContenu(`${nom}/niveau.yaml : titre manquant`);
     const modules = readdirSync(dossier)
-      .filter((f) => f.endsWith('.md') && f !== 'examen.md')
+      .filter((f) => f.endsWith('.md') && f !== 'examen.md' && f !== 'plans.md')
       .map((f) => analyserModule(readFileSync(join(dossier, f), 'utf8'), numero, cles, `${nom}/${f}`))
       .sort((a, b) => a.ordre - b.ordre);
     for (const m of modules) {
@@ -33,7 +34,11 @@ export function construire(dossierContenu: string): Catalogue {
       idsVus.add(m.id);
     }
     const groupes = verifierGroupes(meta.groupes, modules.map((m) => m.id), nom);
-    const options = { ...(meta.ordreLibre === true ? { ordreLibre: true } : {}), ...(groupes ? { groupes } : {}) };
+    const fichierPlans = join(dossier, 'plans.md');
+    const plans = existsSync(fichierPlans)
+      ? analyserPlans(readFileSync(fichierPlans, 'utf8'), cles, new Set(modules.map((m) => m.id)), `${nom}/plans.md`)
+      : undefined;
+    const options = { ...(plans ? { plans } : {}), ...(meta.ordreLibre === true ? { ordreLibre: true } : {}), ...(groupes ? { groupes } : {}) };
     const fichierExamen = join(dossier, 'examen.md');
     if (meta.enConstruction === true) {
       // Livré par parties : pas d'examen tant que le niveau n'est pas complet.
@@ -75,11 +80,12 @@ function ecrireCache(fichier: string, cache: Cache) {
 async function principal(racine: string, sansMoteur: boolean): Promise<number> {
   const catalogue = construire(join(racine, 'contenu'));
 
+  const fichierCache = join(racine, 'contenu', 'verifications.json');
+  const cache: Cache = existsSync(fichierCache) ? JSON.parse(readFileSync(fichierCache, 'utf8')) : {};
+  let analysesConnues = cache;
   if (sansMoteur) {
     console.log('Vérification moteur ignorée (--sans-moteur).');
   } else {
-    const fichierCache = join(racine, 'contenu', 'verifications.json');
-    const cache: Cache = existsSync(fichierCache) ? JSON.parse(readFileSync(fichierCache, 'utf8')) : {};
     // Le moteur ne démarre qu'à la première position absente du cache.
     let moteur = null as Promise<Moteur> | null;
     const analyser: Analyseur = async (fen, o) => (await (moteur ??= creerMoteur())).analyser(fen, o);
@@ -91,6 +97,7 @@ async function principal(racine: string, sansMoteur: boolean): Promise<number> {
     }
     const { problemes, analyses } = resultat;
     ecrireCache(fichierCache, resultat.cache);
+    analysesConnues = resultat.cache;
     console.log(`Vérification moteur : ${analyses} analyse(s), ${problemes.length} problème(s).`);
     if (problemes.length) {
       for (const p of problemes) console.error(`✗ ${p.ou}${p.id ? ` [${p.id}]` : ''} ${p.fen}\n  ${p.raison}`);
@@ -98,6 +105,9 @@ async function principal(racine: string, sansMoteur: boolean): Promise<number> {
       return 1;
     }
   }
+
+  const sansCout = appliquerCouts(catalogue, analysesConnues);
+  if (sansCout.length) console.warn(`Coût des coups inconnu pour ${sansCout.join(', ')} : lance « npm run contenu ».`);
 
   const sortie = join(racine, 'public', 'contenu');
   mkdirSync(sortie, { recursive: true });

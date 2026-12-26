@@ -102,9 +102,32 @@ export type Bloc =
       reponse: string;
       explicationHtml?: string;
       position?: Position;
-    };
+    }
+  | BlocPlan;
 
-export type BlocExercice = Extract<Bloc, { type: 'exercice-coup' | 'qcm' | 'reperage' }>;
+/** « bon » : le plan attendu ; « jouable » : accepté aussi ; « non » : ses coups coûtent trop cher. */
+export type ValeurPlan = 'bon' | 'jouable' | 'non';
+export interface PlanPropose {
+  id: string;
+  html: string;
+  valeur: ValeurPlan;
+  /** Coups (UCI) qui lancent ce plan. */
+  coups: string[];
+  pourquoiHtml: string;
+}
+/** « Que jouerais-tu ? » : choisir un plan, puis jouer le coup qui le lance. */
+export interface BlocPlan {
+  type: 'plan';
+  id: string;
+  /** Module d'origine : montré seulement après la réponse, son titre donnerait la solution. */
+  moduleId: string;
+  fen: string;
+  plans: PlanPropose[];
+  /** Coût de chaque coup légal, en centipions, par rapport au meilleur (calculé par Stockfish à la construction). */
+  couts: Record<string, number>;
+}
+
+export type BlocExercice = Extract<Bloc, { type: 'exercice-coup' | 'qcm' | 'reperage' | 'plan' }>;
 export type Reperage = Extract<Bloc, { type: 'reperage' }>;
 export type ExerciceCoup = Extract<Bloc, { type: 'exercice-coup' }>;
 export type Qcm = Extract<Bloc, { type: 'qcm' }>;
@@ -160,6 +183,8 @@ export interface Niveau {
   ordreLibre?: boolean;
   /** Absents : une seule liste. Présents : chaque module y figure exactement une fois. */
   groupes?: GroupeModules[];
+  /** Positions de « Que jouerais-tu ? » (plans.md). */
+  plans?: BlocPlan[];
 }
 
 export interface Catalogue {
@@ -168,5 +193,5 @@ export interface Catalogue {
 }
 
 export function estExercice(b: Bloc): b is BlocExercice {
-  return b.type === 'exercice-coup' || b.type === 'qcm' || b.type === 'reperage';
+  return b.type === 'exercice-coup' || b.type === 'qcm' || b.type === 'reperage' || b.type === 'plan';
 }

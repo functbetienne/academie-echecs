@@ -11,6 +11,7 @@ export type Route =
   | { vue: 'rappel'; moduleId: string; etape?: IdEtape }
   | { vue: 'entrainement' }
   | { vue: 'revision' }
+  | { vue: 'plans' }
   | { vue: 'bilan' }
   | { vue: 'aveugle' }
   | { vue: 'jouer'; partie?: string }
@@ -28,6 +29,7 @@ export function analyserRoute(hash: string): Route {
     return { vue: 'etape', moduleId: parts[1], etape: parts[2] as IdEtape };
   if (parts[0] === 'entrainement' && parts.length === 1) return { vue: 'entrainement' };
   if (parts[0] === 'revision' && parts.length === 1) return { vue: 'revision' };
+  if (parts[0] === 'plans' && parts.length === 1) return { vue: 'plans' };
   if (parts[0] === 'bilan' && parts.length === 1) return { vue: 'bilan' };
   if (parts[0] === 'aveugle' && parts.length === 1) return { vue: 'aveugle' };
   if (parts[0] === 'jouer' && parts.length === 1) return { vue: 'jouer' };
@@ -70,6 +72,8 @@ export function versHash(r: Route): string {
       return '#/entrainement';
     case 'revision':
       return '#/revision';
+    case 'plans':
+      return '#/plans';
     case 'bilan':
       return '#/bilan';
     case 'aveugle':

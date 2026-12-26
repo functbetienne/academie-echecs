@@ -58,3 +58,12 @@ Une notion importante prend plusieurs positions plutôt qu'un long paragraphe. L
    - Aux ouvertures, pars de la position initiale, pour que l'élève voie l'ouverture se construire.
    - Ailleurs, pars de la position juste avant les coups cités.
    - Ne mets que des coups que le texte cite, ou la ligne de l'ouverture qu'il nomme. Pour une suite, prends la ligne principale, jamais une variante citée « au lieu de ».
+
+## « Que jouerais-tu ? » (`plans.md`)
+
+Une position par module du niveau, jamais montrée ailleurs, et trois plans : l'élève choisit un plan, puis joue le coup qui le lance. La syntaxe est décrite en tête de `scripts/contenu/analyser.ts`.
+
+- **Aucun indice** : l'énoncé dit ce qu'on veut faire, jamais le nom du thème (« attaque de minorité » est la réponse, pas l'énoncé). Le bon plan n'est ni toujours le plus long, ni toujours le plus court.
+- **bon** : le plan que la position demande. **jouable** : un plan sain, moins naturel ici, accepté aussi. **non** : un plan tentant, dont chaque coup cité coûte plus de 0,60 pion.
+- Cite tous les coups qui lancent vraiment le plan, le plus parlant en premier (« Voir la réponse » le montre). Un coup sain oublié est traité comme « une autre idée », sans pénalité.
+- Chaque raison s'appuie sur la position : quelle case, quel pion, quelle suite. Pour un plan « non », vérifie avec Stockfish la suite que tu racontes.

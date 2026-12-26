@@ -95,6 +95,67 @@ describe('conseiller', () => {
     expect(seul('6k1/1RQ2rp1/2p4p/1p5q/1P1P1p2/2P3BP/1P4P1/6K1 w - - 1 26', 'b7b8', 'c7f7', 'w').texte).toMatch(/échecs et les prises\.$/);
     expect(seul('r4rk1/ppqn1ppp/4pn2/1Q1pN1B1/3P4/2P5/P1P2PPP/R4RK1 w - - 3 13', 'a1b1', 'g5f4', 'w').texte).toMatch(/adversaire menace\.$/);
   });
+  it('prendre, mais avec la mauvaise pièce', () => {
+    const c = seul('r3k2r/3qBppp/b1n1p3/pp1nP3/8/5N2/PP1NBPPP/2RQ1RK1 b kq - 0 14', 'e8e7', 'c6e7', 'b');
+    expect(c).toMatchObject({ regle: 'reprise', cible: { revision: true }, fleche: 'c6e7' });
+    expect(c.texte).toContain('mieux valait prendre en e7 avec ton cavalier qu’avec ton roi');
+  });
+  it('une pièce tombée à cause d’un coup suivant n’est pas mise sur le compte de ce moment', () => {
+    // La dame perdue vaut neuf points ; ce coup-ci n'en coûtait qu'un et demi.
+    const coups = uci('e4 e5 Qh5 Nc6 a3 g6 a4 gxh5');
+    expect(conseil(coups, [moment(coups, 4, 'g1f3', { valeur: 154 })]).regle).not.toBe('piece');
+  });
+
+  describe('la réplique que ton coup permettait', () => {
+    const apres = (fen: string, joue: string, meilleur: string, replique: string, camp: 'w' | 'b', demiCoup = 0) =>
+      conseiller({ coups: '', camp, moments: [{ fen, demiCoup, joue, acceptes: [meilleur], sorte: 'perte', valeur: 300, replique }] }, []);
+
+    it('coup manqué : la pièce attaquée ne pouvait plus s’échapper', () => {
+      const c = seul('r2q1rk1/ppp2ppp/2np1n2/8/2BPPB1b/2P2Q1P/PP4P1/RN3K1R w - - 1 12', 'b1d2', 'g2g3', 'w');
+      expect(c).toMatchObject({ regle: 'theme', cible: { theme: 'gain' }, fleche: 'g2g3' });
+      expect(c.texte).toContain('g3 attaquait le fou h4, et rien ne pouvait plus le sauver');
+    });
+    it('une pièce laissée en prise, même si l’adversaire ne l’a pas vue', () => {
+      const c = apres('r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', 'f3g5', 'f1b5', 'd8g5', 'w', 4);
+      expect(c).toMatchObject({ regle: 'replique', cible: { theme: 'gain' }, fleche: 'd8g5' });
+      expect(c.texte).toContain('Après 3.Cg5, ton adversaire pouvait prendre ton cavalier g5 par Dxg5');
+    });
+    it('un sacrifice qui ne rapporte pas assez', () => {
+      const c = apres('rn1qk1nr/pbpp1ppp/1p6/2b5/2B1Pp2/3P1N2/PPP3PP/RNBQK2R w KQkq - 1 6', 'c4f7', 'b1c3', 'e8f7', 'w', 10);
+      expect(c).toMatchObject({ regle: 'replique', cible: { theme: 'gain' } });
+      expect(c.texte).toContain('Au coup 6, Fxf7+ donnait ton fou pour un pion');
+      expect(c.texte).toMatch(/Avant de donner une pièce/);
+    });
+    it('une pièce que la réplique enfermait', () => {
+      const c = apres('2rq1r2/1b1n1pkp/p2ppnp1/1pp3Q1/3PP3/2NB1P2/PPP1N1PP/4RRK1 w - - 0 15', 'g5g3', 'd4c5', 'c5c4', 'w', 28);
+      expect(c).toMatchObject({ regle: 'replique', fleche: 'c5c4' });
+      expect(c.texte).toContain('Après 15.Dg3, ton adversaire pouvait jouer c4 : ton fou d3 était attaqué, et rien ne pouvait plus le sauver');
+    });
+    it('un simple pion laissé en prise', () => {
+      const c = apres('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', 'f2f4', 'g1f3', 'e5f4', 'w', 2);
+      expect(c.regle).toBe('pion');
+      expect(c.texte).toContain('ton adversaire pouvait prendre ton pion f4');
+    });
+    it('un échec adverse que le coup permettait', () => {
+      const c = apres('r2qk1nr/pppn2b1/3pp2p/6p1/3PPp1P/2P5/PP4PN/RNBQ1RK1 b kq - 2 10', 'g8e7', 'd8f6', 'd1h5', 'b', 19);
+      expect(c.regle).toBe('echec');
+      expect(c.texte).toContain('Après 10…Ce7, ton adversaire pouvait donner échec par Dh5+');
+    });
+    it('une réplique qui attaquait une pièce plus forte', () => {
+      const c = apres('r4rk1/ppp2ppp/1bn5/5q2/2BP1N2/2P2P2/PP1B3P/R4Q1K b - - 2 18', 'c6a5', 'c6e7', 'c4d3', 'b', 35);
+      expect(c).toMatchObject({ regle: 'attaque', cible: { theme: 'menace' }, fleche: 'c4d3' });
+      expect(c.texte).toContain('Après 18…Ca5, ton adversaire pouvait jouer Fd3, qui attaquait ta dame f5');
+    });
+    it('en finale, le conseil parle de finale', () => {
+      const c = apres('5b2/8/1p1p4/p2P2P1/2k1K2P/8/P7/8 b - - 0 42', 'f8g7', 'b6b5', 'h4h5', 'b', 83);
+      expect(c).toMatchObject({ regle: 'finale', cible: { theme: 'finale' }, fleche: 'b6b5' });
+      expect(c.texte).toContain('Au coup 42, en finale, tu as joué Fg7');
+    });
+    it('réplique illisible : le conseil s’en passe', () => {
+      expect(apres('r4rk1/ppqn1ppp/4pn2/1Q1pN1B1/3P4/2P5/P1P2PPP/R4RK1 w - - 3 13', 'a1b1', 'g5f4', 'a8a1', 'w').regle).toBe('menace');
+    });
+  });
+
   it('clouage déjà en place : ce n’est pas la leçon du coup', () => {
     // Le fou b5 cloue déjà le cavalier c6 ; reculer en a4 garde le clouage sans rien apprendre.
     const m: Moment = { fen: 'r1bqkbnr/1pp2ppp/p1np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5', demiCoup: 0, joue: 'h2h3', acceptes: ['b5a4'], sorte: 'perte', valeur: 200, rang: 200 };

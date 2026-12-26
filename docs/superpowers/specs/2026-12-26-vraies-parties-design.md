@@ -64,11 +64,17 @@ Comparée au moment le plus coûteux, à un coup près : « C'est bien là » ou
 
 ### Le conseil : le premier qui se vérifie
 1. **Mat** manqué, ou permis dans une position qui n'était pas déjà perdue → exercices de mats.
-2. **Pièce perdue** : après un moment clé, l'adversaire a pris une pièce, et au moins deux points de plus que l'élève, dans les deux échanges suivants (un cavalier contre un pion fait deux points) → exercices de gain de matériel.
-3. **Thème sûr** dans le meilleur coup manqué (prise d'une pièce non défendue ou plus forte, fourchette, clouage nouveau, promotion) → exercices de ce thème. Une fourchette ou un clouage par une pièce que l'adversaire peut prendre ne compte pas. La découverte est écartée : trop souvent accessoire.
+2. **Pièce perdue** : après un moment clé, l'adversaire a pris une pièce, et au moins deux points de plus que l'élève, dans les deux échanges suivants (un cavalier contre un pion fait deux points). Le moment doit avoir coûté au moins un demi-pion par point perdu : sinon, la pièce est tombée à cause d'un coup suivant → exercices de gain de matériel.
+3. **Moment par moment, du plus coûteux au moins coûteux**, le coup manqué puis la réplique :
+   - *Mauvaise reprise* : l'élève a pris sur la bonne case, mais avec une autre pièce que la meilleure → Révision.
+   - *Thème sûr* dans le meilleur coup manqué : prise d'une pièce non défendue ou plus forte, prise gagnante une fois toutes les reprises comptées, fourchette, clouage nouveau devant une pièce plus forte que le cloueur, promotion, pièce attaquée que rien ne sauve → exercices de ce thème. Une fourchette ou un clouage par une pièce que l'adversaire peut prendre ne compte pas. La découverte est écartée : trop souvent accessoire.
+   - *Réplique gagnante* : la meilleure réponse adverse prenait une pièce, punissait un sacrifice à perte, ou attaquait une pièce que rien ne sauvait → exercices de gain de matériel ou de fourchette.
 4. **Roi au centre** : pas de roque, roi encore sur la colonne d ou e après le 12ᵉ coup, dames présentes, et un moment clé ensuite → leçon sur le roi.
 5. **Ouverture** : au moins trois coups d'une ligne enseignée ont été suivis, l'élève en sort le premier, et un moment clé tombe dans les dix premiers coups → leçon de cette ouverture.
-6. **Sinon**, avec des moments : « Regarde d'abord les échecs et les prises » si le meilleur coup en était un, sinon « ce que ton adversaire menace », et la Révision. Sans moment : « Aucune erreur nette », sans félicitation inventée.
+6. **Petit fait**, au moment le plus coûteux, si le meilleur coup n'était ni un échec ni une prise : la réplique prenait un pion sans y perdre, donnait échec, ou attaquait une pièce plus forte.
+7. **Sinon**, avec des moments : en finale (plus de dame, 13 points de pièces au plus par camp), exercices de finales ; ailleurs, « les échecs et les prises » si le meilleur coup en était un, sinon « ce que ton adversaire menace », et la Révision. Sans moment : « Aucune erreur nette », sans félicitation inventée.
+
+La réplique est celle que Stockfish calcule déjà pendant l'analyse : elle est gardée avec le moment (`replique`, facultative) et ne coûte aucun calcul de plus. « Rien ne sauvait la pièce » est vérifié en essayant toutes les réponses légales et en comptant chaque échange jusqu'au bout.
 
 Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne mène qu'à des modules et exercices déjà ouverts ; sinon, il s'affiche sans lien.
 

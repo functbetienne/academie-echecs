@@ -66,6 +66,8 @@ export interface Moment {
   valeur: number;
   /** Coût en centipions d'un mat manqué ou permis (300 au moins) ; pour une perte, c'est `valeur`. */
   rang?: number;
+  /** Meilleure réponse adverse au coup joué (UCI) ; absente si le coup terminait la partie. */
+  replique?: string;
   repris?: boolean;
   /** Première réponse de l'élève : trouvé du premier coup, sans indice ? Absent tant qu'il n'a pas répondu. */
   trouve?: boolean;

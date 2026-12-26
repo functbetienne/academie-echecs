@@ -118,12 +118,14 @@ export async function analyserPartie(
     return lignes;
   };
   const connues = new Map<string, number>();
+  const repliques = new Map<string, string>();
   const evaluer = async (fen: string) => {
     const deja = connues.get(fen);
     if (deja !== undefined) return deja;
     const lignes = await demander(fen, 1);
     if (!lignes) return null;
     connues.set(fen, lignes[0].valeur);
+    repliques.set(fen, lignes[0].coup);
     return lignes[0].valeur;
   };
 
@@ -150,7 +152,8 @@ export async function analyserPartie(
     const k = joue === undefined ? null : classer(Math.max(...lignes.map((l) => l.valeur)), joue);
     const acceptes = coupsAcceptes(lignes).filter((u) => u !== c.joue);
     if (!k || !acceptes.length) continue;
-    moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes, sorte: k.sorte, valeur: k.valeur, ...(k.sorte !== 'perte' && { rang: k.rang }), ...(c.repris && { repris: true }) });
+    const replique = c.finale === undefined ? repliques.get(c.fenApres) : undefined;
+    moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes, sorte: k.sorte, valeur: k.valeur, ...(replique && { replique }), ...(k.sorte !== 'perte' && { rang: k.rang }), ...(c.repris && { repris: true }) });
   }
   return moments.sort((a, b) => a.demiCoup - b.demiCoup);
 }

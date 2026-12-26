@@ -466,7 +466,9 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     const historique = rejouer(p).history({ verbose: true });
     const { liste, nav, aller } = listeCoups(historique, echiquier, orientation(p.camp), new Set(trouves.map((m) => m.demiCoup)));
     // La liste et l'échiquier s'ouvrent sur la position dont parle le conseil.
-    aller(c.fen ? historique.findIndex((x) => x.before === c.fen) - 1 : Infinity);
+    // Une réplique au dernier coup de la partie n'a pas de coup suivant : on reste à la fin.
+    const suivant = c.fen ? historique.findIndex((x) => x.before === c.fen) : -1;
+    aller(suivant < 0 ? Infinity : suivant - 1);
     if (c.fen) echiquier.afficher({ fen: c.fen, fleches: c.fleche ? [c.fleche] : [] }, orientation(p.camp));
     const n = trouves.length;
     const dedans = trouves.filter((m) => dansLaRevision(o.progression(), m.fen)).length;

@@ -46,3 +46,13 @@ export function reprise(fenAffichee: string, coups: CoupNote[]): number {
   for (let k = coups.length; k > 0; k--) if (meme(coups[k - 1].fenApres, fenAffichee)) return k;
   return 0;
 }
+
+/**
+ * Clic sur « Revoir les coups » / « Passer ». Activer un passage lance déjà ses coups : on lit donc
+ * l'état du bouton avant d'activer, sinon « Revoir » serait pris pour « Passer ».
+ */
+export function clicRevoir(o: { enLecture: () => boolean; activer: () => void; jouer: (quoi: 'revoir' | 'passer') => void }): void {
+  const quoi = o.enLecture() ? 'passer' : 'revoir';
+  o.activer();
+  o.jouer(quoi);
+}

@@ -11,7 +11,7 @@ import { naviguer, type ActionLigne } from './ligne';
 import { reperageReussi } from '../exercices/reperage';
 import { monterSerie } from '../exercices/vue-reperage';
 import { ouvrirPartie } from '../jeu/vue-partie';
-import { attendreMs, reprise } from './animation';
+import { attendreMs, clicRevoir, reprise } from './animation';
 import { cheminDuPassage, fenAu } from './pas-a-pas';
 import { delaiCoup, glissement, vitesseCourante } from './vitesse';
 import { creerBande } from './bande-coups';
@@ -248,16 +248,17 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
         const x = el('button', `bouton bouton-discret ${classe}`, texte);
         x.type = 'button';
         if (aria) x.setAttribute('aria-label', aria);
-        x.addEventListener('click', () => {
-          activer(i);
-          f();
-        });
+        x.addEventListener('click', f);
         barre.appendChild(x);
       };
-      if (p.avant) bouton('coups-revoir', '↻ Revoir les coups', null, () => void jouerPassage(b, i, enCours === i ? 'passer' : 'revoir'));
-      bouton('coups-precedent', '◀', 'Coup précédent', () => pasManuel(b, i, -1));
-      bouton('coups-suivant', '▶', 'Coup suivant', () => pasManuel(b, i, +1));
-      if (p.suite) bouton('coups-suite', '▶ Voir la suite', null, () => void jouerPassage(b, i, suiteMontree(b, i) ? 'retour' : 'suite'));
+      if (p.avant) bouton('coups-revoir', '↻ Revoir les coups', null, () => clicRevoir({ enLecture: () => enCours === i, activer: () => activer(i), jouer: (quoi) => void jouerPassage(b, i, quoi) }));
+      const apresActivation = (f: () => void) => () => {
+        activer(i);
+        f();
+      };
+      bouton('coups-precedent', '◀', 'Coup précédent', apresActivation(() => pasManuel(b, i, -1)));
+      bouton('coups-suivant', '▶', 'Coup suivant', apresActivation(() => pasManuel(b, i, +1)));
+      if (p.suite) bouton('coups-suite', '▶ Voir la suite', null, apresActivation(() => void jouerPassage(b, i, suiteMontree(b, i) ? 'retour' : 'suite')));
       s.appendChild(barre);
     }
     return s;

@@ -35,9 +35,9 @@ L'analyse, les moments clés et la Révision restent partagés avec « Jouer » 
 
 ## Les écrans
 
-Échiquier à gauche, panneau à droite, comme dans « Jouer ». Adresse : `#/parties`, puis `#/parties/<id>`. Carte à l'accueil : « Mes vraies parties — Rapporte une partie jouée ailleurs ».
+Maquettes cliquables : `.superpowers/maquettes/vraies-parties/` (dossier non versionné). Le carnet occupe toute la page ; ailleurs, échiquier à gauche et panneau à droite, comme dans « Jouer ». Adresse : `#/parties`, puis `#/parties/<id>`. Carte à l'accueil : « Mes vraies parties — Rapporte une partie jouée ailleurs ».
 
-1. **Le carnet.** L'invitation, « Rapporter une partie », les habitudes, puis la liste : date, couleur, résultat, moments à revoir, « Revoir », « Retirer » (avec confirmation).
+1. **Le carnet.** L'invitation, « Rapporter une partie », les habitudes, et la liste des parties, chacune avec un petit échiquier de son moment le plus coûteux : date, couleur, résultat, moments à revoir, « Revoir ». « Retirer cette partie » (avec confirmation) est sur l'écran du retour. « Voir les parties » surligne celles qui prouvent une habitude.
 2. **Rapporter.** Deux entrées : « Coller le texte » ou « Rejouer les coups ». Ensuite, l'élève confirme sa couleur, le résultat et la date, préremplis si le texte les donne. Les noms du texte s'affichent pour l'aider à choisir sa couleur, puis sont oubliés.
 3. **La question.** « Où penses-tu que la partie a basculé ? » Il clique sur un coup, ou passe. Stockfish analyse pendant ce temps.
 4. **Les moments clés.** L'écran actuel : trois au plus, à retrouver soi-même.
@@ -74,8 +74,8 @@ Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne 
 
 ### Les habitudes (deuxième étape)
 - À partir de cinq parties analysées, sur les dix plus récentes.
-- Observées : phase du moment le plus coûteux (ouverture : dix premiers coups ; finale : 13 points de pièces au plus par camp, sans les pions ; milieu : le reste), mats manqués ou permis, pièces perdues, roque absent, résultats par couleur.
-- Affichée si elle apparaît dans au moins trois parties **et** 40 % d'entre elles. Trois habitudes au plus, chacune avec un chiffre, les parties concernées et un exercice.
+- Observées : thèmes sûrs manqués (fourchette, clouage…), phase du moment le plus coûteux (ouverture : dix premiers coups ; finale : 13 points de pièces au plus par camp, sans les pions ; milieu : le reste), mats manqués ou permis, pièces perdues, roque absent, résultats par couleur.
+- Affichée si elle apparaît dans au moins trois parties **et** 40 % d'entre elles. Le milieu de partie n'est jamais annoncé : sur 11 parties publiques essayées, c'était le cas de 8, donc cela n'apprend rien. Trois habitudes au plus, chacune avec un chiffre, les parties concernées et un exercice.
 - Texte : « Dans 3 de tes 5 dernières parties, l'erreur la plus coûteuse arrive en finale. » Si rien ne ressort, la page le dit.
 - Recalculées à chaque visite : rien de plus à enregistrer.
 

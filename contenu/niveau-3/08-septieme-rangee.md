@@ -109,7 +109,7 @@ Les joueurs anglophones donnent un surnom à deux tours installées sur la septi
 **La tour gourmande.** Ta tour est sur la septième, et le pion b7 n'est pas défendu. La tentation est grande. Mais regarde ta dernière rangée : ton roi g1 est derrière les pions f2, g2 et h2, et la tour noire c8 tient la colonne *c* jusqu'en c1. La position est égale tant que tu ne fais rien d'imprudent.
 :::
 
-::: position fen="6k1/pR3pp1/7p/8/8/8/PP3PPP/2r3K1 w - - 1 31" cases="c1,g1" eval="#"
+::: position fen="6k1/pR3pp1/7p/8/8/8/PP3PPP/2r3K1 w - - 1 31" depart="2r3k1/pp1R1pp1/7p/8/8/8/PP3PPP/6K1 w - - 0 30" avant="d7b7 c8c1" cases="c1,g1" eval="#"
 Les Blancs ont pris en b7. Les Noirs ont répondu …Tc1 : c'est mat, le [[mat-du-couloir|mat du couloir]]. Le pion b7 était délicieux, paraît-il.
 :::
 
@@ -119,7 +119,7 @@ Avant de manger quoi que ce soit, donne de l'air à ton roi : avance ton pion h 
 
 # Limites
 
-::: position fen="6k1/pp1R1pp1/7p/8/8/7P/PPr2PP1/6K1 b - - 0 30" cases="d7,c2,b2,b7" eval="=+"
+::: position fen="6k1/pp1R1pp1/7p/8/8/7P/PPr2PP1/6K1 b - - 0 30" suite="c2b2" cases="d7,c2,b2,b7" eval="=+"
 **Chacun sa septième.** Les Blancs ont une tour sur la septième, mais les Noirs en ont une sur leur « septième », la deuxième rangée des Blancs. Et c'est aux Noirs de jouer : …Txb2 prend le premier. Stockfish préfère les Noirs. Ta tour sur la septième ne compte pas seule : il faut aussi regarder ce que fait la tour adverse sur ta deuxième rangée.
 :::
 

@@ -114,7 +114,7 @@ Le cavalier adverse s'installe sur un avant-poste dans ton camp. Que peux-tu fai
 
 # Pièges
 
-::: position fen="rnbqkb1r/1p3ppp/p2p1n2/4p1B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 0 7" cases="d5,f6" fleches="g5f6,c3d5" eval="+="
+::: position fen="rnbqkb1r/1p3ppp/p2p1n2/4p1B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 0 7" depart="rnbqkb1r/1p2pppp/p2p1n2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R b KQkq - 0 6" avant="e7e5" cases="d5,f6" fleches="g5f6,c3d5" eval="+="
 **Creuser soi-même le trou.** Dans cette Najdorf, les Noirs viennent de jouer …e5. Ce coup attaque bien le cavalier d4, qui ira au mieux en f5, mais aucun pion noir ne pourra plus attaquer d5, et cette case n'a plus qu'un gardien, le cavalier f6, que le fou g5 peut échanger tout de suite. Les Noirs ont eu l'excellente idée de créer un avant-poste pour leur adversaire. Stockfish donne l'avantage aux Blancs. Avant de pousser un pion, demande-toi quelles cases il cesse de garder.
 :::
 
@@ -122,7 +122,7 @@ Le cavalier adverse s'installe sur un avant-poste dans ton camp. Que peux-tu fai
 **Le mauvais ordre.** Reprends la position de la Démonstration. Si les Blancs jouent Cd5 tout de suite, …Cxd5 : le cavalier blanc a disparu, et le fou e7 attaque maintenant le fou g5, que rien ne protège. Que les Blancs reprennent en d5 ou qu'ils échangent les fous, ils perdent une pièce. Supprimer le défenseur **d'abord**, occuper la case **ensuite**.
 :::
 
-::: position fen="2rq1rk1/1p2bppp/p2p4/3np1B1/4P3/3Q4/PPP2PPP/3R1RK1 w - - 0 19" cases="g5,d5" eval="-+"
+::: position fen="2rq1rk1/1p2bppp/p2p4/3np1B1/4P3/3Q4/PPP2PPP/3R1RK1 w - - 0 19" depart="2rq1rk1/1p2bppp/p2p1n2/4p1B1/4P3/2NQ4/PPP2PPP/3R1RK1 w - - 0 18" avant="c3d5 f6d5" cases="g5,d5" eval="-+"
 **Le résultat.** Après Cd5 Cxd5, voici la position : le cavalier noir d5 et le fou g5 sont attaqués, mais c'est le fou g5 qui manque de défenseur. Les Blancs ont une pièce de moins quoi qu'ils fassent. Les Noirs sont gagnants.
 :::
 
@@ -137,7 +137,7 @@ Joue dans le bon ordre : commence par supprimer le défenseur de d5.
 **Un trou peut être un choix.** Dans la sicilienne Svechnikov, les Noirs acceptent d'emblée le trou en d5 et un pion d6 arriéré. En échange, ils ont la [[paire-de-fous|paire de fous]], des pions qui avancent (…f5 attaque déjà e4) et un cavalier blanc égaré en a3. Les meilleurs joueurs du monde jouent cette position des deux côtés : Stockfish la juge égale. Un avant-poste est un avantage, pas une victoire ; il se pèse contre ce que l'adversaire a reçu en échange.
 :::
 
-::: position fen="rn1q1rk1/1p3ppp/p2pbb2/3Np3/4P3/1N6/PPP1BPPP/R2Q1RK1 b - - 1 11" cases="d5,e6" fleches="e6d5" eval="="
+::: position fen="rn1q1rk1/1p3ppp/p2pbb2/3Np3/4P3/1N6/PPP1BPPP/R2Q1RK1 b - - 1 11" suite="e6d5 e4d5" cases="d5,e6" fleches="e6d5" eval="="
 **Un avant-poste qu'on peut échanger.** Revoilà la Najdorf : les Blancs ont échangé le cavalier f6 et posé leur cavalier en d5. Mais le fou e6 peut le prendre quand il veut. Si les Blancs reprennent du pion, l'avant-poste disparaît. Stockfish juge la position égale. Fxf6 suivi de Cd5 n'est pas une recette : c'est un plan qui marche quand il ne reste aucun défenseur.
 :::
 

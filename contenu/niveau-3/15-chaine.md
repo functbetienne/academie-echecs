@@ -40,11 +40,11 @@ Où Nimzowitsch conseille-t-il d'attaquer une chaîne de pions ?
 **Comment l'attaquer (2) : avec des pièces.** Les Blancs n'ont plus de pion c pour toucher la base noire d6. Leurs pièces le font à sa place. Le cavalier b5 attaque d6, et aussi c7, une case d'entrée sur la [[colonne-ouverte|colonne ouverte]] *c*. La dame e7 est la seule à défendre d6 : elle est attachée à sa garde. Viendront ensuite, une fois le fou c1 sorti, une tour en c1, et le cavalier f3 en c4 par d2. Le matériel est égal ; Stockfish préfère les Blancs.
 :::
 
-::: position fen="r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6" cases="d4" fleches="c5d4,c6d4" eval="="
+::: position fen="r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6" suite="c5d4 c3d4" cases="d4" fleches="c5d4,c6d4" eval="="
 **Comment l'attaquer (3) : compter.** Dans la française, les Noirs visent d4 avec le pion c5 et le cavalier c6 ; la dame b6 est alignée derrière le pion c5. En face, d4 est défendu par le pion c3, le cavalier f3 et la dame d1. Après l'échange …cxd4 cxd4, le pion c3 aura disparu : d4 sera attaqué par le cavalier c6 et la dame b6, et défendu par le cavalier f3 et la dame d1. Deux contre deux : la base tient, pour l'instant. La méthode est toujours la même : ajouter des attaquants, ou éliminer un défenseur. Stockfish juge la position égale.
 :::
 
-::: position fen="rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4" cases="b2,d4" fleches="c5d4"
+::: position fen="rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4" suite="c5d4 c3d4" cases="b2,d4" fleches="c5d4"
 **Quand ça ne marche pas : la base recule.** Après c3, la chaîne blanche s'allonge : b2 protège c3, qui protège d4, qui protège e5. Sa vraie base est maintenant b2, bien loin des pions noirs. La parade est d'échanger : après …cxd4 cxd4, le pion c3 a disparu et d4 redevient la base, sans pion pour la protéger. C'est pourquoi, dans le module sur la française, on visait le « pied » d4 : c'est là que l'on frappe, pour que la base y revienne.
 :::
 
@@ -117,7 +117,7 @@ La chaîne blanche est e4-d5. Avec quel pion les Noirs attaquent-ils sa base ?
 
 # Pièges
 
-::: position fen="r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7" cases="d4" fleches="c6d4,b6d4" eval="="
+::: position fen="r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7" suite="c6d4 f3d4 b6d4" cases="d4" fleches="c6d4,b6d4" eval="="
 **La base qui sert d'appât.** Tu as les Noirs. Le pion d4 est attaqué deux fois (cavalier c6, dame b6) et défendu une seule fois, par le cavalier f3 : la dame d1 est masquée par son propre fou d3. Il semble donc tomber : …Cxd4, Cxd4, …Dxd4. Mais le fou d3 n'attend que ça. On présente souvent ce schéma comme un piège classique de la variante d'avance. Stockfish juge la position égale, à condition que les Noirs ne touchent pas à d4 tout de suite.
 :::
 

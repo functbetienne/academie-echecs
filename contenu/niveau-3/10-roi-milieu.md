@@ -7,7 +7,7 @@ ordre: 10
 
 Au temps des romantiques, au XIXᵉ siècle, le roi était une cible. On sacrifiait pièce sur pièce pour l'atteindre, et la partie se jugeait à l'élégance de l'attaque. Le roi, lui, n'avait qu'un rôle : se cacher, et espérer que ses défenseurs tiennent bon.
 
-::: position fen="r1b1kbnr/pppp1ppp/2n5/8/3PPp1q/2N5/PPP1K1PP/R1BQ1BNR b kq - 2 5" cases="e2" eval="="
+::: position fen="r1b1kbnr/pppp1ppp/2n5/8/3PPp1q/2N5/PPP1K1PP/R1BQ1BNR b kq - 2 5" avant="e2e4 e7e5 b1c3 b8c6 f2f4 e5f4 d2d4 d8h4 e1e2" cases="e2" eval="="
 Puis vint **Wilhelm Steinitz**, qui regardait le roi d'un autre œil. Pour lui, c'était une pièce forte, capable de se défendre elle-même, pourvu que ses pions et ses pièces soient bien placés. Il le prouvait jusque dans ses ouvertures : dans le **gambit Steinitz**, après 1.e4 e5 2.Cc3 Cc6 3.f4 exf4 4.d4 Dh4+, le roi blanc part en e2 dès le cinquième coup. Le coup surprend encore aujourd'hui ; Stockfish, lui, juge la position à peu près égale : les Blancs ont donné un pion contre un centre fort et des temps à gagner sur la dame noire, que leur cavalier attaquera depuis f3.
 :::
 
@@ -109,7 +109,7 @@ Pourquoi le cavalier f3 est-il un si bon défenseur du petit roque ?
 
 # Pièges
 
-::: position fen="rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3" cases="f7,f6,e8,h5" fleches="d1h5"
+::: position fen="rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3" avant="e2e4 e7e5 g1f3 f7f6" suite="f3e5 f6e5 d1h5" cases="f7,f6,e8,h5" fleches="d1h5"
 **Le pion du roi qui part trop tôt.** Après 1.e4 e5 2.Cf3, les Noirs défendent leur pion e5 avec …f6. Le pion f a quitté le roi : la diagonale h5-e8 est ouverte. Cette défense porte le nom de Damiano, un auteur portugais de la Renaissance… qui la déconseillait déjà. Les Blancs peuvent sacrifier leur cavalier en e5 : si les Noirs le prennent, la dame entre en h5 avec échec.
 :::
 
@@ -120,7 +120,7 @@ Les Noirs ont pris ton cavalier en e5. Remercie-les, et montre-leur ce qu'est un
 
 # Limites
 
-::: position fen="r1bq1rk1/ppp2p2/2np1n1p/2b1p1p1/2B1P2B/2PP1N2/PP3PPP/RN1Q1RK1 w - - 0 9" cases="g5,h6" eval="="
+::: position fen="r1bq1rk1/ppp2p2/2np1n1p/2b1p1p1/2B1P2B/2PP1N2/PP3PPP/RN1Q1RK1 w - - 0 9" depart="r1bq1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2PP1N2/PP3PPP/RN1Q1RK1 b - - 0 7" avant="h7h6 g5h4 g7g5" cases="g5,h6" eval="="
 **Pousser les pions du roque n'est pas toujours une faute.** Dans cette italienne, les Noirs ont joué …h6 pour chasser le fou de g5, puis …g5 pour le chasser de h4. Leur roque est affaibli, mais les Blancs n'ont pas assez de pièces près du roi noir pour en profiter : un sacrifice en g5 ne donnerait rien. Stockfish juge la position égale. La règle dit de ne pas avancer ces pions **sans raison** ; ici, la raison est bonne, et le calcul la confirme.
 :::
 

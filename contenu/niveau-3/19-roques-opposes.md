@@ -141,11 +141,11 @@ Tu as les Noirs. Les Blancs ont poussé b3 contre ta tour. Gagne du matériel.
 
 # Limites
 
-::: position fen="r1bq1rk1/pp2ppbp/2n2np1/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" cases="d5,e4"
+::: position fen="r1bq1rk1/pp2ppbp/2n2np1/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10" depart="r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w Q - 0 9" avant="e1c1 d6d5" cases="d5,e4"
 **Une course se joue aussi au centre.** Reprends la position où les Noirs ont frappé par …d5 juste après le grand roque. Les Blancs n'ont encore poussé aucun pion à l'aile roi : leur attaque est loin. Les Noirs, eux, ouvrent déjà des lignes au centre, où leurs pièces sont prêtes. Une tempête de pions est lente ; une rupture au centre est immédiate. Avant de lancer tes pions, demande-toi toujours si le centre est assez solide pour attendre.
 :::
 
-::: position fen="2rq1rk1/pp1bppbp/3p1np1/4n3/3NP2P/1BN1BP2/PPPQ2P1/2KR3R b - - 0 12" cases="h5" fleches="h7h5"
+::: position fen="2rq1rk1/pp1bppbp/3p1np1/4n3/3NP2P/1BN1BP2/PPPQ2P1/2KR3R b - - 0 12" suite="h7h5" cases="h5" fleches="h7h5"
 **Le défenseur peut freiner.** Face à h4, les Noirs peuvent répondre …h5 : le pion blanc h4 est bloqué, et il ne peut plus toucher g6. L'attaque blanche devra trouver un autre chemin, par exemple g4 pour toucher le nouveau pion h5. Freiner a un prix, cependant : le pion h5 devient à son tour un crochet. Une tempête ne gagne pas d'office ; elle se calcule.
 :::
 

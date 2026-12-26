@@ -51,7 +51,7 @@ Que sont des pions pendants ?
 3. **Bloque celui qui avance**, de préférence avec un cavalier, puis attaque celui qui est resté en arrière.
 :::
 
-::: position fen="2rr2k1/pb2qppp/5n2/8/3p4/5N2/PPQ1BPPP/2RR2K1 w - - 0 20" cases="d4" eval="="
+::: position fen="2rr2k1/pb2qppp/5n2/8/3p4/5N2/PPQ1BPPP/2RR2K1 w - - 0 20" depart="2rr2k1/pb2qppp/5n2/2pp4/8/4PN2/PPQ1BPPP/2RR2K1 b - - 0 18" avant="d5d4 e3d4 c5d4" cases="d4" eval="="
 **Quand ça ne marche pas.** Une avance n'est pas toujours une faiblesse. Ici, les Noirs ont poussé …d4, les Blancs ont pris en d4 avec leur pion e, et le pion c a repris. Il reste un seul pion noir en d4, isolé, mais aussi [[pion-passe|passé]] : aucun pion blanc ne peut plus l'arrêter. Il gêne les pièces blanches et menace d'avancer. Stockfish juge la position égale. Avant de crier victoire parce que les jumeaux se sont séparés, regarde ce que l'avance a donné.
 :::
 

@@ -7,7 +7,7 @@ ordre: 13
 
 Il arrive qu'un soldat se retrouve dans les pas d'un autre, sur le même chemin, incapable de le dépasser ou de l'aider. Sur l'échiquier, cela n'arrive qu'à la suite d'une prise : un pion change de colonne et vient se placer devant ou derrière son frère. Ces deux-là marcheront désormais à la file, comme deux voyageurs sur un sentier trop étroit.
 
-::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" cases="c3,c4"
+::: position fen="rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5" avant="d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 a2a3 b4c3 b2c3" cases="c3,c4"
 Pendant longtemps, on a tenu les [[pions-doubles|pions doublés]] pour une faiblesse qu'il fallait éviter à tout prix. Dans les années 1920, **Aron Nimzowitsch** joue une défense qui porte aujourd'hui son nom, la **nimzo-indienne** (1.d4 Cf6 2.c4 e6 3.Cc3 Fb4). Les Noirs y sont prêts à donner leur fou contre le cavalier c3 pour doubler les pions blancs. Ici, la variante Sämisch : après a3 et Fxc3+, le pion b a repris, et les Blancs ont deux pions sur la colonne *c*.
 :::
 
@@ -144,7 +144,7 @@ Les Noirs ont joué …Dd7 sans s'occuper de la case d5. Trouve le coup qui gagn
 **Une compensation qui ne suffit pas toujours.** Dans cette Caro-Kann, les Noirs ont accepté des pions doublés en f7 et f6. En échange, la colonne *g* s'ouvre pour une tour, et le pion f6 tient la case e5. C'est une ligne jouable, mais Stockfish préfère les Blancs : la structure noire reste abîmée. La compensation se pèse ; elle ne se décrète pas.
 :::
 
-::: position fen="r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4" cases="b7,d7" eval="="
+::: position fen="r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4" suite="d7c6" cases="b7,d7" eval="="
 **« Prends vers le centre » : une règle, pas une loi.** On conseille souvent de reprendre avec le pion qui se rapproche du centre. Ici, ce serait …bxc6. Pourtant, dans l'espagnole d'échange, les Noirs reprennent le plus souvent …dxc6 : la colonne *d* s'ouvre et le fou c8 respire. Les pions seront doublés de toute façon ; la question est de savoir ce que la prise ouvre. Stockfish juge la position égale.
 :::
 

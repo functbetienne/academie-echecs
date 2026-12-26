@@ -127,7 +127,7 @@ Les Noirs ont un pion arriéré en d6. Quelle case les Blancs cherchent-ils à o
 **Lâcher la garde.** Tu as les Noirs. Le pion d6 a deux défenseurs, la tour d8 et le fou e7, contre la tour d1, qui attend derrière le cavalier. Si la tour d8 part, le cavalier prend le fou e7 avec échec : le dernier défenseur disparaît, et la tour d1 prend en d6. Remercie ta tour pour sa promenade : elle a laissé le pion seul.
 :::
 
-::: position fen="r2q1rk1/pp2bppp/2npbn2/4p3/4P3/1NN1BB2/PPP2PPP/R2Q1RK1 b - - 7 10" cases="d5" fleches="d6d5,f3d5" eval="="
+::: position fen="r2q1rk1/pp2bppp/2npbn2/4p3/4P3/1NN1BB2/PPP2PPP/R2Q1RK1 b - - 7 10" suite="d6d5 e4d5" cases="d5" fleches="d6d5,f3d5" eval="="
 **La percée au mauvais moment.** Même structure, mais le fou blanc est en f3. Si les Noirs jouent …d5, après exd5 le fou f3 voit à son tour la case d5 : les Blancs la contrôlent une fois de plus que les Noirs, et le pion tombe. Stockfish juge la position égale tant que les Noirs ne se précipitent pas. Une percée se compte avant de se jouer.
 :::
 

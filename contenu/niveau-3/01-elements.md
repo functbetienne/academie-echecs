@@ -42,7 +42,7 @@ Juger une position, c'est répondre à une question : **qui est mieux, et pourqu
 **3. La [[structure-de-pions|structure de pions]].** Reprends la position de Steinitz. Les Noirs ont des [[pions-doubles|pions doublés]] en c7 et c6, et un [[pion-isole|pion isolé]] en a7. **Pourquoi c'est grave** : un pion ne recule jamais, et un pion isolé ne peut être protégé que par des pièces. Ces pièces deviennent des gardiennes au lieu d'être des attaquantes. Une faiblesse de structure est **durable** : elle sera encore là dans vingt coups. Les Blancs sont mieux.
 :::
 
-::: position fen="r2q1rk1/pb1nbp2/1p2pn1p/2pp2p1/2PP4/2NBPNB1/PP2QPPP/R2R2K1 b - - 1 12" cases="f6,h5,g5,h6" fleches="d3h7" eval="+="
+::: position fen="r2q1rk1/pb1nbp2/1p2pn1p/2pp2p1/2PP4/2NBPNB1/PP2QPPP/R2R2K1 b - - 1 12" depart="r2q1rk1/pb1nbppp/1p2pn2/2pp2B1/2PP4/2NBPN2/PP2QPPP/R2R2K1 b - - 0 10" avant="h7h6 g5h4 g7g5 h4g3" cases="f6,h5,g5,h6" fleches="d3h7" eval="+="
 **4. La sûreté des rois.** Les Noirs ont poussé …h6 puis …g5 pour chasser le fou. Leur roi a perdu son abri : les cases f6 et h5 ne peuvent plus être protégées par aucun pion, et le fou d3 vise la diagonale qui mène à h7. **Comment juger** : regarde les pions devant chaque roi, les lignes ouvertes vers lui, et combien de pièces adverses peuvent venir. Rien n'est perdu ici, mais les Blancs sont mieux, et les Noirs devront toujours penser à leur roi.
 :::
 

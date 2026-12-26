@@ -28,7 +28,7 @@ Que veut dire « avoir l'initiative » ?
 **Quoi.** Avoir l'initiative, c'est être celui qui pose les questions : tes coups créent des menaces, et l'adversaire passe ses coups à y répondre au lieu de jouer son propre plan. Dans ce gambit Evans, le pion d4 attaque e5, les Blancs ont un grand centre, leur fou c4 vise f7, et ils vont roquer. Les Noirs ont un pion de plus, mais ils doivent d'abord s'occuper de e5. Stockfish juge la position égale : un pion contre du temps.
 :::
 
-::: position fen="r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7" fleches="b3f7,b3b7" cases="f7,b7" eval="="
+::: position fen="r1bqk1nr/ppp2ppp/2np4/b3p3/2BPP3/1QP2N2/P4PPP/RNB1K2R b KQkq - 1 7" depart="r1bqk1nr/pppp1ppp/2n5/b3p3/2BPP3/2P2N2/P4PPP/RNBQK2R b KQkq - 0 6" avant="d7d6 d1b3" suite="d8d7" fleches="b3f7,b3b7" cases="f7,b7" eval="="
 **Pourquoi l'initiative compte.** Les Noirs ont soutenu e5 par …d6. Les Blancs jouent Db3 : la dame et le fou c4 visent ensemble le pion f7, et la dame regarde aussi le pion b7. Chaque menace force une réponse ; pendant ce temps, le cavalier g8 et le roi noir attendent. Stockfish choisit …Dd7, qui défend f7, et juge toujours la position égale. Mais l'initiative s'use : si les Noirs finissent leur [[developpement|développement]] sans accident, il ne restera aux Blancs qu'un pion de moins.
 :::
 
@@ -43,7 +43,7 @@ Que veut dire « avoir l'initiative » ?
 **Le sacrifice positionnel.** Un sacrifice ne mène pas toujours au mat. Dans le gambit Benko, les Noirs donnent un pion dès le troisième coup, 3…b5. Ils ne reprendront peut-être jamais ce pion. En échange, ils ont deux colonnes [[colonne-a-moitie-ouverte|à moitié ouvertes]], *a* et *b*, où leurs tours et leur dame viendront presser les pions a2 et b2. C'est un [[sacrifice-positionnel|sacrifice positionnel]] : la compensation n'est pas un calcul, c'est une pression qui dure. Stockfish ne donne aux Blancs qu'un léger avantage, malgré leur pion de plus.
 :::
 
-::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15" cases="c3" eval="+="
+::: position fen="5rk1/ppqbppbp/3p1np1/8/2rNP1PP/2N1BP2/PPPQ4/1K1R3R b - - 0 15" suite="c4c3 d2c3 c7c3 b2c3" cases="c3" eval="+="
 **Le sacrifice de qualité.** Dans ce Dragon, les Noirs jouent …Txc3 : une tour contre un cavalier. Si la dame d2 reprend, la dame c7 la prend à son tour, et le pion b2 doit reprendre : les Blancs se retrouvent avec des pions doublés en c2 et c3 devant leur roi. Stockfish choisit lui-même …Txc3 comme meilleur coup, et ne laisse aux Blancs qu'un léger avantage, malgré la qualité de plus.
 :::
 
@@ -116,7 +116,7 @@ Pourquoi l'initiative est-elle précieuse, mais fragile ?
 
 # Pièges
 
-::: position fen="3q1rk1/pp1bppbp/3p1np1/8/2rNP1P1/2N1BP2/PPPQ3P/1K1R3R b - - 0 14" fleches="c4c3" eval="+="
+::: position fen="3q1rk1/pp1bppbp/3p1np1/8/2rNP1P1/2N1BP2/PPPQ3P/1K1R3R b - - 0 14" suite="c4c3 d2c3" fleches="c4c3" eval="+="
 **Le sacrifice par imitation.** Voici le même Dragon, un coup plus tôt, avant …Dc7 et h4 : la dame noire est encore en d8. Le sacrifice …Txc3 a si bien marché ailleurs qu'on a envie de le rejouer. Mais un sacrifice positionnel vit de ce qui l'entoure : ici, si la dame d2 reprend en c3, aucune pièce noire ne la prend à son tour, et les pions blancs restent intacts.
 :::
 

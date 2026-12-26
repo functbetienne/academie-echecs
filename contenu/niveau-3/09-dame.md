@@ -28,7 +28,7 @@ Que montre l'Immortelle d'Anderssen, en 1851 ?
 **Quoi.** Au milieu de partie, la dame cherche une case **centrale et sûre**, d'où elle agit dans plusieurs directions sans pouvoir être chassée. C'est la [[centralisation]]. Ici, la dame d4 vise a7 et, sur la grande diagonale, g7 et h8 : les Noirs n'ont plus leur fou de cases noires pour défendre ces cases. Aucune pièce mineure noire ne peut l'attaquer tout de suite, et un seul pion le peut : …e5, au prix d'un trou en d5. Le matériel est égal ; les Blancs sont mieux.
 :::
 
-::: position fen="rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3" cases="d5" fleches="b1c3"
+::: position fen="rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3" suite="b1c3" cases="d5" fleches="b1c3"
 **Pourquoi elle doit choisir sa case.** La dame vaut neuf pions. Si un cavalier ou un fou l'attaque, elle doit partir, même si la pièce qui l'attaque vaut trois fois moins. Ici, dans la Scandinave, Cc3 se développe en attaquant la dame : les Blancs gagnent un [[temps]]. Une dame posée sur une case attaquable fait cadeau de coups à l'adversaire. C'est pour cela qu'on la sort après les pièces mineures, et qu'on la place **derrière** elles plutôt que devant.
 :::
 
@@ -126,7 +126,7 @@ Les Noirs ont pris en b2. Félicite leur dame pour son pion, puis profite de son
 **Le pion n'est pas toujours empoisonné.** Dans la sicilienne Najdorf, les Noirs prennent eux aussi en b2 : c'est la célèbre variante du [[pion-empoisonne|pion empoisonné]]. Les Blancs ont de l'avance de développement ; les Noirs ont un pion de plus et leur dame n'est pas prise. Des générations de champions l'ont jouée, et Stockfish juge la position égale. Une règle (« ne pars pas chercher des pions avec ta dame ») n'est pas une loi : il faut calculer.
 :::
 
-::: position fen="r1bq1rk1/pp1n1p1p/2p3p1/3p4/3P4/2PQ1N2/PPB2PPP/R3R1K1 w - - 0 15" cases="g6,h7" eval="+="
+::: position fen="r1bq1rk1/pp1n1p1p/2p3p1/3p4/3P4/2PQ1N2/PPB2PPP/R3R1K1 w - - 0 15" depart="r1bq1rk1/pp1n1ppp/2p5/3p4/3P4/2PQ1N2/PPB2PPP/R3R1K1 b - - 0 14" avant="g7g6" cases="g6,h7" eval="+="
 **La batterie ne gagne pas seule.** Ici, les Noirs ont répondu à la batterie par …g6. Le pion g6 coupe la diagonale : Dxh7 n'est plus possible. Les Blancs gardent un petit avantage, car le roque noir est affaibli, mais il n'y a plus de mat en vue. Une batterie crée une menace ; pour la transformer en attaque, il faut d'autres pièces.
 :::
 

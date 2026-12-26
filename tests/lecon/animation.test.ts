@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { animerCoups, reprise } from '../../src/lecon/animation';
+import { animerCoups, reprise, clicRevoir } from '../../src/lecon/animation';
 import type { CoupNote } from '../../src/contenu/types';
 
 const C = (uci: string, libelle: string): CoupNote => ({ uci, libelle, fenApres: `fen-${uci}` });
@@ -65,5 +65,30 @@ describe('reprise', () => {
   });
   it('sinon, repart du début', () => {
     expect(reprise('8/8/8/8/8/8/8/K6k w - - 0 1', L)).toBe(0);
+  });
+});
+
+describe('clicRevoir', () => {
+  /** Comme la leçon : activer un passage lance aussitôt la lecture de ses coups. */
+  const passage = (o: { actif: boolean; enLecture: boolean }) => {
+    const joue: string[] = [];
+    clicRevoir({
+      enLecture: () => o.enLecture,
+      activer: () => {
+        if (!o.actif) o.enLecture = true;
+        o.actif = true;
+      },
+      jouer: (quoi) => joue.push(quoi),
+    });
+    return joue;
+  };
+
+  it('dans un passage pas encore lu, revoit les coups au lieu de sauter à la fin', () => {
+    expect(passage({ actif: false, enLecture: false })).toEqual(['revoir']);
+  });
+
+  it('dans le passage lu, revoit les coups, ou passe si la lecture est en cours', () => {
+    expect(passage({ actif: true, enLecture: false })).toEqual(['revoir']);
+    expect(passage({ actif: true, enLecture: true })).toEqual(['passer']);
   });
 });

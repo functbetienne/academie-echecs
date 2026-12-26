@@ -15,6 +15,7 @@ export type Route =
   | { vue: 'bilan' }
   | { vue: 'aveugle' }
   | { vue: 'jouer'; partie?: string }
+  | { vue: 'parties'; partie?: string }
   | { vue: 'repertoire' }
   | { vue: 'apparence' }
   | { vue: 'positionnement' }
@@ -34,6 +35,8 @@ export function analyserRoute(hash: string): Route {
   if (parts[0] === 'aveugle' && parts.length === 1) return { vue: 'aveugle' };
   if (parts[0] === 'jouer' && parts.length === 1) return { vue: 'jouer' };
   if (parts[0] === 'jouer' && parts.length === 2 && /^[a-z0-9-]+$/.test(parts[1])) return { vue: 'jouer', partie: parts[1] };
+  if (parts[0] === 'parties' && parts.length === 1) return { vue: 'parties' };
+  if (parts[0] === 'parties' && parts.length === 2 && /^[a-z0-9]+$/.test(parts[1])) return { vue: 'parties', partie: parts[1] };
   if (parts[0] === 'repertoire' && parts.length === 1) return { vue: 'repertoire' };
   if (parts[0] === 'apparence' && parts.length === 1) return { vue: 'apparence' };
   if (parts[0] === 'positionnement' && parts.length === 1) return { vue: 'positionnement' };
@@ -80,6 +83,8 @@ export function versHash(r: Route): string {
       return '#/aveugle';
     case 'jouer':
       return r.partie ? `#/jouer/${r.partie}` : '#/jouer';
+    case 'parties':
+      return r.partie ? `#/parties/${r.partie}` : '#/parties';
     case 'repertoire':
       return '#/repertoire';
     case 'apparence':

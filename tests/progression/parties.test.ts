@@ -28,18 +28,18 @@ describe('rangerParties', () => {
 
 describe('rangerErreurs', () => {
   const acquis: ResultatExercice = { reussi: true, derniere: date(0), palier: 3 };
-  it('30 au plus : rien ne part en dessous de la limite', () => {
+  it('60 au plus : rien ne part en dessous de la limite', () => {
     const e = Array.from({ length: ERREURS_MAX }, (_, k) => erreur(k));
     expect(rangerErreurs([...e].reverse(), {})).toEqual(e);
   });
   it('les acquises les plus anciennes partent d’abord', () => {
-    const e = Array.from({ length: 32 }, (_, k) => erreur(k));
+    const e = Array.from({ length: ERREURS_MAX + 2 }, (_, k) => erreur(k));
     const ex = { [e[4].id]: acquis, [e[9].id]: acquis, [e[20].id]: acquis };
     expect(rangerErreurs(e, ex)).toEqual(e.filter((_, k) => k !== 4 && k !== 9));
   });
   it('sans acquise, les plus récentes n’entrent pas', () => {
-    const e = Array.from({ length: 32 }, (_, k) => erreur(k));
-    expect(rangerErreurs(e, {})).toEqual(e.slice(0, 30));
+    const e = Array.from({ length: ERREURS_MAX + 2 }, (_, k) => erreur(k));
+    expect(rangerErreurs(e, {})).toEqual(e.slice(0, ERREURS_MAX));
   });
 });
 
@@ -83,9 +83,9 @@ describe('repondreMoment', () => {
   });
 
   it('Révision pleine : la réponse est notée, l’erreur n’entre pas', () => {
-    const p = repondreMoment(avec({ erreurs: Array.from({ length: 30 }, (_, k) => erreur(k)) }), 'p-99', 0, false, T);
+    const p = repondreMoment(avec({ erreurs: Array.from({ length: ERREURS_MAX }, (_, k) => erreur(k)) }), 'p-99', 0, false, T);
     expect(p.parties![0].moments![0].trouve).toBe(false);
-    expect(p.erreurs).toHaveLength(30);
+    expect(p.erreurs).toHaveLength(ERREURS_MAX);
     expect(p.erreurs!.some((e) => e.id === 'partie/p-99/0')).toBe(false);
     expect(p.exercices ?? {}).toEqual({});
     expect(dansLaRevision(p, fen(60))).toBe(false);

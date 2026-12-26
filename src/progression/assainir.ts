@@ -5,7 +5,8 @@
 import { sanFrancais } from '../jeu/analyse';
 import { lisible } from '../jeu/coups-partie';
 import { erreursBienFormees, partiesBienFormees } from './parties';
-import type { PartieJouee, Progression } from './types';
+import { vraiesBienFormees } from './vraies-parties';
+import type { Moment, Progression } from './types';
 
 /** Ces coups sont-ils tous jouables dans cette position ? */
 function jouables(fen: string, coups: string[]): boolean {
@@ -17,9 +18,8 @@ function jouables(fen: string, coups: string[]): boolean {
   }
 }
 
-function nettoyer(p: PartieJouee): PartieJouee {
+function nettoyer<P extends { moments?: Moment[] }>(p: P): P {
   const r = { ...p };
-  if (r.repris) r.repris = r.repris.filter((x) => jouables(x.fen, [x.coup]));
   // Sans ses moments, la partie s'analyse de nouveau.
   if (r.moments && !r.moments.every((m) => jouables(m.fen, [m.joue, ...m.acceptes]))) delete r.moments;
   return r;
@@ -27,7 +27,8 @@ function nettoyer(p: PartieJouee): PartieJouee {
 
 export function assainir(p: Progression): Progression {
   const r = { ...p };
-  if (p.parties) r.parties = partiesBienFormees(p.parties).filter(lisible).map(nettoyer);
+  if (p.parties) r.parties = partiesBienFormees(p.parties).filter(lisible).map((x) => nettoyer(x.repris ? { ...x, repris: x.repris.filter((y) => jouables(y.fen, [y.coup])) } : x));
+  if (p.vraiesParties) r.vraiesParties = vraiesBienFormees(p.vraiesParties).filter(lisible).map(nettoyer);
   if (p.erreurs) r.erreurs = erreursBienFormees(p.erreurs).filter((e) => jouables(e.fen, [e.joue, ...e.acceptes]));
   return r;
 }

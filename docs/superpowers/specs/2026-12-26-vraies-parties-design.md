@@ -1,6 +1,6 @@
 # « Mes vraies parties » : rapporter une partie jouée ailleurs
 
-*Date : 2026-12-26 · Statut : à valider par l'utilisateur*
+*Date : 2026-12-26 · Statut : validée ; étape 1 construite sur la branche `vraies-parties`*
 
 ## Pourquoi
 
@@ -57,18 +57,18 @@ Maquettes cliquables : `.superpowers/maquettes/vraies-parties/` (dossier non ver
 - Résultat : celui de l'échiquier s'il est certain (mat, pat), sinon celui du texte, sinon l'élève le donne.
 
 ### L'analyse
-Règles de « Jouer » inchangées : profondeur 14, perte d'au moins 1,5 pion, mats courts, trois moments au plus, chacun confirmé. Les textes ne disent plus « Stockfish a gagné » mais « ton adversaire ».
+Règles de « Jouer » inchangées : profondeur 14, perte d'au moins 1,5 pion, mats courts, trois moments au plus, chacun confirmé. Dix secondes au plus par position (une position essayée en demandait 67), aussi dans « Jouer ». Les textes ne disent plus « Stockfish a gagné » mais « ton adversaire ».
 
 ### La bascule
 Comparée au moment le plus coûteux, à un coup près : « C'est bien là » ou « Le plus coûteux était plutôt au coup 17 ». Sans moment clé : « Je ne vois aucune erreur nette de ta part. » Elle n'entre pas en Révision.
 
 ### Le conseil : le premier qui se vérifie
-1. **Mat** manqué ou permis → exercices de mats.
-2. **Pièce perdue** : après un moment clé, l'adversaire a pris au moins trois points de plus que l'élève dans les deux échanges suivants de la partie → exercices de gain de matériel.
-3. **Thème sûr** dans le meilleur coup manqué (fourchette, clouage, découverte, promotion) → exercices de ce thème.
+1. **Mat** manqué, ou permis dans une position qui n'était pas déjà perdue → exercices de mats.
+2. **Pièce perdue** : après un moment clé, l'adversaire a pris une pièce, et au moins deux points de plus que l'élève, dans les deux échanges suivants (un cavalier contre un pion fait deux points) → exercices de gain de matériel.
+3. **Thème sûr** dans le meilleur coup manqué (prise d'une pièce non défendue ou plus forte, fourchette, clouage nouveau, promotion) → exercices de ce thème. Une fourchette ou un clouage par une pièce que l'adversaire peut prendre ne compte pas. La découverte est écartée : trop souvent accessoire.
 4. **Roi au centre** : pas de roque, roi encore sur la colonne d ou e après le 12ᵉ coup, dames présentes, et un moment clé ensuite → leçon sur le roi.
 5. **Ouverture** : au moins trois coups d'une ligne enseignée ont été suivis, l'élève en sort le premier, et un moment clé tombe dans les dix premiers coups → leçon de cette ouverture.
-6. **Sinon**, avec des moments : « Regarde d'abord ce que ton adversaire menace », et la Révision. Sans moment : « Aucune erreur nette », sans félicitation inventée.
+6. **Sinon**, avec des moments : « Regarde d'abord les échecs et les prises » si le meilleur coup en était un, sinon « ce que ton adversaire menace », et la Révision. Sans moment : « Aucune erreur nette », sans félicitation inventée.
 
 Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne mène qu'à des modules et exercices déjà ouverts ; sinon, il s'affiche sans lien.
 

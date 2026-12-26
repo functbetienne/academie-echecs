@@ -69,7 +69,7 @@ describe('analyserPartie', () => {
     const r = await analyserPartie(partie(EXEMPLE), { ...m, ...toujours });
     expect(r).toEqual([
       { fen: avantCoup(EXEMPLE, 8), demiCoup: 8, joue: 'e5f7', acceptes: ['c4f7'], sorte: 'perte', valeur: 441 },
-      { fen: avantCoup(EXEMPLE, 12), demiCoup: 12, joue: 'c4e2', acceptes: ['d1e2'], sorte: 'mat-permis', valeur: 1 },
+      { fen: avantCoup(EXEMPLE, 12), demiCoup: 12, joue: 'c4e2', acceptes: ['d1e2'], sorte: 'mat-permis', valeur: 1, rang: 300 },
     ]);
     // La confirmation porte sur tous les coups légaux.
     const legaux = new Chess(avantCoup(EXEMPLE, 8)).moves().length;
@@ -115,6 +115,12 @@ describe('analyserPartie', () => {
     };
     const r = await analyserPartie(partie(LONGUE, { repris: [{ fen, coup: 'g2g4' }] }), { ...moteur(t), ...toujours });
     expect(r).toEqual([{ fen, demiCoup: 2, joue: 'g2g4', acceptes: ['h2h3'], sorte: 'perte', valeur: 600, repris: true }]);
+  });
+
+  it('une répétition que personne n’a réclamée ne compte pas pour nulle', async () => {
+    const coups = 'g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8 e2e4 e7e5';
+    const gagnant = moteur({ [avantCoup(coups, 7)]: l(['f6g8', 900]) });
+    expect(await analyserPartie(partie(coups, { camp: 'b', issue: 'victoire' }), { ...gagnant, analyser: async (fen: string, _p: number, n?: number) => (fen.split(' ')[1] === 'b' ? l(['f6g8', 900]) : l(['g1f3', -900])).slice(0, n), ...toujours })).toEqual([]);
   });
 
   it('aucune erreur nette : liste vide', async () => {

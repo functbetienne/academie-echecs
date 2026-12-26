@@ -20,7 +20,10 @@ const MAT_COURT = 3;
 const TOLERANCE = 50;
 const THEMES_SURS: Theme[] = ['mat', 'fourchette', 'clouage', 'decouverte', 'promotion'];
 
-const deUci = (uci: string) => ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+/** Ce que l'analyse demande à une partie : contre Stockfish, ou jouée ailleurs. */
+export type PartieRevue = Pick<PartieJouee, 'camp' | 'coups' | 'issue' | 'repris' | 'moments'>;
+
+export const deUci = (uci: string) => ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
 const plafonner = (v: number) => Math.max(-PLAFOND, Math.min(PLAFOND, v));
 
 /** Ce qu'un coup a changé, du point de vue de l'élève ; null si ce n'est pas un moment clé. */
@@ -62,19 +65,22 @@ interface Candidat {
 }
 
 /** Tous les coups de l'élève, joués puis repris compris. */
-function coupsDeLEleve(p: PartieJouee): Candidat[] {
-  const finale = (jeu: Chess) => (jeu.isCheckmate() ? 9999 : jeu.isDraw() ? 0 : undefined);
+function coupsDeLEleve(p: PartieRevue): Candidat[] {
+  // Dans une vraie partie, une répétition que personne n'a réclamée n'arrête rien : seule une partie nulle finit ainsi.
+  const nulle = !p.issue || p.issue === 'nulle';
+  const finale = (jeu: Chess, dernier = true) => (jeu.isCheckmate() ? 9999 : dernier && nulle && jeu.isDraw() ? 0 : undefined);
   const r: Candidat[] = [];
   const jeu = new Chess();
-  p.coups.split(' ').filter(Boolean).forEach((joue, demiCoup) => {
+  const coups = p.coups.split(' ').filter(Boolean);
+  coups.forEach((joue, demiCoup) => {
     const fen = jeu.fen();
     const eleve = jeu.turn() === p.camp;
     jeu.move(deUci(joue));
-    if (eleve) r.push({ fen, demiCoup, joue, fenApres: jeu.fen(), finale: finale(jeu) });
+    if (eleve) r.push({ fen, demiCoup, joue, fenApres: jeu.fen(), finale: finale(jeu, demiCoup === coups.length - 1) });
   });
   // Nulle amenée par la réponse de Stockfish (répétition, cinquante coups) : le moteur, qui ne voit qu'une position,
   // l'ignore. Elle compte pour le dernier coup de l'élève.
-  if (r.length && jeu.turn() === p.camp && jeu.isDraw()) r[r.length - 1].finale = 0;
+  if (r.length && jeu.turn() === p.camp && nulle && jeu.isDraw()) r[r.length - 1].finale = 0;
   for (const { fen, coup } of p.repris ?? []) {
     const j = new Chess(fen);
     const demiCoup = 2 * (j.moveNumber() - 1) + (j.turn() === 'w' ? 0 : 1);
@@ -89,7 +95,7 @@ function coupsDeLEleve(p: PartieJouee): Candidat[] {
  * confirmés en analysant tous les coups légaux de leur position. `null` si `continuer()` devient faux en route.
  */
 export async function analyserPartie(
-  p: PartieJouee,
+  p: PartieRevue,
   o: {
     analyser: (fen: string, profondeur: number, nombre?: number) => Promise<LigneMoteur[]>;
     continuer: () => boolean;
@@ -144,7 +150,7 @@ export async function analyserPartie(
     const k = joue === undefined ? null : classer(Math.max(...lignes.map((l) => l.valeur)), joue);
     const acceptes = coupsAcceptes(lignes).filter((u) => u !== c.joue);
     if (!k || !acceptes.length) continue;
-    moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes, sorte: k.sorte, valeur: k.valeur, ...(c.repris && { repris: true }) });
+    moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes, sorte: k.sorte, valeur: k.valeur, ...(k.sorte !== 'perte' && { rang: k.rang }), ...(c.repris && { repris: true }) });
   }
   return moments.sort((a, b) => a.demiCoup - b.demiCoup);
 }
@@ -156,7 +162,7 @@ export function texteCout(m: Moment): string {
 }
 
 /** Les trois demi-coups joués ensuite ; vide pour un coup repris ou le dernier de la partie. */
-export function texteSuite(p: PartieJouee, m: Moment): string {
+export function texteSuite(p: Pick<PartieJouee, 'coups'>, m: Moment): string {
   if (m.repris) return '';
   const coups = p.coups.split(' ');
   const jeu = new Chess(rejouer({ coups: coups.slice(0, m.demiCoup + 1).join(' ') }).fen());

@@ -25,6 +25,9 @@ import { afficherPresentation } from './presentation/vue-presentation';
 import { afficherLicences } from './licences/vue-licences';
 import { afficherConfidentialite } from './licences/vue-confidentialite';
 import { afficherJouer } from './jeu/vue-jouer';
+import type { Cible } from './parties/conseil';
+import { invitation } from './parties/invitation';
+import { afficherParties, libelleTheme } from './parties/vue-parties';
 import { CLE_NIVEAU } from './jeu/vue-partie';
 import { NOMS_THEMES } from './contenu/themes';
 import { libelleProchaine, suiteApres } from './parcours/parcours';
@@ -117,6 +120,19 @@ async function demarrer(identite: Identite | null) {
     if (!module || etatModule(catalogue, progression, id) === 'verrouille') return null;
     const etape: IdEtape = etatEtape(catalogue, progression, id, 'theorie') === 'verrouille' ? module.etapes[0].id : 'theorie';
     return { titre: module.titre, hash: versHash({ vue: 'etape', moduleId: id, etape }) };
+  };
+
+  /** Le travail où mène le conseil d'une vraie partie ; null s'il n'est pas encore ouvert. */
+  const travailDuConseil = (cible: Cible) => {
+    if (!cible) return null;
+    if ('revision' in cible)
+      return exercicesARevoir(catalogue, progression, new Date()).length ? { libelle: 'Ouvrir ma Révision →', ouvrir: () => aller({ vue: 'revision' }) } : null;
+    if ('theme' in cible)
+      return serieRetravail(catalogue, progression, cible, new Date()).length
+        ? { libelle: libelleTheme(cible.theme), ouvrir: () => aller({ vue: 'retravail', cible }) }
+        : null;
+    const lecon = cible.modules.map(leconDuPlan).find((l) => l !== null);
+    return lecon ? { libelle: `Relire : ${lecon.titre.replace(/'/g, '’')} →`, ouvrir: () => aller(analyserRoute(lecon.hash)) } : null;
   };
 
   const envoiRetours = creerEnvoiRetours({ fetch: reseau, cache: window.localStorage });
@@ -315,6 +331,21 @@ async function demarrer(identite: Identite | null) {
       return;
     }
 
+    if (route.vue === 'parties') {
+      nettoyer = afficherParties(racine, {
+        progression: () => progression,
+        enregistrer,
+        partie: route.partie,
+        surPartie: (partie) => history.replaceState(null, '', versHash({ vue: 'parties', partie })),
+        surQuitter: () => aller({ vue: 'carte' }),
+        ouvertures: () =>
+          catalogue.niveaux.flatMap((n) => n.modules).filter((m) => m.repertoire && etatModule(catalogue, progression, m.id) !== 'verrouille'),
+        travail: travailDuConseil,
+        surEchiquier,
+      });
+      return;
+    }
+
     if (route.vue === 'aveugle') {
       nettoyer = afficherAveugle(racine, catalogue, { surQuitter: () => aller({ vue: 'carte' }) });
       return;
@@ -370,6 +401,7 @@ async function demarrer(identite: Identite | null) {
         surQuitter: () => aller({ vue: 'niveau', niveau: niveau.numero }),
         retour: `Niveau ${niveau.numero}`,
         surSuivante: () => allerSuivante(niveau.numero),
+        ...(niveau.numero >= 1 && { apresReussite: () => invitation('Et maintenant, va jouer', () => aller({ vue: 'parties' })) }),
         surExercice,
         surSignaler: retours.ouvrir,
         surEchiquier,

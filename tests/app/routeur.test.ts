@@ -40,6 +40,12 @@ describe('analyserRoute', () => {
     expect(versHash({ vue: 'revision' })).toBe('#/revision');
   });
 
+  it('mes vraies parties', () => {
+    for (const h of ['#/parties', '#/parties/0a1b2c3d4e5']) expect(versHash(analyserRoute(h))).toBe(h);
+    expect(analyserRoute('#/parties/../x')).toEqual({ vue: 'carte' });
+    expect(analyserRoute('#/parties/A%20B')).toEqual({ vue: 'carte' });
+  });
+
   it('bilan et retravail', () => {
     expect(analyserRoute('#/bilan')).toEqual({ vue: 'bilan' });
     expect(analyserRoute('#/aveugle')).toEqual({ vue: 'aveugle' });

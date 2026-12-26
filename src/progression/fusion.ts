@@ -1,4 +1,5 @@
 import { fusionnerErreurs, fusionnerParties } from './parties';
+import { fusionnerVraies, sansRetirees } from './vraies-parties';
 import type { Progression, Resultat, ResultatExercice } from './types';
 
 function fusionnerResultat(a: Resultat | undefined, b: Resultat | undefined): Resultat {
@@ -59,7 +60,8 @@ export function fusionner(a: Progression, b: Progression): Progression {
   const vues = [a.presentationVue, b.presentationVue].filter((d): d is string => !!d).sort();
   if (vues.length) r.presentationVue = vues[0];
   if (a.parties || b.parties) r.parties = fusionnerParties(a.parties, b.parties);
+  if (a.vraiesParties || b.vraiesParties) r.vraiesParties = fusionnerVraies(a.vraiesParties, b.vraiesParties);
   // Après les exercices : la limite dépend de ce qui est acquis dans les résultats réunis.
-  if (a.erreurs || b.erreurs) r.erreurs = fusionnerErreurs(a.erreurs, b.erreurs, r.exercices ?? {});
+  if (a.erreurs || b.erreurs) r.erreurs = fusionnerErreurs(sansRetirees(a.erreurs, r), sansRetirees(b.erreurs, r), r.exercices ?? {});
   return r;
 }

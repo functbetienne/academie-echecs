@@ -57,7 +57,9 @@ def _fusionner_resultat(a, b):
 
 
 PARTIES_MAX = 20
-ERREURS_MAX = 30
+ERREURS_MAX = 60
+VRAIES_MAX = 50
+RETIREES_MAX = 100
 PALIER_ACQUIS = 3
 
 
@@ -99,6 +101,39 @@ def _erreur_propre(e):
     return e if _textes(e, "id", "fen", "joue", "cree") and _acceptes_valides(e.get("acceptes")) else None
 
 
+def _vraie_propre(p):
+    """Partie rapportée, sans ses moments abîmés, ou None si elle est illisible. Comme vraies-parties.ts."""
+    if not (_textes(p, "id", "date", "cree", "maj", "coups") and p.get("camp") in ("w", "b")
+            and p.get("issue") in ("victoire", "defaite", "nulle")):
+        return None
+    p = dict(p)
+    if not (isinstance(p.get("moments"), list) and all(_moment_valide(m) for m in p["moments"])):
+        p.pop("moments", None)
+    if not _nombre(p.get("bascule")):
+        p.pop("bascule", None)
+    if p.get("retiree") is not True:
+        p.pop("retiree", None)
+    return p
+
+
+def _ranger_vraies(parties):
+    """Les 50 dernières rapportées, par date de partie, puis les marques de retrait. Comme vraies-parties.ts."""
+    recentes = lambda l, cle, n: sorted(l, key=lambda p: (p[cle], p["id"]), reverse=True)[:n]
+    gardees = recentes([p for p in parties if not p.get("retiree")], "cree", VRAIES_MAX)
+    return (sorted(gardees, key=lambda p: (p["date"], p["cree"], p["id"]), reverse=True)
+            + recentes([p for p in parties if p.get("retiree")], "maj", RETIREES_MAX))
+
+
+def _sans_retirees(erreurs, doc):
+    """Sans les erreurs des parties retirées, sauf si la même position vient d'une autre partie. Comme vraies-parties.ts."""
+    vraies = doc.get("vraiesParties") or []
+    retirees = {p["id"] for p in vraies if p.get("retiree")}
+    position = lambda fen: fen.split(" ")[:4]
+    ailleurs = [position(m["fen"]) for p in vraies + (doc.get("parties") or []) for m in p.get("moments") or []]
+    return [e for e in erreurs if not (e["id"].startswith("vraie/") and e["id"].split("/")[1] in retirees
+                                       and position(e["fen"]) not in ailleurs)]
+
+
 def _elements(doc, cle, propre):
     """Éléments bien formés d'une liste de la progression, ou None si le champ est absent."""
     liste = doc.get(cle)
@@ -119,7 +154,7 @@ def _ranger_parties(parties):
 
 
 def _ranger_erreurs(erreurs, exercices):
-    """30 erreurs au plus : les acquises les plus anciennes partent, sinon les plus récentes n'entrent pas."""
+    """60 erreurs au plus : les acquises les plus anciennes partent, sinon les plus récentes n'entrent pas."""
     triees = sorted(erreurs, key=lambda e: (str(e.get("cree", "")), e["id"]))
     en_trop = len(triees) - ERREURS_MAX
     if en_trop <= 0:
@@ -201,11 +236,19 @@ def fusionner(ancien, nouveau):
             if p["id"] not in par_id or cle(p) > cle(par_id[p["id"]]):
                 par_id[p["id"]] = p
         resultat["parties"] = _ranger_parties(list(par_id.values()))
+    a, n = _elements(ancien, "vraiesParties", _vraie_propre), _elements(nouveau, "vraiesParties", _vraie_propre)
+    if a is not None or n is not None:
+        cle = lambda p: (p["maj"], bool(p.get("retiree")), len(p.get("moments") or []))
+        par_id = {}
+        for p in (a or []) + (n or []):
+            if p["id"] not in par_id or cle(p) > cle(par_id[p["id"]]):
+                par_id[p["id"]] = p
+        resultat["vraiesParties"] = _ranger_vraies(list(par_id.values()))
     # Erreurs : union, puis limite selon les résultats déjà réunis.
     a, n = _elements(ancien, "erreurs", _erreur_propre), _elements(nouveau, "erreurs", _erreur_propre)
     if a is not None or n is not None:
         par_id = {e["id"]: e for e in (a or []) + (n or [])}
-        resultat["erreurs"] = _ranger_erreurs(list(par_id.values()), resultat.get("exercices") or {})
+        resultat["erreurs"] = _ranger_erreurs(_sans_retirees(par_id.values(), resultat), resultat.get("exercices") or {})
     if "majLe" in ancien or "majLe" in nouveau:
         resultat["majLe"] = max(str(ancien.get("majLe", "")), str(nouveau.get("majLe", "")))
     return resultat

@@ -222,9 +222,8 @@ describe('contenu réel', () => {
 
   describe('« Que jouerais-tu ? »', () => {
     const plans = catalogue.niveaux.flatMap((n) => n.plans ?? []);
-    it('cinq positions au moins, une seule par module', () => {
-      expect(plans.length).toBeGreaterThanOrEqual(5);
-      expect(new Set(plans.map((b) => b.moduleId)).size).toBe(plans.length);
+    it('une position par module du niveau 3', () => {
+      expect(plans.map((b) => b.moduleId).sort()).toEqual([...ATTENDUS[3]].sort());
     });
     it('des positions jamais montrées ailleurs', () => {
       const vues = new Set(

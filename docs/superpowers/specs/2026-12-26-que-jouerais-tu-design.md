@@ -13,7 +13,7 @@ Au niveau 3, la consigne nomme l'idée du coup. L'élève apprend à exécuter u
   - Le coup coûte plus de 0,60 pion, ou le plan ne convient pas : nouvel essai, position à revoir.
 - D'abord les positions jamais faites (modules terminés en premier), puis les ratées, puis les plus proches de leur échéance.
 - Réussites et échecs entrent dans la Révision, avec les paliers existants. Le format de sauvegarde ne change pas.
-- Positions nouvelles, une par module du niveau 3. **Essai : 5 positions ; les 21 autres seulement après l'accord de l'utilisateur.**
+- Positions nouvelles, une par module du niveau 3. Essai avec 5 positions, puis les 21 autres après l'accord de l'utilisateur (26 en tout, le 2026-12-26).
 
 ## Vérification
 Stockfish évalue tous les coups légaux (profondeur 16), à la construction. Un plan bon ou jouable : chaque coup à 0,60 pion au plus du meilleur ; au moins un coup du bon plan à 0,30 au plus. Un plan « non » : chaque coup cité coûte plus de 0,60. Un plan valable ne peut donc pas être refusé par erreur de jugement.

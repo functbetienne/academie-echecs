@@ -39,6 +39,7 @@ export function decrireOu(c: Catalogue, r: Route): string {
   if (r.vue === 'examen') return `Niveau ${r.niveau} › Examen`;
   if (r.vue === 'entrainement') return 'Entraînement aux cases';
   if (r.vue === 'revision') return 'Révision';
+  if (r.vue === 'plans') return 'Que jouerais-tu ?';
   if (r.vue === 'bilan') return 'Bilan';
   if (r.vue === 'aveugle') return 'À l’aveugle';
   if (r.vue === 'jouer') return 'Jouer';

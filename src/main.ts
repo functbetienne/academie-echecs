@@ -13,6 +13,7 @@ import { afficherEntrainement } from './exercices/vue-entrainement';
 import { exercicesARevoir, exercicesSupplementaires } from './revision/revision';
 import { serieRetravail } from './bilan/bilan';
 import { afficherBilan } from './bilan/vue-bilan';
+import { serieDePlans } from './plans/plans';
 import { afficherAveugle } from './aveugle/vue-aveugle';
 import { afficherRepertoire } from './repertoire/vue-repertoire';
 import { afficherApparence, appliquerApparence } from './apparence/vue-apparence';
@@ -110,6 +111,14 @@ async function demarrer(identite: Identite | null) {
 
   const surExercice = (id: string, reussi: boolean) => enregistrer(enregistrerExercice(progression, id, reussi, new Date()));
 
+  /** Théorie du module si elle est ouverte, sinon sa première étape. */
+  const leconDuPlan = (id: string) => {
+    const module = trouverModule(id)?.module;
+    if (!module || etatModule(catalogue, progression, id) === 'verrouille') return null;
+    const etape: IdEtape = etatEtape(catalogue, progression, id, 'theorie') === 'verrouille' ? module.etapes[0].id : 'theorie';
+    return { titre: module.titre, hash: versHash({ vue: 'etape', moduleId: id, etape }) };
+  };
+
   const envoiRetours = creerEnvoiRetours({ fetch: reseau, cache: window.localStorage });
   void envoiRetours.renvoyerEnAttente();
   let fenAffichee: (() => string) | null = null;
@@ -184,6 +193,27 @@ async function demarrer(identite: Identite | null) {
         surExercice,
         surSignaler: retours.ouvrir,
         surEchiquier,
+        leconDuPlan,
+      });
+      return;
+    }
+
+    if (route.vue === 'plans') {
+      const blocs = serieDePlans(catalogue, progression, new Date(), melanger);
+      if (!blocs.length) return rediriger({ vue: 'carte' });
+      document.title = 'Que jouerais-tu ?';
+      nettoyer = afficherSequence(racine, {
+        titre: 'Que jouerais-tu ?',
+        filAriane: 'Que jouerais-tu ?',
+        blocs,
+        mode: 'plans',
+        surTermine: () => {},
+        surQuitter: () => aller({ vue: 'carte' }),
+        surSuivante: () => afficher(),
+        surExercice,
+        surSignaler: retours.ouvrir,
+        surEchiquier,
+        leconDuPlan,
       });
       return;
     }

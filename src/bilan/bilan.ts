@@ -13,10 +13,11 @@ export interface Stat {
   faits: number;
   reussis: number;
 }
-export type TypeExercice = 'qcm' | 'coup' | 'ouverture' | 'reperage';
+export type TypeExercice = 'qcm' | 'coup' | 'plan' | 'ouverture' | 'reperage';
 export const NOMS_TYPES: Record<TypeExercice, string> = {
   qcm: 'Questions',
   coup: 'Trouver le coup',
+  plan: 'Trouver un plan',
   ouverture: 'Lignes d’ouverture',
   reperage: 'Repérer les cases',
 };
@@ -33,6 +34,7 @@ const THEMES_HORS_BILAN: Theme[] = ['ouverture', 'autre'];
 function typeDe(b: BlocExercice): TypeExercice {
   if (b.type === 'qcm') return 'qcm';
   if (b.type === 'reperage') return 'reperage';
+  if (b.type === 'plan') return 'plan';
   return b.moteur === 'ouverture' ? 'ouverture' : 'coup';
 }
 

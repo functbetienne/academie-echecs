@@ -1,5 +1,5 @@
 import { retourVers } from '../parcours/parcours';
-import type { Bloc, ExerciceCoup, Position, Qcm, Reperage } from '../contenu/types';
+import type { Bloc, BlocExercice, BlocPlan, ExerciceCoup, Position, Qcm, Reperage } from '../contenu/types';
 import { estExercice } from '../contenu/types';
 import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/echiquier';
 import { evaluerCoup } from '../exercices/coup';
@@ -15,11 +15,12 @@ import { attendreMs, clicRevoir, reprise } from './animation';
 import { cheminDuPassage, fenAu } from './pas-a-pas';
 import { delaiCoup, glissement, vitesseCourante } from './vitesse';
 import { creerBande } from './bande-coups';
+import { creerVuePlan, type VuePlan } from '../plans/vue-plan';
 
 type Ligne = Extract<Bloc, { type: 'ligne' }>;
 type Texte = Extract<Bloc, { type: 'texte' }>;
 
-export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel' | 'revision' | 'positionnement';
+export type ModeSequence = 'etape' | 'evaluation' | 'examen' | 'bonus' | 'rappel' | 'revision' | 'positionnement' | 'plans';
 
 export interface OptionsSequence {
   titre: string;
@@ -37,6 +38,8 @@ export interface OptionsSequence {
   surBonus?: () => void;
   /** Appelé une fois par exercice résolu : réussi du premier coup, sans indice ? */
   surExercice?: (idExercice: string, reussi: boolean) => void;
+  /** Leçon liée à une position de plan, montrée après la réponse. */
+  leconDuPlan?: (moduleId: string) => { titre: string; hash: string } | null;
   /** Si fourni, un bouton « Passer » dans l'en-tête (rappel). */
   surPasser?: () => void;
   /** Si fourni, un petit bouton « Signaler ce passage » sur chaque bloc. */
@@ -122,6 +125,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     rappel: 'Rappel du module précédent',
     revision: 'Les exercices à reprendre, tous modules confondus',
     positionnement: 'Test de positionnement — du premier coup, sans indice',
+    plans: 'Trouve un plan, puis le coup qui le lance. Aucun indice.',
   }[opts.mode];
   texte.append(titre, sousTitre);
 
@@ -178,7 +182,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   };
 
   const resoudre = (i: number) => {
-    const b = opts.blocs[i] as Qcm | ExerciceCoup | Reperage;
+    const b = opts.blocs[i] as BlocExercice;
     const etatResolu = etats.get(b.id)!;
     if (!etatResolu.resolu) opts.surExercice?.(b.id, etatResolu.reussi);
     etatResolu.resolu = true;
@@ -190,7 +194,12 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       void elements[i].offsetWidth; // relance l'animation
       elements[i].classList.add('bloc-accepte');
     }
-    // Avance la lecture jusqu'au bloc suivant qui porte une position ou un exercice.
+    // Après un plan, l'élève lit les explications : c'est lui qui continue.
+    if (b.type !== 'plan') avancer(i);
+  };
+
+  /** Avance la lecture jusqu'au bloc suivant qui porte une position ou un exercice. */
+  const avancer = (i: number) => {
     const suivant = opts.blocs.findIndex((_, j) => j > i && activable(j));
     const moi = jeton;
     setTimeout(() => {
@@ -220,7 +229,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     bouton.setAttribute('aria-label', 'Signaler ce passage');
     bouton.addEventListener('click', (ev) => {
       ev.stopPropagation();
-      const fenBloc = b.type === 'exercice-coup' || b.type === 'ligne' ? b.fen : b.type === 'texte' || b.type === 'qcm' ? b.position?.fen : undefined;
+      const fenBloc = b.type === 'exercice-coup' || b.type === 'ligne' || b.type === 'plan' ? b.fen : b.type === 'texte' || b.type === 'qcm' ? b.position?.fen : undefined;
       let exercice: string | undefined;
       if (estExercice(b)) {
         const etat = etats.get(b.id)!;
@@ -582,6 +591,26 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     resoudre(i);
   }
 
+  // ——— Plans ———
+  const vuesPlan = new Map<number, VuePlan>();
+  const lancerPlan = (i: number) => {
+    const moi = ++jeton;
+    void vuesPlan.get(i)!.lancer(() => detruite || moi !== jeton);
+  };
+  const rendrePlan = (b: BlocPlan, i: number) => {
+    const vue = creerVuePlan(b, {
+      echiquier,
+      legende,
+      reprendre: () => (actif === i ? lancerPlan(i) : activer(i)),
+      surFaute: () => (etats.get(b.id)!.reussi = false),
+      surResolu: () => resoudre(i),
+      surSuivant: () => avancer(i),
+      lecon: opts.leconDuPlan?.(b.moduleId) ?? null,
+    });
+    vuesPlan.set(i, vue);
+    return vue.element;
+  };
+
   // ——— Repérage ———
   let serie: { arreter: () => void } | null = null;
   let indexSerie = -1;
@@ -667,6 +696,10 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       void lancerCoup(b, i);
       return;
     }
+    if (b.type === 'plan') {
+      lancerPlan(i);
+      return;
+    }
     jeton++;
     if (b.type === 'ligne') {
       montrerDemiCoup(b, i, demiCoups.get(i) ?? 0);
@@ -690,7 +723,9 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
             ? rendreLigne(b, i)
             : b.type === 'reperage'
               ? rendreReperage(b, i)
-              : rendreCoup(b, i);
+              : b.type === 'plan'
+                ? rendrePlan(b, i)
+                : rendreCoup(b, i);
     e.dataset.index = String(i);
     if (opts.surSignaler) ajouterSignalement(e, b, i);
     elements.push(e);
@@ -743,6 +778,9 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     } else if (opts.mode === 'revision') {
       fin.append(el('h2', '', 'Révision terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
       if (opts.surSuivante) bouton('Nouvelle révision', opts.surSuivante, true);
+    } else if (opts.mode === 'plans') {
+      fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
+      if (opts.surSuivante) bouton('Nouvelle série', opts.surSuivante, true);
     } else if (opts.mode === 'positionnement') {
       fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
       if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);

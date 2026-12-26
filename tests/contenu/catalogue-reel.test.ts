@@ -2,7 +2,9 @@
  * Couverture du vrai contenu (plan 3) : structure et volume minimal de chaque module.
  * Chaque nouveau module est d'abord ajouté à ATTENDUS (le test échoue), puis rédigé.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { appliquerCouts } from '../../scripts/moteur/plans';
 import { construire } from '../../scripts/contenu/construire';
 import { estExercice, ORDRE_ETAPES, type Bloc } from '../../src/contenu/types';
 
@@ -216,5 +218,30 @@ describe('contenu réel', () => {
         if (r.total >= 6) expect(r.trahis / r.total, `${m.id} : ${r.trahis}/${r.total}`).toBeLessThanOrEqual(0.5);
       }
     }
+  });
+
+  describe('« Que jouerais-tu ? »', () => {
+    const plans = catalogue.niveaux.flatMap((n) => n.plans ?? []);
+    it('une position par module du niveau 3', () => {
+      expect(plans.map((b) => b.moduleId).sort()).toEqual([...ATTENDUS[3]].sort());
+    });
+    it('des positions jamais montrées ailleurs', () => {
+      const vues = new Set(
+        catalogue.niveaux.flatMap((n) => [...n.modules.flatMap((m) => [...tousLesBlocs(m), ...m.aRetenir]), ...(n.examen?.blocs ?? [])]).flatMap((b) => fens([b])).map(cle),
+      );
+      expect(plans.filter((b) => vues.has(cle(b.fen))).map((b) => b.id)).toEqual([]);
+    });
+    it('le bon plan n’est pas trahi par sa longueur', () => {
+      const seul = (plus: (a: number, b: number) => boolean) =>
+        plans.filter((b) => {
+          const bon = Math.max(...b.plans.filter((p) => p.valeur === 'bon').map((p) => longueur(p.html)));
+          return b.plans.every((p) => p.valeur === 'bon' || plus(bon, longueur(p.html)));
+        }).length / plans.length;
+      expect(seul((a, b) => a > b)).toBeLessThanOrEqual(0.4);
+      expect(seul((a, b) => a < b)).toBeLessThanOrEqual(0.4);
+    });
+    it('le coût de chaque coup est dans le cache des analyses', () => {
+      expect(appliquerCouts(catalogue, JSON.parse(readFileSync('contenu/verifications.json', 'utf8')))).toEqual([]);
+    });
   });
 });

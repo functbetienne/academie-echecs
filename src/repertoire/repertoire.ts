@@ -42,7 +42,7 @@ export function ligneDe(m: Module): Ligne | null {
 export interface Proposee {
   module: Module;
   marquee: boolean;
-  /** Jamais récitée, ou arrivée à échéance. */
+  /** À revoir : déjà récitée, et arrivée à échéance. */
   due: boolean;
 }
 
@@ -59,18 +59,18 @@ export function ouverturesProposees(c: Catalogue, p: Progression, maintenant: Da
   return c.niveaux
     .flatMap((n) => n.modules)
     .filter((m) => m.repertoire && ligneDe(m) && etatModule(c, p, m.id) !== 'verrouille')
-    .map((module) => ({ module, marquee: marques.has(module.id), due: cle(module) <= maintenant.getTime() }))
+    .map((module) => ({ module, marquee: marques.has(module.id), due: Number.isFinite(cle(module)) && cle(module) <= maintenant.getTime() }))
     .sort((a, b) => Number(b.marquee) - Number(a.marquee) || cle(a.module) - cle(b.module));
 }
 
 /**
- * Combien annoncer « à revoir » sur l'accueil : avec un répertoire ★, ses ouvertures dues ; sinon,
- * celles déjà récitées et dues. Une ouverture jamais apprise n'est pas à revoir.
+ * Combien annoncer « à revoir » sur l'accueil : avec un répertoire ★, ses ouvertures dues ; sinon, toutes
+ * les dues.
  */
 export function ouverturesARevoir(c: Catalogue, p: Progression, maintenant: Date): number {
   const proposees = ouverturesProposees(c, p, maintenant);
   const avecRepertoire = proposees.some((x) => x.marquee);
-  return proposees.filter((x) => x.due && (avecRepertoire ? x.marquee : !!p.exercices?.[idRepertoire(x.module.id)])).length;
+  return proposees.filter((x) => x.due && (!avecRepertoire || x.marquee)).length;
 }
 
 /** Écart à la ligne : `ligne` et `eleve` sont les évaluations après chacun des deux coups, du point de vue de l'élève. */

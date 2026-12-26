@@ -1,7 +1,12 @@
 import { Chess } from 'chess.js';
 import { creerEchiquier, type Orientation } from '../echiquier/echiquier';
+import type { ObjectifTheme } from '../contenu/types';
+import { atteint, bilanTheme, COUPS_PAR_THEME, themeFini } from '../plans/theme';
 import { creerAdversaire, NIVEAUX, type Adversaire } from './adversaire';
-import { issuePartie, notationPartie } from './partie';
+import { issuePartie, notationPartie, type Issue } from './partie';
+
+/** Évaluation du départ et de l'arrivée d'une partie à thème : environ une seconde. */
+const PROFONDEUR_BILAN = 12;
 
 export const CLE_NIVEAU = 'academie-niveau-adversaire';
 
@@ -22,8 +27,9 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe = '', texte = 
 /**
  * Fenêtre « Continuer contre Stockfish » : l'élève reprend la position finale d'une ligne,
  * avec le camp de l'orientation, contre le moteur au niveau choisi (mémorisé d'une fois sur l'autre).
+ * Avec un `theme` (« Joue ce plan »), la partie dure dix coups au plus, sans reprise, et finit par un bilan.
  */
-export function ouvrirPartie(fenDepart: string, orientation: Orientation): void {
+export function ouvrirPartie(fenDepart: string, orientation: Orientation, theme?: ObjectifTheme): void {
   const camp = orientation === 'white' ? 'w' : 'b';
   const retourFocus = document.activeElement as HTMLElement | null;
 
@@ -32,7 +38,7 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation): void 
   boite.setAttribute('role', 'dialog');
   boite.setAttribute('aria-modal', 'true');
   boite.setAttribute('aria-labelledby', 'partie-titre');
-  const titre = el('h2', '', 'Continuer contre Stockfish');
+  const titre = el('h2', '', theme ? 'Joue ce plan' : 'Continuer contre Stockfish');
   titre.id = 'partie-titre';
   const fermer = el('button', 'bouton bouton-discret partie-fermer', '✕');
   fermer.type = 'button';
@@ -56,6 +62,12 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation): void 
     'partie-aide',
     `Tu as les ${camp === 'w' ? 'Blancs' : 'Noirs'}. Joue la suite comme dans une vraie partie : le développement, le roque, le centre.`,
   );
+  if (theme) {
+    consigne.className = 'partie-objectif';
+    consigne.innerHTML = `<strong>Objectif :</strong> ${theme.html}`;
+  }
+  const compteur = el('p', 'partie-aide');
+  compteur.hidden = !theme;
   const statut = el('p', 'partie-statut');
   statut.setAttribute('aria-live', 'polite');
   const coups = el('p', 'partie-coups');
@@ -64,8 +76,8 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation): void 
   reprendre.type = 'button';
   const recommencer = el('button', 'bouton', 'Recommencer');
   recommencer.type = 'button';
-  actions.append(reprendre, recommencer);
-  cote.append(etiquette, consigne, statut, coups, actions);
+  actions.append(...(theme ? [] : [reprendre]), recommencer);
+  cote.append(etiquette, consigne, compteur, statut, coups, actions);
 
   const corps = el('div', 'partie-corps');
   corps.append(zoneEchiquier, cote);
@@ -79,15 +91,48 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation): void 
   // Toute boucle lancée avant un « reprendre », « recommencer » ou « fermer » s'arrête d'elle-même.
   let generation = 0;
 
+  const coupsEleve = () => jeu.history({ verbose: true }).filter((c) => c.color === camp).length;
   const majAffichage = () => {
     coups.textContent = notationPartie(jeu);
-    reprendre.disabled = !jeu.history({ verbose: true }).some((c) => c.color === camp);
+    const miens = coupsEleve();
+    reprendre.disabled = !miens;
+    if (theme) compteur.textContent = `Tu as les ${camp === 'w' ? 'Blancs' : 'Noirs'}. Coup ${Math.min(miens + 1, COUPS_PAR_THEME)} sur ${COUPS_PAR_THEME}.`;
   };
+
+  // Le départ n'est évalué qu'une fois par fenêtre ; une panne du moteur n'empêche pas de juger l'objectif.
+  let depart: number | null = null;
+  const evaluer = async (fen: string): Promise<number | null> => {
+    try {
+      adversaire ??= creerAdversaire();
+      const v = await adversaire.evaluer(fen, PROFONDEUR_BILAN);
+      return fen.split(' ')[1] === camp ? v : -v;
+    } catch {
+      adversaire?.terminer();
+      adversaire = null;
+      return null;
+    }
+  };
+  async function conclureTheme(t: ObjectifTheme, moi: number, issue: Issue | null) {
+    statut.textContent = 'Stockfish relit la partie…';
+    const fen = jeu.fen();
+    if (depart === null) {
+      const v = await evaluer(fenDepart);
+      if (moi !== generation) return;
+      depart = v;
+    }
+    const finale = { victoire: 10_000, nulle: 0, defaite: -10_000 };
+    const arrivee = issue ? finale[issue.type] : await evaluer(fen);
+    if (moi !== generation) return;
+    const b = bilanTheme({ atteint: atteint(fen, camp, t.but), coups: coupsEleve(), depart, arrivee });
+    compteur.textContent = 'Partie terminée.';
+    statut.replaceChildren(...[issue?.texte, b.objectif, b.position].filter((x) => x).map((x) => el('span', 'partie-bilan', x)), el('span', 'partie-conseil', b.conseil));
+  }
 
   async function boucle(moi: number) {
     while (moi === generation) {
       majAffichage();
       const issue = issuePartie(jeu, camp);
+      if (theme && (issue || (jeu.turn() === camp && themeFini(jeu.fen(), camp, theme.but, coupsEleve())))) return conclureTheme(theme, moi, issue);
       if (issue) {
         statut.textContent = issue.texte;
         statut.dataset.issue = issue.type;

@@ -115,6 +115,12 @@ export interface PlanPropose {
   coups: string[];
   pourquoiHtml: string;
 }
+/** But vérifiable sur l'échiquier : une colonne sans pion à soi, un pion passé, ou une case tenue par une pièce au dixième coup. */
+export type ButTheme = { type: 'sans-pion' | 'passe'; colonnes: string } | { type: 'tenir'; case: string };
+export interface ObjectifTheme {
+  html: string;
+  but: ButTheme;
+}
 /** « Que jouerais-tu ? » : choisir un plan, puis jouer le coup qui le lance. */
 export interface BlocPlan {
   type: 'plan';
@@ -125,6 +131,8 @@ export interface BlocPlan {
   plans: PlanPropose[];
   /** Coût de chaque coup légal, en centipions, par rapport au meilleur (calculé par Stockfish à la construction). */
   couts: Record<string, number>;
+  /** « Joue ce plan » : dix coups contre Stockfish (facultatif). */
+  objectif?: ObjectifTheme;
 }
 
 export type BlocExercice = Extract<Bloc, { type: 'exercice-coup' | 'qcm' | 'reperage' | 'plan' }>;

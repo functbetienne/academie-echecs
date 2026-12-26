@@ -3,6 +3,7 @@ import type { BlocPlan, PlanPropose } from '../contenu/types';
 import type { Echiquier } from '../echiquier/echiquier';
 import { ordreDesChoix } from '../exercices/qcm';
 import { sanFrancais } from '../jeu/analyse';
+import { ouvrirPartie } from '../jeu/vue-partie';
 import { juger, texteCoutCoup } from './plans';
 
 export interface OptionsVuePlan {
@@ -95,6 +96,12 @@ export function creerVuePlan(b: BlocPlan, o: OptionsVuePlan): VuePlan {
     suivant.type = 'button';
     suivant.addEventListener('click', o.surSuivant);
     suite.appendChild(suivant);
+    if (b.objectif) {
+      const jouer = el('button', 'bouton', 'Joue ce plan');
+      jouer.type = 'button';
+      jouer.addEventListener('click', () => ouvrirPartie(b.fen, blancs ? 'white' : 'black', b.objectif));
+      suite.appendChild(jouer);
+    }
     if (o.lecon) {
       const a = el('a', 'bouton');
       a.href = o.lecon.hash;

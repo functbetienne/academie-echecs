@@ -1428,6 +1428,20 @@ kbd {
   color: var(--texte-2);
 }
 
+.partie-objectif {
+  margin: 14px 0 0;
+}
+
+.partie-bilan,
+.partie-conseil {
+  display: block;
+}
+
+.partie-conseil {
+  margin-top: 0.5rem;
+  font-weight: 400;
+}
+
 .partie-statut {
   padding: 10px 14px;
   border-radius: 8px;

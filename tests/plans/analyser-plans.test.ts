@@ -32,6 +32,14 @@ describe('analyse de plans.md', () => {
   const corps = (l: string[]) => source({ corps: l.join('\n') });
   const ok = ['- [bon] A. | e2e4', '> r', '- [jouable] B. | c2c4', '> r', '- [non] C. | g2g4', '> r'];
   const avec = (i: number, l: string) => corps(ok.map((x, k) => (k === i ? l : x)));
+  it('lit un objectif de partie, facultatif', () => {
+    expect(lire(corps(ok))[0].objectif).toBeUndefined();
+    const objectif = (l: string) => lire(corps([...ok, l]))[0].objectif;
+    expect(objectif('= Ouvrir la colonne g ou h. | sans-pion:gh')).toEqual({ html: 'Ouvrir la colonne g ou h.', but: { type: 'sans-pion', colonnes: 'gh' } });
+    expect(objectif('= Créer un pion passé. | passe:abc')!.but).toEqual({ type: 'passe', colonnes: 'abc' });
+    expect(objectif('= Tenir d5. | tenir:d5')!.but).toEqual({ type: 'tenir', case: 'd5' });
+    for (const faux of ['tenir:z9', 'passe:', 'danser:d5', '']) expect(() => objectif(`= Texte. | ${faux}`)).toThrow(/objectif/);
+  });
   it.each([
     ['module inconnu', source({ module: 'm9' }), /module inconnu/],
     ['glossaire dans un choix', source(), /glossaire/],

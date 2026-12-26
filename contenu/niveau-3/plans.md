@@ -5,6 +5,7 @@
 > C’est l’[[attaque de minorité]] : tes deux pions a et b avancent contre trois pions noirs. Après b4-b5 et l’échange en c6, les Noirs gardent en c6 un pion faible, juste en face de ta dame.
 - [jouable] Installer un cavalier au centre, en e5. | f3e5
 > Le cavalier est actif en e5, mais les Noirs peuvent l’échanger avec celui de d7. Tu gardes une bonne position, sans avoir touché au point faible : l’aile dame.
+= Mener l’attaque de minorité : échanger ton pion b. | sans-pion:b
 :::
 
 ::: plan module="n3-avant-poste" fen="2rq1rk1/pp1nbppp/3p4/4p3/4P3/2N1B3/PPP2PPP/R2Q1RK1 w - - 0 14"
@@ -32,6 +33,7 @@
 > Aucun pion blanc ne peut chasser une pièce de d5. Le cavalier y fait un [[blocus]] : le pion d4 ne peut plus avancer, et il reste à défendre. Depuis b4 aussi, un cavalier surveille d5.
 - [non] Prendre tout de suite le pion d4. | c6d4
 > Compte les défenseurs : le cavalier f3, le fou e3 et la dame gardent d4. Tu donnerais un cavalier pour un pion. La faiblesse est réelle, la récolte est prématurée.
+= Bloquer le pion d4 : une de tes pièces doit occuper d5 après ton dixième coup. | tenir:d5
 :::
 
 ::: plan module="n3-roques-opposes" fen="r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10"
@@ -41,6 +43,7 @@
 > Le coup est solide : le roi quitte la diagonale c1-h6 et garde le pion a2. Mais dans cette course, un coup de roi laisse un temps aux Noirs. Il est bon de savoir pourquoi on le donne.
 - [non] Avancer le pion a pour freiner les Noirs à l’aile dame. | a2a4
 > Tu avances un pion devant ton propre roi. Il devient une cible, et les cases autour du roi s’affaiblissent. Dans une course, on n’ouvre pas soi-même la porte de l’arrivée.
+= Ouvrir une colonne vers le roi noir : ton pion g ou ton pion h doit quitter la sienne. | sans-pion:gh
 :::
 
 ::: plan module="n3-elements" fen="2r2rk1/p1pnqppp/2pbbn2/8/8/1PN1PN2/PB2BPPP/2RQ1RK1 w - - 0 14"
@@ -158,6 +161,7 @@
 > Tu as trois pions contre deux à l’aile dame : c’est ta [[majorité de pions]]. En d4, ton roi interdit e5 et c5 au roi noir, et il ouvre la route aux pions. Le pion passé viendra, avec escorte.
 - [non] Avancer les pions de l’aile roi. | h2h4 g2g4
 > À l’aile roi, ce sont les Noirs qui ont un pion de plus : tu joues sur leur terrain. Pendant ce temps, leur roi s’installe en e5, au centre.
+= Créer un pion passé à l’aile dame. | passe:abcd
 :::
 
 ::: plan module="n3-pion-passe" fen="r1bq1rk1/pp1nbppp/5n2/2pPp3/2P5/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 11"
@@ -167,6 +171,7 @@
 > Le pion e5 mérite de l’attention, mais le danger principal est en d5, et aucune pièce ne s’est placée devant lui. Les Blancs jouent Dc2, puis Fd3 : ils tiennent e4, et ton pion e5 se perd s’il avance.
 - [bon] Amener un cavalier devant le pion d5. | f6e8
 > Le pion d5 est passé et protégé : il faut un [[blocus]]. Par e8, le cavalier rejoint d6. Il y arrête le pion, attaque c4, et aucun pion blanc ne peut l’en chasser.
+= Bloquer le pion d5 : une de tes pièces doit occuper d6 après ton dixième coup. | tenir:d6
 :::
 
 ::: plan module="n3-structures-types" fen="r2q1rk1/pp1bppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 0 10"

@@ -72,6 +72,7 @@
  *   > Pourquoi.
  *   - [non] Un plan qui ne convient pas ici. | e3a7
  *   > Pourquoi.
+ *   = Objectif de « Joue ce plan » (facultatif). | tenir:d5   (ou sans-pion:gh, passe:abcd)
  *   :::
  *   Trois plans ; après « | », les coups UCI qui lancent le plan (le premier est montré par « Voir la réponse »). Stockfish vérifie : bon et
  *   jouable à 0,60 pion au plus du meilleur coup (dont un coup de chaque bon plan à 0,30), non au-delà.
@@ -87,6 +88,8 @@ import {
   ORDRE_ETAPES,
   TITRES_ETAPES,
   type Application,
+  type ButTheme,
+  type ObjectifTheme,
   type Bloc,
   type BlocExercice,
   type BlocPlan,
@@ -478,6 +481,13 @@ export function analyserExamen(source: string, niveau: number, glossaire: Set<st
   return { niveau, titre: entete.titre, blocs };
 }
 
+/** « sans-pion:gh », « passe:abc » ou « tenir:d5 ». */
+function lireBut(texte: string, source: string): ButTheme {
+  const m = texte.match(/^(?:(sans-pion|passe):([a-h]+)|tenir:([a-h][1-8]))$/);
+  if (!m) throw new ErreurContenu(`${source} : objectif illisible « ${texte} »`);
+  return m[3] ? { type: 'tenir', case: m[3] } : { type: m[1] as 'sans-pion' | 'passe', colonnes: m[2] };
+}
+
 export function analyserPlans(source: string, glossaire: Set<string>, modules: Set<string>, nomFichier = 'plans.md'): BlocPlan[] {
   const lignes = source.split(/\r?\n/);
   const blocs: BlocPlan[] = [];
@@ -491,9 +501,15 @@ export function analyserPlans(source: string, glossaire: Set<string>, modules: S
     const ctx: Contexte = { glossaire, source: `${nomFichier} [${attrs.module}]` };
     if (!modules.has(attrs.module)) throw new ErreurContenu(`${ctx.source} : module inconnu`);
     const bruts: { valeur: ValeurPlan; texte: string; coups: string[]; raison: string[] }[] = [];
+    let objectif: ObjectifTheme | undefined;
     for (i++; i < lignes.length && lignes[i].trim() !== ':::'; i++) {
       const l = lignes[i];
       if (!l.trim()) continue;
+      const o = l.match(/^=\s*([^|]+)\|(.*)$/);
+      if (o) {
+        objectif = { html: rendre(o[1].trim(), ctx, true), but: lireBut(o[2].trim(), ctx.source) };
+        continue;
+      }
       const p = l.match(/^-\s*\[(bon|jouable|non)\]\s*([^|]+)(?:\|(.*))?$/);
       if (p) bruts.push({ valeur: p[1] as ValeurPlan, texte: p[2].trim(), coups: (p[3] ?? '').trim().split(/\s+/).filter(Boolean), raison: [] });
       else if (l.startsWith('>') && bruts.length) bruts.at(-1)!.raison.push(l.replace(/^>\s?/, ''));
@@ -517,7 +533,7 @@ export function analyserPlans(source: string, glossaire: Set<string>, modules: S
     });
     const rang = parModule.get(attrs.module) ?? 0;
     parModule.set(attrs.module, rang + 1);
-    blocs.push({ type: 'plan', id: `plan/${attrs.module}/${rang}`, moduleId: attrs.module, fen: attrs.fen, plans, couts: {} });
+    blocs.push({ type: 'plan', id: `plan/${attrs.module}/${rang}`, moduleId: attrs.module, fen: attrs.fen, plans, couts: {}, ...(objectif ? { objectif } : {}) });
   }
   return blocs;
 }

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { appliquerCouts } from '../../scripts/moteur/plans';
 import { construire } from '../../scripts/contenu/construire';
+import { atteint } from '../../src/plans/theme';
 import { estExercice, ORDRE_ETAPES, type Bloc } from '../../src/contenu/types';
 
 const ATTENDUS: Record<number, string[]> = {
@@ -224,6 +225,11 @@ describe('contenu réel', () => {
     const plans = catalogue.niveaux.flatMap((n) => n.plans ?? []);
     it('une position par module du niveau 3', () => {
       expect(plans.map((b) => b.moduleId).sort()).toEqual([...ATTENDUS[3]].sort());
+    });
+    it('« Joue ce plan » : vingt objectifs, jamais atteints au départ', () => {
+      const avec = plans.filter((b) => b.objectif);
+      expect(avec).toHaveLength(20);
+      for (const b of avec) expect(atteint(b.fen, b.fen.split(' ')[1] as 'w' | 'b', b.objectif!.but), b.id).toBe(false);
     });
     it('des positions jamais montrées ailleurs', () => {
       const vues = new Set(

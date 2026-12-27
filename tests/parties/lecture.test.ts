@@ -13,8 +13,16 @@ const erreur = (t: string) => (lirePartie(t) as { erreur: string }).erreur;
 describe('lirePartie', () => {
   it('Chess.com : en-têtes, pendule, résultat, date et noms', () => {
     const t = `[Event "Live Chess"]\n[Site "Chess.com"]\n[Date "2026.12.01"]\n[White "ana"]\n[Black "leo"]\n[Result "1-0"]\n[TimeControl "600"]\n\n1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:55]} 2. Nf3 {[%clk 0:09:50]} 2... Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6 1-0`;
-    expect(lue(t)).toEqual({ coups: UCI, resultat: '1-0', date: '2026-12-01', noms: { w: 'ana', b: 'leo' } });
+    // Il manque des temps : on n'en garde aucun.
+    expect(lue(t)).toEqual({ coups: UCI, resultat: '1-0', date: '2026-12-01', noms: { w: 'ana', b: 'leo' }, controle: '600' });
   });
+  it('temps restant à chaque coup, en secondes, sans ceux des variantes', () => {
+    const temps = ['0:03:00', '0:02:59.9', '0:02:58', '0:02:50', '0:02:40', '0:02:41', '0:02:30', '0:02:20', '1:02:20', '0:00:00.4'];
+    const coups = DIX.split(' ').filter((m) => !/^\d+\.$/.test(m));
+    const t = `[TimeControl "180+2"]\n\n${coups.map((c, i) => `${c} { [%eval 0.2] [%clk ${temps[i]}] }${i === 1 ? ' (1... d5 {[%clk 0:00:01]})' : ''}`).join(' ')} 1-0`;
+    expect(lue(t)).toMatchObject({ coups: UCI, controle: '180+2', pendules: { w: [180, 178, 160, 150, 3740], b: [180, 170, 161, 140, 0] } });
+  });
+  it.each(['-', '?', '40/7200:3600', ''])('cadence illisible ou absente : « %s »', (c) => expect(lue(`[TimeControl "${c}"]\n\n${DIX}`).controle).toBeUndefined());
   it.each([
     ['sans en-tête', DIX],
     ['fins de ligne Windows', `[Event "x"]\r\n[Variant "Standard"]\r\n\r\n${DIX}\r\n`],

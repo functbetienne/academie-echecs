@@ -60,6 +60,8 @@ PARTIES_MAX = 20
 ERREURS_MAX = 60
 VRAIES_MAX = 50
 RETIREES_MAX = 100
+MESURES_MAX = 1200
+CONTROLE_MAX = 20
 PALIER_ACQUIS = 3
 
 
@@ -106,6 +108,10 @@ def _erreur_propre(e):
     return e if _textes(e, "id", "fen", "joue", "cree") and _acceptes_valides(e.get("acceptes")) else None
 
 
+def _mesures_valides(l):
+    return isinstance(l, list) and len(l) <= MESURES_MAX and all(_nombre(x) for x in l)
+
+
 def _vraie_propre(p):
     """Partie rapportée, sans ses moments abîmés, ou None si elle est illisible. Comme vraies-parties.ts."""
     if not (_textes(p, "id", "date", "cree", "maj", "coups") and p.get("camp") in ("w", "b")
@@ -118,6 +124,11 @@ def _vraie_propre(p):
         p.pop("glissade", None)
     if not _nombre(p.get("bascule")):
         p.pop("bascule", None)
+    for cle in ("evaluations", "pendules"):
+        if not _mesures_valides(p.get(cle)):
+            p.pop(cle, None)
+    if not (isinstance(p.get("controle"), str) and len(p["controle"]) <= CONTROLE_MAX):
+        p.pop("controle", None)
     if p.get("retiree") is not True:
         p.pop("retiree", None)
     return p

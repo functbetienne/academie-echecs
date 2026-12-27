@@ -121,7 +121,7 @@ function coupsDeLEleve(p: PartieRevue): Candidat[] {
 
 /**
  * Cherche les moments clés : une première passe évalue chaque coup de l'élève, puis les plus coûteux sont
- * confirmés en analysant tous les coups légaux de leur position. `null` si `continuer()` devient faux en route.
+ * confirmés en comparant les meilleurs coups de leur position. `null` si `continuer()` devient faux en route.
  */
 export async function analyserPartie(
   p: PartieRevue,
@@ -134,6 +134,8 @@ export async function analyserPartie(
     surVerification?: () => void;
     /** Partie non gagnée, sans moment clé, où la position s'est dégradée peu à peu. */
     surGlissade?: (g: Glissade) => void;
+    /** Évaluation après chaque demi-coup, du point de vue de l'élève ; la dernière manque si l'adversaire a joué le dernier coup. */
+    surEvaluations?: (e: number[]) => void;
   },
 ): Promise<Moment[] | null> {
   const coups = coupsDeLEleve(p);
@@ -173,6 +175,16 @@ export async function analyserPartie(
     if (!c.repris) evaluations.push({ c, avant, apres: -adverse });
     // Depuis une même position (coup repris, puis rejoué), seul le plus coûteux compte.
     if (k && k.rang > (suspects.get(c.fen)?.rang ?? 0)) suspects.set(c.fen, { c, rang: k.rang });
+  }
+
+  if (o.surEvaluations) {
+    const parDemiCoup: number[] = [];
+    for (const { c, avant, apres } of evaluations) {
+      // « || 0 » : pas de zéro négatif.
+      if (c.demiCoup) parDemiCoup[c.demiCoup - 1] = avant || 0;
+      parDemiCoup[c.demiCoup] = apres || 0;
+    }
+    o.surEvaluations(parDemiCoup);
   }
 
   if (suspects.size) o.surVerification?.();

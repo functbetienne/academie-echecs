@@ -282,6 +282,11 @@ class TestServeur(unittest.TestCase):
         for x in (None, "x", dict(g, avant="90"), dict(g, pire="x")):
             deux_sens({"vraiesParties": [p("a", moments=[], glissade=x)]}, {},
                       lambda f: self.assertEqual(f["vraiesParties"], [p("a", moments=[])]))
+        mesures = {"evaluations": [20, -35, 9999], "controle": "600+5", "pendules": [600, 580]}
+        deux_sens({"vraiesParties": [p("a", **mesures)]}, {}, lambda f: self.assertEqual(f["vraiesParties"], [p("a", **mesures)]))
+        for x in (None, "x", [1, "2"], [None], {}, [0] * 1201):
+            deux_sens({"vraiesParties": [p("a", evaluations=x, pendules=x, controle="x" * 40)]}, {},
+                      lambda f: self.assertEqual(f["vraiesParties"], [p("a")]))
         deux_sens({"vraiesParties": [p("a", moments=["x"])]}, {}, lambda f: self.assertEqual(f["vraiesParties"], [p("a")]))
 
     def test_fusion_d_une_sauvegarde_abimee(self):

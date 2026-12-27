@@ -44,11 +44,19 @@ const erreur = async (p: ReturnType<typeof dernieresParties>) => ((await p) as {
 
 describe('Lichess', () => {
   it('lit la couleur, le résultat, la date, l’adversaire et la cadence', async () => {
-    const { f, options } = reseau({ [LI]: nd(lichess()) });
+    const { f, options, appels } = reseau({ [LI]: nd(lichess()) });
     expect(await bonnes(dernieresParties('lichess', ' Ana ', f))).toEqual([
       { coups: UCI, camp: 'w', issue: 'victoire', date: '2026-12-20', adversaire: 'leo', cadence: 'rapide' },
     ]);
+    expect(appels[0]).toContain('clocks=true');
     expect(options[0]).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' });
+  });
+
+  it('garde la cadence et la pendule de l’élève, pas celle de l’adversaire', async () => {
+    const mots = COUPS.split(' ').filter((m) => !/^\d+\.$/.test(m));
+    const p = `[Result "1-0"]\n[TimeControl "600+5"]\n\n${mots.map((c, i) => `${c} {[%clk 0:0${i % 2 ? 5 : 9}:0${i}]}`).join(' ')} 1-0`;
+    const r = await bonnes(dernieresParties('lichess', 'ana', reseau({ [LI]: nd(lichess({ pgn: p })) }).f));
+    expect(r[0]).toMatchObject({ controle: '600+5', pendules: [540, 542, 544, 546, 548] });
   });
 
   it('écarte variantes, parties sans résultat et parties trop courtes', async () => {

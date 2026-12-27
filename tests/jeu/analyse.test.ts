@@ -76,6 +76,19 @@ describe('analyserPartie', () => {
     expect(Math.max(...m.demandes.map((d) => d.nombre))).toBe(5);
   });
 
+  it('rend l’évaluation après chaque coup, du point de vue de l’élève', async () => {
+    const vues: number[][] = [];
+    const m = moteur(tableExemple);
+    await analyserPartie(partie(EXEMPLE), { ...m, ...toujours, surEvaluations: (e) => vues.push(e) });
+    expect(vues).toEqual([[0, 0, 0, 0, 0, 0, 0, -49, -490, 0, 0, -704, -9999]]);
+    // Les Noirs : la position avant leur premier coup compte, et leur mat aussi.
+    vues.length = 0;
+    await analyserPartie(partie(EXEMPLE, { camp: 'b', issue: 'victoire' }), { ...m, ...toujours, surEvaluations: (e) => vues.push(e) });
+    expect(vues[0]).toHaveLength(14);
+    expect(vues[0].slice(7, 9)).toEqual([49, 490]);
+    expect(vues[0][13]).toBe(9999);
+  });
+
   it('beaucoup de bons coups : la liste s’allonge jusqu’au premier qui ne l’est plus', async () => {
     const fen = avantCoup(EXEMPLE, 8);
     const legaux = new Chess(fen).moves({ verbose: true }).map((x) => x.from + x.to).filter((u) => u !== 'e5f7');

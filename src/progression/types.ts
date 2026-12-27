@@ -122,6 +122,12 @@ export interface VraiePartie {
   moments?: Moment[];
   /** Seulement sans moment clé, et si la partie n'est pas gagnée. */
   glissade?: Glissade;
+  /** Évaluation après chaque demi-coup, en centipions, du point de vue de l'élève ; la dernière peut manquer. */
+  evaluations?: number[];
+  /** Cadence écrite par le site : « 600+5 » (secondes de départ, puis ajoutées à chaque coup), « 1/86400 » par correspondance. */
+  controle?: string;
+  /** Secondes restantes à la pendule de l'élève après chacun de ses coups ; jamais celles de l'adversaire. */
+  pendules?: number[];
   /** Retirée : il n'en reste que cette marque, pour qu'une autre copie ne la ramène pas. */
   retiree?: true;
 }

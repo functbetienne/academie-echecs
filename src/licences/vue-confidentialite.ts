@@ -93,7 +93,7 @@ export function afficherConfidentialite(
       paragraphe(
         `Ton pseudo et ta progression sont effacés automatiquement ${CONSERVATION} après ta dernière activité, tes retours ${CONSERVATION} après leur envoi. `,
         'L’éditeur garde aussi une copie de tes retours sur son ordinateur pour les traiter ; ce qui est effacé ici disparaît de cette copie la prochaine fois qu’il relève les retours. ',
-        'Elles sont stockées chez Cloudflare, aux États-Unis ; cette entreprise adhère au cadre de protection des données entre l’Union européenne et les États-Unis. ',
+        'Tes données en ligne sont stockées chez Cloudflare, aux États-Unis ; cette entreprise adhère au cadre de protection des données entre l’Union européenne et les États-Unis. ',
         'Pour faire fonctionner le site, Cloudflare voit aussi ton adresse IP. Lors de la création d’un pseudo, l’Académie en garde au plus une heure une empreinte chiffrée, pour limiter les abus.',
       ),
       paragraphe(

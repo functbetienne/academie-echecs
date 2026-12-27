@@ -2683,11 +2683,67 @@ kbd {
   margin: 0 0 20px;
 }
 
+.parties-onglets .bouton {
+  white-space: nowrap;
+}
+
 .parties-onglets .bouton[aria-pressed='true'] {
   border-color: var(--accent);
   background: var(--accent-doux);
   color: var(--accent-sur-doux);
   font-weight: 600;
+}
+
+.parties-pseudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 20px 0 14px;
+}
+
+.parties-pseudo label {
+  flex: 1 1 180px;
+  font-weight: 600;
+}
+
+.parties-pseudo input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-weight: 400;
+}
+
+.parties-trouvees {
+  max-height: max(250px, calc(100vh - 500px));
+  margin: 0 0 14px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.parties-trouvees li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 8px 10px 4px;
+  border-top: 1px solid var(--bord);
+}
+
+.parties-trouvees li:hover,
+.parties-trouvees li:focus-within {
+  background: var(--accent-doux);
+}
+
+.parties-trouvees strong {
+  font: 600 1.05rem var(--serif);
 }
 
 .parties-texte {

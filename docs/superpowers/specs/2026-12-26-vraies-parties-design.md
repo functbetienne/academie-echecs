@@ -1,6 +1,6 @@
 # « Mes vraies parties » : rapporter une partie jouée ailleurs
 
-*Date : 2026-12-26 · Statut : validée ; étape 1 en ligne ; étape 2 construite sur la branche `habitudes`*
+*Date : 2026-12-26 · Statut : validée ; étape 1 en ligne ; étape 2 dans `main` ; étape 3 construite sur la branche `pseudo`*
 
 ## Pourquoi
 
@@ -78,7 +78,7 @@ La réplique est celle que Stockfish calcule déjà pendant l'analyse : elle est
 
 Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne mène qu'à des modules et exercices déjà ouverts ; sinon, il s'affiche sans lien.
 
-### Les habitudes (deuxième étape, branche `habitudes`)
+### Les habitudes (deuxième étape)
 - À partir de cinq parties revues, sur les dix plus récentes. Avant, la page dit combien il en manque.
 - Observées, une fois au plus par partie : mat manqué ou permis ; pièce laissée à la portée de l'adversaire (prise, ou qui pouvait l'être) ; pièce à gagner, fourchette, clouage ou promotion manqués ; phase du moment le plus coûteux (dix premiers coups, ou finale : 13 points de pièces au plus par camp, sans les pions) ; roi encore au centre au 12ᵉ coup avec les dames.
 - Affichée si elle apparaît dans au moins trois parties **et** 40 % d'entre elles. Le milieu de partie n'est jamais annoncé : c'est là que tombent la plupart des erreurs de tout le monde.
@@ -88,9 +88,11 @@ Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne 
 - Recalculées à chaque visite : rien de plus à enregistrer. Une partie analysée avant l'ajout des répliques montre moins de faits.
 - Mesuré sur 74 analyses de parties publiques : aucun fait n'apparaît dans plus de 30 % des parties, et trois groupes de dix sur sept montrent une ou deux habitudes.
 
-### Le pseudo (troisième étape)
+### Le pseudo (troisième étape, branche `pseudo`)
 - L'élève tape son pseudo Chess.com ou Lichess et choisit parmi ses 20 dernières parties standard terminées. Aucun mot de passe.
-- Vérifié le 2026-12-26 : les deux services répondent sans compte et autorisent la lecture depuis une autre page web.
+- C'est la première des trois entrées. La couleur, le résultat et la date sont connus : la partie choisie s'ouvre aussitôt, sans page de vérification.
+- Chess.com range les parties par mois : on remonte six mois joués au plus. Survoler une partie montre sa position finale.
+- Vérifié le 2026-12-26 et le 2026-12-27 : les deux services répondent sans compte et autorisent la lecture depuis une autre page web.
 - Le navigateur contacte le site directement, seulement au clic. Le pseudo reste dans ce navigateur.
 - À autoriser dans `public/_headers` (`connect-src`) : `https://api.chess.com` et `https://lichess.org`. Page de confidentialité complétée.
 - Site indisponible ou pseudo inconnu : message clair, et « Coller le texte » reste possible.

@@ -2,8 +2,8 @@ import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import type { Module } from '../../src/contenu/types';
 import { rejouer } from '../../src/jeu/analyse';
-import { comparerBascule, conseiller, plusCouteux } from '../../src/parties/conseil';
-import type { Moment } from '../../src/progression/types';
+import { comparerBascule, conseiller, plusCouteux, repliqueGagnante } from '../../src/parties/conseil';
+import type { Glissade, Moment } from '../../src/progression/types';
 
 const uci = (san: string) => {
   const j = new Chess();
@@ -151,6 +151,22 @@ describe('conseiller', () => {
       expect(c).toMatchObject({ regle: 'finale', cible: { theme: 'finale' }, fleche: 'b6b5' });
       expect(c.texte).toContain('Au coup 42, en finale, tu as joué Fg7');
     });
+    it('une pièce reprise sur une autre case n’est pas une pièce perdue', () => {
+      // 16…e6 attaquait la dame d5 : après Fxd8, les Noirs reprenaient par exd5.
+      const c = apres('1r1q1rk1/4ppbp/p2p2p1/1p1QP1Bn/3P4/5N2/PP3PPP/4RRK1 b - - 0 16', 'e7e6', 'd6e5', 'g5d8', 'b', 31);
+      expect(c.regle).not.toBe('replique');
+      expect(c.texte).not.toContain('ta dame');
+    });
+    it('une perte annoncée bien plus grande que le coût du coup ne s’affiche pas', () => {
+      const m: Moment = { fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', demiCoup: 4, joue: 'f3g5', acceptes: ['f1b5'], sorte: 'perte', valeur: 149, replique: 'd8g5' };
+      expect(repliqueGagnante(m)).toBeNull();
+      expect(repliqueGagnante({ ...m, valeur: 150 })).not.toBeNull();
+    });
+    it('une réplique qui prend un pion et attaque deux pièces : la double attaque est nommée', () => {
+      const c = apres('r2q1rk1/pp3ppp/2pp1b2/8/8/2P2B1P/P1P2PP1/R2QR1K1 w - - 1 16', 'f3e2', 'a1b1', 'f6c3', 'w', 30);
+      expect(c).toMatchObject({ regle: 'replique', cible: { theme: 'fourchette' }, fleche: 'f6c3' });
+      expect(c.texte).toContain('Après 16.Fe2, ton adversaire pouvait jouer Fxc3, qui attaquait à la fois ta tour a1 et ta tour e1');
+    });
     it('réplique illisible : le conseil s’en passe', () => {
       expect(apres('r4rk1/ppqn1ppp/4pn2/1Q1pN1B1/3P4/2P5/P1P2PPP/R4RK1 w - - 3 13', 'a1b1', 'g5f4', 'a8a1', 'w').regle).toBe('menace');
     });
@@ -196,6 +212,41 @@ describe('conseiller', () => {
     const c = conseil(CALME, [moment(CALME, 10, 'a2a4')]);
     expect(c).toMatchObject({ regle: 'menace', cible: { revision: true } });
     expect(c.texte).toContain('coup 6');
+  });
+});
+
+describe('la partie perdue peu à peu', () => {
+  const pire = moment(CALME, 10, 'a2a4', { valeur: 110, rang: undefined });
+  const glisse = (o: Partial<Glissade> = {}, p: Partial<Moment> = {}) =>
+    conseiller({ coups: CALME, camp: 'w', moments: [], glissade: { de: 6, a: 24, avant: 92, apres: -391, pire: { ...pire, ...p }, ...o } }, []);
+
+  it('dit la période, le coup le plus coûteux et le meilleur', () => {
+    const c = glisse();
+    expect(c).toMatchObject({ regle: 'glissade', cible: null, fen: pire.fen, fleche: 'a2a4' });
+    expect(c.texte).toContain('du coup 4 au coup 13, tu passes d’un avantage d’environ un pion à un retard d’environ 4 pions');
+    expect(c.texte).toContain('Le plus coûteux de ces coups est c3, au coup 6 : environ un pion');
+    expect(c.texte).toContain('Le meilleur était a4');
+    expect(c.texte).not.toMatch(/Joues-en une autre/);
+  });
+  it('explique le coup quand un fait se vérifie sur l’échiquier', () => {
+    const c = glisse({}, { fen: '2kr1r2/ppp3pp/2nb4/8/3P2n1/1B2B3/PPP3PP/2KR2NR w - - 7 16', demiCoup: 30, joue: 'e3g5', acceptes: ['b3e6'] });
+    expect(c).toMatchObject({ regle: 'glissade', cible: { theme: 'fourchette' } });
+    expect(c.texte).toMatch(/une fourchette/);
+  });
+  it('sans coup confirmé, la période seule ; l’égalité et la position perdue ont leurs mots', () => {
+    const c = glisse({ avant: 20, apres: -1000, pire: undefined });
+    expect(c).toMatchObject({ regle: 'glissade', cible: null });
+    expect(c.texte).toContain('tu passes d’une position égale à une position perdue');
+    expect(c.texte).not.toContain('Le plus coûteux');
+  });
+  it('un moment clé passe avant', () => {
+    expect(conseiller({ coups: CALME, camp: 'w', moments: [moment(CALME, 10, 'a2a4')], glissade: { de: 0, a: 8, avant: 0, apres: -300 } }, []).regle).not.toBe('glissade');
+  });
+  it('la réponse de l’élève est comparée à la période', () => {
+    const g = { de: 6, a: 24, avant: 92, apres: -391 };
+    expect(comparerBascule(10, [], g)).toBe('Tu pensais au coup 6 : c’est bien dans cette période.');
+    expect(comparerBascule(0, [], g)).toBe('Tu pensais au coup 1. La partie a plutôt glissé du coup 4 au coup 13.');
+    expect(comparerBascule(-1, [], g)).toBe('La partie n’a pas basculé d’un coup : elle a glissé du coup 4 au coup 13.');
   });
 });
 

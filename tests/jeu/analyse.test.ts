@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import type { LigneMoteur } from '../../src/jeu/adversaire';
 import { analyserPartie, classer, coupsAcceptes, sanFrancais, texteCout, texteSuite, themesSurs } from '../../src/jeu/analyse';
-import type { Moment, PartieJouee } from '../../src/progression/types';
+import type { Glissade, Moment, PartieJouee } from '../../src/progression/types';
 
 const EXEMPLE = 'e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4 c4e2 d4f3';
 const partie = (coups: string, o: Partial<PartieJouee> = {}): PartieJouee => ({
@@ -201,11 +201,61 @@ describe('analyserPartie', () => {
   });
 });
 
+describe('la partie qui glisse', () => {
+  const LONGUE = 'a2a3 a7a6 b2b3 b7b6 c2c3 c7c6 d2d3 d7d6 e2e3 e7e6';
+  /** Valeurs pour l'élève (Blancs) : avant chacun de ses coups, puis après le dernier. */
+  const table = (valeurs: number[]) => {
+    const coups = LONGUE.split(' ');
+    const t: Record<string, LigneMoteur[]> = {};
+    for (let k = 0; k < 5; k++) {
+      t[avantCoup(LONGUE, 2 * k)] = l(['h2h3', valeurs[k]], [coups[2 * k], valeurs[k + 1]]);
+      t[avantCoup(LONGUE, 2 * k + 1)] = l(['h7h6', -valeurs[k + 1]]);
+    }
+    return t;
+  };
+  const chercher = async (t: Record<string, LigneMoteur[]>, o: Partial<PartieJouee> = {}) => {
+    const vues: (Glissade | undefined)[] = [];
+    const moments = await analyserPartie(partie(LONGUE, o), { ...moteur(t), ...toujours, surGlissade: (g) => vues.push(g) });
+    return { moments, vues };
+  };
+
+  it('la période, puis son coup le plus coûteux, confirmé', async () => {
+    const { moments, vues } = await chercher(table([90, 80, -20, -140, -240, -330]));
+    expect(moments).toEqual([]);
+    expect(vues).toEqual([{
+      de: 0, a: 8, avant: 90, apres: -330,
+      pire: { fen: avantCoup(LONGUE, 4), demiCoup: 4, joue: 'c2c3', acceptes: ['h2h3'], sorte: 'perte', valeur: 120, replique: 'h7h6' },
+    }]);
+  });
+  it('elle s’arrête dès que la partie est nettement perdue', async () => {
+    const { vues } = await chercher(table([90, -50, -180, -310, -420, -500]));
+    expect(vues[0]).toMatchObject({ de: 0, a: 4, apres: -310 });
+  });
+  it('un coup que la vérification ne confirme pas n’est pas nommé', async () => {
+    const t = table([90, 80, -20, -140, -240, -330]);
+    for (const k of [2, 4]) t[avantCoup(LONGUE, k)] = l(['h2h3', 0], [LONGUE.split(' ')[k], -10]);
+    const { vues } = await chercher(t);
+    expect(vues[0]).toBeDefined();
+    expect(vues[0]!.pire?.demiCoup).not.toBe(2);
+    expect(vues[0]!.pire?.demiCoup).not.toBe(4);
+  });
+  it('rien si la partie est gagnée, si la baisse est faible, ou s’il y a un moment clé', async () => {
+    const glisse = table([90, 80, -20, -140, -240, -330]);
+    expect((await chercher(glisse, { issue: 'victoire' })).vues).toEqual([]);
+    expect((await chercher(table([20, 0, -30, -60, -90, -120]))).vues).toEqual([]);
+    const { moments, vues } = await chercher(table([90, 80, -120, -140, -240, -330]));
+    expect(moments).toHaveLength(1);
+    expect(vues).toEqual([]);
+  });
+});
+
 describe('textes', () => {
   const m = (o: Partial<Moment>): Moment => ({ fen: avantCoup(EXEMPLE, 8), demiCoup: 8, joue: 'e5f7', acceptes: ['c4f7'], sorte: 'perte', valeur: 441, ...o });
   it('coût', () => {
     expect(texteCout(m({}))).toBe('Ce coup coûte environ 4 pions.');
     expect(texteCout(m({ valeur: 150 }))).toBe('Ce coup coûte environ 2 pions.');
+    expect(texteCout(m({ valeur: 110 }))).toBe('Ce coup coûte environ un pion.');
+    expect(texteCout(m({ valeur: 60 }))).toBe('Ce coup coûte environ un demi-pion.');
     expect(texteCout(m({ sorte: 'mat-permis', valeur: 1 }))).toBe('Ce coup permet le mat.');
     expect(texteCout(m({ sorte: 'mat-rate', valeur: 2 }))).toBe('Tu avais un mat en 2.');
   });

@@ -93,6 +93,16 @@ describe('fusion et sauvegarde abîmée', () => {
     const p = { ...progressionVide(), vraiesParties: [x, partie('b')] } as Progression;
     expect(assainir(p).vraiesParties).toEqual([partie('b')]);
   });
+  it('une glissade abîmée est écartée, la partie et ses moments restent', () => {
+    const bonne = { de: 0, a: 4, avant: 90, apres: -300, pire: moment };
+    const lire = (glissade: unknown) => assainir(avec(partie('a', { moments: [], glissade } as Partial<VraiePartie>))).vraiesParties![0];
+    expect(lire(bonne).glissade).toEqual(bonne);
+    expect(lire({ ...bonne, pire: undefined }).glissade).toBeDefined();
+    for (const g of [null, 'x', { ...bonne, avant: '90' }, { ...bonne, pire: 'x' }, { ...bonne, pire: { ...moment, acceptes: ['e2e6'] } }]) {
+      expect(lire(g)).not.toHaveProperty('glissade');
+      expect(lire(g).moments).toEqual([]);
+    }
+  });
   it('des moments abîmés s’analysent de nouveau', () => {
     const p = avec(partie('a', { moments: [{ ...moment, acceptes: ['e2e6'] }] }));
     expect(assainir(p).vraiesParties![0].moments).toBeUndefined();

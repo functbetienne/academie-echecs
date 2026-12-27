@@ -18,6 +18,13 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    id: 'glissade',
+    date: '2026-12-27',
+    titre: 'Quand une partie s’échappe peu à peu',
+    texte: 'Aucune grosse erreur, et pourtant la partie est perdue ? Ton conseil montre maintenant où ta position a glissé, et le coup qui t’a coûté le plus cher.',
+    lien: '#/parties',
+  },
+  {
     id: 'pseudo',
     date: '2026-12-27',
     titre: 'Rapporte tes vraies parties',

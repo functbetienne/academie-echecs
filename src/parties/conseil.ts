@@ -2,18 +2,18 @@
  * Le conseil d'une partie rapportée : un seul, le premier qui se vérifie sur l'échiquier.
  * Il dit un fait de la partie, jamais une cause supposée (spec 2026-12-26-vraies-parties-design.md).
  */
-import { Chess } from 'chess.js';
+import { Chess, type Move } from 'chess.js';
 import { cibleDe, clouages, detecterThemes, pieces, VALEUR, type Piece, type Theme } from '../contenu/themes';
 import type { Module } from '../contenu/types';
-import { deUci, rejouer, sanFrancais, texteCout } from '../jeu/analyse';
-import type { Moment, VraiePartie } from '../progression/types';
+import { deUci, enPions, rejouer, sanFrancais, texteCout } from '../jeu/analyse';
+import type { Glissade, Moment, VraiePartie } from '../progression/types';
 import { GAIN_MIN, gainEchange, piecesCondamnees } from './echange';
 
 /** Où mène le conseil ; plusieurs leçons : la première ouverte. */
 export type Cible = { theme: Theme } | { modules: string[] } | { revision: true } | null;
 
 export interface Conseil {
-  regle: 'mat' | 'piece' | 'theme' | 'reprise' | 'replique' | 'roi' | 'ouverture' | 'pion' | 'echec' | 'attaque' | 'finale' | 'menace' | 'aucune';
+  regle: 'mat' | 'piece' | 'theme' | 'reprise' | 'replique' | 'roi' | 'ouverture' | 'pion' | 'echec' | 'attaque' | 'finale' | 'menace' | 'glissade' | 'aucune';
   texte: string;
   cible: Cible;
   /** Position montrée à côté du conseil, et le coup dont il parle. */
@@ -43,7 +43,8 @@ const apres = (fen: string, uci: string) => {
 export const plusCouteux = (moments: Moment[]): Moment | undefined => parCout(moments)[0];
 
 /** La réponse de l'élève à « Où la partie a-t-elle basculé ? », face au moment le plus coûteux. */
-export function comparerBascule(bascule: number | undefined, moments: Moment[]): string {
+export function comparerBascule(bascule: number | undefined, moments: Moment[], glissade?: Glissade): string {
+  if (!moments.length && glissade) return comparerPeriode(bascule, glissade);
   const m = plusCouteux(moments);
   if (!m) return 'Je ne vois aucune erreur nette de ta part.';
   const vrai = numero(m.demiCoup);
@@ -52,6 +53,16 @@ export function comparerBascule(bascule: number | undefined, moments: Moment[]):
   return Math.abs(dit - vrai) <= 1
     ? `Tu pensais au coup ${dit} : c’est bien là${dit === vrai ? '' : `, au coup ${vrai},`} que ton erreur la plus coûteuse est arrivée.`
     : `Tu pensais au coup ${dit}. Ton erreur la plus coûteuse est plutôt au coup ${vrai}.`;
+}
+
+const periode = (g: Glissade) => `du coup ${numero(g.de)} au coup ${numero(g.a)}`;
+
+function comparerPeriode(bascule: number | undefined, g: Glissade): string {
+  if (bascule === undefined || bascule < 0) return `La partie n’a pas basculé d’un coup : elle a glissé ${periode(g)}.`;
+  const dit = numero(bascule);
+  return dit >= numero(g.de) && dit <= numero(g.a)
+    ? `Tu pensais au coup ${dit} : c’est bien dans cette période.`
+    : `Tu pensais au coup ${dit}. La partie a plutôt glissé ${periode(g)}.`;
 }
 
 export const matCourt = (moments: Moment[]): Moment | undefined =>
@@ -163,19 +174,30 @@ function lireReplique(m: Moment) {
   }
 }
 
+/**
+ * Points perdus après cette prise adverse, une fois jouée la meilleure réponse de l'élève : reprendre sur la case,
+ * ou prendre une pièce ailleurs. Un pion pris ailleurs ne rachète pas une pièce.
+ */
+function perteNette(prise: Move, apresPrise: Chess): number {
+  const reponses = apresPrise.moves({ verbose: true }).filter((x) => x.captured && (x.to === prise.to || VALEUR[x.captured] >= 3)).map((x) => gainEchange(apresPrise, x));
+  return VALEUR[prise.captured!] - Math.max(0, ...reponses);
+}
+
 /** Ce que l'erreur laissait gagner à l'adversaire : une pièce en prise, un sacrifice à perte, une pièce sans issue. */
 export function repliqueGagnante(m: Moment): Conseil | null {
   const r = lireReplique(m);
   if (!r) return null;
   const base = { regle: 'replique' as const, cible: { theme: 'gain' as const }, ...r.montrer };
   const pris = r.joue.captured;
-  if (r.coup.captured && VALEUR[r.coup.captured] >= 3 && gainEchange(r.avant, r.coup) - (pris ? VALEUR[pris] : 0) >= GAIN_MIN) {
+  const perdu = r.coup.captured ? perteNette(r.coup, r.c) - (pris ? VALEUR[pris] : 0) : 0;
+  if (r.coup.captured && VALEUR[r.coup.captured] >= 3 && perdu >= GAIN_MIN && m.valeur >= perdu * COUT_PAR_POINT) {
     const piece = TIENS[r.coup.captured];
     if (pris && r.coup.to === r.joue.to)
       return { ...base, texte: `Au coup ${numero(m.demiCoup)}, ${sanFrancais(m.fen, m.joue)} donnait ${piece} pour ${UN[pris]}, et la suite ne le compensait pas. Avant de donner une pièce, compte ce que tu récupères.` };
     return { ...base, texte: `${r.debut} prendre ${piece} ${r.coup.to} par ${r.san}, sans que tu récupères autant. Avant de jouer, regarde ce qu’il pourra prendre.` };
   }
-  if (r.coup.captured) return null;
+  // Un pion pris au passage ne cache pas l'essentiel : les pièces que la réplique attaque.
+  if (r.coup.captured && VALEUR[r.coup.captured] >= 3) return null;
   const condamnees = piecesCondamnees(r.c, r.coup.to);
   const tienne = (p: Piece) => `${TIENS[p.type]} ${p.case}`;
   if (condamnees.length === 1) {
@@ -289,9 +311,35 @@ function ouverture(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[], ou
   };
 }
 
+/** L'évaluation en mots, après « de » ou « à ». */
+function situation(v: number): string {
+  if (Math.abs(v) < 50) return 'une position égale';
+  if (Math.abs(v) >= 1000) return v > 0 ? 'une position gagnée' : 'une position perdue';
+  return `un ${v > 0 ? 'avantage' : 'retard'} d’environ ${enPions(Math.abs(v))}`;
+}
+
+/** Aucune erreur nette, mais une position qui se dégrade : la période, et son coup le plus coûteux s'il est confirmé. */
+function glisse(g: Glissade): Conseil {
+  const debut = `Aucune erreur nette, mais ta position a glissé peu à peu : ${periode(g)}, tu passes d’${situation(g.avant)} à ${situation(g.apres)}.`;
+  const m = g.pire;
+  if (!m) return { regle: 'glissade', cible: null, texte: `${debut} Relis ces coups un par un : à chacun, cherche ce que ton adversaire préparait.` };
+  const fait = `Le plus coûteux de ces coups est ${sanFrancais(m.fen, m.joue)}, au coup ${numero(m.demiCoup)} : environ ${enPions(m.valeur)}.`;
+  const raison = themeOuReplique([m]) ?? petitFait(m);
+  // Ce coup n'est pas un moment clé : il n'entre pas dans la Révision, inutile d'y envoyer l'élève.
+  if (raison) return { ...raison, regle: 'glissade', cible: raison.cible && 'revision' in raison.cible ? null : raison.cible, texte: `${debut} ${fait} ${raison.texte}` };
+  return {
+    regle: 'glissade',
+    cible: enFinale(m.fen) ? { theme: 'finale' } : null,
+    fen: m.fen,
+    fleche: m.acceptes[0],
+    texte: `${debut} ${fait} Le meilleur était ${sanFrancais(m.fen, m.acceptes[0])}. Même quand rien ne presse, compare deux coups avant de choisir.`,
+  };
+}
+
 /** `ouvertures` : les modules d'ouverture déjà ouverts à l'élève. */
-export function conseiller(p: Pick<VraiePartie, 'coups' | 'camp' | 'moments'>, ouvertures: Module[]): Conseil {
+export function conseiller(p: Pick<VraiePartie, 'coups' | 'camp' | 'moments' | 'glissade'>, ouvertures: Module[]): Conseil {
   const moments = parCout(p.moments ?? []);
+  if (!moments.length && p.glissade) return glisse(p.glissade);
   if (!moments.length) return { regle: 'aucune', cible: null, texte: 'Aucune erreur nette dans cette partie. Joues-en une autre, et rapporte-la.' };
   const pire = moments[0];
   const meilleur = sanFrancais(pire.fen, pire.acceptes[0]);

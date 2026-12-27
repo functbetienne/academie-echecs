@@ -81,6 +81,11 @@ def _moment_valide(m):
             and m["sorte"] in ("mat-permis", "mat-rate", "perte"))
 
 
+def _glissade_valide(g):
+    return (isinstance(g, dict) and all(_nombre(g.get(c)) for c in ("de", "a", "avant", "apres"))
+            and ("pire" not in g or _moment_valide(g["pire"])))
+
+
 def _partie_propre(p):
     """La partie sans ses moments ni ses coups repris abîmés, ou None si elle est illisible. Comme parties.ts."""
     if not (_textes(p, "id", "debut", "maj", "coups") and p.get("camp") in ("w", "b") and _nombre(p.get("niveau"))):
@@ -109,6 +114,8 @@ def _vraie_propre(p):
     p = dict(p)
     if not (isinstance(p.get("moments"), list) and all(_moment_valide(m) for m in p["moments"])):
         p.pop("moments", None)
+    if not _glissade_valide(p.get("glissade")):
+        p.pop("glissade", None)
     if not _nombre(p.get("bascule")):
         p.pop("bascule", None)
     if p.get("retiree") is not True:

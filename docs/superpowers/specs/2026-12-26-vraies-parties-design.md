@@ -74,6 +74,10 @@ Comparée au moment le plus coûteux, à un coup près : « C'est bien là » ou
 6. **Petit fait**, au moment le plus coûteux, si le meilleur coup n'était ni un échec ni une prise : la réplique prenait un pion sans y perdre, donnait échec, ou attaquait une pièce plus forte.
 7. **Sinon**, avec des moments : en finale (plus de dame, 13 points de pièces au plus par camp), exercices de finales ; ailleurs, « les échecs et les prises » si le meilleur coup en était un, sinon « ce que ton adversaire menace », et la Révision. Sans moment : « Aucune erreur nette », sans félicitation inventée.
 
+**Perte annoncée.** Une réplique ne « prend une pièce » que si l'élève ne récupère rien ailleurs, et si le moment a coûté au moins un demi-pion par point annoncé. Une réplique qui prend un pion et attaque deux pièces est dite pour ce qu'elle est : une double attaque.
+
+**La partie perdue peu à peu.** Sans moment clé, et si la partie n'est pas gagnée, on cherche la période où la position s'est le plus dégradée : deux coups de l'élève au moins, deux pions de baisse au moins, évaluations bornées à trois pions d'écart, la période la plus courte à baisse égale. Le conseil dit la période et son coup le plus coûteux, si la vérification le confirme (plus d'un demi-pion ; deux coups essayés au plus), avec la raison quand elle se vérifie sur l'échiquier. Ce coup n'est pas un moment clé : il n'entre ni dans la Révision ni dans les habitudes. Une partie analysée avant cet ajout garde l'ancien texte.
+
 La réplique est celle que Stockfish calcule déjà pendant l'analyse : elle est gardée avec le moment (`replique`, facultative) et ne coûte aucun calcul de plus. « Rien ne sauvait la pièce » est vérifié en essayant toutes les réponses légales et en comptant chaque échange jusqu'au bout.
 
 Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne mène qu'à des modules et exercices déjà ouverts ; sinon, il s'affiche sans lien.
@@ -99,7 +103,7 @@ Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne 
 
 ## Ce qui est gardé
 
-- Nouveau champ facultatif `vraiesParties` : identifiant tiré des coups et de la couleur, date, couleur, coups, résultat, réponse à la bascule, moments. Ni noms, ni pseudo, ni texte d'origine. Les parties contre Stockfish ne changent pas.
+- Nouveau champ facultatif `vraiesParties` : identifiant tiré des coups et de la couleur, date, couleur, coups, résultat, réponse à la bascule, moments, glissade (facultative : début, fin, évaluations et coup le plus coûteux). Ni noms, ni pseudo, ni texte d'origine. Les parties contre Stockfish ne changent pas.
 - 50 parties au plus, les plus récentes. Environ 1,5 Ko chacune.
 - Une partie retirée laisse une marque sans ses coups, pour qu'une autre copie de la progression ne la fasse pas revenir. La rapporter de nouveau l'annule. Ses erreurs quittent aussi la Révision, sauf si la même position vient d'une autre partie. Cette règle s'applique aussi à la fusion : sinon, l'autre copie ramènerait les erreurs.
 - Révision : 60 erreurs au lieu de 30, communes aux deux sortes de parties.

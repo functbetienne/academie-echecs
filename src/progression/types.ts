@@ -75,6 +75,17 @@ export interface Moment {
   trouve?: boolean;
 }
 
+/** Une position qui se dégrade coup après coup, sans moment clé. Valeurs en centipions, du point de vue de l'élève. */
+export interface Glissade {
+  /** Premier et dernier coup de l'élève dans la période (demi-coups). */
+  de: number;
+  a: number;
+  avant: number;
+  apres: number;
+  /** Son coup le plus coûteux dans la période ; absent si la vérification n'en confirme aucun. */
+  pire?: Moment;
+}
+
 export interface PartieJouee {
   id: string;
   /** ISO 8601 */
@@ -109,6 +120,8 @@ export interface VraiePartie {
   /** Demi-coup où l'élève pense que la partie a basculé ; -1 s'il a passé la question. */
   bascule?: number;
   moments?: Moment[];
+  /** Seulement sans moment clé, et si la partie n'est pas gagnée. */
+  glissade?: Glissade;
   /** Retirée : il n'en reste que cette marque, pour qu'une autre copie ne la ramène pas. */
   retiree?: true;
 }

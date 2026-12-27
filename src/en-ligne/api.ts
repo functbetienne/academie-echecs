@@ -4,6 +4,7 @@
  * Logique pure sur un magasin clé-valeur ; l'adaptateur Cloudflare est dans functions/api/.
  */
 import { fusionner } from '../progression/fusion';
+import { normaliser } from '../progression/normaliser';
 import type { Progression } from '../progression/types';
 
 export interface Magasin {
@@ -191,10 +192,11 @@ export async function traiter(
         return p ? new Response(p, { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }) : json(404);
       }
       if (route === 'PUT /api/progression') {
-        const recue = (await lireCorps(req, PROGRESSION_MAX)) as Progression;
-        if (!recue || typeof recue !== 'object' || recue.version !== 1 || typeof recue.majLe !== 'string') return json(400, { erreur: 'invalide' });
+        const recue = normaliser(await lireCorps(req, PROGRESSION_MAX));
+        if (!recue) return json(400, { erreur: 'invalide' });
         const brut = await m.get(`progression:${t.cle}`);
-        const fusion = brut ? fusionner(JSON.parse(brut) as Progression, recue) : recue;
+        const gardee = brut ? normaliser(JSON.parse(brut)) : null;
+        const fusion = gardee ? fusionner(gardee, recue) : recue;
         await m.put(`progression:${t.cle}`, JSON.stringify(fusion), CONSERVATION_S);
         // Prolonger la fiche du pseudo avec la progression, au plus une fois par semaine (quota d'écritures).
         const vu = Date.parse(t.fiche.vuLe ?? t.fiche.creeLe);

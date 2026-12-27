@@ -12,6 +12,9 @@ describe('analyserRoute', () => {
     expect(analyserRoute('#/')).toEqual({ vue: 'carte' });
     expect(analyserRoute('#/n importe')).toEqual({ vue: 'carte' });
   });
+  it('adresse mal formée → carte', () => {
+    for (const h of ['#/module/%E0%A4%A/theorie', '#/%', '#/parties/%zz']) expect(analyserRoute(h)).toEqual({ vue: 'carte' });
+  });
   it('étape inconnue → carte', () => expect(analyserRoute('#/module/x/dessert')).toEqual({ vue: 'carte' }));
   it('page d’un niveau, aller-retour', () => {
     expect(versHash({ vue: 'niveau', niveau: 2 })).toBe('#/niveau/2');

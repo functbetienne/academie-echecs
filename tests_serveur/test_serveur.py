@@ -284,6 +284,22 @@ class TestServeur(unittest.TestCase):
                       lambda f: self.assertEqual(f["vraiesParties"], [p("a", moments=[])]))
         deux_sens({"vraiesParties": [p("a", moments=["x"])]}, {}, lambda f: self.assertEqual(f["vraiesParties"], [p("a")]))
 
+    def test_fusion_d_une_sauvegarde_abimee(self):
+        """Mêmes défauts que tests/progression/normaliser.test.ts : rien ne se perd, dans les deux sens."""
+        t = "2026-12-01T10:00:00.000Z"
+        etape = {"validee": True, "meilleurScore": 1, "tentatives": 2, "derniere": t}
+        pleine = {"version": 1, "majLe": t, "etapes": {"a/theorie": etape}, "examens": {"0": etape}, "tempsParJour": {"2026-12-01": 60},
+                  "exercices": {"e": {"reussi": True, "derniere": t, "palier": 1}}, "rappelsVus": ["a"], "repertoire": ["b"], "repertoireMajLe": t}
+        for defaut in ({"etapes": None}, {"etapes": {"x": None}}, {"etapes": {"a/theorie": {"validee": False, "meilleurScore": "a", "tentatives": None}}},
+                       {"examens": []}, {"tempsParJour": None}, {"tempsParJour": {"2026-12-01": "x"}}, {"tempsParJour": {"2026-12-01": None}},
+                       {"exercices": {"e": None}}, {"rappelsVus": {}}, {"rappelsVus": [{}, "a"]}, {"repertoire": [{}, "b"]}, {"positionnement": "x"}):
+            abimee = dict(pleine, **defaut)
+            for f in (serveur.fusionner(dict(pleine), dict(abimee)), serveur.fusionner(dict(abimee), dict(pleine))):
+                self.assertEqual(f["etapes"]["a/theorie"], etape, defaut)
+                self.assertEqual(f["tempsParJour"]["2026-12-01"], 60, defaut)
+                self.assertTrue(f["exercices"]["e"]["reussi"], defaut)
+                self.assertEqual((f["rappelsVus"], f["repertoire"]), (["a"], ["b"]), defaut)
+
     def test_le_positionnement_le_plus_recent_l_emporte(self):
         neuf = {"date": "2026-12-20T00:00:00.000Z", "niveauxValides": [0, 1], "niveauStockfish": 2}
         vieux = {"date": "2026-12-01T00:00:00.000Z", "niveauxValides": [0], "niveauStockfish": 1}

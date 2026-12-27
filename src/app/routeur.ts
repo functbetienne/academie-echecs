@@ -27,7 +27,12 @@ export type Route =
   | { vue: 'retravail'; cible: CibleRetravail };
 
 export function analyserRoute(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  let parts: string[];
+  try {
+    parts = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  } catch {
+    return { vue: 'carte' }; // adresse abîmée (« %E0%A4%A »)
+  }
   if (parts[0] === 'module' && parts.length === 3 && (ORDRE_ETAPES as string[]).includes(parts[2]))
     return { vue: 'etape', moduleId: parts[1], etape: parts[2] as IdEtape };
   if (parts[0] === 'entrainement' && parts.length === 1) return { vue: 'entrainement' };

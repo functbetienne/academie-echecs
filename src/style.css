@@ -2495,3 +2495,176 @@ kbd {
     grid-template-columns: 1fr;
   }
 }
+
+/* ——— Mes vraies parties ——— */
+.invitation {
+  max-width: 64ch;
+  margin: 0 0 34px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--or);
+  text-align: left;
+}
+
+.invitation h2,
+.carnet h2,
+.parties-conseil h2 {
+  margin: 0 0 10px;
+  font: 600 1.35rem/1.25 var(--serif);
+}
+
+.invitation p {
+  margin: 0 0 12px;
+}
+
+.invitation a {
+  color: var(--accent-sur-doux);
+  text-underline-offset: 3px;
+}
+
+.invitation .doux,
+.carnet-page .doux {
+  color: var(--texte-2);
+}
+
+.lecon-fin .invitation {
+  margin: 28px 0 0;
+}
+
+.carnet-page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 30px 24px 72px;
+}
+
+.carnet-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.carnet-tete p {
+  margin: 0;
+}
+
+.carnet-annonce {
+  margin: 0 0 18px;
+}
+
+.carnet-annonce:empty {
+  display: none;
+}
+
+.carnet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 52px;
+  align-items: start;
+}
+
+.carnet-parties {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carnet-parties li {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bord);
+}
+
+.carnet-parties li:first-child {
+  border-top: 1px solid var(--bord);
+}
+
+.carnet-parties strong {
+  font: 600 1.08rem var(--serif);
+}
+
+.carnet-mini {
+  width: 96px;
+}
+
+.carnet-mini coords {
+  display: none !important;
+}
+
+.parties-onglets {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 20px;
+}
+
+.parties-onglets .bouton[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-doux);
+  color: var(--accent-sur-doux);
+  font-weight: 600;
+}
+
+.parties-texte {
+  width: 100%;
+  min-height: 210px;
+  padding: 12px 14px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font: 14px/1.6 ui-monospace, Menlo, monospace;
+  resize: vertical;
+}
+
+.parties-aide {
+  margin-top: 18px;
+}
+
+.parties-aide summary {
+  cursor: pointer;
+}
+
+.parties-aide p {
+  margin: 10px 0 0;
+}
+
+.parties-date {
+  display: block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.parties-date input {
+  display: block;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-weight: 400;
+}
+
+.parties-conseil {
+  margin: 18px 0 24px;
+  padding: 18px 20px;
+  border-top: 3px solid var(--or);
+  border-radius: 0 0 10px 10px;
+  background: var(--surface);
+  box-shadow: var(--ombre);
+}
+
+.parties-conseil p {
+  margin: 0 0 10px;
+}
+
+@media (max-width: 760px) {
+  .carnet {
+    grid-template-columns: 1fr;
+  }
+}

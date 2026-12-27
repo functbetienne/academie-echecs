@@ -105,7 +105,7 @@ describe('fusionner', () => {
         expect(f.parties!.map((x) => x.id)).toEqual(['b']));
     });
     it('erreurs : union, puis limite selon les résultats réunis', () => {
-      const e = Array.from({ length: 31 }, (_, n) => erreur(n));
+      const e = Array.from({ length: 61 }, (_, n) => erreur(n));
       const acquis = { [e[5].id]: { reussi: true, derniere: '2026-12-20', palier: 3 } };
       deuxSens({ erreurs: e.slice(0, 20) }, { erreurs: e.slice(10), exercices: acquis }, (f) =>
         expect(f.erreurs).toEqual(e.filter((_, n) => n !== 5)));

@@ -128,7 +128,7 @@ describe('analyse de plusieurs coups', () => {
       'setoption name Skill Level value 20',
       'setoption name MultiPV value 60',
       `position fen ${FEN}`,
-      'go depth 14',
+      'go depth 14 movetime 10000',
     ]);
     expect(commandesEvaluation(FEN, 10)).toContain('setoption name MultiPV value 1');
   });

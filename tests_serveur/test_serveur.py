@@ -222,11 +222,11 @@ class TestServeur(unittest.TestCase):
         finies = [jouee("p%d" % n, "2026-12-02", debut="2026-12-01T00:%02d" % n, issue="nulle") for n in range(25)]
         deux_sens({"parties": finies[:15]}, {"parties": finies[10:]},
                   lambda f: self.assertEqual([p["id"] for p in f["parties"]], ["p%d" % n for n in range(24, 4, -1)]))
-        e = [erreur(n) for n in range(31)]
+        e = [erreur(n) for n in range(61)]
         acquis = {e[5]["id"]: {"reussi": True, "derniere": "2026-12-20", "palier": 3}}
         deux_sens({"erreurs": e[:20]}, {"erreurs": e[10:], "exercices": acquis},
                   lambda f: self.assertEqual(f["erreurs"], e[:5] + e[6:]))
-        deux_sens({"erreurs": e[:20]}, {"erreurs": e[10:]}, lambda f: self.assertEqual(f["erreurs"], e[:30]))
+        deux_sens({"erreurs": e[:20]}, {"erreurs": e[10:]}, lambda f: self.assertEqual(f["erreurs"], e[:60]))
         un = {"parties": [finie], "erreurs": [e[1]]}
         deux_sens(un, {}, lambda f: self.assertEqual((f["parties"], f["erreurs"]), ([finie], [e[1]])))
         vide = serveur.fusionner(dict(base), dict(base))
@@ -248,7 +248,35 @@ class TestServeur(unittest.TestCase):
         analysee = dict(finie, moments=[moment], repris=[{"fen": "x", "coup": "e2e4"}])
         deux_sens({"parties": [analysee]}, {}, lambda f: self.assertEqual(f["parties"], [analysee]))
         nul = {e[5]["id"]: {"reussi": True, "derniere": "2026-12-20", "palier": None}}
-        deux_sens({"erreurs": e}, {"exercices": nul}, lambda f: self.assertEqual(f["erreurs"], e[:30]))
+        deux_sens({"erreurs": e}, {"exercices": nul}, lambda f: self.assertEqual(f["erreurs"], e[:60]))
+
+    def test_fusion_des_vraies_parties(self):
+        """Mêmes cas que tests/progression/vraies-parties.test.ts."""
+        base = {"version": 1, "majLe": "2026-12-26", "etapes": {}, "examens": {}, "tempsParJour": {}}
+        moment = {"fen": "x w - - 0 1", "demiCoup": 0, "joue": "f2f3", "acceptes": ["e2e4"], "sorte": "perte", "valeur": 200}
+        p = lambda i, maj="1", **o: dict({"id": i, "date": "2026-12-20", "cree": "1", "maj": maj, "camp": "w", "coups": "f2f3", "issue": "defaite"}, **o)
+        e = {"id": "vraie/a/0", "fen": moment["fen"], "joue": "f2f3", "acceptes": ["e2e4"], "cree": "1"}
+
+        def deux_sens(a, b, verifier):
+            verifier(serveur.fusionner(dict(base, **a), dict(base, **b)))
+            verifier(serveur.fusionner(dict(base, **b), dict(base, **a)))
+
+        self.assertNotIn("vraiesParties", serveur.fusionner(dict(base), dict(base)))
+        # Une copie d'une ancienne version, sans ce champ, n'efface rien.
+        deux_sens({"vraiesParties": [p("a")]}, {}, lambda f: self.assertEqual(f["vraiesParties"], [p("a")]))
+        deux_sens({"vraiesParties": [p("a")]}, {"vraiesParties": [p("a", "2", moments=[moment])]},
+                  lambda f: self.assertEqual(f["vraiesParties"], [p("a", "2", moments=[moment])]))
+        marque = p("a", "3", coups="", retiree=True)
+        avant = {"vraiesParties": [p("a", moments=[moment])], "erreurs": [e]}
+        deux_sens(avant, {"vraiesParties": [marque]},
+                  lambda f: self.assertEqual((f["vraiesParties"], f["erreurs"]), ([marque], [])))
+        deux_sens(avant, {"vraiesParties": [marque, p("c", moments=[moment])]}, lambda f: self.assertEqual(f["erreurs"], [e]))
+        beaucoup = [p("p%02d" % n, cree="%02d" % n) for n in range(55)]
+        deux_sens({"vraiesParties": beaucoup[:30]}, {"vraiesParties": beaucoup[20:]},
+                  lambda f: self.assertEqual([x["id"] for x in f["vraiesParties"]], ["p%02d" % n for n in range(54, 4, -1)]))
+        for x in (None, p("x", camp="z"), p("x", issue="abandon"), p("x", date=None)):
+            deux_sens({"vraiesParties": [x]}, {"vraiesParties": [p("b")]}, lambda f: self.assertEqual(f["vraiesParties"], [p("b")]))
+        deux_sens({"vraiesParties": [p("a", moments=["x"])]}, {}, lambda f: self.assertEqual(f["vraiesParties"], [p("a")]))
 
     def test_le_positionnement_le_plus_recent_l_emporte(self):
         neuf = {"date": "2026-12-20T00:00:00.000Z", "niveauxValides": [0, 1], "niveauStockfish": 2}

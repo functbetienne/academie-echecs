@@ -19,16 +19,16 @@ export const NOMS_THEMES: Record<Theme, string> = {
   autre: 'Autres coups',
 };
 
-const VALEUR: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+export const VALEUR: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 const COLONNES = 'abcdefgh';
 
-interface Piece {
+export interface Piece {
   case: Square;
   type: PieceSymbol;
   couleur: Color;
 }
 
-function pieces(c: Chess): Piece[] {
+export function pieces(c: Chess): Piece[] {
   return c.board().flat().filter((p) => p !== null).map((p) => ({ case: p!.square, type: p!.type, couleur: p!.color }));
 }
 
@@ -37,14 +37,14 @@ function materiel(c: Chess, couleur: Color): number {
 }
 
 /** Cibles intéressantes : le roi, une pièce plus forte que l'attaquant, ou une pièce non défendue. */
-function cibleDe(c: Chess, attaquant: PieceSymbol, cible: Piece): boolean {
+export function cibleDe(c: Chess, attaquant: PieceSymbol, cible: Piece): boolean {
   if (cible.type === 'k') return true;
   if (VALEUR[cible.type] > VALEUR[attaquant]) return true;
   return VALEUR[cible.type] >= 3 && c.attackers(cible.case, cible.couleur).length === 0;
 }
 
 /** Pièces adverses clouées par une pièce à longue portée de `nous` : [pièce clouée, cloueur]. */
-function clouages(c: Chess, nous: Color): [Square, Square][] {
+export function clouages(c: Chess, nous: Color): [Square, Square][] {
   const r: [Square, Square][] = [];
   const grille = new Map(pieces(c).map((p) => [p.case, p]));
   const directions: Record<string, [number, number][]> = {

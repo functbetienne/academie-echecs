@@ -8,7 +8,7 @@ import { enregistrerExercice } from './verrou';
 
 /** Parties terminées conservées ; s'y ajoute au plus une partie en cours. */
 export const PARTIES_MAX = 20;
-export const ERREURS_MAX = 30;
+export const ERREURS_MAX = 60;
 export const REPRIS_MAX = 20;
 
 /** Les dernières parties terminées et une seule partie en cours, de la plus récente à la plus ancienne. */
@@ -31,10 +31,10 @@ export function rangerErreurs(erreurs: ErreurPartie[], exercices: Record<string,
 
 // ——— Éléments bien formés d'une liste venue d'une sauvegarde. Mêmes règles que serveur.py. ———
 type Brut = Record<string, unknown>;
-const objet = (x: unknown): x is Brut => !!x && typeof x === 'object' && !Array.isArray(x);
-const textes = (x: Brut, ...cles: string[]) => cles.every((c) => typeof x[c] === 'string');
+export const objet = (x: unknown): x is Brut => !!x && typeof x === 'object' && !Array.isArray(x);
+export const textes = (x: Brut, ...cles: string[]) => cles.every((c) => typeof x[c] === 'string');
 const coupsAcceptesValides = (x: unknown) => Array.isArray(x) && x.length > 0 && x.every((c) => typeof c === 'string');
-const momentValide = (m: unknown) =>
+export const momentValide = (m: unknown) =>
   objet(m) &&
   textes(m, 'fen', 'joue') &&
   coupsAcceptesValides(m.acceptes) &&
@@ -95,7 +95,7 @@ export function enregistrerPartie(p: Progression, partie: PartieJouee, maintenan
 }
 
 /** Une position est la même quels que soient les compteurs de coups. */
-const position = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
+export const position = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
 
 /** Cette position est-elle parmi les erreurs à réviser ? */
 export function dansLaRevision(p: Progression, fen: string): boolean {
@@ -108,13 +108,15 @@ export function repondreMoment(p: Progression, partieId: string, indice: number,
   const m = partie?.moments?.[indice];
   if (!partie || !m || m.trouve !== undefined) return p;
   const moments: Moment[] = partie.moments!.map((x, k) => (k === indice ? { ...x, trouve } : x));
-  let r = enregistrerPartie(p, { ...partie, moments }, maintenant);
+  return noterErreur(enregistrerPartie(p, { ...partie, moments }, maintenant), `partie/${partieId}/${indice}`, m, trouve, maintenant);
+}
+
+/** L'erreur entre dans la Révision s'il y a de la place ; la même position, déjà connue, reçoit le nouveau résultat. */
+export function noterErreur(p: Progression, id: string, m: Moment, trouve: boolean, maintenant: Date): Progression {
   const connue = p.erreurs?.find((e) => position(e.fen) === position(m.fen));
-  if (connue) return enregistrerExercice(r, connue.id, trouve, maintenant);
-  const id = `partie/${partieId}/${indice}`;
+  if (connue) return enregistrerExercice(p, connue.id, trouve, maintenant);
   const nouvelle: ErreurPartie = { id, fen: m.fen, joue: m.joue, acceptes: m.acceptes, cree: maintenant.toISOString() };
   const erreurs = rangerErreurs([...(p.erreurs ?? []), nouvelle], p.exercices ?? {});
-  if (!erreurs.includes(nouvelle)) return r;
-  r = { ...r, erreurs };
-  return enregistrerExercice(r, id, trouve, maintenant);
+  if (!erreurs.includes(nouvelle)) return p;
+  return enregistrerExercice({ ...p, erreurs }, id, trouve, maintenant);
 }

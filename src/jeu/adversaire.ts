@@ -41,8 +41,11 @@ export function lireScore(ligne: string): number | undefined {
 }
 
 /** Analyse à pleine force des `nombre` meilleurs coups. */
+/** Sur de rares positions, comparer tous les coups prendrait plus d'une minute : au-delà, le moteur rend ce qu'il a. */
+const TEMPS_ANALYSE_MS = 10_000;
+
 export function commandesAnalyse(fen: string, profondeur: number, nombre: number): string[] {
-  return ['setoption name Skill Level value 20', `setoption name MultiPV value ${nombre}`, `position fen ${fen}`, `go depth ${profondeur}`];
+  return ['setoption name Skill Level value 20', `setoption name MultiPV value ${nombre}`, `position fen ${fen}`, `go depth ${profondeur} movetime ${TEMPS_ANALYSE_MS}`];
 }
 
 /**

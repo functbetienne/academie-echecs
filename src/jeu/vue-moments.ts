@@ -2,15 +2,17 @@
  * Après une partie : l'analyse, les moments clés un par un, puis la partie entière à revoir.
  * L'élève cherche d'abord ; la réponse ne vient qu'ensuite.
  */
+import type { Move } from 'chess.js';
 import { NOMS_THEMES, type Theme } from '../contenu/themes';
-import type { Echiquier } from '../echiquier/echiquier';
-import type { Moment, PartieJouee } from '../progression/types';
+import type { Echiquier, Orientation } from '../echiquier/echiquier';
+import { ERREURS_MAX } from '../progression/parties';
+import type { Moment } from '../progression/types';
 import type { Adversaire } from './adversaire';
-import { analyserPartie, rejouer, sanFrancais, texteCout, texteSuite, themesSurs } from './analyse';
+import { analyserPartie, rejouer, sanFrancais, texteCout, texteSuite, themesSurs, type PartieRevue } from './analyse';
 import { issuePartie } from './partie';
 
 export interface OptionsMoments {
-  partie: PartieJouee;
+  partie: PartieRevue;
   echiquier: Echiquier;
   adversaire: () => Adversaire;
   /** Le moteur est en panne : le prochain appel à `adversaire` en lancera un neuf. */
@@ -20,6 +22,10 @@ export interface OptionsMoments {
   surReponse: (indice: number, trouve: boolean) => boolean;
   surNouvelle: () => void;
   surTheme: (t: Theme) => void;
+  /** Remplace l'écran de fin (partie jouée ailleurs), avec le nom du bouton qui y mène. */
+  fin?: { libelle: string; montrer: () => void };
+  /** Revoir les moments déjà répondus, sans rien noter. */
+  revoir?: boolean;
 }
 
 const PAUSE_ERREUR_MS = 400;
@@ -46,6 +52,54 @@ export function titreEcran(zone: HTMLElement, texte: string): HTMLHeadingElement
   zone.prepend(t);
   t.focus({ preventScroll: true });
   return t;
+}
+
+/** Les coups d'une partie, cliquables, avec ◀ ▶ ; les moments clés (`cles`) sont soulignés. */
+export function listeCoups(
+  historique: Move[],
+  echiquier: Echiquier,
+  orientation: Orientation,
+  cles: ReadonlySet<number> = new Set(),
+  surChoix?: (demiCoup: number) => void,
+) {
+  const liste = el('div', 'jouer-coups');
+  const boutons: HTMLButtonElement[] = [];
+  let courant = historique.length - 1;
+  const aller = (i: number) => {
+    courant = Math.max(-1, Math.min(historique.length - 1, i));
+    const c = historique[courant];
+    echiquier.afficher(c ? { fen: c.after, cases: [c.from, c.to] } : { fen: rejouer({ coups: '' }).fen() }, orientation);
+    boutons.forEach((b, j) => {
+      b.classList.toggle('ici', j === courant);
+      if (j === courant) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+    precedent.disabled = courant < 0;
+    suivant.disabled = courant >= historique.length - 1;
+    boutons[courant]?.scrollIntoView({ block: 'nearest' });
+  };
+  const choisir = (i: number) => {
+    aller(i);
+    surChoix?.(courant);
+  };
+  historique.forEach((c, i) => {
+    const san = sanFrancais(c.before, c.from + c.to + (c.promotion ?? ''));
+    const b = bouton(san, () => choisir(i), cles.has(i) ? 'cle' : '');
+    if (cles.has(i)) b.setAttribute('aria-label', `${san}, moment clé`);
+    boutons.push(b);
+    if (i % 2) return liste.append(b, ' ');
+    // Le numéro et le coup des Blancs restent sur la même ligne.
+    const coup = el('span', 'jouer-numero');
+    coup.append(el('span', 'doux', `${i / 2 + 1}.`), b);
+    liste.append(coup, ' ');
+  });
+  const precedent = bouton('◀', () => choisir(courant - 1));
+  precedent.setAttribute('aria-label', 'Coup précédent');
+  const suivant = bouton('▶', () => choisir(courant + 1));
+  suivant.setAttribute('aria-label', 'Coup suivant');
+  const nav = el('div', 'bloc-actions');
+  nav.append(precedent, suivant);
+  return { liste, nav, aller };
 }
 
 export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => void {
@@ -149,7 +203,7 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
       dire(texte, trouve ? 'juste' : '');
       consigne.hidden = true;
       const suivant = k + 1 < moments.length;
-      const continuer = bouton(suivant ? 'Moment suivant →' : 'Terminer →', () => (suivant ? montrer(k + 1, noter) : fin()), 'bouton bouton-principal');
+      const continuer = bouton(suivant ? 'Moment suivant →' : (o.fin?.libelle ?? 'Terminer →'), () => (suivant ? montrer(k + 1, noter) : fin()), 'bouton bouton-principal');
       actions.replaceChildren(continuer);
       continuer.focus({ preventScroll: true });
     };
@@ -197,6 +251,7 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
   // ——— Fin ———
   function fin() {
     generation++;
+    if (o.fin) return o.fin.montrer();
     const moments = o.partie.moments!;
     const n = moments.length;
     const nom = `${n} moment${n > 1 ? 's' : ''} clé${n > 1 ? 's' : ''}`;
@@ -204,43 +259,11 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
     if (!n) bilan.textContent = 'Aucune erreur nette dans cette partie.';
     else if (repondus && entres === repondus) bilan.textContent = `${nom}, à retrouver dans ta Révision.`;
     else if (repondus)
-      bilan.textContent = `${nom}, dont ${entres || 'aucun'} dans ta Révision : elle a déjà 30 erreurs à travailler.`;
+      bilan.textContent = `${nom}, dont ${entres || 'aucun'} dans ta Révision : elle a déjà ${ERREURS_MAX} erreurs à travailler.`;
     else bilan.textContent = `${nom}.`;
 
-    const liste = el('div', 'jouer-coups');
     const cles = new Set(moments.filter((m) => !m.repris).map((m) => m.demiCoup));
-    const boutons: HTMLButtonElement[] = [];
-    let courant = historique.length - 1;
-    const aller = (i: number) => {
-      courant = Math.max(-1, Math.min(historique.length - 1, i));
-      const c = historique[courant];
-      o.echiquier.afficher(c ? { fen: c.after, cases: [c.from, c.to] } : { fen: rejouer({ coups: '' }).fen() }, orientation);
-      boutons.forEach((b, j) => {
-        b.classList.toggle('ici', j === courant);
-        if (j === courant) b.setAttribute('aria-current', 'true');
-        else b.removeAttribute('aria-current');
-      });
-      precedent.disabled = courant < 0;
-      suivant.disabled = courant >= historique.length - 1;
-      boutons[courant]?.scrollIntoView({ block: 'nearest' });
-    };
-    historique.forEach((c, i) => {
-      const san = sanFrancais(c.before, c.from + c.to + (c.promotion ?? ''));
-      const b = bouton(san, () => aller(i), cles.has(i) ? 'cle' : '');
-      if (cles.has(i)) b.setAttribute('aria-label', `${san}, moment clé`);
-      boutons.push(b);
-      if (i % 2) return liste.append(b, ' ');
-      // Le numéro et le coup des Blancs restent sur la même ligne.
-      const coup = el('span', 'jouer-numero');
-      coup.append(el('span', 'doux', `${i / 2 + 1}.`), b);
-      liste.append(coup, ' ');
-    });
-    const precedent = bouton('◀', () => aller(courant - 1));
-    precedent.setAttribute('aria-label', 'Coup précédent');
-    const suivant = bouton('▶', () => aller(courant + 1));
-    suivant.setAttribute('aria-label', 'Coup suivant');
-    const nav = el('div', 'bloc-actions');
-    nav.append(precedent, suivant);
+    const { liste, nav, aller } = listeCoups(historique, o.echiquier, orientation, cles);
 
     const actions = el('div', 'bloc-actions');
     actions.append(bouton('Nouvelle partie', o.surNouvelle, 'bouton bouton-principal'));
@@ -255,6 +278,7 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
 
   const moments = o.partie.moments;
   if (!moments) void analyser();
+  else if (o.revoir && moments.length) montrer(0, false);
   else {
     const premier = moments.findIndex((m) => m.trouve === undefined);
     if (premier >= 0) montrer(premier, true);

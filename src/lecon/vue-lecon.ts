@@ -39,6 +39,8 @@ export interface OptionsSequence {
   surSuivante?: () => void;
   surRevoir?: () => void;
   surBonus?: () => void;
+  /** Ajouté sous l'écran de fin d'une épreuve réussie (invitation à jouer après un examen). */
+  apresReussite?: () => HTMLElement;
   /** Appelé une fois par exercice résolu : réussi du premier coup, sans indice ? */
   surExercice?: (idExercice: string, reussi: boolean) => void;
   /** Leçon liée à une position de plan, montrée après la réponse. */
@@ -808,6 +810,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     }
     bouton(retourVers(opts.retour ?? 'Accueil'), opts.surQuitter);
     fin.appendChild(actions);
+    if (opts.mode === 'examen' && reussi && opts.apresReussite) fin.appendChild(opts.apresReussite());
     fin.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 

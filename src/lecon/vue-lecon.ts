@@ -3,6 +3,10 @@ import type { Bloc, BlocExercice, BlocPlan, ExerciceCoup, Position, Qcm, Reperag
 import { estExercice } from '../contenu/types';
 import { creerEchiquier, type Echiquier, type Orientation } from '../echiquier/echiquier';
 import { evaluerCoup } from '../exercices/coup';
+import { expliquerCoupFaux } from '../exercices/refutation';
+import { creerAdversaire, type Adversaire } from '../jeu/adversaire';
+import { deUci } from '../jeu/analyse';
+import { Chess } from 'chess.js';
 import { ligneFrancaise } from '../exercices/notation';
 import { evaluerQcm, ordreDesChoix } from '../exercices/qcm';
 import { calculerScore, estReussi, SEUIL_REUSSITE } from '../progression/score';
@@ -45,7 +49,11 @@ export interface OptionsSequence {
   surExercice?: (idExercice: string, reussi: boolean) => void;
   /** Demandé après chaque exercice (et `surExercice`) : vrai si la suite ne sert plus à rien. La série s'arrête là. */
   arreter?: () => boolean;
-  /** Leçon liée à une position de plan, montrée après la réponse. */
+  /** Révision : ce qu'il reste à faire, dit à la fin de la série. */
+  finDeSerie?: () => { texte: string; suite: 'aujourdhui' | 'en-plus' | null };
+  /** Étape : les exercices ratés reviendront dans la Révision. */
+  erreursRevues?: boolean;
+  /** Leçon liée à une position de plan, ou à un exercice raté en Révision, montrée après la réponse. */
   leconDuPlan?: (moduleId: string) => { titre: string; hash: string } | null;
   /** Si fourni, un bouton « Passer » dans l'en-tête (rappel). */
   surPasser?: () => void;
@@ -197,6 +205,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     if (opts.arreter?.()) dernier = i;
     majStatut(i);
     majVisibilite();
+    if (opts.mode === 'revision' && !etatResolu.reussi && b.type !== 'plan') proposerLecon(b.id, elements[i]);
     // Petit signe que la réponse est acceptée.
     if (etatResolu.reussi) {
       elements[i].classList.remove('bloc-accepte');
@@ -205,6 +214,16 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     }
     // Après un plan, l'élève lit les explications : c'est lui qui continue.
     if (b.type !== 'plan') avancer(i);
+  };
+
+  /** En Révision, un exercice raté renvoie à la leçon d'où il vient. */
+  const proposerLecon = (id: string, s: HTMLElement) => {
+    const lecon = opts.leconDuPlan?.(id.split('/')[0]);
+    if (!lecon || s.querySelector('.lien-lecon')) return;
+    const a = el('a', 'lien-lecon');
+    a.href = lecon.hash;
+    a.textContent = `Relire : ${lecon.titre.replace(/'/g, '’')} →`;
+    s.append(a);
   };
 
   /** Avance la lecture jusqu'au bloc suivant qui porte une position ou un exercice. */
@@ -558,6 +577,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
         retourEx.className = 'bloc-retour retour-faux';
         retourEx.textContent = b.moteur === 'ouverture' ? 'Ce n’est pas la ligne étudiée. Réessaie.' : b.moteur === 'plan' ? 'Ce n’est pas le coup demandé. Réessaie.' : 'Ce n’est pas le coup attendu. Réessaie.';
         if (etat.erreurs >= 2) solution?.classList.remove('bloc-masque');
+        void expliquerErreur(b, historique, uci, retourEx, () => moi === jeton && !etat.resolu);
         await attendre(400);
         if (moi !== jeton) return;
         continue;
@@ -580,6 +600,23 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
         return;
       }
     }
+  }
+
+  // ——— Pourquoi un coup est faux ———
+  let moteur: Adversaire | null = null;
+  let derniereErreur = 0;
+  /** Ajoute la réplique de Stockfish au message, si l'élève est toujours sur cette erreur. Rien pendant un examen ou le test. */
+  async function expliquerErreur(b: ExerciceCoup, historique: string[], uci: string, retourEx: HTMLElement, actuel: () => boolean) {
+    const erreur = ++derniereErreur;
+    if (b.moteur === 'libre' || opts.mode === 'examen' || opts.mode === 'positionnement') return;
+    const jeu = new Chess(b.fen);
+    for (const c of historique) jeu.move(deUci(c));
+    const base = retourEx.textContent;
+    const texte = await expliquerCoupFaux(jeu.fen(), uci, (fen, profondeur) => {
+      moteur ??= creerAdversaire();
+      return moteur.analyser(fen, profondeur);
+    });
+    if (texte && !detruite && erreur === derniereErreur && actuel() && retourEx.textContent === base) retourEx.append(el('div', 'retour-pourquoi', texte));
   }
 
   async function montrerSolution(b: ExerciceCoup, i: number) {
@@ -787,14 +824,25 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
       fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
       bouton('Nouvelle série', recommencer, true);
     } else if (opts.mode === 'revision') {
-      fin.append(el('h2', '', 'Révision terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
-      if (opts.surSuivante) bouton('Nouvelle révision', opts.surSuivante, true);
+      const suite = opts.finDeSerie?.();
+      fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
+      if (suite) fin.append(el('p', '', suite.texte));
+      if (opts.surSuivante && suite?.suite) bouton(suite.suite === 'en-plus' ? 'Encore une série' : 'Continuer →', opts.surSuivante, suite.suite === 'aujourdhui');
     } else if (opts.mode === 'plans') {
       fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
       if (opts.surSuivante) bouton('Nouvelle série', opts.surSuivante, true);
     } else if (opts.mode === 'rappel') {
       fin.append(el('h2', '', 'Rappel terminé'), el('p', '', 'Place à la nouvelle leçon.'));
       if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);
+    } else if (opts.mode === 'etape' && !reussi) {
+      // Tout est résolu : la leçon est lue. Ce qui a été raté se travaille plus tard, pas en répétant des réponses déjà vues.
+      fin.append(
+        el('h2', '', 'Étape validée'),
+        el('p', 'score', `${Math.round(score * 100)} % du premier coup`),
+        ...(opts.erreursRevues ? [el('p', '', 'Ce que tu as raté reviendra dans la Révision.')] : []),
+      );
+      if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);
+      bouton('Recommencer', recommencer);
     } else if (reussi) {
       fin.append(
         el('h2', '', opts.mode === 'examen' ? 'Examen réussi !' : 'Étape validée'),
@@ -838,6 +886,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   return () => {
     detruite = true;
     jeton++;
+    moteur?.terminer();
     opts.surEchiquier?.(null);
     observateur.disconnect();
     echiquier.detruire();

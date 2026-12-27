@@ -129,6 +129,15 @@ describe('verrou', () => {
     expect(p.etapes['A/theorie']).toMatchObject({ validee: true, meilleurScore: 1, tentatives: 2 });
   });
 
+  it('une étape de leçon est validée dès qu’elle est finie ; l’Évaluation et l’examen gardent leur seuil', () => {
+    let p = enregistrerTentative(progressionVide(), { moduleId: 'A', etape: 'theorie' }, 0, T);
+    expect(p.etapes['A/theorie']).toMatchObject({ validee: true, meilleurScore: 0 });
+    p = enregistrerTentative(p, { moduleId: 'A', etape: 'evaluation' }, 0.5, T);
+    expect(p.etapes['A/evaluation'].validee).toBe(false);
+    p = enregistrerTentative(p, { niveau: 0 }, 0.5, T);
+    expect(p.examens['0'].validee).toBe(false);
+  });
+
   it('enregistrerTentative est immuable et met à jour majLe', () => {
     const p0 = progressionVide();
     const p1 = valider(p0, 'A', 'theorie');
@@ -245,6 +254,30 @@ describe('répétition espacée', () => {
   it('un ancien résultat sans palier compte comme palier 1 (réussi) ou 0 (raté)', () => {
     const p = { ...progressionVide(), exercices: { x: { reussi: true, derniere: T.toISOString() } } };
     expect(palier(enregistrerExercice(p, 'x', true, J(4)))).toBe(2);
+  });
+
+  it('une réussite tardive compte pour tout le temps écoulé', () => {
+    const p = enregistrerExercice(progressionVide(), 'x', true, T);
+    expect(palier(enregistrerExercice(p, 'x', true, J(20)))).toBe(3); // 20 jours de mémoire : prochain retour dans 21
+    expect(palier(enregistrerExercice(p, 'x', true, J(33)))).toBe(4); // dans 60
+    const rate = enregistrerExercice(p, 'x', false, J(1));
+    expect(palier(enregistrerExercice(rate, 'x', true, J(90)))).toBe(1); // raté : le temps passé ne prouve rien
+  });
+
+  it('un exercice raté un jour garde sa marque ; réussi d’emblée, il n’en a pas', () => {
+    let p = enregistrerExercice(progressionVide(), 'x', true, T);
+    expect(p.exercices!.x.rate).toBeUndefined();
+    p = enregistrerExercice(p, 'x', false, J(1));
+    p = enregistrerExercice(p, 'x', true, J(1));
+    p = enregistrerExercice(p, 'x', true, J(5));
+    expect(p.exercices!.x).toMatchObject({ palier: 2, rate: true });
+  });
+
+  it('marque les exercices faits dans la Révision, et eux seuls', () => {
+    const p = enregistrerExercice(progressionVide(), 'x', true, T);
+    expect(enregistrerExercice(p, 'x', true, J(4), true).exercices!.x.revu).toBe(true);
+    expect(enregistrerExercice(p, 'x', false, J(4), true).exercices!.x.revu).toBe(true);
+    expect(enregistrerExercice(p, 'x', false, J(4)).exercices!.x.revu).toBeUndefined();
   });
 
   it('le palier plafonne à 5', () => {

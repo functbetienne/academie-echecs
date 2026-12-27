@@ -8,7 +8,7 @@ import type { EtatSauvegarde } from '../progression/stockage';
 import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progression/temps';
 import type { Progression } from '../progression/types';
 import { ouverturesARevoir, ouverturesProposees } from '../repertoire/repertoire';
-import { annonceRevision, aReviser, prochaineRevision } from '../revision/revision';
+import { annonceRevision, aReviser, prochaineRevision, revusAujourdhui } from '../revision/revision';
 import { boutonContinuer } from './bouton-continuer';
 import { libelleProchaine, niveauDe, nombre, resumeNiveau } from './parcours';
 
@@ -128,7 +128,10 @@ function pratiquer(o: OptionsCarte, maintenant: Date): HTMLElement {
 
   const aRevoir = aReviser(c, p, maintenant);
   const prochaine = prochaineRevision(c, p, maintenant);
-  if (aRevoir) section.appendChild(outil('outil revision-due', '↻', 'Révision', annonceRevision(aRevoir).accueil, { vue: 'revision' }));
+  if (aRevoir) {
+    const annonce = annonceRevision(aRevoir, revusAujourdhui(p, maintenant));
+    section.appendChild(outil(`outil revision-due${annonce.faite ? ' revision-faite' : ''}`, '↻', 'Révision', annonce.accueil, { vue: 'revision' }));
+  }
   else if (prochaine) section.appendChild(el('p', 'revision-prevue', `↻ Prochaine révision ${quandRevision(prochaine, maintenant)}`));
 
   const liste = el('ul', 'outils');

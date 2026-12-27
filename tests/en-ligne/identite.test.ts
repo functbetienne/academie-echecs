@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { effacerMesDonnees, enregistrerIdentite, fetchIdentifie, lireIdentite, reserverPseudo } from '../../src/en-ligne/identite';
+import { effacerMesDonnees, enregistrerIdentite, fetchIdentifie, lireIdentite, progressionGardee, reserverPseudo } from '../../src/en-ligne/identite';
 
 function cacheMemoire(initial: Record<string, string> = {}) {
   const m = new Map(Object.entries(initial));
@@ -108,5 +108,19 @@ describe('effacer mes données', () => {
     const { m, cache } = cacheComplet();
     expect(await effacerMesDonnees(f, i, cache)).toBe('reseau');
     expect(m.size).toBe(6);
+  });
+});
+
+describe('progressionGardee : y a-t-il quelque chose à perdre sur ce navigateur ?', () => {
+  const vide = { version: 1, majLe: '', etapes: {}, examens: {}, tempsParJour: {} };
+  const cache = (p: unknown) => cacheMemoire({ 'academie.progression': JSON.stringify(p) });
+  it('oui, dès qu’une étape, un exercice ou une partie est gardé', () => {
+    for (const plus of [{ etapes: { x: {} } }, { examens: { 0: {} } }, { exercices: { x: { reussi: true, derniere: '' } } }, { parties: [{}] }, { vraiesParties: [{}] }])
+      expect(progressionGardee(cache({ ...vide, ...plus }))).toBe(true);
+  });
+  it('non, si elle est vide, absente ou illisible', () => {
+    expect(progressionGardee(cache(vide))).toBe(false);
+    expect(progressionGardee(cacheMemoire())).toBe(false);
+    expect(progressionGardee(cacheMemoire({ 'academie.progression': '{abîmée' }))).toBe(false);
   });
 });

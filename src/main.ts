@@ -1,6 +1,7 @@
 import { creerEnvoiRetours, decrireOu } from './retours/retours';
-import { EN_LIGNE, fetchIdentifie, lireIdentite, oublierIdentite, verifierIdentite, type Identite } from './en-ligne/identite';
+import { EN_LIGNE, fetchIdentifie, lireIdentite, progressionGardee, verifierIdentite, type Identite } from './en-ligne/identite';
 import { afficherAccueil } from './en-ligne/vue-accueil';
+import { afficherRefus } from './en-ligne/vue-refus';
 import { cleDePseudo } from './en-ligne/api';
 import { installerRetours } from './retours/vue-retour';
 import './style.css';
@@ -123,13 +124,13 @@ async function demarrer(identite: Identite | null) {
   };
 
   /** Le travail où mène le conseil d'une vraie partie ; null s'il n'est pas encore ouvert. */
-  const travailDuConseil = (cible: Cible) => {
+  const travailDuConseil = (cible: Cible, depuis = 'carnet') => {
     if (!cible) return null;
     if ('revision' in cible)
       return exercicesARevoir(catalogue, progression, new Date()).length ? { libelle: 'Ouvrir ma Révision →', ouvrir: () => aller({ vue: 'revision' }) } : null;
     if ('theme' in cible)
       return serieRetravail(catalogue, progression, cible, new Date()).length
-        ? { libelle: libelleTheme(cible.theme), ouvrir: () => aller({ vue: 'retravail', cible }) }
+        ? { libelle: libelleTheme(cible.theme), ouvrir: () => aller({ vue: 'retravail', cible, partie: depuis }) }
         : null;
     const lecon = cible.modules.map(leconDuPlan).find((l) => l !== null);
     return lecon ? { libelle: `Relire : ${lecon.titre.replace(/'/g, '’')} →`, ouvrir: () => aller(analyserRoute(lecon.hash)) } : null;
@@ -245,7 +246,9 @@ async function demarrer(identite: Identite | null) {
     }
 
     if (route.vue === 'retravail') {
-      const cible = route.cible;
+      const { cible, partie } = route;
+      const origine: Route = !partie ? { vue: 'bilan' } : partie === 'carnet' ? { vue: 'parties' } : { vue: 'parties', partie };
+      const nomOrigine = !partie ? 'Bilan' : partie === 'carnet' ? 'Mon carnet' : 'Ma partie';
       const blocs = serieRetravail(catalogue, progression, cible, new Date());
       const titre =
         'module' in cible
@@ -253,17 +256,17 @@ async function demarrer(identite: Identite | null) {
           : `S’entraîner : ${NOMS_THEMES[cible.theme].toLowerCase()}`;
       if (!blocs.length) {
         message = 'Aucun exercice disponible pour cet entraînement.';
-        return rediriger({ vue: 'bilan' });
+        return rediriger(origine);
       }
       document.title = titre;
       nettoyer = afficherSequence(racine, {
         titre,
-        filAriane: 'Bilan',
+        filAriane: partie ? 'Mes vraies parties' : 'Bilan',
         blocs,
         mode: 'revision',
         surTermine: () => {},
-        surQuitter: () => aller({ vue: 'bilan' }),
-        retour: 'Bilan',
+        surQuitter: () => aller(origine),
+        retour: nomOrigine,
         surSuivante: () => afficher(),
         surExercice,
         surSignaler: retours.ouvrir,
@@ -493,11 +496,30 @@ async function demarrer(identite: Identite | null) {
 async function identifier(): Promise<Identite | null> {
   if (!EN_LIGNE) return null;
   const connue = lireIdentite(window.localStorage);
-  let avertissement: string | undefined;
+  const reconnue = async () => (await verifierIdentite(window.fetch.bind(window), connue!)) !== 'refuse';
+  if (connue && (await reconnue())) return connue;
+  /** La progression gardée ici suit l'élève sous un autre pseudo, s'il l'a demandé. */
+  let reprendre = false;
   if (connue) {
-    if ((await verifierIdentite(window.fetch.bind(window), connue)) !== 'refuse') return connue;
-    oublierIdentite(window.localStorage);
-    avertissement = `Le pseudo « ${connue.pseudo} » n’est plus reconnu sur ce navigateur. Choisis-en un nouveau, ou demande à Etienne de te le rendre.`;
+    // L'ancien pseudo n'est remplacé qu'à la création du nouveau : recharger la page ramène ici.
+    const autrePseudo = await new Promise<boolean>((resoudre) => {
+      const fermer = afficherRefus(racine, {
+        pseudo: connue.pseudo,
+        progression: progressionGardee(window.localStorage),
+        reessayer: async () => {
+          if (!(await reconnue())) return false;
+          fermer();
+          resoudre(false);
+          return true;
+        },
+        surAutrePseudo: (r) => {
+          reprendre = r;
+          fermer();
+          resoudre(true);
+        },
+      });
+    });
+    if (!autrePseudo) return connue;
   }
   // Avant d'avoir un pseudo, on peut lire la page des données et des droits (lien de l'accueil), puis revenir.
   return new Promise((resoudre) => {
@@ -521,12 +543,11 @@ async function identifier(): Promise<Identite | null> {
       };
       window.addEventListener('hashchange', surHash);
       const fermer = afficherAccueil(racine, {
-        avertissement,
         surIdentite: (i) => {
           window.removeEventListener('hashchange', surHash);
           fermer();
-          // Un autre pseudo sur ce navigateur : sa progression ne doit pas hériter de la précédente.
-          if (connue && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
+          // Un autre pseudo sur ce navigateur n'hérite de la progression précédente que si l'élève l'a voulu.
+          if (connue && !reprendre && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
           resoudre(i);
         },
       });

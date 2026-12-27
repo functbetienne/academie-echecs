@@ -178,6 +178,30 @@ def _ranger_erreurs(erreurs, exercices):
     return [e for e in triees if e["id"] not in partantes][:ERREURS_MAX]
 
 
+def _normaliser(doc):
+    """Les champs de base lisibles, le reste écarté ; les autres champs sont vérifiés plus loin. Comme normaliser.ts."""
+    doc = dict(doc)
+    for cle in ("etapes", "examens"):
+        if cle in doc:
+            table = doc[cle] if isinstance(doc[cle], dict) else {}
+            doc[cle] = {k: dict(v, validee=v.get("validee") is True,
+                                meilleurScore=v["meilleurScore"] if _nombre(v.get("meilleurScore")) else 0,
+                                tentatives=v["tentatives"] if _nombre(v.get("tentatives")) else 0,
+                                derniere=v["derniere"] if isinstance(v.get("derniere"), str) else "")
+                        for k, v in table.items() if isinstance(v, dict)}
+    if isinstance(doc.get("tempsParJour"), dict):
+        doc["tempsParJour"] = {k: v for k, v in doc["tempsParJour"].items() if _nombre(v)}
+    if isinstance(doc.get("exercices"), dict):
+        doc["exercices"] = {k: v for k, v in doc["exercices"].items()
+                            if _textes(v, "derniere") and isinstance(v.get("reussi"), bool)}
+    for cle in ("rappelsVus", "repertoire"):
+        if isinstance(doc.get(cle), list):
+            doc[cle] = [x for x in doc[cle] if isinstance(x, str)]
+        else:
+            doc.pop(cle, None)
+    return doc
+
+
 def fusionner(ancien, nouveau):
     """Fusionne deux progressions sans jamais rien perdre : une étape validée le reste,
     on garde les meilleurs scores, le plus grand nombre de tentatives et, pour chaque jour,
@@ -185,6 +209,7 @@ def fusionner(ancien, nouveau):
     récent et le répertoire de la copie la plus récente. Les autres champs viennent du nouveau document."""
     if not isinstance(ancien, dict):
         return nouveau
+    ancien, nouveau = _normaliser(ancien), _normaliser(nouveau)
     resultat = dict(nouveau)
     for cle in ("etapes", "examens"):
         a = ancien.get(cle) if isinstance(ancien.get(cle), dict) else {}

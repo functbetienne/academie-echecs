@@ -1,6 +1,7 @@
 import type { Progression } from './types';
 import { assainir } from './assainir';
 import { fusionner } from './fusion';
+import { normaliser } from './normaliser';
 import { progressionVide } from './verrou';
 
 export type EtatSauvegarde = 'synchronise' | 'en-attente' | 'hors-ligne';
@@ -20,11 +21,10 @@ export interface Stockage {
   surChangementEtat(f: (e: EtatSauvegarde) => void): void;
 }
 
-function lireCache(cache: Pick<Storage, 'getItem'>): Progression | null {
+export function lireCache(cache: Pick<Storage, 'getItem'>): Progression | null {
   try {
     const brut = cache.getItem(CLE_CACHE);
-    const p = brut ? (JSON.parse(brut) as Progression) : null;
-    return p && p.version === 1 ? p : null;
+    return brut ? normaliser(JSON.parse(brut)) : null;
   } catch {
     return null;
   }
@@ -116,7 +116,7 @@ export function creerStockage(deps: {
     try {
       const r = await deps.fetch(URL_API);
       if (r.status === 404) distant = null;
-      else if (r.ok) distant = (await r.json()) as Progression;
+      else if (r.ok) distant = normaliser(await r.json());
       else throw new Error(`HTTP ${r.status}`);
     } catch {
       changer('hors-ligne');

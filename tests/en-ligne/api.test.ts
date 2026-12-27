@@ -96,6 +96,16 @@ describe('progression', () => {
     expect((await appeler('PUT', '/api/progression', { version: 2 }, auth)).status).toBe(400);
   });
 
+  it('un champ abîmé, reçu ou déjà enregistré, ne fait rien perdre', async () => {
+    const { appeler, inscrire } = banc();
+    const auth = await inscrire('Paul');
+    const bonne = progression({ 'a/theorie': { validee: true, meilleurScore: 1, tentatives: 1, derniere: '2026-12-22' } });
+    const abimee = { ...progression(), etapes: null, exercices: { x: null }, tempsParJour: undefined };
+    for (const p of [abimee, bonne, abimee]) expect((await appeler('PUT', '/api/progression', p, auth)).status).toBe(204);
+    const r = (await (await appeler('GET', '/api/progression', undefined, auth)).json()) as Progression;
+    expect(r.etapes['a/theorie'].validee).toBe(true);
+  });
+
   it('une progression plus ancienne ne fait rien perdre', async () => {
     const { appeler, inscrire } = banc();
     const auth = await inscrire('Paul');

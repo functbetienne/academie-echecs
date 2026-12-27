@@ -18,6 +18,13 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    id: 'moments-expliques',
+    date: '2026-12-27',
+    titre: 'Le pourquoi de chaque moment clé',
+    texte: 'Après ta réponse, tu lis pourquoi le coup comptait. Les exercices proposés ensuite partent de ton niveau, et te ramènent à ta partie.',
+    lien: '#/parties',
+  },
+  {
     id: 'glissade',
     date: '2026-12-27',
     titre: 'Quand une partie s’échappe peu à peu',

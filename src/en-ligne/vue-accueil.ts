@@ -19,7 +19,7 @@ const MESSAGES = {
 
 export function afficherAccueil(
   racine: HTMLElement,
-  o: { surIdentite: (i: Identite) => void; avertissement?: string },
+  o: { surIdentite: (i: Identite) => void },
 ): () => void {
   document.title = 'Bienvenue — L’Académie d’échecs';
   const page = el('main', 'carte accueil');
@@ -28,7 +28,6 @@ export function afficherAccueil(
     el('p', 'accueil-texte', 'Des leçons courtes, des exercices vérifiés par Stockfish et des parties contre l’ordinateur, du premier coup jusqu’aux ouvertures.'),
     el('p', 'accueil-texte', 'Tu commences à ton niveau, que tu découvres les échecs ou que tu joues déjà. Tu peux signaler à tout moment ce qui te gêne ou te plaît : chaque retour est lu.'),
   );
-  if (o.avertissement) page.append(el('p', 'accueil-message', o.avertissement));
 
   const formulaire = el('form', 'accueil-formulaire');
   const etiquette = el('label', '', 'Choisis ton pseudo');

@@ -34,8 +34,8 @@ export interface OptionsParties {
   surQuitter: () => void;
   /** Modules d'ouverture déjà ouverts : le conseil ne parle que de ce que l'élève a pu voir. */
   ouvertures: () => Module[];
-  /** Le travail où mène un conseil, s'il est ouvert à l'élève. */
-  travail: (c: Cible) => { libelle: string; ouvrir: () => void } | null;
+  /** Le travail où mène un conseil, s'il est ouvert à l'élève ; `depuis` : la partie où revenir, sinon le carnet. */
+  travail: (c: Cible, depuis?: string) => { libelle: string; ouvrir: () => void } | null;
   surEchiquier: (f: (() => string) | null) => void;
 }
 
@@ -637,7 +637,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     const c = conseiller(p, o.ouvertures());
     const carte = el('section', 'parties-conseil');
     carte.append(el('h2', '', 'Ton conseil'), el('p', '', c.texte));
-    const travail = o.travail(c.cible);
+    const travail = o.travail(c.cible, p.id);
     if (travail) carte.append(bouton(travail.libelle, travail.ouvrir, 'bouton bouton-principal'));
     const historique = rejouer(p).history({ verbose: true });
     const { liste, nav, aller } = listeCoups(historique, echiquier, orientation(p.camp), new Set([...trouves, ...(p.glissade?.pire ? [p.glissade.pire] : [])].map((m) => m.demiCoup)));

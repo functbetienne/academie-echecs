@@ -3,6 +3,8 @@
  * ajoutés à chaque appel /api/ (voir src/en-ligne/api.ts).
  */
 
+import { lireCache } from '../progression/stockage';
+
 /** Vrai dans le build en ligne (VITE_EN_LIGNE=1) ; le mode local (serveur.py) ne change pas. */
 export const EN_LIGNE: boolean = import.meta.env.VITE_EN_LIGNE === '1';
 
@@ -24,10 +26,6 @@ export function lireIdentite(cache: Pick<Storage, 'getItem'>): Identite | null {
 
 export function enregistrerIdentite(cache: Pick<Storage, 'setItem'>, i: Identite): void {
   cache.setItem(CLE, JSON.stringify(i));
-}
-
-export function oublierIdentite(cache: Pick<Storage, 'removeItem'>): void {
-  cache.removeItem(CLE);
 }
 
 export function fetchIdentifie(f: typeof fetch, i: Identite): typeof fetch {
@@ -67,6 +65,12 @@ export async function verifierIdentite(f: typeof fetch, i: Identite): Promise<'o
   } catch {
     return 'reseau';
   }
+}
+
+/** Ce navigateur garde-t-il une progression que l'élève regretterait ? */
+export function progressionGardee(cache: Pick<Storage, 'getItem'>): boolean {
+  const p = lireCache(cache);
+  return !!p && [p.etapes, p.examens, p.exercices, p.parties, p.vraiesParties].some((x) => x && Object.keys(x).length > 0);
 }
 
 /** Ce que ce navigateur garde pour un testeur ; les réglages (thème, Stockfish…) restent. */

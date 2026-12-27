@@ -6,6 +6,7 @@ import type { Move } from 'chess.js';
 import { NOMS_THEMES, type Theme } from '../contenu/themes';
 import type { Echiquier, Orientation } from '../echiquier/echiquier';
 import { ERREURS_MAX } from '../progression/parties';
+import { expliquer } from '../parties/conseil';
 import type { Moment } from '../progression/types';
 import type { Adversaire } from './adversaire';
 import { analyserPartie, rejouer, sanFrancais, texteCout, texteSuite, themesSurs, type PartieRevue } from './analyse';
@@ -201,6 +202,8 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
         if (dedans) entres++;
       }
       dire(texte, trouve ? 'juste' : '');
+      const raison = expliquer(m);
+      if (raison) retour.append(el('p', '', raison));
       consigne.hidden = true;
       const suivant = k + 1 < moments.length;
       const continuer = bouton(suivant ? 'Moment suivant →' : (o.fin?.libelle ?? 'Terminer →'), () => (suivant ? montrer(k + 1, noter) : fin()), 'bouton bouton-principal');

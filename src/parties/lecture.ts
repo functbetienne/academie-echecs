@@ -14,6 +14,10 @@ export interface PartieLue {
   date?: string;
   /** Pour aider l'élève à reconnaître sa couleur ; jamais enregistrés. */
   noms: { w?: string; b?: string };
+  /** Cadence, telle que le site l'écrit : « 600+5 ». */
+  controle?: string;
+  /** Secondes restantes après chaque coup de chaque camp ; absent si un seul temps manque. */
+  pendules?: { w: number[]; b: number[] };
 }
 
 /** Cinq coups de chaque camp : en dessous, il n'y a rien à revoir. */
@@ -52,6 +56,13 @@ function lireDate(t: string | undefined): string | undefined {
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(iso) ? iso : undefined;
 }
 
+/** Remplace, dans le texte, les commentaires par le temps qu'ils donnent. */
+const TEMPS = '⏱';
+function tempsDuCommentaire(c: string): string {
+  const m = /\[%clk\s+(\d+):(\d{1,2}):(\d{1,2}(?:\.\d+)?)\]/.exec(c);
+  return m ? ` ${TEMPS}${Math.round(Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]))} ` : ' ';
+}
+
 export function lirePartie(texte: string): PartieLue | { erreur: string } {
   if (!texte.trim()) return { erreur: 'Colle d’abord le texte de ta partie.' };
   if (texte.length > TEXTE_MAX) return { erreur: 'Ce texte est trop long pour une seule partie.' };
@@ -70,7 +81,7 @@ export function lirePartie(texte: string): PartieLue | { erreur: string } {
   const depart = entetes.get('FEN');
   if (depart && depart !== DEPART) return { erreur: 'Cette partie n’a pas la position de départ habituelle : je ne peux pas la revoir.' };
 
-  corps = sansVariantes(corps.replace(/\{[^}]*\}/g, ' ').replace(/;.*$/gm, ' '))
+  corps = sansVariantes(corps.replaceAll(TEMPS, ' ').replace(/\{[^}]*\}/g, tempsDuCommentaire).replace(/;.*$/gm, ' '))
     .replace(/\$\d+/g, ' ')
     .replace(/\be\.p\./g, ' ');
   const mots = corps.split(/\s+/).flatMap((m) => {
@@ -85,10 +96,17 @@ export function lirePartie(texte: string): PartieLue | { erreur: string } {
   let echec = { erreur: 'Je ne trouve aucun coup dans ce texte.' };
   for (const francais of langues) {
     const jeu = new Chess();
+    const pendules: { w: number[]; b: number[] } = { w: [], b: [] };
     let resultat = entetes.get('Result');
     let fini = false;
     let erreur: { erreur: string } | null = null;
     for (const mot of mots) {
+      if (mot.startsWith(TEMPS)) {
+        const n = jeu.history().length;
+        // Le temps suit son coup : un seul par coup, sinon le compte final ne tombera pas juste.
+        if (n) pendules[jeu.turn() === 'w' ? 'b' : 'w'].push(Number(mot.slice(1)));
+        continue;
+      }
       if (/^(1-0|0-1|1\/2-1\/2|½-½|\*)$/.test(mot)) {
         if (mot !== '*') resultat = mot.replace('½-½', '1/2-1/2');
         fini = true;
@@ -112,11 +130,15 @@ export function lirePartie(texte: string): PartieLue | { erreur: string } {
     if (!historique.length) return echec;
     if (historique.length < DEMI_COUPS_MIN) return { erreur: 'Cette partie est trop courte : il faut au moins cinq coups de chaque camp.' };
     const connu = resultat === '1-0' || resultat === '0-1' || resultat === '1/2-1/2' ? resultat : undefined;
+    const controle = entetes.get('TimeControl');
+    const n = historique.length;
     return {
       coups: historique.map((c) => c.from + c.to + (c.promotion ?? '')).join(' '),
       resultat: resultatCertain(jeu) ?? connu,
       date: lireDate(entetes.get('Date')) ?? lireDate(entetes.get('UTCDate')),
       noms: { w: entetes.get('White'), b: entetes.get('Black') },
+      ...(controle && /^\d{1,7}([+/]\d{1,7})?$/.test(controle) && { controle }),
+      ...(pendules.w.length === Math.ceil(n / 2) && pendules.b.length === Math.floor(n / 2) && { pendules }),
     };
   }
   return echec;

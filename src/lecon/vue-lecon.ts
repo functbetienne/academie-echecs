@@ -136,7 +136,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   }[opts.mode];
   texte.append(titre, sousTitre);
 
-  const echiquier: Echiquier = creerEchiquier(zoneEchiquier);
+  const echiquier: Echiquier = creerEchiquier(zoneEchiquier, { clavier: true });
   // Sur écran étroit, l'échiquier est collé en haut : la ligne de lecture passe juste en dessous.
   racine.style.setProperty('--hauteur-entete', `${entete.offsetHeight}px`);
   const etroit = window.matchMedia('(max-width: 800px)').matches;

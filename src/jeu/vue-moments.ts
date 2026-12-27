@@ -132,7 +132,7 @@ export function afficherMoments(zone: HTMLElement, o: OptionsMoments): () => voi
     titreEcran(zone, issue);
     try {
       const moments = await analyserPartie(o.partie, {
-        analyser: (fen, profondeur, nombre) => o.adversaire().analyser(fen, profondeur, nombre),
+        analyser: (...demande) => o.adversaire().analyser(...demande),
         continuer: () => moi === generation,
         surAvancement: (fait, total) => (barre.value = fait / total),
         surVerification: () => {

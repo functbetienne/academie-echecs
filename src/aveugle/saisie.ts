@@ -60,7 +60,8 @@ function correspond(c: Move, d: Demande): boolean {
 
 const sanFr = (c: Move) => c.san.replace(/[KQRBN]/g, (l) => ({ K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' })[l]!).replace(/[+#]$/, '');
 
-export function lireSaisie(jeu: Chess, saisie: string): Lecture {
+/** `pieceExigee` : une promotion doit nommer sa pièce ; sinon, c'est une dame. */
+export function lireSaisie(jeu: Chess, saisie: string, { pieceExigee = false } = {}): Lecture {
   const legaux = jeu.moves({ verbose: true });
   const minuscule = saisie.trim().toLowerCase().replace(/\s+/g, ' ');
   const roque = /^(grand roque|[o0]-?[o0]-?[o0])$/.test(minuscule) ? 'q' : /^(petit roque|[o0]-?[o0])$/.test(minuscule) ? 'k' : null;
@@ -77,6 +78,10 @@ export function lireSaisie(jeu: Chess, saisie: string): Lecture {
 
   for (const d of demandes) {
     const coups = legaux.filter((c) => correspond(c, d));
+    if (coups.length === 1 && coups[0].promotion && !d.promotion && pieceExigee) {
+      const vers = coups[0].san.replace(/=.*/, '');
+      return { ok: false, raison: `Quelle pièce veux-tu ? Écris ${['D', 'T', 'F'].map((l) => `${vers}=${l}`).join(', ')} ou ${vers}=C.` };
+    }
     if (coups.length === 1) return { ok: true, coup: coups[0] };
     if (coups.length > 1) {
       const nom = NOMS[coups[0].piece];

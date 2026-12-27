@@ -46,7 +46,9 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation, theme?
   const entete = el('header', 'partie-entete');
   entete.append(titre, fermer);
 
-  const zoneEchiquier = el('div', 'partie-echiquier');
+  const plateau = el('div', 'partie-echiquier');
+  const zoneEchiquier = el('div');
+  plateau.append(zoneEchiquier);
   const cote = el('div', 'partie-cote');
   const choixNiveau = el('select');
   NIVEAUX.forEach((n, k) => {
@@ -80,12 +82,12 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation, theme?
   cote.append(etiquette, consigne, compteur, statut, coups, actions);
 
   const corps = el('div', 'partie-corps');
-  corps.append(zoneEchiquier, cote);
+  corps.append(plateau, cote);
   boite.append(entete, corps);
   voile.appendChild(boite);
   document.body.appendChild(voile);
 
-  const echiquier = creerEchiquier(zoneEchiquier);
+  const echiquier = creerEchiquier(zoneEchiquier, { clavier: true });
   let adversaire: Adversaire | null = null;
   let jeu = new Chess(fenDepart);
   // Toute boucle lancée avant un « reprendre », « recommencer » ou « fermer » s'arrête d'elle-même.

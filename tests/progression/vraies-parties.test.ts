@@ -47,6 +47,26 @@ describe('réponses et Révision', () => {
   });
 });
 
+describe('mesures gardées', () => {
+  const mesures = { evaluations: [20, -35, 9999], controle: '600+5', pendules: [600, 580] };
+  it('elles survivent à la fusion et au rechargement', () => {
+    deuxSens(avec(partie('a', mesures)), avec(), (f) => expect(f.vraiesParties![0]).toEqual(partie('a', mesures)));
+    expect(assainir(avec(partie('a', mesures))).vraiesParties![0]).toEqual(partie('a', mesures));
+  });
+  it('abîmées, elles partent seules', () => {
+    for (const x of [null, 'x', [1, '2'], [null], {}, Array(1201).fill(0)]) {
+      const p = avec(partie('a', { evaluations: x, pendules: x, controle: 'x'.repeat(40) } as unknown as Partial<VraiePartie>));
+      deuxSens(p, avec(), (f) => expect(f.vraiesParties).toEqual([partie('a')]));
+    }
+  });
+  it('retirer la partie les efface', () => {
+    const marque = retirerVraie(avec(partie('a', mesures)), 'a', T(5)).vraiesParties![0];
+    expect(Object.keys(marque)).not.toEqual(expect.arrayContaining(['evaluations']));
+    expect(marque).not.toHaveProperty('controle');
+    expect(marque).not.toHaveProperty('pendules');
+  });
+});
+
 describe('retirer', () => {
   const pleine = repondreVraie(avec(partie('a', { moments: [moment], bascule: 3 }), partie('b')), 'a', 0, false, T(1));
   it('les coups et l’erreur partent, la marque reste', () => {

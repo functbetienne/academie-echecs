@@ -59,7 +59,7 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
   corps.append(plateau, cote);
   racine.append(entete, corps);
 
-  const echiquier = creerEchiquier(zoneEchiquier);
+  const echiquier = creerEchiquier(zoneEchiquier, { clavier: true });
   o.surEchiquier(() => echiquier.fen());
 
   let moteur: Adversaire | null = null;

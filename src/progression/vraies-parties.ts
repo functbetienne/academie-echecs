@@ -36,6 +36,11 @@ export function rangerVraies(l: VraiePartie[]): VraiePartie[] {
 const glissadeValide = (g: unknown): boolean =>
   objet(g) && [g.de, g.a, g.avant, g.apres].every((x) => typeof x === 'number') && (g.pire === undefined || momentValide(g.pire));
 
+/** Mesures de l'analyse et de la pendule : une valeur par coup au plus. */
+const MESURES_MAX = 1200;
+const CONTROLE_MAX = 20;
+const mesuresValides = (l: unknown): boolean => Array.isArray(l) && l.length <= MESURES_MAX && l.every((x) => typeof x === 'number');
+
 export function vraiesBienFormees(l: unknown): VraiePartie[] {
   if (!Array.isArray(l)) return [];
   return l
@@ -51,6 +56,9 @@ export function vraiesBienFormees(l: unknown): VraiePartie[] {
       if (!Array.isArray(r.moments) || !r.moments.every(momentValide)) delete r.moments;
       if (!glissadeValide(r.glissade)) delete r.glissade;
       if (typeof r.bascule !== 'number') delete r.bascule;
+      if (!mesuresValides(r.evaluations)) delete r.evaluations;
+      if (!mesuresValides(r.pendules)) delete r.pendules;
+      if (typeof r.controle !== 'string' || r.controle.length > CONTROLE_MAX) delete r.controle;
       if (r.retiree !== true) delete r.retiree;
       return r as VraiePartie;
     });

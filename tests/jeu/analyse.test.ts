@@ -19,13 +19,13 @@ const l = (...x: [string, number][]): LigneMoteur[] => x.map(([coup, valeur]) =>
 
 /** Faux moteur : lignes connues, sinon tous les coups légaux à égalité. */
 function moteur(table: Record<string, LigneMoteur[]> = {}) {
-  const demandes: { fen: string; nombre: number }[] = [];
+  const demandes: { fen: string; nombre: number; parmi?: string[] }[] = [];
   return {
     demandes,
-    analyser: async (fen: string, _p: number, nombre = 1) => {
-      demandes.push({ fen, nombre });
+    analyser: async (fen: string, _p: number, nombre = 1, parmi?: string[]) => {
+      demandes.push({ fen, nombre, ...(parmi && { parmi }) });
       const legaux = new Chess(fen).moves({ verbose: true }).map((m) => ({ coup: m.from + m.to + (m.promotion ?? ''), valeur: 0 }));
-      return (table[fen] ?? legaux).slice(0, nombre);
+      return (table[fen] ?? legaux).filter((x) => !parmi || parmi.includes(x.coup)).slice(0, nombre);
     },
   };
 }
@@ -71,9 +71,32 @@ describe('analyserPartie', () => {
       { fen: avantCoup(EXEMPLE, 8), demiCoup: 8, joue: 'e5f7', acceptes: ['c4f7'], sorte: 'perte', valeur: 441, replique: 'g5g2' },
       { fen: avantCoup(EXEMPLE, 12), demiCoup: 12, joue: 'c4e2', acceptes: ['d1e2'], sorte: 'mat-permis', valeur: 1, rang: 300, replique: 'd4f3' },
     ]);
-    // La confirmation porte sur tous les coups légaux.
-    const legaux = new Chess(avantCoup(EXEMPLE, 8)).moves().length;
-    expect(m.demandes).toContainEqual({ fen: avantCoup(EXEMPLE, 8), nombre: legaux });
+    // La confirmation compare quelques coups, pas tous.
+    expect(m.demandes).toContainEqual({ fen: avantCoup(EXEMPLE, 8), nombre: 5 });
+    expect(Math.max(...m.demandes.map((d) => d.nombre))).toBe(5);
+  });
+
+  it('rend l’évaluation après chaque coup, du point de vue de l’élève', async () => {
+    const vues: number[][] = [];
+    const m = moteur(tableExemple);
+    await analyserPartie(partie(EXEMPLE), { ...m, ...toujours, surEvaluations: (e) => vues.push(e) });
+    expect(vues).toEqual([[0, 0, 0, 0, 0, 0, 0, -49, -490, 0, 0, -704, -9999]]);
+    // Les Noirs : la position avant leur premier coup compte, et leur mat aussi.
+    vues.length = 0;
+    await analyserPartie(partie(EXEMPLE, { camp: 'b', issue: 'victoire' }), { ...m, ...toujours, surEvaluations: (e) => vues.push(e) });
+    expect(vues[0]).toHaveLength(14);
+    expect(vues[0].slice(7, 9)).toEqual([49, 490]);
+    expect(vues[0][13]).toBe(9999);
+  });
+
+  it('beaucoup de bons coups : la liste s’allonge jusqu’au premier qui ne l’est plus', async () => {
+    const fen = avantCoup(EXEMPLE, 8);
+    const legaux = new Chess(fen).moves({ verbose: true }).map((x) => x.from + x.to).filter((u) => u !== 'e5f7');
+    const lignes = l(...legaux.slice(0, 7).map((u): [string, number] => [u, 0]), ...legaux.slice(7, 12).map((u): [string, number] => [u, -200]), ['e5f7', -490]);
+    const m = moteur({ ...tableExemple, [fen]: lignes });
+    const r = await analyserPartie(partie(EXEMPLE), { ...m, ...toujours });
+    expect(r![0].acceptes).toEqual(legaux.slice(0, 7));
+    expect(m.demandes.filter((d) => d.fen === fen).map((d) => [d.nombre, d.parmi])).toEqual([[1, undefined], [5, undefined], [10, undefined], [1, ['e5f7']]]);
   });
 
   it('avec les Noirs, seuls les coups des Noirs comptent', async () => {

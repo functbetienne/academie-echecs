@@ -81,7 +81,7 @@ export function afficherConfidentialite(
       paragraphe('L’Académie garde le moins possible :'),
       liste(
         [el('strong', '', 'ton pseudo'), ', pour te reconnaître ;'],
-        [el('strong', '', 'ta progression'), ' (point de départ, réponses au test, leçons, exercices, ouvertures, parties jouées ou rapportées sans le nom de l’adversaire, temps passé), pour que tu la retrouves ;'],
+        [el('strong', '', 'ta progression'), ' (point de départ, réponses au test, leçons, exercices, ouvertures, parties jouées ou rapportées sans le nom de l’adversaire, avec leur cadence, le temps restant à ta pendule et leur analyse, temps passé), pour que tu la retrouves ;'],
         [el('strong', '', 'tes retours'), ' envoyés avec «\u00a0Signaler\u00a0», pour corriger et améliorer les leçons.'],
       ),
       paragraphe(
@@ -105,7 +105,7 @@ export function afficherConfidentialite(
     paragraphe(
       'Si tu cherches tes parties avec ton pseudo Lichess ou Chess.com, ton navigateur les demande directement à ce site, au moment où tu cliques : ',
       'il voit alors ce pseudo et ton adresse IP. ',
-      EN_LIGNE ? 'Ce pseudo reste dans ton navigateur et n’est pas envoyé à l’Académie ; seule la partie choisie est gardée, sans le nom des joueurs. ' : 'Seule la partie choisie est gardée, sans le nom des joueurs. ',
+      EN_LIGNE ? 'Ce pseudo reste dans ton navigateur et n’est pas envoyé à l’Académie ; seules les parties choisies sont gardées, avec leur cadence et ta pendule, sans le nom des joueurs. ' : 'Seules les parties choisies sont gardées, avec leur cadence et ta pendule, sans le nom des joueurs. ',
       'Leurs règles : ', lien('Lichess', 'https://lichess.org/privacy'), ', ', lien('Chess.com', 'https://www.chess.com/legal/privacy'), '.',
     ),
   );

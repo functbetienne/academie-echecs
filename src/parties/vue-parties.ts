@@ -12,7 +12,7 @@ import { lisible, resumeMoments, titrePartie } from '../jeu/coups-partie';
 import { notationPartie } from '../jeu/partie';
 import { afficherMoments, bouton, el, listeCoups, titreEcran } from '../jeu/vue-moments';
 import { dansLaRevision, ERREURS_MAX } from '../progression/parties';
-import type { Glissade, Moment, Progression, VraiePartie } from '../progression/types';
+import type { Glissade, Progression, VraiePartie } from '../progression/types';
 import { enregistrerVraie, idVraie, repondreVraie, retirerVraie, visibles } from '../progression/vraies-parties';
 import { comparerBascule, conseiller, plusCouteux, type Cible } from './conseil';
 import { habitudes } from './habitudes';
@@ -22,6 +22,8 @@ import { dernieresParties, NOMS_SITES, type PartieTrouvee, type Site } from './s
 
 const CLE_BROUILLON = 'academie.partie-brouillon';
 const CLE_PSEUDO = 'academie.pseudo-parties';
+/** Parties choisies à la fois dans la liste : de quoi remplir ses habitudes sans faire chauffer l'ordinateur. */
+const LOT_MAX = 5;
 const NOMS_CAMPS = { w: 'Blancs', b: 'Noirs' };
 
 export interface OptionsParties {
@@ -59,6 +61,12 @@ function pseudoGarde(): { site: Site; pseudo: string } {
   }
   return { site: 'lichess', pseudo: '' };
 }
+
+type Rapportee = Pick<VraiePartie, 'coups' | 'camp' | 'issue' | 'date' | 'controle' | 'pendules'>;
+
+/** L'élève a cherché la bascule, et Stockfish a fini. */
+const revue = (p: VraiePartie): boolean => !!p.moments && p.bascule !== undefined;
+const resume = (p: VraiePartie): string => (p.moments && !revue(p) ? 'prête à revoir' : resumeMoments(p));
 
 /** Rangée de boutons dont un seul est choisi ; `null` : aucun pour l'instant. */
 function choix<T extends string>(titre: string, options: [T, string][], surChoix: (v: T) => void) {
@@ -124,7 +132,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     plateau.append(zone);
     const cote = el('section', 'jouer-cote');
     corps.append(plateau, cote);
-    const echiquier = creerEchiquier(zone);
+    const echiquier = creerEchiquier(zone, { clavier: true });
     echiquiers = [echiquier];
     o.surEchiquier(() => echiquier.fen());
     return { echiquier, cote };
@@ -160,16 +168,20 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       const section = el('section');
       const liste = el('ul', 'carnet-parties');
       const lignes = new Map<string, HTMLElement>();
+      const etats = new Map<string, HTMLElement>();
       for (const p of parties) {
         const li = el('li');
         const mini = el('div', 'carnet-mini');
         mini.inert = true;
         const e = creerEchiquier(mini);
-        e.afficher({ fen: plusCouteux(p.moments ?? [])?.fen ?? rejouer(p).fen() }, orientation(p.camp));
+        // Tant que l'élève n'a pas cherché lui-même, rien ne montre où la partie a basculé.
+        e.afficher({ fen: (revue(p) && plusCouteux(p.moments!)?.fen) || rejouer(p).fen() }, orientation(p.camp));
         echiquiers.push(e);
         const nom = titrePartie(p);
         const texte = el('div');
-        texte.append(el('strong', '', nom), el('div', 'doux', `${dateLisible(p.date)} · ${NOMS_CAMPS[p.camp]}`), el('div', 'doux', resumeMoments(p)));
+        const etat = el('div', 'doux', resume(p));
+        etats.set(p.id, etat);
+        texte.append(el('strong', '', nom), el('div', 'doux', `${dateLisible(p.date)} · ${NOMS_CAMPS[p.camp]}`), etat);
         const revoir = bouton('Revoir', () => ouvrir(p));
         revoir.setAttribute('aria-label', `Revoir la partie : ${nom}, ${dateLisible(p.date)}, ${NOMS_CAMPS[p.camp]}`);
         li.append(mini, texte, revoir);
@@ -178,11 +190,42 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       }
       section.append(el('h2', '', 'Ton carnet'), liste);
       const cote = el('div');
-      cote.append(mesHabitudes(parties, lignes), invitation('Prochain défi'));
+      cote.append(mesHabitudes(parties.filter(revue), lignes), invitation('Prochain défi'));
       colonnes.append(section, cote);
       corps.append(colonnes);
+      void analyserLesAutres(parties.filter((p) => !p.moments), etats, dit);
     }
     titreEcran(titres, 'Mes vraies parties');
+  }
+
+  /** Dans le carnet, Stockfish prépare les parties qui l'attendent, une à la fois ; quitter le carnet le met en pause. */
+  async function analyserLesAutres(attente: VraiePartie[], etats: Map<string, HTMLElement>, dit: HTMLElement) {
+    if (!attente.length) return;
+    const moi = generation;
+    const barre = el('progress', 'jouer-avancement');
+    barre.max = attente.length;
+    barre.value = 0;
+    barre.setAttribute('aria-label', 'Avancement de l’analyse');
+    const seule = attente.length === 1;
+    const debut = dit.textContent ? `${dit.textContent} ` : '';
+    dit.textContent = `${debut}Stockfish prépare ${seule ? 'une partie' : `${attente.length} parties`}.${etats.size > 1 ? ' Tu peux déjà ouvrir les autres.' : ''}`;
+    dit.after(barre);
+    try {
+      for (const [i, p] of attente.entries()) {
+        etats.get(p.id)!.textContent = 'analyse en cours…';
+        const r = await analyserVraie(p, () => moi === generation, (part) => (barre.value = i + part));
+        if (!r) return;
+        garderDans(p, r);
+        etats.get(p.id)!.textContent = resume({ ...p, ...r });
+      }
+      dit.textContent = seule ? 'Ta partie est prête.' : 'Tes parties sont prêtes.';
+    } catch {
+      if (moi !== generation) return;
+      jeterAdversaire();
+      dit.textContent = 'Stockfish s’est arrêté en route. Tes parties sont gardées : ouvre-les pour réessayer.';
+      for (const p of attente) if (!actuelle(p).moments) etats.get(p.id)!.textContent = resume(p);
+    }
+    barre.remove();
   }
 
   /** Ce qui revient d'une partie à l'autre ; « Voir les parties » montre les preuves dans le carnet. */
@@ -248,15 +291,15 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     titreEcran(cote, 'Rapporter une partie');
   }
 
-  /** Enregistre la partie si elle est nouvelle, puis l'ouvre. */
-  function garderEtOuvrir({ coups, camp, issue, date }: Pick<VraiePartie, 'coups' | 'camp' | 'issue' | 'date'>) {
+  /** Enregistre la partie si elle est nouvelle. */
+  function garderPartie({ coups, camp, issue, date, controle, pendules }: Rapportee): VraiePartie {
     const id = idVraie(coups, camp);
     const connue = visibles(o.progression()).find((p) => p.id === id);
-    if (connue) return ouvrir(connue);
+    if (connue) return connue;
     const maintenant = new Date();
-    const partie: VraiePartie = { id, date, cree: maintenant.toISOString(), maj: '', camp, coups, issue };
+    const partie: VraiePartie = { id, date, cree: maintenant.toISOString(), maj: '', camp, coups, issue, ...(controle && { controle }), ...(pendules && { pendules }) };
     o.enregistrer(enregistrerVraie(o.progression(), partie, maintenant));
-    ouvrir(partie);
+    return partie;
   }
 
   function avecPseudo(echiquier: Echiquier, cote: HTMLElement, onglets: HTMLElement) {
@@ -287,6 +330,25 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     champ.setAttribute('aria-describedby', erreur.id);
     const note = el('p', 'doux jouer-note');
     const liste = el('ul', 'parties-trouvees');
+    /** Parties cochées, dans l'ordre où elles l'ont été. */
+    const choisies = new Map<PartieTrouvee, HTMLInputElement>();
+    const revoirLot = bouton('', () => {
+      const n = choisies.size;
+      // La dernière enregistrée est la plus récemment rapportée : on garde l'ordre de la liste.
+      for (const t of trouvees.filter((x) => choisies.has(x)).reverse()) garderPartie(t);
+      carnet(`${n > 1 ? `${n} parties ajoutées` : 'Une partie ajoutée'} à ton carnet.`);
+    }, 'bouton bouton-principal');
+    const plein = el('span', 'doux');
+    plein.setAttribute('role', 'status');
+    const lot = el('div', 'parties-lot');
+    lot.append(revoirLot, plein);
+    const majLot = () => {
+      const n = choisies.size;
+      lot.hidden = !n;
+      revoirLot.textContent = n > 1 ? `Ajouter ces ${n} parties` : 'Ajouter cette partie';
+      plein.textContent = n >= LOT_MAX ? `${LOT_MAX} parties au plus à la fois.` : '';
+      liste.querySelectorAll<HTMLInputElement>('input:not([data-deja])').forEach((c) => (c.disabled = !c.checked && n >= LOT_MAX));
+    };
 
     const oublier = () => {
       demande?.abort();
@@ -295,6 +357,8 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       chercher.disabled = false;
       dit.textContent = erreur.textContent = '';
       liste.replaceChildren();
+      choisies.clear();
+      majLot();
       plateauNeuf();
     };
     const sites = choix<Site>('Où joues-tu ?', [['lichess', NOMS_SITES.lichess], ['chesscom', NOMS_SITES.chesscom]], (v) => {
@@ -306,10 +370,12 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     const maj = () => {
       sites.montrer(site);
       nomDuChamp.textContent = `Ton pseudo ${NOMS_SITES[site]}`;
-      note.textContent = `Ton navigateur demande la liste à ${NOMS_SITES[site]}, sans mot de passe. L’Académie ne garde que la partie choisie, sans aucun pseudo.`;
+      note.textContent = `Ton navigateur demande la liste à ${NOMS_SITES[site]}, sans mot de passe. L’Académie garde les parties choisies, leur cadence et ta pendule, sans aucun pseudo.`;
     };
 
     const montrerListe = () => {
+      choisies.clear();
+      majLot();
       const connues = new Set(visibles(o.progression()).map((p) => p.id));
       liste.replaceChildren(
         ...trouvees.map((t) => {
@@ -319,7 +385,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
           const contre = t.adversaire ? `contre ${t.adversaire.slice(0, 30)}` : 'adversaire sans nom';
           texte.append(el('strong', '', titre), el('div', 'doux', contre), el('div', 'doux', [dateLisible(t.date), NOMS_CAMPS[t.camp], t.cadence].filter(Boolean).join(' · ')));
           const deja = connues.has(idVraie(t.coups, t.camp));
-          const choisir = bouton(deja ? 'Dans ton carnet' : 'Choisir', () => garderEtOuvrir(t));
+          const choisir = bouton(deja ? 'Dans ton carnet' : 'Choisir', () => ouvrir(garderPartie(t)));
           choisir.setAttribute('aria-label', `${deja ? 'Rouvrir' : 'Choisir'} : ${titre}, ${contre}, ${dateLisible(t.date)}`);
           // La position finale aide à reconnaître la partie.
           const montrer = () => {
@@ -329,11 +395,21 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
           };
           li.addEventListener('mouseenter', montrer);
           li.addEventListener('focusin', montrer);
-          li.append(texte, choisir);
+          const coche = el('input');
+          coche.type = 'checkbox';
+          coche.disabled = deja;
+          if (deja) coche.dataset.deja = '';
+          coche.setAttribute('aria-label', `Ajouter au lot : ${titre}, ${contre}, ${dateLisible(t.date)}`);
+          coche.addEventListener('change', () => {
+            if (coche.checked) choisies.set(t, coche);
+            else choisies.delete(t);
+            majLot();
+          });
+          li.append(coche, texte, choisir);
           return li;
         }),
       );
-      dit.textContent = trouvees.length > 1 ? `Tes ${trouvees.length} dernières parties. Laquelle revoir ?` : 'Une seule partie trouvée.';
+      dit.textContent = trouvees.length > 1 ? `Tes ${trouvees.length} dernières parties. Ouvres-en une, ou coches-en jusqu’à ${LOT_MAX}.` : 'Une seule partie trouvée.';
     };
 
     formulaire.addEventListener('submit', async (e) => {
@@ -358,8 +434,9 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     });
 
     formulaire.append(etiquette, chercher);
-    cote.replaceChildren(el('p', 'doux', 'Une partie terminée, jouée où tu veux.'), onglets, sites.groupe, formulaire, erreur, dit, liste, note);
+    cote.replaceChildren(el('p', 'doux', 'Une partie terminée, jouée où tu veux.'), onglets, sites.groupe, formulaire, erreur, dit, liste, lot, note);
     maj();
+    majLot();
     if (trouvees.length) montrerListe();
   }
 
@@ -490,7 +567,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     const suite = bouton('Revoir cette partie →', () => {
       if (!camp || !issue) return;
       localStorage.removeItem(CLE_BROUILLON);
-      garderEtOuvrir({ coups: lue.coups, camp, issue, date: date.value });
+      ouvrir(garderPartie({ coups: lue.coups, camp, issue, date: date.value, controle: lue.controle, pendules: lue.pendules?.[camp] }));
     }, 'bouton bouton-principal');
     const manque = el('p', 'doux jouer-note');
     manque.setAttribute('role', 'status');
@@ -514,7 +591,27 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
   /** La version enregistrée, la seule à jour après une réponse ou une fusion. */
   const actuelle = (p: VraiePartie) => visibles(o.progression()).find((x) => x.id === p.id) ?? p;
 
-  function ouvrir(p: VraiePartie) {
+  const garderDans = (p: VraiePartie, ajout: Partial<VraiePartie>) =>
+    o.enregistrer(enregistrerVraie(o.progression(), { ...actuelle(p), ...ajout }, new Date()));
+
+  /** Ce que Stockfish trouve dans une partie ; null si `continuer()` devient faux en route. */
+  async function analyserVraie(p: VraiePartie, continuer: () => boolean, surAvancement: (part: number) => void, surVerification?: () => void) {
+    let glissade: Glissade | undefined;
+    let evaluations: number[] = [];
+    const moments = await analyserPartie(p, {
+      analyser: (...demande) => adversaire().analyser(...demande),
+      continuer,
+      surAvancement: (fait, total) => surAvancement(fait / total),
+      surVerification,
+      surGlissade: (g) => (glissade = g),
+      surEvaluations: (e) => (evaluations = e),
+    });
+    return moments && continuer() ? { moments, evaluations, ...(glissade && { glissade }) } : null;
+  }
+
+  function ouvrir(choisie: VraiePartie) {
+    // L'analyse a pu finir depuis que la page est affichée.
+    const p = actuelle(choisie);
     const { echiquier, cote } = deuxColonnes();
     o.surPartie(p.id);
     if (!p.moments || p.bascule === undefined) question(p, echiquier, cote);
@@ -544,25 +641,17 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     const continuer = () => {
       if (analysee && bascule !== undefined) suivre(p, echiquier, cote);
     };
-    const garder = (o2: Partial<VraiePartie>) => o.enregistrer(enregistrerVraie(o.progression(), { ...actuelle(p), ...o2 }, new Date()));
     const analyser = async () => {
       statut.textContent = 'Stockfish cherche de son côté…';
       barre.hidden = false;
       barre.value = 0;
       try {
-        let glissade: Glissade | undefined;
-        const trouves: Moment[] | null = await analyserPartie(p, {
-          analyser: (fen, profondeur, nombre) => adversaire().analyser(fen, profondeur, nombre),
-          continuer: () => moi === generation,
-          surAvancement: (fait, total) => (barre.value = fait / total),
-          surVerification: () => {
-            statut.textContent = 'Stockfish vérifie ce qu’il a trouvé…';
-            barre.removeAttribute('value'); // la barre bouge sans annoncer de durée
-          },
-          surGlissade: (g) => (glissade = g),
+        const r = await analyserVraie(p, () => moi === generation, (part) => (barre.value = part), () => {
+          statut.textContent = 'Stockfish vérifie ce qu’il a trouvé…';
+          barre.removeAttribute('value'); // la barre bouge sans annoncer de durée
         });
-        if (!trouves || moi !== generation) return;
-        garder({ moments: trouves, ...(glissade && { glissade }) });
+        if (!r) return;
+        garderDans(p, r);
         analysee = true;
         barre.hidden = true;
         statut.textContent = 'Stockfish a fini.';
@@ -582,7 +671,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
 
     const repondre = (demiCoup: number) => {
       bascule = demiCoup;
-      garder({ bascule });
+      garderDans(p, { bascule });
       if (analysee) return continuer();
       cote.replaceChildren(el('p', '', demiCoup < 0 ? 'Regardons ensemble.' : `Tu penses au coup ${Math.floor(demiCoup / 2) + 1}. On compare dans un instant.`), analyse);
       titreEcran(cote, 'Encore un instant');

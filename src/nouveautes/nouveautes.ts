@@ -21,11 +21,17 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    id: 'clavier',
+    date: '2026-12-27',
+    titre: 'Écris tes coups au clavier',
+    texte: 'Sous l’échiquier, un champ t’attend : écris « e4 » ou « Cf3 », puis appuie sur Entrée. La souris marche toujours.',
+  },
+  {
     id: 'pseudo',
     remplace: ['glissade', 'moments-expliques'],
     date: '2026-12-27',
     titre: 'Revois tes vraies parties',
-    texte: 'Choisis une partie jouée sur Lichess ou Chess.com : tu revois tes plus grosses erreurs, puis tu reçois un conseil et des exercices.',
+    texte: 'Choisis jusqu’à cinq parties de Lichess ou Chess.com : tu revois tes plus grosses erreurs, puis tu reçois un conseil et des exercices.',
     lien: '#/parties',
   },
   {

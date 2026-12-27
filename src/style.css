@@ -2812,8 +2812,34 @@ kbd {
   font-weight: 400;
 }
 
+.parties-lot {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 0;
+  background: var(--fond);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+
+.parties-lot[hidden] {
+  display: none;
+}
+
+.parties-trouvees input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.carnet-annonce + .jouer-avancement {
+  display: block;
+  margin: 0 0 26px;
+}
+
 .parties-trouvees {
-  max-height: max(250px, calc(100vh - 500px));
+  max-height: max(250px, calc(100vh - 570px));
   margin: 0 0 14px;
   padding: 0;
   overflow-y: auto;
@@ -2822,7 +2848,7 @@ kbd {
 
 .parties-trouvees li {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
   gap: 14px;
   align-items: center;
   padding: 10px 8px 10px 4px;

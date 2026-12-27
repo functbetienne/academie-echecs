@@ -8,7 +8,7 @@ import { issuePour, lirePartie } from './lecture';
 export type Site = 'lichess' | 'chesscom';
 export const NOMS_SITES: Record<Site, string> = { lichess: 'Lichess', chesscom: 'Chess.com' };
 
-export interface PartieTrouvee extends Pick<VraiePartie, 'coups' | 'camp' | 'issue' | 'date'> {
+export interface PartieTrouvee extends Pick<VraiePartie, 'coups' | 'camp' | 'issue' | 'date' | 'controle' | 'pendules'> {
   /** Montrés dans la liste, jamais enregistrés. */
   adversaire: string;
   cadence: string;
@@ -49,6 +49,8 @@ function trouvee(pgn: string, camp: 'w' | 'b', fin: number, cadence: string): Pa
     date: jourLocal(fin),
     adversaire: lue.noms[camp === 'w' ? 'b' : 'w'] ?? '',
     cadence: CADENCES[cadence] ?? '',
+    ...(lue.controle && { controle: lue.controle }),
+    ...(lue.pendules && { pendules: lue.pendules[camp] }),
   };
 }
 
@@ -80,7 +82,7 @@ interface PartieChessCom {
 type Demande = (url: string, accepte?: string) => Promise<Response>;
 
 async function surLichess(pseudo: string, demande: Demande): Promise<PartieTrouvee[]> {
-  const parametres = new URLSearchParams({ max: String(LICHESS_DEMANDEES), pgnInJson: 'true', finished: 'true', ongoing: 'false' });
+  const parametres = new URLSearchParams({ max: String(LICHESS_DEMANDEES), pgnInJson: 'true', finished: 'true', ongoing: 'false', clocks: 'true' });
   const texte = await (await demande(`${LICHESS}${pseudo}?${parametres}`, 'application/x-ndjson')).text();
   const parties: PartieLichess[] = texte.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
   const r: PartieTrouvee[] = [];

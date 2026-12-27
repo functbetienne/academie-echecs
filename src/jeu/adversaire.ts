@@ -40,12 +40,12 @@ export function lireScore(ligne: string): number | undefined {
   return Number(m[2]) > 0 ? 10000 : -10000;
 }
 
-/** Analyse à pleine force des `nombre` meilleurs coups. */
 /** Sur de rares positions, comparer tous les coups prendrait plus d'une minute : au-delà, le moteur rend ce qu'il a. */
 const TEMPS_ANALYSE_MS = 10_000;
 
-export function commandesAnalyse(fen: string, profondeur: number, nombre: number): string[] {
-  return ['setoption name Skill Level value 20', `setoption name MultiPV value ${nombre}`, `position fen ${fen}`, `go depth ${profondeur} movetime ${TEMPS_ANALYSE_MS}`];
+/** Analyse à pleine force des `nombre` meilleurs coups ; `parmi` limite la recherche à ces coups. */
+export function commandesAnalyse(fen: string, profondeur: number, nombre: number, parmi?: string[]): string[] {
+  return ['setoption name Skill Level value 20', `setoption name MultiPV value ${nombre}`, `position fen ${fen}`, `go depth ${profondeur} movetime ${TEMPS_ANALYSE_MS}${parmi?.length ? ` searchmoves ${parmi.join(' ')}` : ''}`];
 }
 
 /**
@@ -84,7 +84,7 @@ export interface Adversaire {
   /** Évaluation de la position en centipions, du point de vue du camp au trait. */
   evaluer(fen: string, profondeur: number): Promise<number>;
   /** Les `nombre` meilleurs coups (un par défaut), le meilleur d'abord ; [] si la demande est annulée avant de partir. */
-  analyser(fen: string, profondeur: number, nombre?: number): Promise<LigneMoteur[]>;
+  analyser(fen: string, profondeur: number, nombre?: number, parmi?: string[]): Promise<LigneMoteur[]>;
   /** Arrête la recherche en cours (UCI « stop ») ; les demandes encore en file rendent null (coup) ou 0 (évaluation) sans chercher. */
   annuler(): void;
   terminer(): void;
@@ -146,7 +146,7 @@ export function creerAdversaire(): Adversaire {
       file = tache.catch(() => undefined);
       return tache;
     },
-    analyser(fen, profondeur, nombre = 1) {
+    analyser(fen, profondeur, nombre = 1, parmi) {
       const mienne = epoque;
       const tache = file.then(async () => {
         if (mienne !== epoque) return [];
@@ -156,7 +156,7 @@ export function creerAdversaire(): Adversaire {
           if (lue) parRang.set(lue.rang, { coup: lue.coup, valeur: lue.valeur });
           return lireCoupMoteur(l) !== undefined;
         });
-        for (const c of commandesAnalyse(fen, profondeur, nombre)) worker.postMessage(c);
+        for (const c of commandesAnalyse(fen, profondeur, nombre, parmi)) worker.postMessage(c);
         await fin;
         return [...parRang].sort((a, b) => a[0] - b[0]).map(([, l]) => l);
       });

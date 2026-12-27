@@ -70,7 +70,7 @@ export async function verifierIdentite(f: typeof fetch, i: Identite): Promise<'o
 }
 
 /** Ce que ce navigateur garde pour un testeur ; les réglages (thème, Stockfish…) restent. */
-const CLES_DU_TESTEUR = [CLE, 'academie.progression', 'academie.retours-en-attente', 'academie.partie-brouillon', 'academie.pseudo-parties'];
+const CLES_DU_TESTEUR = [CLE, 'academie.progression', 'academie.retours-en-attente', 'academie.partie-brouillon', 'academie.pseudo-parties', 'academie.nouveautes-vues'];
 
 /**
  * Droit à l'effacement : le serveur efface pseudo, progression et retours, puis ce navigateur oublie le testeur.

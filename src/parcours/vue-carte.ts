@@ -1,6 +1,7 @@
 import type { Route } from '../app/routeur';
 import type { Catalogue } from '../contenu/types';
 import { aReprendre } from '../jeu/coups-partie';
+import { boutonNouveautes } from '../nouveautes/vue-nouveautes';
 import { libelleTest } from '../positionnement/positionnement';
 import type { EtatSauvegarde } from '../progression/stockage';
 import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progression/temps';
@@ -193,7 +194,9 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
   const sauvegarde = el('span', `sauvegarde ${o.etatSauvegarde}`, LIBELLES_SAUVEGARDE[o.etatSauvegarde]);
   sauvegarde.id = 'indicateur-sauvegarde';
   sauvegarde.setAttribute('role', 'status');
-  entete.append(titres, sauvegarde);
+  const cote = el('div', 'carte-entete-cote');
+  cote.append(boutonNouveautes(p), sauvegarde);
+  entete.append(titres, cote);
   carte.appendChild(entete);
   if (o.message) carte.appendChild(el('p', 'message-flash', o.message));
 

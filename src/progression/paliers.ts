@@ -1,6 +1,7 @@
 /*
  * Répétition espacée : chaque exercice monte d'un palier à chaque réussite arrivée à échéance,
- * et revient de plus en plus tard. Un échec le ramène au palier 0 (à revoir tout de suite).
+ * et revient de plus en plus tard. Une réussite tardive compte pour tout le temps écoulé.
+ * Un échec le ramène au palier 0 (à revoir tout de suite).
  */
 import type { ResultatExercice } from './types';
 
@@ -31,5 +32,11 @@ export function apresEssai(avant: ResultatExercice | undefined, reussi: boolean,
   if (!reussi) return { reussi, derniere, palier: 0 };
   if (!avant) return { reussi, derniere, palier: 1 };
   if (!estDu(avant, maintenant)) return null;
-  return { reussi, derniere, palier: Math.min(palierDe(avant) + 1, PALIER_MAX) };
+  const ancien = palierDe(avant);
+  let palier = Math.min(ancien + 1, PALIER_MAX);
+  if (ancien > 0) {
+    const jours = (maintenant.getTime() - new Date(avant.derniere).getTime()) / JOUR_MS;
+    while (palier < PALIER_MAX && INTERVALLES_JOURS[palier] <= jours) palier++;
+  }
+  return { reussi, derniere, palier, ...((avant.rate || ancien === 0) && { rate: true as const }) };
 }

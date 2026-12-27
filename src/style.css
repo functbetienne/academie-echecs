@@ -293,6 +293,16 @@ button {
   color: var(--erreur);
 }
 
+.retour-pourquoi {
+  margin-top: 4px;
+  color: var(--texte);
+}
+
+.lien-lecon {
+  display: inline-block;
+  margin-top: 10px;
+}
+
 .indice {
   margin-top: 10px;
   padding: 8px 12px;
@@ -1075,6 +1085,15 @@ kbd {
 
 .revision-due .outil-icone {
   color: var(--or-texte);
+}
+
+/* Dose du jour faite : la Révision reste ouverte, sans appeler. */
+.outil.revision-faite {
+  border-color: var(--bord);
+}
+
+.revision-faite .outil-icone {
+  color: var(--texte-2);
 }
 
 .revision-prevue {

@@ -10,6 +10,7 @@
  * 5. L'examen d'un niveau est toujours ouvert (test d'entrée).
  * 6. Ce qui est validé le reste, même si le contenu change ; les étapes d'un module validé sont accessibles.
  *    Les clés inconnues du catalogue sont ignorées.
+ *    Une étape de leçon finie est validée, quel que soit le score ; l'Évaluation et l'examen demandent 80 %.
  * 7. Une tentative garde le meilleur score ; « validee » ne redevient jamais faux.
  */
 import { niveauDeDepart } from '../depart/depart';
@@ -82,8 +83,10 @@ export function enregistrerTentative(
   maintenant: Date,
 ): Progression {
   const quand = maintenant.toISOString();
+  // Une étape de leçon est validée dès qu'elle est finie : tous ses exercices sont alors résolus.
+  const acquise = ('etape' in cle && cle.etape !== 'evaluation') || estReussi(score);
   const maj = (ancien: Resultat | undefined): Resultat => ({
-    validee: (ancien?.validee ?? false) || estReussi(score),
+    validee: (ancien?.validee ?? false) || acquise,
     meilleurScore: Math.max(ancien?.meilleurScore ?? 0, score),
     tentatives: (ancien?.tentatives ?? 0) + 1,
     derniere: quand,
@@ -120,9 +123,10 @@ export function prochaineEtape(
 }
 
 /** Note un essai d'exercice (réussi du premier coup, sans indice) et met à jour son palier de révision. */
-export function enregistrerExercice(p: Progression, idExercice: string, reussi: boolean, maintenant: Date): Progression {
-  const nouveau = apresEssai(p.exercices?.[idExercice], reussi, maintenant);
-  if (!nouveau) return p;
+export function enregistrerExercice(p: Progression, idExercice: string, reussi: boolean, maintenant: Date, enRevision = false): Progression {
+  const essai = apresEssai(p.exercices?.[idExercice], reussi, maintenant);
+  if (!essai) return p;
+  const nouveau = enRevision ? { ...essai, revu: true as const } : essai;
   return { ...p, majLe: nouveau.derniere, exercices: { ...(p.exercices ?? {}), [idExercice]: nouveau } };
 }
 

@@ -11,7 +11,7 @@ import { estExercice, type Bloc, type Catalogue, type IdEtape } from './contenu/
 import { installerGlossaire } from './lecon/glossaire';
 import { afficherSequence } from './lecon/vue-lecon';
 import { afficherEntrainement } from './exercices/vue-entrainement';
-import { annonceRevision, aReviser, exercicesARevoir, exercicesSupplementaires } from './revision/revision';
+import { annonceRevision, aReviser, exercicesARevoir, exercicesSupplementaires, finDeRevision, revusAujourdhui } from './revision/revision';
 import { serieRetravail } from './bilan/bilan';
 import { afficherBilan } from './bilan/vue-bilan';
 import { serieDePlans } from './plans/plans';
@@ -222,7 +222,7 @@ async function demarrer(identite: Identite | null) {
       document.title = 'Révision';
       nettoyer = afficherSequence(racine, {
         titre: 'Révision',
-        sousTitre: annonceRevision(aReviser(catalogue, progression, new Date())).page,
+        sousTitre: annonceRevision(aReviser(catalogue, progression, new Date()), revusAujourdhui(progression, new Date())).page,
         filAriane: 'Révision',
         blocs,
         mode: 'revision',
@@ -230,7 +230,8 @@ async function demarrer(identite: Identite | null) {
         surQuitter: () => aller({ vue: 'carte' }),
         // Une nouvelle sélection, recalculée avec les résultats qu'on vient d'obtenir.
         surSuivante: () => afficher(),
-        surExercice,
+        finDeSerie: () => finDeRevision(aReviser(catalogue, progression, new Date()), revusAujourdhui(progression, new Date())),
+        surExercice: (id, reussi) => enregistrer(enregistrerExercice(progression, id, reussi, new Date(), true)),
         surSignaler: retours.ouvrir,
         surEchiquier,
         leconDuPlan,
@@ -416,8 +417,8 @@ async function demarrer(identite: Identite | null) {
       if (rappelAutomatique(catalogue, progression, route.moduleId))
         return rediriger({ vue: 'rappel', moduleId: route.moduleId, etape: route.etape });
       const { niveau, module } = t;
-      const rang = module.etapes.indexOf(etape);
-      const precedente: IdEtape | undefined = module.etapes[rang - 1]?.id;
+      // Après une Évaluation ratée, on relit la Théorie ; à défaut, la première étape.
+      const aRelire: IdEtape = (module.etapes.find((e) => e.id === 'theorie') ?? module.etapes[0]).id;
       document.title = `${etape.titre} — ${module.titre}`;
       nettoyer = afficherSequence(racine, {
         titre: etape.titre === 'Évaluation' ? `Évaluation — ${module.titre}` : etape.titre,
@@ -429,7 +430,9 @@ async function demarrer(identite: Identite | null) {
         surQuitter: () => aller({ vue: 'niveau', niveau: niveau.numero }),
         retour: `Niveau ${niveau.numero}`,
         surSuivante: () => allerSuivante(niveau.numero),
-        surRevoir: precedente ? () => aller({ vue: 'etape', moduleId: module.id, etape: precedente }) : undefined,
+        surRevoir: aRelire !== etape.id ? () => aller({ vue: 'etape', moduleId: module.id, etape: aRelire }) : undefined,
+        // L'Histoire n'entre pas dans la Révision : ses questions ne font que vérifier la lecture.
+        erreursRevues: etape.id !== 'histoire',
         surBonus: module.bonus.length ? () => aller({ vue: 'bonus', moduleId: module.id }) : undefined,
         surExercice,
         surSignaler: retours.ouvrir,

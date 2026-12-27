@@ -13,6 +13,10 @@ export interface ResultatExercice {
   derniere: string;
   /** Palier de répétition espacée (voir paliers.ts) ; absent dans les anciennes progressions. */
   palier?: number;
+  /** Déjà raté un jour ; absent s'il a été réussi d'emblée. */
+  rate?: true;
+  /** Dernier essai fait dans la Révision : il compte dans la dose du jour. */
+  revu?: true;
 }
 
 export interface Progression {

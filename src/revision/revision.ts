@@ -29,9 +29,16 @@ function erreursDExamen(c: Catalogue, p: Progression): [string, BlocExercice][] 
     .map((b) => [b.id, b]);
 }
 
+/** Questions des leçons et des Bonus (pas de l'Évaluation) : réussies d'emblée, elles ne reviennent pas. */
+function questionsDeLecon(c: Catalogue): Set<string> {
+  const blocs = c.niveaux.flatMap((n) => n.modules).flatMap((m) => [...m.etapes.filter((e) => e.id !== 'evaluation').flatMap((e) => e.blocs), ...m.bonus]);
+  return new Set(blocs.flatMap((b) => (b.type === 'qcm' ? [b.id] : [])));
+}
+
 function faits(c: Catalogue, p: Progression): { blocs: Map<string, BlocExercice>; liste: [string, ResultatExercice][] } {
   const blocs = new Map<string, BlocExercice>([...revisables(c), ...erreursDExamen(c, p), ...exercicesDesErreurs(p)]);
-  return { blocs, liste: Object.entries(p.exercices ?? {}).filter(([id]) => blocs.has(id)) };
+  const legeres = questionsDeLecon(c);
+  return { blocs, liste: Object.entries(p.exercices ?? {}).filter(([id, r]) => blocs.has(id) && !(legeres.has(id) && palierDe(r) > 0 && !r.rate)) };
 }
 
 function candidats(c: Catalogue, p: Progression, maintenant: Date): BlocExercice[] {
@@ -46,15 +53,37 @@ function candidats(c: Catalogue, p: Progression, maintenant: Date): BlocExercice
 /** Longueur d'une série de révision. */
 const SERIE = 10;
 
-/** À l'accueil, une tâche qu'on peut finir ; dans la Révision, le total sans rien cacher. */
-export function annonceRevision(total: number): { accueil: string; page: string } {
-  const aReprendre = `${total} exercice${total > 1 ? 's' : ''} à reprendre`;
-  if (total <= SERIE) return { accueil: aReprendre, page: aReprendre };
-  return { accueil: `Une série de ${SERIE} exercices`, page: `${SERIE} exercices sur ${total} à reprendre` };
+/** Exercices différents à revoir par jour : au-delà, c'est en plus. */
+export const DOSE_DU_JOUR = 20;
+
+/** Exercices différents déjà revus aujourd'hui dans la Révision. */
+export function revusAujourdhui(p: Progression, maintenant: Date): number {
+  const jour = maintenant.toDateString();
+  return Object.values(p.exercices ?? {}).filter((r) => r.revu && new Date(r.derniere).toDateString() === jour).length;
+}
+
+const exercices = (n: number) => `${n} exercice${n > 1 ? 's' : ''}`;
+
+/** Ce qu'il reste à faire aujourd'hui, et le retard sans le cacher. `faite` : la dose du jour est atteinte. */
+export function annonceRevision(total: number, revus: number): { accueil: string; page: string; faite: boolean } {
+  const reste = DOSE_DU_JOUR - revus;
+  if (reste <= 0) return { accueil: `C’est fait pour aujourd’hui (${total} en attente)`, page: 'Ta dose du jour est faite : cette série est en plus', faite: true };
+  if (total > reste) return { accueil: `${exercices(reste)} aujourd’hui, sur ${total}`, page: `Encore ${exercices(reste)} aujourd’hui, sur ${total} en attente`, faite: false };
+  const aReprendre = `${exercices(total)} à reprendre`;
+  return { accueil: aReprendre, page: total > SERIE ? `${SERIE} exercices sur ${total} à reprendre` : aReprendre, faite: false };
+}
+
+/** Le mot de la fin d'une série. `suite` : encore dans la dose du jour, en plus, ou rien à reprendre. */
+export function finDeRevision(total: number, revus: number): { texte: string; suite: 'aujourdhui' | 'en-plus' | null } {
+  if (!total) return { texte: 'Plus rien à reprendre pour l’instant.', suite: null };
+  const reste = DOSE_DU_JOUR - revus;
+  if (reste > 0) return { texte: `Encore ${exercices(Math.min(total, reste))} aujourd’hui.`, suite: 'aujourdhui' };
+  return { texte: `C’est fait pour aujourd’hui. ${exercices(total)} ${total > 1 ? 'attendent' : 'attend'} encore : rien ne presse.`, suite: 'en-plus' };
 }
 
 export function exercicesARevoir(c: Catalogue, p: Progression, maintenant: Date, n = SERIE): BlocExercice[] {
-  return candidats(c, p, maintenant).slice(0, n);
+  const reste = DOSE_DU_JOUR - revusAujourdhui(p, maintenant);
+  return candidats(c, p, maintenant).slice(0, reste > 0 ? Math.min(n, reste) : n);
 }
 
 /** Nombre d'exercices en attente de révision. */

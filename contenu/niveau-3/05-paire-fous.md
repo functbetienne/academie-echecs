@@ -117,17 +117,18 @@ Les Noirs ont la paire de fous, et pourtant la position est égale. Pourquoi ?
 
 # Pièges
 
-::: position fen="rnbq1rk1/ppp1bppp/4p3/3p3n/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7" cases="f4,h5" fleches="h5f4"
-**Se laisser prendre un fou.** Le cavalier h5 attaque le fou f4. Si les Blancs ne font rien, les Noirs le prennent, et la paire de fous blanche disparaît. Si le fou recule en g3, le cavalier peut encore le prendre : la position reste correcte, mais la paire de fous disparaît. Pour la garder, il faut une case où le fou reste actif **et** hors de portée du cavalier. Beaucoup de paires de fous sont perdues ainsi, par distraction, sans le moindre échange voulu.
+::: position fen="rnbq1rk1/ppp1bppp/4p3/3p3n/2PP1B2/2N1PN1P/PP3PP1/R2QKB1R w KQ - 1 8" cases="f4,h5,h2" fleches="h5f4,f4h2"
+**Se laisser prendre un fou.** Le cavalier h5 attaque le fou f4. Si les Blancs ne font rien, les Noirs le prennent, et la paire de fous blanche disparaît. Si le fou recule en g3, le cavalier peut encore le prendre : la position reste correcte, mais la paire de fous disparaît. Pour la garder, il faut une retraite hors de portée du cavalier. Ici, le pion h3 en a préparé une : en h2, le fou est à l'abri et garde sa diagonale. Sans ce petit coup de pion, il n'aurait aucune retraite sûre. Beaucoup de paires de fous sont perdues ainsi, par distraction, sans le moindre échange voulu.
 :::
 
 ::: position fen="r3k2r/pp1b1pbp/3p2p1/2pPp3/2P1P3/2N5/PP2NPPP/R3K2R w KQkq - 0 15" cases="d7,g7" eval="="
 **Fermer la position quand on a les fous.** L'erreur inverse : un camp qui a la paire de fous bloque lui-même le centre avec ses pions. Ici, le fou g7 n'a plus de diagonale, et le fou d7 aucune cible : leur paire de fous est devenue un souvenir. La position est seulement égale. Avec les fous, chaque coup de pion se juge à une question : ouvre-t-il ou ferme-t-il des lignes ?
 :::
 
-::: coup fen="rnbq1rk1/ppp1bppp/4p3/3p3n/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 7" solution="f4e5" moteur="plan"
-Le cavalier h5 attaque ton fou f4. Place-le au centre, sur une case où le cavalier ne pourra pas le prendre.
-> Indice : en g3, le cavalier pourrait encore le prendre ; avance-le au centre.
+::: coup fen="rnbq1rk1/ppp1bppp/4p3/3p3n/2PP1B2/2N1PN1P/PP3PP1/R2QKB1R w KQ - 1 8" solution="f4h2|f4e5" moteur="plan"
+Le cavalier h5 attaque ton fou f4. Garde ta paire de fous : retire-le sur une case où le cavalier ne pourra pas le prendre.
+> Indice : en g3, le cavalier pourrait encore le prendre ; regarde la case que ton pion h3 a libérée.
+> Pourquoi : en h2, le fou est à l'abri et garde sa diagonale. En e5, il est bien placé aussi : si …f6 le chasse, il pourra encore se retirer en h2.
 :::
 
 # Limites

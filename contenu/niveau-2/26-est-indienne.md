@@ -31,7 +31,7 @@ Quelle est l'idée de l'Est-indienne ?
 :::
 
 ::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7" fleches="c4c5,f7f5"
-**Le centre bloqué.** Souvent, les Blancs répondent à …e5 par **d5** : le centre se ferme. Les [[chaîne de pions|chaînes de pions]] indiquent alors où attaquer : chaque camp attaque du côté où sa chaîne pointe. La chaîne blanche (c4-d5) pointe vers l'aile dame : les Blancs pousseront c5. La chaîne noire (d6-e5) pointe vers l'aile roi : les Noirs pousseront …f5, puis …f4 et …g5.
+**Le centre bloqué.** Souvent, les Blancs répondent à …e5 par **d5** : le centre se ferme. Les [[chaîne de pions|chaînes de pions]] indiquent alors où attaquer : chaque camp attaque du côté où sa chaîne pointe. La chaîne blanche (e4-d5) pointe vers l'aile dame : les Blancs pousseront c5. La chaîne noire (d6-e5) pointe vers l'aile roi : les Noirs pousseront …f5, puis …f4 et …g5.
 :::
 
 ::: position fen="r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2NN4/PP2BPPP/R1BQ1RK1 w - - 0 11" avant="d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7 f3e1 f6d7 e1d3 f7f5" fleches="f5f4,g6g5,c4c5"
@@ -174,7 +174,7 @@ Que fait la Sämisch (5.f3) pour les Blancs ?
 :::
 
 ::: qcm reponse="c"
-Dans quelle direction la chaîne blanche c4-d5 pointe-t-elle ?
+Dans quelle direction la chaîne blanche e4-d5 pointe-t-elle ?
 - [a] Vers l'aile roi
 - [b] Vers le centre
 - [c] Vers l'aile dame

@@ -11,6 +11,7 @@ const ATTENDUS: Record<string, [avant: string, suite: string][]> = {
     ['h7h6 g5h4 g7g5 h4g3', ''],
   ],
   'n3-plan': [
+    ['', 'c7c5 d4d5 c8e6 d5c6 e6d7 c6d5 c5c4'],
     ['c5c4', ''],
   ],
   'n3-bon-mauvais-fou': [
@@ -92,7 +93,7 @@ const ATTENDUS: Record<string, [avant: string, suite: string][]> = {
     ['e2e4 e7e5 f2f4 e5f4 g1f3 g7g5 f1c4 g5g4 e1g1 g4f3 d1f3', ''],
   ],
   'n3-convertir': [
-    ['c1c3', 'd3d2 c3c1 d2d1q c1d1 d8d1'],
+    ['c1c3', 'd3d2 c3c1 d2c1q'],
   ],
 };
 

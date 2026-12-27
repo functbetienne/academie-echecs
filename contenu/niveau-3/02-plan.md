@@ -119,17 +119,18 @@ Pourquoi améliorer sa plus mauvaise pièce est-il souvent le meilleur plan ?
 
 # Pièges
 
-::: position fen="r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8" cases="b3" eval="-+"
-**Suivre son plan sans regarder l'échiquier.** Les Blancs ont un plan raisonnable : centraliser la dame. Ils viennent de reprendre en d4 avec elle. Mais le fou b3 risque de se retrouver sans case : a4 est contrôlé par le pion b5, a2 et c2 sont occupés par ses propres pions, et seule la diagonale vers c4 lui reste ouverte. Les Noirs vont jouer …c5, chasser la dame, puis …c4 enferme le fou. Ce piège a un nom ancien : **l'arche de Noé**. Les Noirs sont déjà gagnants.
+::: position fen="r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8" suite="c7c5 d4d5 c8e6 d5c6 e6d7 c6d5 c5c4" cases="b3" eval="-+"
+**Suivre son plan sans regarder l'échiquier.** Les Blancs ont un plan raisonnable : centraliser la dame. Ils viennent de reprendre en d4 avec elle. Mais le fou b3 risque de se retrouver sans case : a4 est contrôlé par le pion b5, a2 et c2 sont occupés par ses propres pions, et seule la diagonale vers c4 lui reste ouverte. Les Noirs vont jouer …c5, qui chasse la dame, puis …c4, qui enferme le fou. Attention à l'ordre : en d5, la dame attaque la tour a8 et le pion f7. Il faut d'abord la chasser par …Fe6, puis parer l'échec en c6 par …Fd7 ; alors seulement, …c4. Ce piège a un nom ancien : **l'arche de Noé**. Les Noirs sont déjà gagnants.
 :::
 
 ::: position fen="r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9"
 **Changer de plan à chaque coup.** L'erreur inverse est aussi courante : un coup à l'aile dame, le suivant à l'aile roi, puis un au centre. Chaque coup est raisonnable, l'ensemble ne mène nulle part, et l'adversaire, qui suit son plan, arrive le premier. Dans l'Est-indienne, celui qui hésite entre les deux ailes laisse l'autre attaquer en paix.
 :::
 
-::: coup fen="r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8" solution="c7c5"
-Tu as les Noirs. La dame blanche s'est installée au centre avec beaucoup d'assurance. Commence la construction de l'arche.
-> Indice : chasse la dame avec un pion ; il pourra ensuite enfermer le fou.
+::: coup fen="r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8" solution="c7c5 d4d5 c8e6 d5c6 e6d7"
+Tu as les Noirs. La dame blanche s'est installée au centre avec beaucoup d'assurance. Commence la construction de l'arche, sans oublier ta tour a8.
+> Indice : chasse la dame avec un pion ; en d5, elle attaquera ta tour, et ton fou c8 devra s'en mêler.
+> Pourquoi : la tour a8 est maintenant gardée par la dame d8. Où que parte la dame blanche, …c4 suivra et enfermera le fou b3.
 :::
 
 # Limites
@@ -286,7 +287,7 @@ Quel est le piège de l'arche de Noé ?
 - [b] Un mat sur la dernière rangée
 - [c] Un roi enfermé au centre par ses pièces
 - [d] Un fou enfermé en b3 par les pions noirs
-> Après …c5 et …c4, le fou b3 n'a plus de case.
+> Une fois les pions noirs en b5 et c4, le fou b3 n'a plus de case.
 :::
 
 ::: qcm reponse="c"

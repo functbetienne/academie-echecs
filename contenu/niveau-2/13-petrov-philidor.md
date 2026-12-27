@@ -282,9 +282,9 @@ Avec les Noirs, joue la Petrov sans tomber dans le piège : chasse d'abord le ca
 ::: qcm reponse="b"
 Dans la Petrov, pourquoi 3…Cxe4 trop tôt est-il risqué ?
 - [a] Parce que le cavalier e4 n'a plus de case
-- [b] Le cavalier est cloué sur la colonne e
+- [b] Parce qu'une découverte menace sur la colonne e
 - [c] Parce que les Blancs font le grand roque avec échec
-> Le cavalier noir et le roi noir partagent la colonne e.
+> Après 4.De2, si le cavalier e4 s'en va, le cavalier e5 peut partir à son tour et découvrir l'échec de la dame : 4…Cf6?? 5.Cc6+ gagne la dame noire.
 :::
 
 ::: coup fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" solution="e7e5 g1f3 d7d6 d2d4 g8f6 b1c3 b8d7 f1c4 f8e7 e1g1 e8g8 f1e1 c7c6" moteur="ouverture"

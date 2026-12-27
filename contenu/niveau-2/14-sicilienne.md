@@ -152,7 +152,8 @@ Dans le Dragon, pourquoi le truc …Cxe4 puis …d5 ne marche-t-il pas avec le f
 # Évaluation
 
 ::: coup fen="rnbqkb1r/pp2pp1p/3p2p1/8/3NP1n1/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7" solution="f1b5"
-Dans le Dragon, les Noirs ont joué 6…Cg4 pour chasser ton fou. Ce cavalier n'est protégé par rien. Donne un [[échec]] qui en profite.
+Dans le Dragon, les Noirs ont joué 6…Cg4 pour chasser ton fou. Seul le fou c8 protège ce cavalier. Donne un [[échec]] qui en profite.
+> Pourquoi : si le fou s'interpose par 7…Fd7, il est cloué devant son roi et ne garde plus g4 : 8.Dxg4 gagne le cavalier. Sur 7…Cc6, les Blancs jouent 8.Cxc6 bxc6 9.Fxc6+, qui attaque aussi la tour a8.
 :::
 
 ::: coup fen="r1bqkb1r/p3pp1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 9" solution="c4f7"

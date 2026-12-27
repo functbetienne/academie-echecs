@@ -34,7 +34,7 @@ import { NOMS_THEMES } from './contenu/themes';
 import { libelleProchaine, suiteApres } from './parcours/parcours';
 import { afficherNiveau } from './parcours/vue-niveau';
 import { afficherCarte, majIndicateurSauvegarde } from './parcours/vue-carte';
-import { creerStockage } from './progression/stockage';
+import { CLE_CACHE, creerStockage } from './progression/stockage';
 import { ajouterTemps, minuteurEtude } from './progression/temps';
 import type { Progression } from './progression/types';
 import {
@@ -64,11 +64,14 @@ async function demarrer(identite: Identite | null) {
   const reseau: typeof fetch = identite ? fetchIdentifie(window.fetch.bind(window), identite) : window.fetch.bind(window);
   const reponse = await fetch('./contenu/catalogue.json');
   const catalogue = (await reponse.json()) as Catalogue;
+  /** Ce navigateur est-il toujours à ce testeur ? Un autre onglet a pu effacer ses données ou changer de pseudo. */
+  const toujoursLui = () => lireIdentite(window.localStorage)?.jeton === identite?.jeton;
   const stockage = creerStockage({
     fetch: reseau,
     cache: window.localStorage,
     // En ligne : quota d'écritures, la progression part au plus toutes les 2 minutes, et à la fermeture.
     ...(EN_LIGNE ? { delaiMs: 120_000, espacer: true } : {}),
+    ...(identite ? { actif: toujoursLui } : {}),
   });
   let progression: Progression = await stockage.charger();
   let nettoyer: (() => void) | null = null;
@@ -86,9 +89,28 @@ async function demarrer(identite: Identite | null) {
   }
 
   const enregistrer = (p: Progression) => {
-    progression = p;
-    stockage.enregistrer(p);
+    progression = stockage.enregistrer(p);
   };
+  // Deux onglets : ce que l'autre vient d'écrire rejoint la copie de celui-ci.
+  window.addEventListener('storage', (e) => {
+    if (identite && !toujoursLui()) window.location.reload();
+    else if (e.key === CLE_CACHE) {
+      const avant = progression;
+      progression = stockage.rejoindre(avant);
+      // Le temps d'étude change sans cesse : il ne compte pas.
+      const visible = (p: Progression) => JSON.stringify([p.etapes, p.examens, p.repertoire]);
+      if (visible(progression) !== visible(avant)) affichagePerime = true;
+    }
+  });
+  /** L'autre onglet a changé ce que montrent l'accueil et les niveaux : on les redessine au retour sur celui-ci. */
+  let affichagePerime = false;
+  const rafraichir = () => {
+    if (!affichagePerime || document.visibilityState === 'hidden') return;
+    affichagePerime = false;
+    if (['carte', 'niveau'].includes(analyserRoute(location.hash).vue)) afficher();
+  };
+  window.addEventListener('focus', rafraichir);
+  document.addEventListener('visibilitychange', rafraichir);
 
   minuteurEtude((s) => enregistrer(ajouterTemps(progression, s, new Date())));
 

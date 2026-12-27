@@ -126,8 +126,8 @@ Le cavalier noir est parti en b4. Trouve l'échec qui le gagne.
 **Un centre qu'on laisse, c'est un centre qui peut avancer.** Si les Noirs tardent à l'attaquer, les Blancs poussent d5 ou e5 et gagnent beaucoup d'[[espace]]. La Grünfeld exige une précision constante : chaque coup lent est un cadeau.
 :::
 
-::: position fen="r2q1rk1/pp2ppbp/2n3p1/2p5/2BPP1b1/2P1BP2/P3N1PP/R2Q1RK1 b - - 0 11" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7 f1c4 c7c5 g1e2 b8c6 c1e3 e8g8 e1g1 c8g4 f2f3" fleches="f3g4"
-**Le fou cloueur doit se décider.** …Fg4 attaque le cavalier e2, qui défend d4. Mais si les Blancs jouent f3, le fou doit partir ou prendre. Rester sur place, c'est le perdre.
+::: position fen="r2q1rk1/pp2ppbp/2n3p1/2p5/2BPP1b1/2P1BP2/P3N1PP/R2Q1RK1 b - - 0 11" avant="d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7 f1c4 c7c5 g1e2 b8c6 c1e3 e8g8 e1g1 c8g4 f2f3" fleches="f3g4,c6a5"
+**Le fou cloueur doit se décider.** …Fg4 attaque le cavalier e2, qui défend d4. Mais si les Blancs jouent f3, le fou est attaqué. Il peut reculer en d7. Les Noirs peuvent aussi contre-attaquer par **…Ca5**, qui vise le fou c4 : si les Blancs prennent en g4, le cavalier prend en c4. Ne rien faire, en revanche, c'est perdre le fou.
 :::
 
 ::: qcm reponse="c"
@@ -277,9 +277,9 @@ Après 4.cxd5 Cxd5 5.e4, que fait le cavalier noir le plus souvent ?
 :::
 
 ::: qcm reponse="b"
-Que doit faire le fou g4 quand f3 l'attaque ?
-- [a] Rester en g4 pour garder le clouage
-- [b] Partir ou prendre
-- [c] Se faire protéger par le pion h
-> Rester sur place, c'est le perdre.
+Que doivent faire les Noirs quand f3 attaque leur fou g4 ?
+- [a] Garder le fou en g4 sans s'en occuper
+- [b] Retirer le fou, ou contre-attaquer le fou c4
+- [c] Protéger le fou avec le pion h
+> Le fou peut reculer en d7. Et après …Ca5, si les Blancs prennent en g4, les Noirs prennent en c4 : un fou pour un fou.
 :::

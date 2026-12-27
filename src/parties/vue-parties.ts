@@ -2,6 +2,7 @@
  * Page « Mes vraies parties » : le carnet, rapporter une partie jouée ailleurs, la revoir, repartir avec un conseil
  * (spec docs/superpowers/specs/2026-12-26-vraies-parties-design.md).
  */
+import { dateFr } from '../app/dates';
 import { Chess } from 'chess.js';
 import { NOMS_THEMES } from '../contenu/themes';
 import type { Module } from '../contenu/types';
@@ -13,7 +14,7 @@ import { notationPartie } from '../jeu/partie';
 import { afficherMoments, bouton, el, listeCoups, titreEcran } from '../jeu/vue-moments';
 import { dansLaRevision, ERREURS_MAX } from '../progression/parties';
 import type { Glissade, Progression, VraiePartie } from '../progression/types';
-import { enregistrerVraie, idVraie, repondreVraie, retirerVraie, visibles } from '../progression/vraies-parties';
+import { enregistrerVraie, idVraie, partiront, repondreVraie, retirerVraie, visibles, VRAIES_MAX } from '../progression/vraies-parties';
 import { comparerBascule, conseiller, plusCouteux, type Cible } from './conseil';
 import { habitudes } from './habitudes';
 import { invitation } from './invitation';
@@ -48,7 +49,7 @@ function dateLisible(iso: string): string {
   const d = new Date(`${iso}T12:00:00`);
   if (Number.isNaN(d.getTime())) return 'Sans date';
   const cetteAnnee = d.getFullYear() === new Date().getFullYear();
-  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(!cetteAnnee && { year: 'numeric' }) });
+  return dateFr(d, { day: 'numeric', month: 'long', ...(!cetteAnnee && { year: 'numeric' }) });
 }
 
 /** Le dernier site et le dernier pseudo cherchés, gardés dans ce navigateur seulement. */
@@ -302,6 +303,16 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     return partie;
   }
 
+  /** Prévient qu'un carnet plein laissera partir des parties ; '' s'il reste de la place. */
+  function avertissement(ajouts: number): string {
+    const l = partiront(o.progression(), ajouts);
+    if (!l.length) return '';
+    const plein = `Ton carnet garde ${VRAIES_MAX} parties.`;
+    return l.length === 1
+      ? `${plein} Celle-ci en sortira : ${titrePartie(l[0])}, ${dateLisible(l[0].date)}. Pour la garder, retires-en d’abord une autre.`
+      : `${plein} Les ${l.length} que tu as rapportées il y a le plus longtemps en sortiront. Pour les garder, retires-en d’abord d’autres.`;
+  }
+
   function avecPseudo(echiquier: Echiquier, cote: HTMLElement, onglets: HTMLElement) {
     const moi = generation;
     const plateauNeuf = () => echiquier.afficher({ fen: new Chess().fen() }, 'white');
@@ -340,11 +351,14 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     }, 'bouton bouton-principal');
     const plein = el('span', 'doux');
     plein.setAttribute('role', 'status');
+    const depart = el('p', 'parties-depart');
+    depart.setAttribute('role', 'status');
     const lot = el('div', 'parties-lot');
     lot.append(revoirLot, plein);
     const majLot = () => {
       const n = choisies.size;
       lot.hidden = !n;
+      depart.textContent = trouvees.length ? avertissement(Math.max(1, n)) : '';
       revoirLot.textContent = n > 1 ? `Ajouter ces ${n} parties` : 'Ajouter cette partie';
       plein.textContent = n >= LOT_MAX ? `${LOT_MAX} parties au plus à la fois.` : '';
       liste.querySelectorAll<HTMLInputElement>('input:not([data-deja])').forEach((c) => (c.disabled = !c.checked && n >= LOT_MAX));
@@ -434,7 +448,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     });
 
     formulaire.append(etiquette, chercher);
-    cote.replaceChildren(el('p', 'doux', 'Une partie terminée, jouée où tu veux.'), onglets, sites.groupe, formulaire, erreur, dit, liste, lot, note);
+    cote.replaceChildren(el('p', 'doux', 'Une partie terminée, jouée où tu veux.'), onglets, sites.groupe, formulaire, erreur, dit, depart, liste, lot, note);
     maj();
     majLot();
     if (trouvees.length) montrerListe();
@@ -571,7 +585,11 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     }, 'bouton bouton-principal');
     const manque = el('p', 'doux jouer-note');
     manque.setAttribute('role', 'status');
+    const depart = el('p', 'parties-depart');
+    depart.setAttribute('role', 'status');
     const maj = () => {
+      const connue = !!camp && visibles(o.progression()).some((p) => p.id === idVraie(lue.coups, camp!));
+      depart.textContent = connue ? '' : avertissement(1);
       couleurs.montrer(camp);
       resultats.montrer(issue, !!certain && !!camp);
       const dateBonne = !!date.value && date.value <= date.max;
@@ -582,7 +600,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     actions.append(suite, bouton('Corriger', corriger));
     const n = Math.ceil(jeu.history().length / 2);
     const fin = jeu.isCheckmate() ? `, terminée par un mat des ${NOMS_CAMPS[jeu.turn() === 'w' ? 'b' : 'w']}` : jeu.isStalemate() ? ', terminée par un pat' : '';
-    cote.replaceChildren(el('p', 'doux', `${n} coups${fin}.`), couleurs.groupe, resultats.groupe, etiquette, actions, manque);
+    cote.replaceChildren(el('p', 'doux', `${n} coups${fin}.`), couleurs.groupe, resultats.groupe, etiquette, depart, actions, manque);
     maj();
     titreEcran(cote, 'C’est bien celle-ci ?');
   }

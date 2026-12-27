@@ -1,4 +1,5 @@
 /* Le bouton « Nouveautés » de l'accueil et son petit panneau : rien ne s'ouvre sans un clic. */
+import { dateFr } from '../app/dates';
 import { bouton, el } from '../jeu/vue-moments';
 import type { Progression } from '../progression/types';
 import { arrivee, nonVues, NOUVEAUTES } from './nouveautes';
@@ -6,7 +7,7 @@ import { arrivee, nonVues, NOUVEAUTES } from './nouveautes';
 const CLE_VUES = 'academie.nouveautes-vues';
 const MONTREES = 5;
 
-const jour = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const jour = (iso: string) => dateFr(new Date(`${iso}T12:00:00`), { day: 'numeric', month: 'long' });
 
 export function boutonNouveautes(p: Progression): HTMLElement {
   const boite = el('div', 'nouveautes');

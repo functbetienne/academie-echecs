@@ -1,4 +1,5 @@
 /* Erreurs des parties de l'élève, sous la forme d'exercices « trouve le coup » ordinaires. */
+import { dateFr } from '../app/dates';
 import { Chess } from 'chess.js';
 import type { ExerciceCoup } from '../contenu/types';
 import { sanFrancais } from '../jeu/analyse';
@@ -12,7 +13,7 @@ export function exercicesDesErreurs(p: Progression): Map<string, ExerciceCoup> {
     try {
       if (!e.acceptes.length) continue;
       const bons = e.acceptes.map((c) => sanFrancais(e.fen, c));
-      const jour = new Date(e.cree).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+      const jour = dateFr(new Date(e.cree), { day: 'numeric', month: 'long' });
       const camp = new Chess(e.fen).turn() === 'w' ? 'les Blancs' : 'les Noirs';
       r.set(e.id, {
         type: 'exercice-coup',

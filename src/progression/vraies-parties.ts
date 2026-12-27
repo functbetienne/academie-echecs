@@ -66,6 +66,12 @@ export function vraiesBienFormees(l: unknown): VraiePartie[] {
 
 export const visibles = (p: Progression): VraiePartie[] => (p.vraiesParties ?? []).filter((x) => !x.retiree);
 
+/** Celles qui sortiront du carnet si l'on en ajoute `n` nouvelles. */
+export const partiront = (p: Progression, n: number): VraiePartie[] =>
+  visibles({ ...p, vraiesParties: rangerVraies(p.vraiesParties ?? []) })
+    .sort((a, b) => (a.cree !== b.cree ? (a.cree < b.cree ? 1 : -1) : a.id < b.id ? 1 : -1))
+    .slice(n > 0 ? VRAIES_MAX - n : VRAIES_MAX);
+
 export function enregistrerVraie(p: Progression, partie: VraiePartie, maintenant: Date): Progression {
   const maj = maintenant.toISOString();
   return { ...p, majLe: maj, vraiesParties: rangerVraies([...(p.vraiesParties ?? []).filter((x) => x.id !== partie.id), { ...partie, maj }]) };

@@ -107,7 +107,7 @@ Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne 
 ## Ce qui est gardé
 
 - Nouveau champ facultatif `vraiesParties` : identifiant tiré des coups et de la couleur, date, couleur, coups, résultat, réponse à la bascule, moments, glissade (facultative : début, fin, évaluations et coup le plus coûteux), évaluation après chaque coup, cadence du site et temps restant à la pendule de l'élève (facultatifs, pour le futur portrait de style). Ni noms, ni pseudo, ni texte d'origine. Les parties contre Stockfish ne changent pas.
-- 50 parties au plus, les plus récentes. Environ 2 Ko chacune.
+- 50 parties au plus, les dernières rapportées. Quand le carnet est plein, l'écran d'ajout nomme la partie qui en sortira. Environ 2 Ko chacune.
 - Une partie retirée laisse une marque sans ses coups, pour qu'une autre copie de la progression ne la fasse pas revenir. La rapporter de nouveau l'annule. Ses erreurs quittent aussi la Révision, sauf si la même position vient d'une autre partie. Cette règle s'applique aussi à la fusion : sinon, l'autre copie ramènerait les erreurs.
 - Révision : 60 erreurs au lieu de 30, communes aux deux sortes de parties.
 - Mêmes règles de fusion et de nettoyage dans `parties.ts` et `serveur.py`. Les anciennes progressions s'ouvrent sans changement.

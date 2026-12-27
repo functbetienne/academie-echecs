@@ -455,7 +455,27 @@ class Gestionnaire(SimpleHTTPRequestHandler):
         if corps:
             self.wfile.write(corps)
 
+    def _adresses(self):
+        port = self.server.server_address[1]
+        return ("127.0.0.1:%d" % port, "localhost:%d" % port)
+
+    def _demande_refusee(self):
+        """Refuse (403) ce qui ne vient pas de l'app : une autre page web, ou un nom étranger qui pointe vers cet ordinateur."""
+        origine = self.headers.get("Origin")
+        if ((self.headers.get("Host") or "").lower() in self._adresses()
+                and (origine is None or origine in ["http://" + a for a in self._adresses()])):
+            return False
+        self._repondre(403)
+        self.close_connection = True
+        return True
+
+    def do_HEAD(self):
+        if not self._demande_refusee():
+            super().do_HEAD()
+
     def do_GET(self):
+        if self._demande_refusee():
+            return
         if self.path.split("?")[0] == "/api/progression":
             texte = self.sauvegarde.lire()
             if texte is None:
@@ -492,6 +512,8 @@ class Gestionnaire(SimpleHTTPRequestHandler):
             return None, 400
 
     def do_PUT(self):
+        if self._demande_refusee():
+            return
         if self.path.split("?")[0] != "/api/progression":
             self._repondre(404)
             return
@@ -504,26 +526,15 @@ class Gestionnaire(SimpleHTTPRequestHandler):
         self.sauvegarde.ecrire(doc)
         self._repondre(204)
 
-    def _origine_autorisee(self):
-        """Pas d'en-tête Origin (outil local) ou l'app elle-même : jamais une autre page web."""
-        origine = self.headers.get("Origin")
-        if origine is None:
-            return True
-        port = self.server.server_address[1]
-        return origine in ("http://127.0.0.1:%d" % port, "http://localhost:%d" % port)
-
     def do_POST(self):
+        if self._demande_refusee():
+            return
         if self.path.split("?")[0] != "/api/retours":
             self._repondre(404)
             return
-        # Un site visité pendant que le serveur tourne ne doit pas pouvoir écrire dans le compte rendu :
-        # JSON obligatoire (force la vérification préalable du navigateur) et origine de l'app seulement.
+        # JSON obligatoire : il force la vérification préalable du navigateur.
         if not (self.headers.get("Content-Type") or "").lower().startswith("application/json"):
             self._repondre(415)
-            self.close_connection = True
-            return
-        if not self._origine_autorisee():
-            self._repondre(403)
             self.close_connection = True
             return
         doc, erreur = self._lire_json()

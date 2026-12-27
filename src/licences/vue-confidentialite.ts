@@ -75,7 +75,7 @@ export function afficherConfidentialite(
 
   page.append(el('h2', '', 'Tes données'));
   if (!EN_LIGNE) {
-    page.append(paragraphe('Dans cette version, tout reste sur ton ordinateur : ta progression est enregistrée dans le dossier de l’Académie, rien n’est envoyé sur internet.'));
+    page.append(paragraphe('Dans cette version, tout reste sur ton ordinateur : ta progression est enregistrée dans le dossier de l’Académie, et n’est pas envoyée sur internet.'));
   } else {
     page.append(
       paragraphe('L’Académie garde le moins possible :'),
@@ -100,6 +100,15 @@ export function afficherConfidentialite(
       ),
     );
   }
+
+  page.append(
+    paragraphe(
+      'Si tu cherches tes parties avec ton pseudo Lichess ou Chess.com, ton navigateur les demande directement à ce site, au moment où tu cliques : ',
+      'il voit alors ce pseudo et ton adresse IP. ',
+      EN_LIGNE ? 'Ce pseudo reste dans ton navigateur et n’est pas envoyé à l’Académie ; seule la partie choisie est gardée, sans le nom des joueurs. ' : 'Seule la partie choisie est gardée, sans le nom des joueurs. ',
+      'Leurs règles : ', lien('Lichess', 'https://lichess.org/privacy'), ', ', lien('Chess.com', 'https://www.chess.com/legal/privacy'), '.',
+    ),
+  );
 
   page.append(
     el('h2', '', 'Tes droits'),

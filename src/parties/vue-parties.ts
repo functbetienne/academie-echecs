@@ -18,8 +18,10 @@ import { comparerBascule, conseiller, plusCouteux, type Cible } from './conseil'
 import { habitudes } from './habitudes';
 import { invitation } from './invitation';
 import { DEMI_COUPS_MIN, issuePour, lirePartie, resultatCertain, type PartieLue, type Resultat } from './lecture';
+import { dernieresParties, NOMS_SITES, type PartieTrouvee, type Site } from './sites';
 
 const CLE_BROUILLON = 'academie.partie-brouillon';
+const CLE_PSEUDO = 'academie.pseudo-parties';
 const NOMS_CAMPS = { w: 'Blancs', b: 'Noirs' };
 
 export interface OptionsParties {
@@ -45,6 +47,17 @@ function dateLisible(iso: string): string {
   if (Number.isNaN(d.getTime())) return 'Sans date';
   const cetteAnnee = d.getFullYear() === new Date().getFullYear();
   return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(!cetteAnnee && { year: 'numeric' }) });
+}
+
+/** Le dernier site et le dernier pseudo cherchés, gardés dans ce navigateur seulement. */
+function pseudoGarde(): { site: Site; pseudo: string } {
+  try {
+    const { site, pseudo } = JSON.parse(localStorage.getItem(CLE_PSEUDO) ?? '');
+    if (site in NOMS_SITES && typeof pseudo === 'string') return { site, pseudo };
+  } catch {
+    // Rien de gardé, ou illisible.
+  }
+  return { site: 'lichess', pseudo: '' };
 }
 
 /** Rangée de boutons dont un seul est choisi ; `null` : aucun pour l'instant. */
@@ -216,7 +229,10 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
   }
 
   // ——— Rapporter ———
-  function rapporter(entree: 'coller' | 'rejouer' = 'coller', texteInitial = '') {
+  /** Parties trouvées pendant cette visite : on y revient sans redemander. */
+  let trouvees: PartieTrouvee[] = [];
+
+  function rapporter(entree: 'pseudo' | 'coller' | 'rejouer' = 'pseudo', texteInitial = '') {
     const { echiquier, cote } = deuxColonnes();
     o.surPartie(undefined);
     const onglet = (v: typeof entree, nom: string) => {
@@ -225,10 +241,126 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       return b;
     };
     const onglets = el('div', 'parties-onglets');
-    onglets.append(onglet('coller', 'Coller le texte'), onglet('rejouer', 'Rejouer les coups'));
-    if (entree === 'coller') coller(echiquier, cote, onglets, texteInitial);
+    onglets.append(onglet('pseudo', 'Ton pseudo'), onglet('coller', 'Coller le texte'), onglet('rejouer', 'Rejouer les coups'));
+    if (entree === 'pseudo') avecPseudo(echiquier, cote, onglets);
+    else if (entree === 'coller') coller(echiquier, cote, onglets, texteInitial);
     else rejouerLesCoups(echiquier, cote, onglets);
     titreEcran(cote, 'Rapporter une partie');
+  }
+
+  /** Enregistre la partie si elle est nouvelle, puis l'ouvre. */
+  function garderEtOuvrir({ coups, camp, issue, date }: Pick<VraiePartie, 'coups' | 'camp' | 'issue' | 'date'>) {
+    const id = idVraie(coups, camp);
+    const connue = visibles(o.progression()).find((p) => p.id === id);
+    if (connue) return ouvrir(connue);
+    const maintenant = new Date();
+    const partie: VraiePartie = { id, date, cree: maintenant.toISOString(), maj: '', camp, coups, issue };
+    o.enregistrer(enregistrerVraie(o.progression(), partie, maintenant));
+    ouvrir(partie);
+  }
+
+  function avecPseudo(echiquier: Echiquier, cote: HTMLElement, onglets: HTMLElement) {
+    const moi = generation;
+    const plateauNeuf = () => echiquier.afficher({ fen: new Chess().fen() }, 'white');
+    plateauNeuf();
+    let { site, pseudo } = pseudoGarde();
+    let demande: AbortController | null = null;
+
+    const formulaire = el('form', 'parties-pseudo');
+    const champ = el('input');
+    champ.type = 'text';
+    champ.value = pseudo;
+    champ.maxLength = 30;
+    champ.autocomplete = 'off';
+    champ.autocapitalize = 'off';
+    champ.spellcheck = false;
+    const etiquette = el('label');
+    const nomDuChamp = el('span');
+    etiquette.append(nomDuChamp, champ);
+    const chercher = bouton('Voir mes parties', () => {}, 'bouton bouton-principal');
+    chercher.type = 'submit';
+    const dit = el('p', 'doux');
+    dit.setAttribute('role', 'status');
+    const erreur = el('div', 'jouer-retour faux');
+    erreur.id = 'erreur-pseudo';
+    erreur.setAttribute('role', 'alert');
+    champ.setAttribute('aria-describedby', erreur.id);
+    const note = el('p', 'doux jouer-note');
+    const liste = el('ul', 'parties-trouvees');
+
+    const oublier = () => {
+      demande?.abort();
+      demande = null;
+      trouvees = [];
+      chercher.disabled = false;
+      dit.textContent = erreur.textContent = '';
+      liste.replaceChildren();
+      plateauNeuf();
+    };
+    const sites = choix<Site>('Où joues-tu ?', [['lichess', NOMS_SITES.lichess], ['chesscom', NOMS_SITES.chesscom]], (v) => {
+      if (v === site) return;
+      site = v;
+      oublier();
+      maj();
+    });
+    const maj = () => {
+      sites.montrer(site);
+      nomDuChamp.textContent = `Ton pseudo ${NOMS_SITES[site]}`;
+      note.textContent = `Ton navigateur demande la liste à ${NOMS_SITES[site]}, sans mot de passe. L’Académie ne garde que la partie choisie, sans aucun pseudo.`;
+    };
+
+    const montrerListe = () => {
+      const connues = new Set(visibles(o.progression()).map((p) => p.id));
+      liste.replaceChildren(
+        ...trouvees.map((t) => {
+          const li = el('li');
+          const texte = el('div');
+          const titre = titrePartie(t);
+          const contre = t.adversaire ? `contre ${t.adversaire.slice(0, 30)}` : 'adversaire sans nom';
+          texte.append(el('strong', '', titre), el('div', 'doux', contre), el('div', 'doux', [dateLisible(t.date), NOMS_CAMPS[t.camp], t.cadence].filter(Boolean).join(' · ')));
+          const deja = connues.has(idVraie(t.coups, t.camp));
+          const choisir = bouton(deja ? 'Dans ton carnet' : 'Choisir', () => garderEtOuvrir(t));
+          choisir.setAttribute('aria-label', `${deja ? 'Rouvrir' : 'Choisir'} : ${titre}, ${contre}, ${dateLisible(t.date)}`);
+          // La position finale aide à reconnaître la partie.
+          const montrer = () => {
+            const fin = rejouer(t);
+            const d = fin.history({ verbose: true }).at(-1)!;
+            echiquier.afficher({ fen: fin.fen(), cases: [d.from, d.to] }, orientation(t.camp));
+          };
+          li.addEventListener('mouseenter', montrer);
+          li.addEventListener('focusin', montrer);
+          li.append(texte, choisir);
+          return li;
+        }),
+      );
+      dit.textContent = trouvees.length > 1 ? `Tes ${trouvees.length} dernières parties. Laquelle revoir ?` : 'Une seule partie trouvée.';
+    };
+
+    formulaire.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      oublier();
+      const moiDemande = (demande = new AbortController());
+      pseudo = champ.value.trim();
+      chercher.disabled = true;
+      dit.textContent = `${NOMS_SITES[site]} cherche tes parties…`;
+      const r = await dernieresParties(site, pseudo, window.fetch.bind(window), moiDemande.signal);
+      if (demande !== moiDemande || moi !== generation) return;
+      chercher.disabled = false;
+      dit.textContent = '';
+      if ('erreur' in r) {
+        erreur.textContent = r.erreur;
+        champ.focus();
+        return;
+      }
+      localStorage.setItem(CLE_PSEUDO, JSON.stringify({ site, pseudo }));
+      trouvees = r.parties;
+      montrerListe();
+    });
+
+    formulaire.append(etiquette, chercher);
+    cote.replaceChildren(el('p', 'doux', 'Une partie terminée, jouée où tu veux.'), onglets, sites.groupe, formulaire, erreur, dit, liste, note);
+    maj();
+    if (trouvees.length) montrerListe();
   }
 
   function coller(echiquier: Echiquier, cote: HTMLElement, onglets: HTMLElement, texteInitial: string) {
@@ -357,14 +489,8 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     etiquette.append(date);
     const suite = bouton('Revoir cette partie →', () => {
       if (!camp || !issue) return;
-      const id = idVraie(lue.coups, camp);
-      const connue = visibles(o.progression()).find((p) => p.id === id);
       localStorage.removeItem(CLE_BROUILLON);
-      if (connue) return ouvrir(connue);
-      const maintenant = new Date();
-      const partie: VraiePartie = { id, date: date.value, cree: maintenant.toISOString(), maj: '', camp, coups: lue.coups, issue };
-      o.enregistrer(enregistrerVraie(o.progression(), partie, maintenant));
-      ouvrir(partie);
+      garderEtOuvrir({ coups: lue.coups, camp, issue, date: date.value });
     }, 'bouton bouton-principal');
     const manque = el('p', 'doux jouer-note');
     manque.setAttribute('role', 'status');

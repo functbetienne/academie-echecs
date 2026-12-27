@@ -24,8 +24,9 @@ const ATTENDUS: Record<number, string[]> = {
     'n3-chaine', 'n3-majorite', 'n3-pion-passe', 'n3-structures-types',
     'n3-roques-opposes', 'n3-roques-meme-cote', 'n3-attaque-minorite', 'n3-jeu-aile',
     'n3-prophylaxie', 'n3-echanges', 'n3-initiative', 'n3-convertir'],
+  4: ['n4-coups-forcants'],
 };
-const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32, 3: 26 };
+const NB_MODULES: Record<number, number> = { 0: 5, 1: 6, 2: 32, 3: 26, 4: 12 };
 const EXAMEN_MIN: Record<number, number> = { 0: 20, 1: 24, 2: 64, 3: 52 };
 
 const catalogue = construire('contenu');
@@ -63,8 +64,8 @@ describe('contenu réel', () => {
     }
   });
 
-  it('niveaux 2 et 3 en ordre libre (tous les modules ouverts avec le niveau), les autres non', () => {
-    expect(catalogue.niveaux.map((n) => [n.numero, n.ordreLibre === true])).toEqual([[0, false], [1, false], [2, true], [3, true]]);
+  it('niveaux 2 à 4 en ordre libre (tous les modules ouverts avec le niveau), les autres non', () => {
+    expect(catalogue.niveaux.map((n) => [n.numero, n.ordreLibre === true])).toEqual([[0, false], [1, false], [2, true], [3, true], [4, true]]);
   });
 
   it('niveaux 2 et 3 : modules réunis en groupes', () => {
@@ -156,8 +157,17 @@ describe('contenu réel', () => {
     expect(fautifs).toEqual([]);
   });
 
+  it('niveau 4 : dans l’Évaluation, chaque coup à trouver demande au moins deux coups, et la consigne ne nomme aucun thème', () => {
+    const THEMES = /fourchette|clouage|enfilade|découverte|déviation|sacrifi|promotion|échec|menace/i;
+    for (const m of niveau(4)!.modules)
+      for (const b of coups(m.etapes.find((e) => e.id === 'evaluation')!.blocs)) {
+        expect(Math.min(...b.lignes.map((l) => l.length)), b.id).toBeGreaterThanOrEqual(3);
+        expect(b.consigneHtml, b.id).not.toMatch(THEMES);
+      }
+  });
+
   it('chaque module a une fiche À retenir de 3 à 5 positions, sans exercice', () => {
-    const FICHES_NIVEAUX = [0, 1, 2, 3];
+    const FICHES_NIVEAUX = [0, 1, 2, 3, 4];
     const fautifs: string[] = [];
     for (const n of catalogue.niveaux.filter((x) => FICHES_NIVEAUX.includes(x.numero))) {
       for (const m of n.modules) {
@@ -187,10 +197,10 @@ describe('contenu réel', () => {
     expect(orientations.filter((o) => o.endsWith('black')).length).toBe(DEFENSES.length);
   });
 
-  it('niveaux 2 et 3 : chaque module renvoie au glossaire (au moins 5 termes)', () => {
+  it('niveaux 2 à 4 : chaque module renvoie au glossaire (au moins 5 termes)', () => {
     const termes = (blocs: Bloc[]) =>
       new Set(JSON.stringify(blocs).match(/data-terme=\\"[^\\"]+/g) ?? []).size;
-    const fautifs = [2, 3].flatMap((n) => niveau(n)?.modules ?? [])
+    const fautifs = [2, 3, 4].flatMap((n) => niveau(n)?.modules ?? [])
       .map((m) => ({ id: m.id, n: termes([...m.etapes.flatMap((e) => e.blocs), ...m.bonus]) }))
       .filter((x) => x.n < 5)
       .map((x) => `${x.id} : ${x.n}`);

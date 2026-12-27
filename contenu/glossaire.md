@@ -405,3 +405,11 @@ Situation du camp qui crée les menaces pendant que l'adversaire y répond. L'in
 ## Principe des deux faiblesses
 
 Idée de conversion : une seule faiblesse se défend, deux faiblesses éloignées l'une de l'autre sont trop pour un seul défenseur. Quand l'adversaire tient bon sur une aile, on ouvre un second front sur l'autre, souvent avec un [[pion-passe|pion passé]] qui retient le roi adverse.
+
+## Coup forçant
+
+Coup qui laisse peu de réponses à l'adversaire : un [[echec|échec]], une [[prise]] ou une menace sérieuse. Plus un coup est forçant, plus la suite est facile à calculer.
+
+## Combinaison
+
+Suite de [[coup-forcant|coups forçants]], souvent avec un [[sacrifice]], qui mène à un gain précis : le mat, du matériel ou une nulle sauvée.

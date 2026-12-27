@@ -33,6 +33,9 @@ export function rangerVraies(l: VraiePartie[]): VraiePartie[] {
   return [...gardees.sort(par('date', 'cree', 'id')), ...retirees];
 }
 
+const glissadeValide = (g: unknown): boolean =>
+  objet(g) && [g.de, g.a, g.avant, g.apres].every((x) => typeof x === 'number') && (g.pire === undefined || momentValide(g.pire));
+
 export function vraiesBienFormees(l: unknown): VraiePartie[] {
   if (!Array.isArray(l)) return [];
   return l
@@ -46,6 +49,7 @@ export function vraiesBienFormees(l: unknown): VraiePartie[] {
     .map((p) => {
       const r = { ...p };
       if (!Array.isArray(r.moments) || !r.moments.every(momentValide)) delete r.moments;
+      if (!glissadeValide(r.glissade)) delete r.glissade;
       if (typeof r.bascule !== 'number') delete r.bascule;
       if (r.retiree !== true) delete r.retiree;
       return r as VraiePartie;

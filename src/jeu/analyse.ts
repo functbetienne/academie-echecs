@@ -4,7 +4,7 @@
  */
 import { Chess } from 'chess.js';
 import { detecterThemes, type Theme } from '../contenu/themes';
-import type { Moment, PartieJouee } from '../progression/types';
+import type { Glissade, Moment, PartieJouee } from '../progression/types';
 import { coupsAvantMat, estMat, type LigneMoteur } from './adversaire';
 import { notationPartie } from './partie';
 
@@ -16,6 +16,10 @@ const PERTE_MIN = 150;
 const DECISIF = 300;
 /** Les évaluations sont plafonnées : entre deux positions écrasantes, l'écart ne dit rien. */
 const PLAFOND = 1000;
+/** Une position « glisse » à partir de deux pions perdus en plusieurs coups. */
+const GLISSADE_MIN = 200;
+/** Coups de la période soumis à la vérification, au plus. */
+const GLISSADE_ESSAIS = 2;
 const MAT_COURT = 3;
 const TOLERANCE = 50;
 const THEMES_SURS: Theme[] = ['mat', 'fourchette', 'clouage', 'decouverte', 'promotion'];
@@ -64,6 +68,29 @@ interface Candidat {
   finale?: number;
 }
 
+interface Evaluation {
+  c: Candidat;
+  avant: number;
+  apres: number;
+}
+
+/**
+ * La période où la position de l'élève s'est le plus dégradée, en deux coups au moins ; la plus courte à baisse égale.
+ * Au-delà de trois pions d'écart, la partie est jouée : la suite ne compte plus.
+ */
+function periodeDeGlissade(l: Evaluation[]): Evaluation[] | null {
+  const borner = (v: number) => Math.max(-DECISIF, Math.min(DECISIF, v));
+  let baisse = GLISSADE_MIN - 1;
+  let periode: Evaluation[] | null = null;
+  l.forEach((fin, j) => {
+    for (let i = j - 1; i >= 0; i--) {
+      const b = borner(l[i].avant) - borner(fin.apres);
+      if (b > baisse) [baisse, periode] = [b, l.slice(i, j + 1)];
+    }
+  });
+  return periode;
+}
+
 /** Tous les coups de l'élève, joués puis repris compris. */
 function coupsDeLEleve(p: PartieRevue): Candidat[] {
   // Dans une vraie partie, une répétition que personne n'a réclamée n'arrête rien : seule une partie nulle finit ainsi.
@@ -103,6 +130,8 @@ export async function analyserPartie(
     surAvancement?: (fait: number, total: number) => void;
     /** Début de la vérification des moments trouvés, dont la durée ne se prévoit pas. */
     surVerification?: () => void;
+    /** Partie non gagnée, sans moment clé, où la position s'est dégradée peu à peu. */
+    surGlissade?: (g: Glissade) => void;
   },
 ): Promise<Moment[] | null> {
   const coups = coupsDeLEleve(p);
@@ -129,6 +158,7 @@ export async function analyserPartie(
     return lignes[0].valeur;
   };
 
+  const evaluations: Evaluation[] = [];
   const suspects = new Map<string, { c: Candidat; rang: number }>();
   for (const c of coups) {
     const avant = await evaluer(c.fen);
@@ -138,30 +168,62 @@ export async function analyserPartie(
     if (adverse === null) return null;
     avancer();
     const k = classer(avant, -adverse);
+    if (!c.repris) evaluations.push({ c, avant, apres: -adverse });
     // Depuis une même position (coup repris, puis rejoué), seul le plus coûteux compte.
     if (k && k.rang > (suspects.get(c.fen)?.rang ?? 0)) suspects.set(c.fen, { c, rang: k.rang });
   }
 
   if (suspects.size) o.surVerification?.();
+  /** Le coup et tous ses rivaux, évalués ensemble ; null si l'analyse est interrompue. */
+  const verifier = async (c: Candidat) => {
+    const lignes = await demander(c.fen, new Chess(c.fen).moves().length);
+    if (!lignes) return null;
+    const replique = c.finale === undefined ? repliques.get(c.fenApres) : undefined;
+    return {
+      meilleur: Math.max(...lignes.map((l) => l.valeur)),
+      joue: c.finale ?? lignes.find((l) => l.coup === c.joue)?.valeur,
+      acceptes: coupsAcceptes(lignes).filter((u) => u !== c.joue),
+      replique: replique && { replique },
+    };
+  };
   const moments: Moment[] = [];
   for (const { c } of [...suspects.values()].sort((a, b) => b.rang - a.rang)) {
     if (moments.length === MOMENTS_MAX) break;
-    const lignes = await demander(c.fen, new Chess(c.fen).moves().length);
-    if (!lignes) return null;
-    const joue = c.finale ?? lignes.find((l) => l.coup === c.joue)?.valeur;
-    const k = joue === undefined ? null : classer(Math.max(...lignes.map((l) => l.valeur)), joue);
-    const acceptes = coupsAcceptes(lignes).filter((u) => u !== c.joue);
-    if (!k || !acceptes.length) continue;
-    const replique = c.finale === undefined ? repliques.get(c.fenApres) : undefined;
-    moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes, sorte: k.sorte, valeur: k.valeur, ...(replique && { replique }), ...(k.sorte !== 'perte' && { rang: k.rang }), ...(c.repris && { repris: true }) });
+    const v = await verifier(c);
+    if (!v) return null;
+    const k = v.joue === undefined ? null : classer(v.meilleur, v.joue);
+    if (!k || !v.acceptes.length) continue;
+    moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes: v.acceptes, sorte: k.sorte, valeur: k.valeur, ...v.replique, ...(k.sorte !== 'perte' && { rang: k.rang }), ...(c.repris && { repris: true }) });
+  }
+
+  const periode = !moments.length && p.issue !== 'victoire' && o.surGlissade ? periodeDeGlissade(evaluations) : null;
+  if (periode) {
+    if (!suspects.size) o.surVerification?.();
+    const fin = periode.at(-1)!;
+    const g: Glissade = { de: periode[0].c.demiCoup, a: fin.c.demiCoup, avant: plafonner(periode[0].avant), apres: plafonner(fin.apres) };
+    for (const { c } of [...periode].sort((x, y) => y.avant - y.apres - (x.avant - x.apres)).slice(0, GLISSADE_ESSAIS)) {
+      const v = await verifier(c);
+      if (!v) return null;
+      const perte = v.joue === undefined ? 0 : plafonner(v.meilleur) - plafonner(v.joue);
+      if (perte <= TOLERANCE || !v.acceptes.length) continue;
+      g.pire = { fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes: v.acceptes, sorte: 'perte', valeur: perte, ...v.replique };
+      break;
+    }
+    o.surGlissade!(g);
   }
   return moments.sort((a, b) => a.demiCoup - b.demiCoup);
 }
 
+/** « un demi-pion », « un pion », « 4 pions » : toujours environ. */
+export const enPions = (valeur: number): string => {
+  const n = Math.round(valeur / 100);
+  return valeur < 75 ? 'un demi-pion' : n <= 1 ? 'un pion' : `${n} pions`;
+};
+
 export function texteCout(m: Moment): string {
   if (m.sorte === 'mat-permis') return 'Ce coup permet le mat.';
   if (m.sorte === 'mat-rate') return `Tu avais un mat en ${m.valeur}.`;
-  return `Ce coup coûte environ ${Math.round(m.valeur / 100)} pions.`;
+  return `Ce coup coûte environ ${enPions(m.valeur)}.`;
 }
 
 /** Les trois demi-coups joués ensuite ; vide pour un coup repris ou le dernier de la partie. */

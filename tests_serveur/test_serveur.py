@@ -276,6 +276,12 @@ class TestServeur(unittest.TestCase):
                   lambda f: self.assertEqual([x["id"] for x in f["vraiesParties"]], ["p%02d" % n for n in range(54, 4, -1)]))
         for x in (None, p("x", camp="z"), p("x", issue="abandon"), p("x", date=None)):
             deux_sens({"vraiesParties": [x]}, {"vraiesParties": [p("b")]}, lambda f: self.assertEqual(f["vraiesParties"], [p("b")]))
+        g = {"de": 0, "a": 4, "avant": 90, "apres": -300, "pire": moment}
+        deux_sens({"vraiesParties": [p("a", moments=[], glissade=g)]}, {},
+                  lambda f: self.assertEqual(f["vraiesParties"], [p("a", moments=[], glissade=g)]))
+        for x in (None, "x", dict(g, avant="90"), dict(g, pire="x")):
+            deux_sens({"vraiesParties": [p("a", moments=[], glissade=x)]}, {},
+                      lambda f: self.assertEqual(f["vraiesParties"], [p("a", moments=[])]))
         deux_sens({"vraiesParties": [p("a", moments=["x"])]}, {}, lambda f: self.assertEqual(f["vraiesParties"], [p("a")]))
 
     def test_le_positionnement_le_plus_recent_l_emporte(self):

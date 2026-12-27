@@ -7,7 +7,7 @@ import { sanFrancais } from '../jeu/analyse';
 import { lisible } from '../jeu/coups-partie';
 import { erreursBienFormees, partiesBienFormees } from './parties';
 import { vraiesBienFormees } from './vraies-parties';
-import type { Moment, Progression } from './types';
+import type { Glissade, Moment, Progression } from './types';
 
 /** Ces coups sont-ils tous jouables dans cette position ? */
 function jouables(fen: string, coups: string[]): boolean {
@@ -19,10 +19,12 @@ function jouables(fen: string, coups: string[]): boolean {
   }
 }
 
-function nettoyer<P extends { moments?: Moment[] }>(p: P): P {
+function nettoyer<P extends { moments?: Moment[]; glissade?: Glissade }>(p: P): P {
   const r = { ...p };
   // Sans ses moments, la partie s'analyse de nouveau.
   if (r.moments && !r.moments.every((m) => jouables(m.fen, [m.joue, ...m.acceptes]))) delete r.moments;
+  const pire = r.glissade?.pire;
+  if (pire && !jouables(pire.fen, [pire.joue, ...pire.acceptes])) delete r.glissade;
   return r;
 }
 

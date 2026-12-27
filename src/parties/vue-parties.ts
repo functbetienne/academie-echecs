@@ -12,7 +12,7 @@ import { lisible, resumeMoments, titrePartie } from '../jeu/coups-partie';
 import { notationPartie } from '../jeu/partie';
 import { afficherMoments, bouton, el, listeCoups, titreEcran } from '../jeu/vue-moments';
 import { dansLaRevision, ERREURS_MAX } from '../progression/parties';
-import type { Moment, Progression, VraiePartie } from '../progression/types';
+import type { Glissade, Moment, Progression, VraiePartie } from '../progression/types';
 import { enregistrerVraie, idVraie, repondreVraie, retirerVraie, visibles } from '../progression/vraies-parties';
 import { comparerBascule, conseiller, plusCouteux, type Cible } from './conseil';
 import { habitudes } from './habitudes';
@@ -550,6 +550,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       barre.hidden = false;
       barre.value = 0;
       try {
+        let glissade: Glissade | undefined;
         const trouves: Moment[] | null = await analyserPartie(p, {
           analyser: (fen, profondeur, nombre) => adversaire().analyser(fen, profondeur, nombre),
           continuer: () => moi === generation,
@@ -558,9 +559,10 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
             statut.textContent = 'Stockfish vérifie ce qu’il a trouvé…';
             barre.removeAttribute('value'); // la barre bouge sans annoncer de durée
           },
+          surGlissade: (g) => (glissade = g),
         });
         if (!trouves || moi !== generation) return;
-        garder({ moments: trouves });
+        garder({ moments: trouves, ...(glissade && { glissade }) });
         analysee = true;
         barre.hidden = true;
         statut.textContent = 'Stockfish a fini.';
@@ -638,7 +640,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     const travail = o.travail(c.cible);
     if (travail) carte.append(bouton(travail.libelle, travail.ouvrir, 'bouton bouton-principal'));
     const historique = rejouer(p).history({ verbose: true });
-    const { liste, nav, aller } = listeCoups(historique, echiquier, orientation(p.camp), new Set(trouves.map((m) => m.demiCoup)));
+    const { liste, nav, aller } = listeCoups(historique, echiquier, orientation(p.camp), new Set([...trouves, ...(p.glissade?.pire ? [p.glissade.pire] : [])].map((m) => m.demiCoup)));
     // La liste et l'échiquier s'ouvrent sur la position dont parle le conseil.
     // Une réplique au dernier coup de la partie n'a pas de coup suivant : on reste à la fin.
     const suivant = c.fen ? historique.findIndex((x) => x.before === c.fen) : -1;
@@ -668,8 +670,8 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       non.focus();
     }, 'bouton bouton-discret');
     actions.append(retirer);
-    // Sans moment clé, la phrase de comparaison répéterait le conseil.
-    cote.replaceChildren(...(n ? [el('p', '', comparerBascule(p.bascule, trouves))] : []), carte, ...(n ? [revision] : []), liste, nav, actions);
+    // Sans moment clé ni glissade, la phrase de comparaison répéterait le conseil.
+    cote.replaceChildren(...(n || p.glissade ? [el('p', '', comparerBascule(p.bascule, trouves, p.glissade))] : []), carte, ...(n ? [revision] : []), liste, nav, actions);
     titreEcran(cote, 'Partie revue');
   }
 

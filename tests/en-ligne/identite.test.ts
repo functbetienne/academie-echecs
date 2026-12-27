@@ -76,6 +76,7 @@ describe('effacer mes données', () => {
       ['academie.progression', '{}'],
       ['academie.retours-en-attente', '[]'],
       ['academie.pseudo-parties', '{}'],
+      ['academie.nouveautes-vues', 'pseudo'],
       ['academie.theme', 'sombre'],
     ]);
     return { m, cache: { removeItem: (k: string) => void m.delete(k) } };
@@ -106,6 +107,6 @@ describe('effacer mes données', () => {
     }) as typeof fetch;
     const { m, cache } = cacheComplet();
     expect(await effacerMesDonnees(f, i, cache)).toBe('reseau');
-    expect(m.size).toBe(5);
+    expect(m.size).toBe(6);
   });
 });

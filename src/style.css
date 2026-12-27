@@ -696,6 +696,98 @@ kbd {
   font-style: italic;
 }
 
+.carte-entete-cote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.nouveautes-bouton {
+  padding: 5px 12px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.nouveautes-bouton:hover {
+  border-color: var(--accent);
+}
+
+.nouveautes-compte {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-doux);
+  color: var(--accent-sur-doux);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.nouveautes-panneau {
+  position: absolute;
+  inset: auto;
+  width: 350px;
+  max-height: 70vh;
+  margin: 0;
+  padding: 4px 20px;
+  overflow-y: auto;
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 14%);
+}
+
+.nouveautes-panneau ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nouveautes-panneau li {
+  padding: 14px 0;
+}
+
+.nouveautes-panneau li + li {
+  border-top: 1px solid var(--bord);
+}
+
+.nouveautes-panneau li.nouvelle {
+  margin-left: -20px;
+  padding-left: 17px;
+  border-left: 3px solid var(--or);
+}
+
+.nouveautes-panneau strong {
+  display: block;
+  font: 600 1.08rem/1.3 var(--serif);
+}
+
+.nouveautes-panneau p {
+  margin: 4px 0 6px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.nouveautes-panneau a {
+  color: var(--accent-sur-doux);
+  font-size: 0.92rem;
+}
+
+.nouveautes-date {
+  color: var(--texte-2);
+  font-size: 0.78rem;
+}
+
 .sauvegarde {
   font-size: 0.8rem;
   color: var(--texte-2);

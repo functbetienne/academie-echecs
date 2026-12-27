@@ -170,4 +170,61 @@ describe('stockage', () => {
     expect(s.etat()).toBe('synchronise');
     expect(etats).toEqual(['en-attente', 'hors-ligne', 'synchronise']);
   });
+
+  describe('deux onglets ouverts', () => {
+    const faite = { validee: true, meilleurScore: 1, tentatives: 1, derniere: '2026-12-27T10:00:00.000Z' };
+
+    it('le second onglet ne fait pas oublier ce que le premier vient de valider', async () => {
+      const { f, appels } = fauxFetch(['erreur', 'erreur', { status: 204 }]);
+      const cache = fauxCache();
+      const a = creerStockage({ fetch: f, cache });
+      const b = creerStockage({ fetch: f, cache });
+      const pa = await a.charger();
+      const pb = await b.charger();
+      a.enregistrer({ ...pa, etapes: { 'm/histoire': faite } });
+      const reunie = b.enregistrer({ ...pb, tempsParJour: { '2026-12-27': 15 } });
+      expect(reunie.etapes['m/histoire']).toEqual(faite);
+      expect(JSON.parse(cache.donnees.get('academie.progression')!)).toEqual(reunie);
+      b.envoyerMaintenant();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(JSON.parse(appels.at(-1)!.corps!).etapes['m/histoire']).toEqual(faite);
+    });
+
+    it('rejoindre : l’onglet apprend ce que l’autre a écrit, avant de modifier sa propre copie', async () => {
+      const { f } = fauxFetch([{ status: 404 }]);
+      const cache = fauxCache();
+      const a = creerStockage({ fetch: f, cache });
+      const b = creerStockage({ fetch: f, cache });
+      const pa = await a.charger();
+      const pb = await b.charger();
+      a.enregistrer({ ...pa, repertoire: ['espagnole'], repertoireMajLe: '2026-12-27T10:00:00.000Z' });
+      expect(b.rejoindre(pb).repertoire).toEqual(['espagnole']);
+    });
+
+    it('un seul onglet : la copie est écrite telle quelle, sans fusion', async () => {
+      const { f } = fauxFetch([{ status: 404 }]);
+      const s = creerStockage({ fetch: f, cache: fauxCache() });
+      const p = prog('2026-12-27T10:00:00.000Z', 'a');
+      expect(s.enregistrer(p)).toBe(p);
+      expect(s.rejoindre(p)).toBe(p);
+      const q = prog('2026-12-27T11:00:00.000Z', 'b');
+      expect(s.enregistrer(q)).toBe(q);
+    });
+
+    it('données effacées ailleurs : cet onglet n’écrit et n’envoie plus rien', async () => {
+      const { f, appels } = fauxFetch([{ status: 404 }]);
+      const cache = fauxCache();
+      let actif = true;
+      const s = creerStockage({ fetch: f, cache, actif: () => actif });
+      const p = await s.charger();
+      s.enregistrer({ ...p, etapes: { 'm/histoire': faite } });
+      actif = false;
+      cache.donnees.delete('academie.progression');
+      s.enregistrer({ ...p, etapes: { 'm/histoire': faite } });
+      s.envoyerMaintenant();
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(cache.donnees.has('academie.progression')).toBe(false);
+      expect(appels.filter((x) => x.methode === 'PUT')).toEqual([]);
+    });
+  });
 });

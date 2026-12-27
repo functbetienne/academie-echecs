@@ -50,6 +50,32 @@ describe('lireSaisie', () => {
     expect(san(fen, 'cd5')).toBe('cxd5');
   });
 
+  it('« cxd5 » est toujours le pion ; « cd5 », s’il y a deux lectures, demande de choisir', () => {
+    const fen = 'rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4';
+    expect(san(fen, 'cxd5')).toBe('cxd5');
+    expect(san(fen, 'c prend d5')).toBe('cxd5');
+    expect(san(fen, 'c4d5')).toBe('cxd5');
+    expect(san(fen, 'Cxd5')).toBe('Nxd5');
+    expect(san(fen, 'cavalier prend d5')).toBe('Nxd5');
+    expect(san(fen, 'cd5')).toBe('refus: Le pion et le cavalier peuvent aller en d5 : écris cxd5 pour le pion ou Cxd5 pour le cavalier.');
+  });
+
+  it('même règle pour la dame et le fou', () => {
+    const dame = '4k3/8/8/4p3/3P3Q/8/8/4K3 w - - 0 1';
+    expect(san(dame, 'dxe5')).toBe('dxe5');
+    const deux = '4k3/8/8/4p3/3P4/6Q1/8/4K3 w - - 0 1';
+    expect(san(deux, 'dxe5')).toBe('dxe5');
+    expect(san(deux, 'Dxe5+')).toBe('Qxe5+');
+    const fou = '4k3/8/8/8/4p3/5P2/6B1/4K3 w - - 0 1';
+    expect(san(fou, 'fxe4')).toBe('fxe4');
+  });
+
+  it('« cxe5 » sans pion possible : refusé, jamais joué par le cavalier à la place', () => {
+    const fen = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 2';
+    expect(san(fen, 'cxe5')).toBe('refus: Aucun pion ne peut aller en e5. Pour le cavalier, écris Cxe5, avec une majuscule.');
+    expect(san(fen, 'exd5')).toBe('refus: Aucun pion ne peut aller en d5.');
+  });
+
   it('promotion : dame par défaut, ou la pièce demandée', () => {
     const fen = '8/P6k/8/8/8/8/8/K7 w - - 0 1';
     expect(san(fen, 'a8')).toBe('a8=Q');

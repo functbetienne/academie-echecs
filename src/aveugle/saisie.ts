@@ -29,8 +29,11 @@ interface Demande {
 
 const promotionDe = (l?: string) => (l ? LETTRES[l.toUpperCase()] : undefined);
 
-/** Lectures possibles d'un texte nettoyé (« Cf3 », « cd5 », « e2e4 ») ; « cd5 » en a deux. */
-function interpreter(t: string): Demande[] {
+/**
+ * Lectures possibles d'un texte nettoyé (« Cf3 », « cd5 », « e2e4 ») ; « cd5 » en a deux.
+ * `prisePion` : le texte disait « cxd5 », la notation exacte d'une prise par le pion, et rien d'autre.
+ */
+function interpreter(t: string, prisePion: boolean): Demande[] {
   const coord = /^([RDTFC])?([a-h])([1-8])([a-h][1-8])=?([DTFC])?$/i.exec(t);
   if (coord && (!coord[1] || /[RDTFC]/.test(coord[1]))) {
     const [, lettre, colonne, rangee, vers, promo] = coord;
@@ -41,7 +44,7 @@ function interpreter(t: string): Demande[] {
   const [, lettre, colonne, rangee, vers, promo] = m;
   const promotion = promotionDe(promo);
   const r: Demande[] = [];
-  if (lettre) r.push({ piece: LETTRES[lettre.toUpperCase()], vers, colonne, rangee });
+  if (lettre && !prisePion) r.push({ piece: LETTRES[lettre.toUpperCase()], vers, colonne, rangee });
   // « c », « d », « f » minuscules peuvent aussi être la colonne d'un pion (« cd5 » : c prend d5).
   if (!lettre) r.push({ piece: 'p', vers, colonne, rangee, promotion });
   else if ('cdf'.includes(lettre) && !colonne && !rangee) r.push({ piece: 'p', vers, colonne: lettre, promotion });
@@ -69,15 +72,23 @@ export function lireSaisie(jeu: Chess, saisie: string, { pieceExigee = false } =
     const c = legaux.find((x) => x.flags.includes(roque));
     return c ? { ok: true, coup: c } : { ok: false, raison: `Le ${roque === 'k' ? 'petit' : 'grand'} roque n’est pas possible ici.` };
   }
-  const t = saisie
-    .trim()
-    .replace(/[a-zé]+/gi, (mot) => (mot.toLowerCase() in MOTS ? MOTS[mot.toLowerCase()] : mot))
-    .replace(/[\s\-x×:+#!?]/g, '');
-  const demandes = interpreter(t);
+  const lettres = saisie.trim().replace(/[a-zé]+/gi, (mot) => (mot.toLowerCase() in MOTS ? MOTS[mot.toLowerCase()] : mot));
+  const prisePion = /^\s*[cdf]\s*[x×:]/.test(lettres);
+  const demandes = interpreter(lettres.replace(/[\s\-x×:+#!?]/g, ''), prisePion);
   if (!demandes.length) return { ok: false, raison: INCOMPRIS };
 
-  for (const d of demandes) {
-    const coups = legaux.filter((c) => correspond(c, d));
+  const lectures = demandes.map((d) => ({ d, coups: legaux.filter((c) => correspond(c, d)) }));
+  // « cd5 » : si le pion et la pièce peuvent tous deux y aller, on ne devine pas.
+  if (lectures.length === 2 && lectures.every((l) => l.coups.length)) {
+    const [figure, pion] = lectures.map((l) => l.coups);
+    const n = NOMS[figure[0].piece];
+    const le = n.feminin ? 'la' : 'le';
+    return {
+      ok: false,
+      raison: `Le pion et ${le} ${n.nom} peuvent aller en ${figure[0].to} : écris ${sanFr(pion[0])} pour le pion ou ${figure.map(sanFr).join(' ou ')} pour ${le} ${n.nom}.`,
+    };
+  }
+  for (const { d, coups } of lectures) {
     if (coups.length === 1 && coups[0].promotion && !d.promotion && pieceExigee) {
       const vers = coups[0].san.replace(/=.*/, '');
       return { ok: false, raison: `Quelle pièce veux-tu ? Écris ${['D', 'T', 'F'].map((l) => `${vers}=${l}`).join(', ')} ou ${vers}=C.` };
@@ -101,5 +112,10 @@ export function lireSaisie(jeu: Chess, saisie: string, { pieceExigee = false } =
     return { ok: false, raison: `${n.feminin ? 'Ta' : 'Ton'} ${n.nom} en ${de} ne peut pas aller en ${d.vers}.` };
   }
   if (jeu.inCheck()) return { ok: false, raison: 'Ton roi est en échec : ce coup ne le protège pas.' };
-  return { ok: false, raison: `${d.piece ? NOMS[d.piece].aucun : 'Aucune pièce'} ne peut aller en ${d.vers}.` };
+  const refus = `${d.piece ? NOMS[d.piece].aucun : 'Aucune pièce'} ne peut aller en ${d.vers}.`;
+  // « cxe5 » alors que seul le cavalier peut prendre : on le dit, sans jouer à sa place.
+  const figure = prisePion ? legaux.filter((c) => c.to === d.vers && c.piece === LETTRES[d.colonne!.toUpperCase()]) : [];
+  if (!figure.length) return { ok: false, raison: refus };
+  const n = NOMS[figure[0].piece];
+  return { ok: false, raison: `${refus} Pour ${n.feminin ? 'la' : 'le'} ${n.nom}, écris ${figure.map(sanFr).join(' ou ')}, avec une majuscule.` };
 }

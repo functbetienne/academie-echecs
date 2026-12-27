@@ -1,3 +1,4 @@
+import { surClicDuFond } from '../app/fond';
 import { Chess } from 'chess.js';
 import { creerEchiquier, type Orientation } from '../echiquier/echiquier';
 import type { ObjectifTheme } from '../contenu/types';
@@ -213,9 +214,7 @@ export function ouvrirPartie(fenDepart: string, orientation: Orientation, theme?
     if (!(ev.target instanceof HTMLSelectElement)) ev.stopPropagation();
   };
   fermer.addEventListener('click', fermerPartie);
-  voile.addEventListener('click', (ev) => {
-    if (ev.target === voile) fermerPartie();
-  });
+  surClicDuFond(voile, fermerPartie);
   document.addEventListener('keydown', surTouche, true);
   // Changement de page (bouton Précédent…) : la partie se ferme avec la leçon.
   window.addEventListener('hashchange', fermerPartie);

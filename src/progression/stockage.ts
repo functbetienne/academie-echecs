@@ -21,7 +21,7 @@ export interface Stockage {
   surChangementEtat(f: (e: EtatSauvegarde) => void): void;
 }
 
-function lireCache(cache: Pick<Storage, 'getItem'>): Progression | null {
+export function lireCache(cache: Pick<Storage, 'getItem'>): Progression | null {
   try {
     const brut = cache.getItem(CLE_CACHE);
     return brut ? normaliser(JSON.parse(brut)) : null;

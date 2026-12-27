@@ -1,6 +1,7 @@
 import { creerEnvoiRetours, decrireOu } from './retours/retours';
-import { EN_LIGNE, fetchIdentifie, lireIdentite, oublierIdentite, verifierIdentite, type Identite } from './en-ligne/identite';
+import { EN_LIGNE, fetchIdentifie, lireIdentite, progressionGardee, verifierIdentite, type Identite } from './en-ligne/identite';
 import { afficherAccueil } from './en-ligne/vue-accueil';
+import { afficherRefus } from './en-ligne/vue-refus';
 import { cleDePseudo } from './en-ligne/api';
 import { installerRetours } from './retours/vue-retour';
 import './style.css';
@@ -493,11 +494,30 @@ async function demarrer(identite: Identite | null) {
 async function identifier(): Promise<Identite | null> {
   if (!EN_LIGNE) return null;
   const connue = lireIdentite(window.localStorage);
-  let avertissement: string | undefined;
+  const reconnue = async () => (await verifierIdentite(window.fetch.bind(window), connue!)) !== 'refuse';
+  if (connue && (await reconnue())) return connue;
+  /** La progression gardée ici suit l'élève sous un autre pseudo, s'il l'a demandé. */
+  let reprendre = false;
   if (connue) {
-    if ((await verifierIdentite(window.fetch.bind(window), connue)) !== 'refuse') return connue;
-    oublierIdentite(window.localStorage);
-    avertissement = `Le pseudo « ${connue.pseudo} » n’est plus reconnu sur ce navigateur. Choisis-en un nouveau, ou demande à Etienne de te le rendre.`;
+    // L'ancien pseudo n'est remplacé qu'à la création du nouveau : recharger la page ramène ici.
+    const autrePseudo = await new Promise<boolean>((resoudre) => {
+      const fermer = afficherRefus(racine, {
+        pseudo: connue.pseudo,
+        progression: progressionGardee(window.localStorage),
+        reessayer: async () => {
+          if (!(await reconnue())) return false;
+          fermer();
+          resoudre(false);
+          return true;
+        },
+        surAutrePseudo: (r) => {
+          reprendre = r;
+          fermer();
+          resoudre(true);
+        },
+      });
+    });
+    if (!autrePseudo) return connue;
   }
   // Avant d'avoir un pseudo, on peut lire la page des données et des droits (lien de l'accueil), puis revenir.
   return new Promise((resoudre) => {
@@ -521,12 +541,11 @@ async function identifier(): Promise<Identite | null> {
       };
       window.addEventListener('hashchange', surHash);
       const fermer = afficherAccueil(racine, {
-        avertissement,
         surIdentite: (i) => {
           window.removeEventListener('hashchange', surHash);
           fermer();
-          // Un autre pseudo sur ce navigateur : sa progression ne doit pas hériter de la précédente.
-          if (connue && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
+          // Un autre pseudo sur ce navigateur n'hérite de la progression précédente que si l'élève l'a voulu.
+          if (connue && !reprendre && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
           resoudre(i);
         },
       });

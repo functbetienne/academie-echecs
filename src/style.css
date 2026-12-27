@@ -2636,6 +2636,47 @@ kbd {
   display: none !important;
 }
 
+.carnet-parties li.preuve {
+  background: var(--accent-doux);
+  box-shadow: -10px 0 0 var(--accent-doux), 10px 0 0 var(--accent-doux), -13px 0 0 var(--accent);
+}
+
+.habitudes {
+  margin: 0 0 40px;
+}
+
+.habitude {
+  padding: 16px 0;
+  border-top: 1px solid var(--bord);
+}
+
+.habitude p {
+  margin: 0 0 8px;
+  font: 1.12rem/1.45 var(--serif);
+}
+
+.habitude-parties {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 12px;
+}
+
+.habitude-parties i {
+  width: 22px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--bord);
+}
+
+.habitude-parties i.oui {
+  background: var(--or);
+}
+
+.habitude .bouton[aria-pressed='true'] {
+  background: var(--accent-doux);
+  color: var(--accent-sur-doux);
+}
+
 .parties-onglets {
   display: flex;
   gap: 6px;

@@ -15,6 +15,7 @@ import { dansLaRevision, ERREURS_MAX } from '../progression/parties';
 import type { Moment, Progression, VraiePartie } from '../progression/types';
 import { enregistrerVraie, idVraie, repondreVraie, retirerVraie, visibles } from '../progression/vraies-parties';
 import { comparerBascule, conseiller, plusCouteux, type Cible } from './conseil';
+import { habitudes } from './habitudes';
 import { invitation } from './invitation';
 import { DEMI_COUPS_MIN, issuePour, lirePartie, resultatCertain, type PartieLue, type Resultat } from './lecture';
 
@@ -145,6 +146,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       const colonnes = el('div', 'carnet');
       const section = el('section');
       const liste = el('ul', 'carnet-parties');
+      const lignes = new Map<string, HTMLElement>();
       for (const p of parties) {
         const li = el('li');
         const mini = el('div', 'carnet-mini');
@@ -159,12 +161,58 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
         revoir.setAttribute('aria-label', `Revoir la partie : ${nom}, ${dateLisible(p.date)}, ${NOMS_CAMPS[p.camp]}`);
         li.append(mini, texte, revoir);
         liste.append(li);
+        lignes.set(p.id, li);
       }
       section.append(el('h2', '', 'Ton carnet'), liste);
-      colonnes.append(section, invitation('Prochain défi'));
+      const cote = el('div');
+      cote.append(mesHabitudes(parties, lignes), invitation('Prochain défi'));
+      colonnes.append(section, cote);
       corps.append(colonnes);
     }
     titreEcran(titres, 'Mes vraies parties');
+  }
+
+  /** Ce qui revient d'une partie à l'autre ; « Voir les parties » montre les preuves dans le carnet. */
+  function mesHabitudes(parties: VraiePartie[], lignes: Map<string, HTMLElement>): HTMLElement {
+    const section = el('section', 'habitudes');
+    section.append(el('h2', '', 'Tes habitudes'));
+    const { sur, manque, liste } = habitudes(parties);
+    if (manque) {
+      section.append(el('p', 'doux', `Il faut cinq parties revues pour voir ce qui revient chez toi. Encore ${manque}.`));
+      return section;
+    }
+    if (!liste.length) {
+      section.append(el('p', 'doux', `Rien ne revient nettement dans tes ${sur} dernières parties revues. Chacune garde son conseil.`));
+      return section;
+    }
+    const comptees = parties.filter((p) => p.moments).slice(0, sur).reverse();
+    const boutons: HTMLButtonElement[] = [];
+    const dit = el('p', 'sr-only');
+    dit.setAttribute('role', 'status');
+    for (const h of liste) {
+      const bloc = el('div', 'habitude');
+      // Une barre par partie, la plus ancienne à gauche.
+      const barres = el('div', 'habitude-parties');
+      barres.setAttribute('aria-hidden', 'true');
+      barres.append(...comptees.map((p) => el('i', h.parties.includes(p.id) ? 'oui' : '')));
+      const actions = el('div', 'bloc-actions');
+      const travail = o.travail(h.cible);
+      if (travail) actions.append(bouton(travail.libelle, travail.ouvrir));
+      const voir = bouton('Voir les parties', () => {
+        const actif = voir.getAttribute('aria-pressed') !== 'true';
+        boutons.forEach((b) => b.setAttribute('aria-pressed', String(b === voir && actif)));
+        lignes.forEach((li, id) => li.classList.toggle('preuve', actif && h.parties.includes(id)));
+        dit.textContent = actif ? `${h.parties.length} parties surlignées dans ton carnet.` : '';
+        if (actif) lignes.get(h.parties[0])?.scrollIntoView({ block: 'nearest' });
+      }, 'bouton bouton-discret');
+      voir.setAttribute('aria-pressed', 'false');
+      boutons.push(voir);
+      actions.append(voir);
+      bloc.append(el('p', '', h.texte), barres, actions);
+      section.append(bloc);
+    }
+    section.append(dit);
+    return section;
   }
 
   // ——— Rapporter ———

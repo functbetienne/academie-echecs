@@ -1,6 +1,6 @@
 # « Mes vraies parties » : rapporter une partie jouée ailleurs
 
-*Date : 2026-12-26 · Statut : validée ; étape 1 construite sur la branche `vraies-parties`*
+*Date : 2026-12-26 · Statut : validée ; étape 1 en ligne ; étape 2 construite sur la branche `habitudes`*
 
 ## Pourquoi
 
@@ -78,12 +78,15 @@ La réplique est celle que Stockfish calcule déjà pendant l'analyse : elle est
 
 Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne mène qu'à des modules et exercices déjà ouverts ; sinon, il s'affiche sans lien.
 
-### Les habitudes (deuxième étape)
-- À partir de cinq parties analysées, sur les dix plus récentes.
-- Observées : thèmes sûrs manqués (fourchette, clouage…), phase du moment le plus coûteux (ouverture : dix premiers coups ; finale : 13 points de pièces au plus par camp, sans les pions ; milieu : le reste), mats manqués ou permis, pièces perdues, roque absent, résultats par couleur.
-- Affichée si elle apparaît dans au moins trois parties **et** 40 % d'entre elles. Le milieu de partie n'est jamais annoncé : sur 11 parties publiques essayées, c'était le cas de 8, donc cela n'apprend rien. Trois habitudes au plus, chacune avec un chiffre, les parties concernées et un exercice.
-- Texte : « Dans 3 de tes 5 dernières parties, l'erreur la plus coûteuse arrive en finale. » Si rien ne ressort, la page le dit.
-- Recalculées à chaque visite : rien de plus à enregistrer.
+### Les habitudes (deuxième étape, branche `habitudes`)
+- À partir de cinq parties revues, sur les dix plus récentes. Avant, la page dit combien il en manque.
+- Observées, une fois au plus par partie : mat manqué ou permis ; pièce laissée à la portée de l'adversaire (prise, ou qui pouvait l'être) ; pièce à gagner, fourchette, clouage ou promotion manqués ; phase du moment le plus coûteux (dix premiers coups, ou finale : 13 points de pièces au plus par camp, sans les pions) ; roi encore au centre au 12ᵉ coup avec les dames.
+- Affichée si elle apparaît dans au moins trois parties **et** 40 % d'entre elles. Le milieu de partie n'est jamais annoncé : c'est là que tombent la plupart des erreurs de tout le monde.
+- Résultats par couleur : quatre parties au moins de chaque côté, et un demi-point d'écart par partie. C'est un compte, sans exercice proposé.
+- Trois habitudes au plus, la plus fréquente d'abord, chacune avec un chiffre, les parties en preuve et un exercice.
+- Texte : « Dans 3 de tes 5 dernières parties revues, ton erreur la plus coûteuse arrive en finale. » Si rien ne ressort, la page le dit.
+- Recalculées à chaque visite : rien de plus à enregistrer. Une partie analysée avant l'ajout des répliques montre moins de faits.
+- Mesuré sur 74 analyses de parties publiques : aucun fait n'apparaît dans plus de 30 % des parties, et trois groupes de dix sur sept montrent une ou deux habitudes.
 
 ### Le pseudo (troisième étape)
 - L'élève tape son pseudo Chess.com ou Lichess et choisit parmi ses 20 dernières parties standard terminées. Aucun mot de passe.

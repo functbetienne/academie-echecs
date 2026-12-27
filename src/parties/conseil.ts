@@ -54,8 +54,11 @@ export function comparerBascule(bascule: number | undefined, moments: Moment[]):
     : `Tu pensais au coup ${dit}. Ton erreur la plus coûteuse est plutôt au coup ${vrai}.`;
 }
 
+export const matCourt = (moments: Moment[]): Moment | undefined =>
+  moments.find((x) => x.sorte === 'mat-rate' || (x.sorte === 'mat-permis' && cout(x) >= COUT_MAT_PERMIS));
+
 function mat(moments: Moment[]): Conseil | null {
-  const m = moments.find((x) => x.sorte === 'mat-rate' || (x.sorte === 'mat-permis' && cout(x) >= COUT_MAT_PERMIS));
+  const m = matCourt(moments);
   if (!m) return null;
   const base = { regle: 'mat' as const, cible: { theme: 'mat' as const }, fen: m.fen };
   if (m.sorte === 'mat-permis')
@@ -71,7 +74,7 @@ function mat(moments: Moment[]): Conseil | null {
 }
 
 /** Après une erreur, l'adversaire a pris une pièce et au moins deux points de plus que l’élève dans les deux échanges suivants. */
-function piecePerdue(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[]): Conseil | null {
+export function piecePerdue(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[]): Conseil | null {
   const h = rejouer(p).history({ verbose: true });
   const solde = (de: number, a: number) =>
     h.slice(Math.max(0, de), a).reduce((s, c) => s + (c.captured ? VALEUR[c.captured] * (c.color === p.camp ? -1 : 1) : 0), 0);
@@ -96,7 +99,7 @@ function piecePerdue(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[]):
 }
 
 /** Ce que le meilleur coup manqué faisait de sûr, en clair ; null si rien ne se vérifie. */
-function idee(m: Moment): { theme: Theme; texte: string } | null {
+export function idee(m: Moment): { theme: Theme; texte: string } | null {
   const uci = m.acceptes[0];
   const san = sanFrancais(m.fen, uci);
   const { coup, c } = apres(m.fen, uci);
@@ -161,7 +164,7 @@ function lireReplique(m: Moment) {
 }
 
 /** Ce que l'erreur laissait gagner à l'adversaire : une pièce en prise, un sacrifice à perte, une pièce sans issue. */
-function repliqueGagnante(m: Moment): Conseil | null {
+export function repliqueGagnante(m: Moment): Conseil | null {
   const r = lireReplique(m);
   if (!r) return null;
   const base = { regle: 'replique' as const, cible: { theme: 'gain' as const }, ...r.montrer };
@@ -230,10 +233,17 @@ function petitFait(m: Moment): Conseil | null {
 }
 
 /** Finale : plus de dame, et 13 points de pièces au plus par camp, sans compter les pions. */
-function enFinale(fen: string): boolean {
+export function enFinale(fen: string): boolean {
   const l = pieces(new Chess(fen)).filter((x) => !'pk'.includes(x.type));
   const points = (camp: 'w' | 'b') => l.filter((x) => x.couleur === camp).reduce((s, x) => s + VALEUR[x.type], 0);
   return !l.some((x) => x.type === 'q') && points('w') <= 13 && points('b') <= 13;
+}
+
+/** Roi sur la colonne d ou e, avec les deux dames sur l'échiquier. */
+export function roiExpose(fen: string, camp: 'w' | 'b'): boolean {
+  const l = pieces(new Chess(fen));
+  const roi = l.find((y) => y.type === 'k' && y.couleur === camp)!;
+  return 'de'.includes(roi.case[0]) && new Set(l.filter((y) => y.type === 'q').map((y) => y.couleur)).size === 2;
 }
 
 function roiAuCentre(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[]): Conseil | null {
@@ -241,9 +251,7 @@ function roiAuCentre(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[]):
   const roque = h.findIndex((c) => c.color === p.camp && /^O-O/.test(c.san));
   const m = [...moments].sort((a, b) => a.demiCoup - b.demiCoup).find((x) => {
     if (x.demiCoup < 24 || (roque >= 0 && roque < x.demiCoup)) return false;
-    const l = pieces(new Chess(x.fen));
-    const roi = l.find((y) => y.type === 'k' && y.couleur === p.camp)!;
-    return 'de'.includes(roi.case[0]) && new Set(l.filter((y) => y.type === 'q').map((y) => y.couleur)).size === 2;
+    return roiExpose(x.fen, p.camp);
   });
   if (!m) return null;
   return {

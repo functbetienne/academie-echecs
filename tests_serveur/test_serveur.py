@@ -111,9 +111,9 @@ class TestServeur(unittest.TestCase):
         texte = self.retours()
         self.assertTrue(texte.startswith("# Compte rendu des retours\n"))
         self.assertIn("## R-20261206-153012-ab12 — à traiter", texte)
-        self.assertIn("- Où : Niveau 1 › Le cavalier › Théorie", texte)
-        self.assertIn("- Page : #/module/n1-cavalier/theorie", texte)
-        self.assertIn("- Position du bloc : `8/8/8/8/8/8/8/K6k w - - 0 1`", texte)
+        self.assertIn("> - Où : Niveau 1 › Le cavalier › Théorie", texte)
+        self.assertIn("> - Page : #/module/n1-cavalier/theorie", texte)
+        self.assertIn("> - Position du bloc : `8/8/8/8/8/8/8/K6k w - - 0 1`", texte)
         self.assertIn("> Trop rapide", texte)
 
     def test_post_retour_texte_piege_reste_cite(self):
@@ -121,8 +121,15 @@ class TestServeur(unittest.TestCase):
         self.assertEqual(self.poster(doc), 204)
         texte = self.retours()
         self.assertIn("> ## Faux titre\n> - faux\n>\n> fin", texte)
-        self.assertIn("- Où : a b", texte)
+        self.assertIn("> - Où : a b", texte)
         self.assertEqual(len([l for l in texte.splitlines() if l.startswith("## ")]), 1)
+
+    def test_post_retour_sans_caracteres_de_commande(self):
+        doc = {"id": "R-20261206-153012-ab12", "texte": "a\x1b[2Jb\x07\u202ec\nfin", "ou": "d\x1b[1Ae\x9b"}
+        self.assertEqual(self.poster(doc), 204)
+        texte = self.retours()
+        self.assertIn("> a[2Jbc\n> fin", texte)
+        self.assertIn("> - Où : d[1Ae\n", texte)
 
     def test_post_retour_doublon_ignore(self):
         doc = {"id": "R-20261206-153012-ab12", "texte": "x"}

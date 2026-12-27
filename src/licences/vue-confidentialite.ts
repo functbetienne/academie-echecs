@@ -46,7 +46,7 @@ function moyenDeContact(): (string | Node)[] {
     a.href = `mailto:${CONTACT}`;
     return ['écris à ', a];
   }
-  return ['utilise le bouton «\u00a0Signaler\u00a0», en bas à gauche de chaque page'];
+  return ['utilise le bouton «\u00a0Signaler\u00a0», en bas à gauche de l’écran une fois ton pseudo choisi'];
 }
 
 export function afficherConfidentialite(
@@ -87,11 +87,13 @@ export function afficherConfidentialite(
       paragraphe(
         'Ni nom, ni adresse e-mail, ni publicité, ni mesure d’audience. N’écris pas d’informations personnelles dans tes retours. ',
         'Ces données servent uniquement à faire fonctionner l’Académie et à l’améliorer (intérêt légitime). ',
-        'Seul l’éditeur du site les lit ; elles ne sont ni vendues ni partagées.',
+        'L’éditeur du site les lit. Pour corriger l’Académie, il s’aide de Claude, l’assistant de la société Anthropic (États-Unis), ',
+        'qui peut lire tes retours et ton pseudo. Elles ne sont ni vendues, ni transmises à d’autres.',
       ),
       paragraphe(
         `Ton pseudo et ta progression sont effacés automatiquement ${CONSERVATION} après ta dernière activité, tes retours ${CONSERVATION} après leur envoi. `,
-        'Elles sont stockées chez Cloudflare, aux États-Unis ; cette entreprise adhère au cadre de protection des données entre l’Union européenne et les États-Unis. ',
+        'L’éditeur garde aussi une copie de tes retours sur son ordinateur pour les traiter ; ce qui est effacé ici disparaît de cette copie la prochaine fois qu’il relève les retours. ',
+        'Tes données en ligne sont stockées chez Cloudflare, aux États-Unis ; cette entreprise adhère au cadre de protection des données entre l’Union européenne et les États-Unis. ',
         'Pour faire fonctionner le site, Cloudflare voit aussi ton adresse IP. Lors de la création d’un pseudo, l’Académie en garde au plus une heure une empreinte chiffrée, pour limiter les abus.',
       ),
       paragraphe(
@@ -134,6 +136,7 @@ function blocEffacement(identite: Identite): HTMLElement {
   titre.id = 'confidentialite-effacer-titre';
   const texte = paragraphe(
     `Efface tout de suite ton pseudo « ${identite.pseudo} », ta progression et tes retours, sur le serveur et dans ce navigateur. `,
+    'La copie de tes retours que garde l’éditeur est effacée la prochaine fois qu’il les relève. ',
     'C’est définitif : ta progression ne pourra pas être retrouvée.',
   );
   const actions = el('div', 'confidentialite-actions');

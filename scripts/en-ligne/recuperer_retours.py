@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Récupère les retours des testeurs (version en ligne) dans sauvegarde/retours.md.
+"""Récupère les retours des testeurs (version en ligne) dans sauvegarde/retours.md,
+et en retire ceux qui ont été effacés du site.
 
 Usage : npm run retours
 Configuration : sauvegarde/en-ligne.json = {"url": "https://…", "cleAdmin": "…"}
@@ -42,9 +43,20 @@ def recuperer(retours, dossier=DOSSIER):
     return sum(1 for doc in retours if serveur.retour_valide(doc) and compte_rendu.ajouter(doc))
 
 
+def retirer_effaces(retours, dossier=DOSSIER):
+    """Retire de retours.md les retours de testeurs effacés du site (à leur demande ou après six mois)."""
+    if not isinstance(retours, list):
+        raise ValueError("Réponse inattendue du site : rien n'est retiré.")
+    return serveur.CompteRendu(dossier).retirer_effaces({r["id"] for r in retours if isinstance(r, dict) and "id" in r})
+
+
 def main():
     url, cle = lire_configuration()
-    n = recuperer(telecharger(url, cle))
+    retours = telecharger(url, cle)
+    retires = retirer_effaces(retours)
+    if retires:
+        print("%d retour%s effacé%s du site, retiré%s de sauvegarde/retours.md." % (retires, *["s" if retires > 1 else ""] * 3))
+    n = recuperer(retours)
     if n == 0:
         print("Aucun nouveau retour.")
     else:

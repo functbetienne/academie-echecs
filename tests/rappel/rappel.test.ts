@@ -48,6 +48,11 @@ describe('rappelAutomatique', () => {
   it('faux si le module est validé', () => expect(rappelAutomatique(c, valider(pB, 'B'), 'B')).toBe(false));
   it('faux si le précédent n’a pas de fiche', () =>
     expect(rappelAutomatique(catalogue([mod('A', 0, 1, { aRetenir: [] }), mod('B', 0, 2)]), pB, 'B')).toBe(false));
+  it('faux si le précédent n’a jamais été travaillé : on ne rappelle pas une leçon jamais lue', () => {
+    expect(rappelAutomatique(c, progressionVide(), 'C')).toBe(false);
+    expect(rappelAutomatique(c, enregistrerTentative(progressionVide(), { niveau: 0 }, 1, T), 'C')).toBe(false);
+    expect(rappelAutomatique(c, enregistrerTentative(progressionVide(), { moduleId: 'B', etape: 'theorie' }, 1, T), 'C')).toBe(true);
+  });
   it('faux sans précédent', () => expect(rappelAutomatique(c, progressionVide(), 'A')).toBe(false));
   it('marche sur une progression sans les nouveaux champs', () => {
     const p = { ...pB };

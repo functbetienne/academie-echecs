@@ -215,12 +215,13 @@ def fusionner(ancien, nouveau):
         resultat["repertoire"] = repertoire
     if da or dn:
         resultat["repertoireMajLe"] = max(da, dn)
-    # Test de positionnement : le plus récent (sa propre date) fait foi. Même règle que fusion.ts.
-    pos = [d.get("positionnement") for d in (ancien, nouveau) if isinstance(d.get("positionnement"), dict)]
-    if pos:
-        resultat["positionnement"] = max(pos, key=lambda x: str(x.get("date", "")))
-    else:
-        resultat.pop("positionnement", None)
+    # Test de positionnement et départ : le plus récent (sa propre date) fait foi. Même règle que fusion.ts.
+    for cle in ("positionnement", "depart"):
+        copies = [d.get(cle) for d in (ancien, nouveau) if isinstance(d.get(cle), dict)]
+        if copies:
+            resultat[cle] = max(copies, key=lambda x: str(x.get("date", "")))
+        else:
+            resultat.pop(cle, None)
     # Présentation d'accueil : vue dès qu'une copie l'a vue (première date). Même règle que fusion.ts.
     vues = sorted(str(d["presentationVue"]) for d in (ancien, nouveau) if d.get("presentationVue"))
     if vues:

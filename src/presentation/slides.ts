@@ -21,14 +21,14 @@ export interface Slide {
 export interface OptionsSlides {
   enLigne: boolean;
   pseudo?: string;
-  /** Le test de niveau reste à faire : la présentation y mène. */
-  testAFaire: boolean;
+  /** Il n'a pas encore choisi sa porte : la présentation y mène. */
+  departAFaire: boolean;
 }
 
 const vide = { paragraphes: [], points: [], legende: false, image: false };
 
 export function libelleFin(o: OptionsSlides): string {
-  return o.testAFaire ? 'Passer au test de niveau →' : 'Commencer →';
+  return o.departAFaire ? 'Choisir mon départ →' : 'Commencer →';
 }
 
 export function slides(o: OptionsSlides): Slide[] {
@@ -61,7 +61,7 @@ export function slides(o: OptionsSlides): Slide[] {
       paragraphes: [
         'Suis le parcours pas à pas, ou commence au niveau de ton choix. Un examen valide chaque niveau.',
         'Tu débutes ? Commence par L’échiquier : dès le niveau 2, les explications nomment les cases (e4, f3…).',
-        ...(o.enLigne && o.testAFaire ? ['Tu joues déjà ? Un test de niveau, facultatif, valide ce que tu sais et t’indique où commencer.'] : []),
+        ...(o.departAFaire ? ['Tu joues déjà ? Un test court, facultatif, valide ce que tu sais et t’indique où commencer.'] : []),
       ],
       legende: true,
     },

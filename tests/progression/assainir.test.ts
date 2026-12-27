@@ -58,6 +58,12 @@ describe('sauvegarde abîmée', () => {
       expect(fusionner(avec([{ ...saine, moments }]), progressionVide()).parties).toEqual([sans(saine, 'moments')]);
     });
 
+  it('départ abîmé : écarté au chargement', () => {
+    const p = { ...progressionVide(), depart: { date: 'd', porte: 'joue', test: { niveau: 1, questions: 'x', reponses: [] } } } as unknown as Progression;
+    expect(assainir(p).depart).toEqual({ date: 'd', porte: 'joue' });
+    expect('depart' in assainir({ ...progressionVide(), depart: 'x' } as unknown as Progression)).toBe(false);
+  });
+
   it('positions et coups impossibles : écartés au chargement', () => {
     expect(assainir(avec([{ ...saine, coups: 'e2e5' }])).parties).toEqual([]);
     expect(assainir(avec([{ ...saine, moments: [{ ...moment, fen: 'x' }] }])).parties).toEqual([sans(saine, 'moments')]);

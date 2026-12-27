@@ -47,6 +47,8 @@ export function decrireOu(c: Catalogue, r: Route): string {
   if (r.vue === 'repertoire') return 'Mon répertoire';
   if (r.vue === 'apparence') return 'Apparence';
   if (r.vue === 'positionnement') return 'Test de positionnement';
+  if (r.vue === 'bienvenue') return 'Choix du départ';
+  if (r.vue === 'reglage') return 'Réglage de Stockfish';
   if (r.vue === 'licences') return 'Licences et code source';
   if (r.vue === 'confidentialite') return 'Mentions légales et confidentialité';
   if (r.vue === 'presentation') return 'Présentation';

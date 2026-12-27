@@ -1,16 +1,14 @@
 /*
- * Page du test de positionnement : introduction, questions niveau par niveau (arrêt au premier
- * niveau raté), positions à jouer, résultat. Rien n'est enregistré avant la fin.
+ * Le test court (niveau par niveau, repris où on l'a laissé) et le réglage de Stockfish.
+ * Chaque réponse est enregistrée : quitter la page ne perd rien.
  */
 import type { BlocExercice, Catalogue } from '../contenu/types';
 import { NIVEAUX } from '../jeu/adversaire';
 import { afficherSequence } from '../lecon/vue-lecon';
-import { niveauReussi, niveauStockfish, niveauxDuTest, positionsDeJeu, questionsDuNiveau } from './positionnement';
-
-export interface ResultatPositionnement {
-  niveauxValides: number[];
-  niveauStockfish: number;
-}
+import { libelleProchaine } from '../parcours/parcours';
+import type { Progression } from '../progression/types';
+import type { Route } from '../app/routeur';
+import { avancerTest, niveauStockfish, noterReponse, positionsDeJeu, questionsRestantes, verdict } from './positionnement';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, texte?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -19,117 +17,114 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe?: string, text
   return e;
 }
 
+/** Écran de texte : un titre, des paragraphes, un bouton principal et, s'il le faut, un second. */
+function ecran(racine: HTMLElement, titre: string, paragraphes: string[], principal: [string, () => void], second?: [string, () => void]) {
+  document.title = titre;
+  const page = el('main', 'carte positionnement');
+  page.append(el('h1', '', titre), ...paragraphes.map((t) => el('p', 'accueil-texte', t)));
+  const actions = el('div', 'bloc-actions');
+  const bouton = ([texte, action]: [string, () => void], classe: string) => {
+    const b = el('button', classe, texte);
+    b.type = 'button';
+    b.addEventListener('click', action);
+    actions.append(b);
+    return b;
+  };
+  const b = bouton(principal, 'bouton bouton-principal');
+  if (second) bouton(second, 'bouton');
+  page.append(actions);
+  racine.replaceChildren(page);
+  window.scrollTo(0, 0);
+  b.focus();
+}
+
 export function afficherPositionnement(
   racine: HTMLElement,
   c: Catalogue,
-  o: { surFin: (r: ResultatPositionnement) => void; surQuitter: () => void },
+  o: { progression: () => Progression; enregistrer: (p: Progression) => void; surOuvrir: (r: Route) => void },
 ): () => void {
   let nettoyer: (() => void) | null = null;
-  const niveauxValides: number[] = [];
-  const niveauxAvecExamen = niveauxDuTest(c);
+  const accueil = () => o.surOuvrir({ vue: 'carte' });
 
-  const vider = () => {
+  function suite() {
     nettoyer?.();
     nettoyer = null;
-    racine.replaceChildren();
-  };
-
-  function ecran(titre: string, paragraphes: string[], libelle: string, suite: () => void, quitter = true) {
-    vider();
-    document.title = 'Test de positionnement';
-    const page = el('main', 'carte positionnement');
-    page.append(el('h1', '', titre), ...paragraphes.map((t) => el('p', 'accueil-texte', t)));
-    const actions = el('div', 'bloc-actions');
-    const b = el('button', 'bouton bouton-principal', libelle);
-    b.type = 'button';
-    b.addEventListener('click', suite);
-    actions.append(b);
-    if (quitter) {
-      const q = el('button', 'bouton', 'Plus tard');
-      q.type = 'button';
-      q.addEventListener('click', o.surQuitter);
-      actions.append(q);
-    }
-    page.append(actions);
-    racine.append(page);
-    b.focus();
-  }
-
-  function serie(titre: string, filAriane: string, intro: string, blocs: BlocExercice[], apres: (reussis: number) => void) {
-    vider();
-    const reussis = new Set<string>();
+    const avant = o.progression();
+    const p = avancerTest(c, avant, new Date());
+    if (p !== avant) o.enregistrer(p);
+    const test = p.depart?.test;
+    if (!test) return resultat(p);
+    const n = c.niveaux.find((x) => x.numero === test.niveau)!;
+    const faites = test.reponses.length;
+    const intro = faites
+      ? `Tu reprends à la question ${faites + 1}.`
+      : test.niveau > 1
+        ? `Niveau ${test.niveau - 1} réussi. On continue avec « ${n.titre} ».`
+        : 'Réponds du premier coup, sans te presser. Le test s’arrête dès que ton niveau est trouvé, et tu peux le reprendre plus tard.';
     nettoyer = afficherSequence(racine, {
-      titre,
-      filAriane,
-      blocs: [{ type: 'texte', html: `<p>${intro}</p>` }, ...blocs],
+      titre: `Niveau ${test.niveau} · ${n.titre}`,
+      filAriane: `Test court › Niveau ${test.niveau} · ${n.titre}`,
+      sousTitre: `${test.questions.length} questions au plus : quatre bonnes réponses et le niveau est réussi`,
+      blocs: [{ type: 'texte', html: `<p>${intro}</p>` }, ...questionsRestantes(c, p)],
       mode: 'positionnement',
-      surExercice: (id, ok) => {
-        if (ok) reussis.add(id);
+      surExercice: (_, ok) => o.enregistrer(noterReponse(o.progression(), ok, new Date())),
+      arreter: () => {
+        const t = o.progression().depart?.test;
+        return !t || verdict(t.reponses, t.questions.length) !== null;
       },
       surTermine: () => undefined,
-      surSuivante: () => apres(reussis.size),
-      surQuitter: o.surQuitter,
+      surSuivante: suite,
+      surQuitter: accueil,
     });
+    document.title = 'Test court';
   }
 
-  function connaissances(rang: number) {
-    const niveau = niveauxAvecExamen[rang];
-    if (niveau === undefined) return jeu();
-    const n = c.niveaux.find((x) => x.numero === niveau)!;
-    const questions = questionsDuNiveau(c, niveau);
-    serie(
-      `Connaissances — niveau ${niveau}`,
-      `Test de positionnement › Niveau ${niveau} · ${n.titre}`,
-      `Quelques questions tirées de l’examen du niveau ${niveau}, « ${n.titre} ». Réponds du premier coup : il en faut ${Math.ceil(questions.length * 0.8)} sur ${questions.length} pour passer au niveau suivant.`,
-      questions,
-      (reussis) => {
-        if (niveauReussi(reussis, questions.length)) {
-          niveauxValides.push(niveau);
-          connaissances(rang + 1);
-        } else jeu();
-      },
-    );
+  function resultat(p: Progression) {
+    const valides = p.positionnement?.niveauxValides ?? [];
+    const prochaine = libelleProchaine(c, p);
+    const depart = c.niveaux.find((n) => !valides.includes(n.numero) && n.numero >= 1);
+    const textes = depart
+      ? [
+          `Tu commences au niveau ${depart.numero}, « ${depart.titre} ».`,
+          valides.length ? 'Les niveaux d’avant sont validés ; ils restent ouverts si tu veux y revenir.' : 'Si les règles te semblent loin, le niveau 0 les reprend depuis le début.',
+        ]
+      : ['Tu as validé tous les niveaux disponibles. D’autres arrivent bientôt ; en attendant, Stockfish ne refuse jamais une partie.'];
+    if (depart && prochaine) ecran(racine, 'Ton point de départ', textes, ['Commencer la première leçon →', () => o.surOuvrir(prochaine.route)], ['Aller à l’accueil', accueil]);
+    else ecran(racine, 'Ton point de départ', textes, ['Jouer une partie →', () => o.surOuvrir({ vue: 'jouer' })], ['Aller à l’accueil', accueil]);
   }
 
-  function jeu() {
-    const positions = positionsDeJeu(c);
-    ecran(
-      'Deuxième partie : le jeu',
-      [
-        `${positions.length} positions à jouer, de plus en plus difficiles : trouve le meilleur coup, Stockfish répond.`,
-        'Ton résultat règle la force de l’ordinateur dans tes parties.',
-      ],
-      'Commencer',
-      () =>
-        serie('Le jeu', 'Test de positionnement › Le jeu', 'Trouve le meilleur coup dans chaque position.', positions, (reussies) =>
-          resultat(niveauStockfish(reussies)),
-        ),
-    );
-  }
+  suite();
+  return () => nettoyer?.();
+}
 
-  function resultat(stockfish: number) {
-    const depart = c.niveaux.find((n) => !niveauxValides.includes(n.numero));
-    const texteNiveau = depart
-      ? `Tu commences au niveau ${depart.numero}, « ${depart.titre} ».${niveauxValides.length ? ' Les niveaux d’avant restent ouverts si tu veux y revenir.' : ''}`
-      : 'Tu as validé tous les niveaux disponibles : les suivants arrivent bientôt.';
-    ecran(
-      'Ton point de départ',
-      [texteNiveau, `Stockfish te sera proposé au niveau « ${NIVEAUX[stockfish].nom} ». Tu pourras le changer avant chaque partie.`],
-      'Voir mon parcours',
-      () => o.surFin({ niveauxValides: [...niveauxValides], niveauStockfish: stockfish }),
-      false,
-    );
-  }
-
-  ecran(
-    'Test de positionnement',
-    [
-      'Une quinzaine de minutes, un peu plus si tu vas loin, pour commencer à ton niveau : d’abord des questions, niveau par niveau, puis quelques positions à jouer.',
-      'Tu peux t’arrêter quand tu veux : rien n’est validé tant que tu n’as pas fini.',
-    ],
-    'Commencer',
-    () => connaissances(0),
-  );
-
-  return vider;
+/** Six positions à jouer, qui règlent la force de Stockfish. */
+export function afficherReglage(racine: HTMLElement, c: Catalogue, o: { surFin: (niveau: number) => void; surQuitter: () => void }): () => void {
+  const positions: BlocExercice[] = positionsDeJeu(c);
+  let reussies = 0;
+  let nettoyer: (() => void) | null = afficherSequence(racine, {
+    titre: 'Régler Stockfish',
+    filAriane: 'Jouer › Régler Stockfish',
+    sousTitre: `${positions.length} positions, de plus en plus difficiles — du premier coup, sans indice`,
+    blocs: [{ type: 'texte', html: '<p>Trouve le meilleur coup dans chaque position : ton résultat choisit la force de ton adversaire.</p>' }, ...positions],
+    mode: 'positionnement',
+    surExercice: (_, ok) => {
+      if (ok) reussies++;
+    },
+    surTermine: () => undefined,
+    surSuivante: () => {
+      nettoyer?.();
+      nettoyer = null;
+      const niveau = niveauStockfish(reussies);
+      ecran(
+        racine,
+        'Stockfish est réglé',
+        [`${reussies} sur ${positions.length} du premier coup : il jouera au niveau « ${NIVEAUX[niveau].nom} ». Tu pourras le changer avant chaque partie.`],
+        ['Jouer une partie →', () => o.surFin(niveau)],
+      );
+    },
+    surQuitter: o.surQuitter,
+    retour: 'Jouer',
+  });
+  document.title = 'Régler Stockfish';
+  return () => nettoyer?.();
 }

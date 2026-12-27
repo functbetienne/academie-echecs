@@ -152,6 +152,14 @@ describe('verrou', () => {
     expect(prochaineEtape(c, p)).toBeNull();
   });
 
+  it('prochaineEtape part du niveau de départ, puis revient aux niveaux d’avant', () => {
+    const c = catalogue();
+    let p: ReturnType<typeof progressionVide> = { ...progressionVide(), depart: { date: 'd', porte: 'regles' } };
+    expect(prochaineEtape(c, p)).toEqual({ moduleId: 'C', etape: 'theorie' });
+    p = enregistrerTentative(p, { niveau: 1 }, 1, T);
+    expect(prochaineEtape(c, p)).toEqual({ moduleId: 'A', etape: 'theorie' });
+  });
+
   it('niveau en construction (sans examen) : le parcours s\'arrête après son dernier module', () => {
     const c = catalogue();
     delete c.niveaux[1].examen;

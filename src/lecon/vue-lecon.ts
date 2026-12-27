@@ -43,6 +43,8 @@ export interface OptionsSequence {
   apresReussite?: () => HTMLElement;
   /** Appelé une fois par exercice résolu : réussi du premier coup, sans indice ? */
   surExercice?: (idExercice: string, reussi: boolean) => void;
+  /** Demandé après chaque exercice (et `surExercice`) : vrai si la suite ne sert plus à rien. La série s'arrête là. */
+  arreter?: () => boolean;
   /** Leçon liée à une position de plan, montrée après la réponse. */
   leconDuPlan?: (moduleId: string) => { titre: string; hash: string } | null;
   /** Si fourni, un bouton « Passer » dans l'en-tête (rappel). */
@@ -151,6 +153,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   let jeton = 0; // invalide les interactions d'échiquier devenues obsolètes
   let detruite = false;
   let actif = -1;
+  let dernier = Infinity; // la série s'arrête après ce bloc
 
   const exercices = opts.blocs.filter(estExercice);
   for (const ex of exercices) etats.set(ex.id, { resolu: false, reussi: true, erreurs: 0 });
@@ -158,7 +161,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const majAvancement = () => {
     const total = exercices.length;
     const faits = [...etats.values()].filter((e) => e.resolu).length;
-    (avancement.firstElementChild as HTMLElement).style.width = `${total ? (100 * faits) / total : 100}%`;
+    (avancement.firstElementChild as HTMLElement).style.width = `${total && dernier === Infinity ? (100 * faits) / total : 100}%`;
     avancement.setAttribute('aria-valuenow', String(faits));
     avancement.setAttribute('aria-valuemax', String(total));
   };
@@ -179,8 +182,8 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const majVisibilite = () => {
     let bloque = false;
     opts.blocs.forEach((b, i) => {
-      elements[i].classList.toggle('bloc-masque', bloque);
-      if (estExercice(b) && !etats.get(b.id)!.resolu) bloque = true;
+      elements[i].classList.toggle('bloc-masque', bloque || i > dernier);
+      if (i <= dernier && estExercice(b) && !etats.get(b.id)!.resolu) bloque = true;
     });
     fin.classList.toggle('bloc-masque', bloque);
     majAvancement();
@@ -191,6 +194,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     const etatResolu = etats.get(b.id)!;
     if (!etatResolu.resolu) opts.surExercice?.(b.id, etatResolu.reussi);
     etatResolu.resolu = true;
+    if (opts.arreter?.()) dernier = i;
     majStatut(i);
     majVisibilite();
     // Petit signe que la réponse est acceptée.
@@ -205,7 +209,7 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
 
   /** Avance la lecture jusqu'au bloc suivant qui porte une position ou un exercice. */
   const avancer = (i: number) => {
-    const suivant = opts.blocs.findIndex((_, j) => j > i && activable(j));
+    const suivant = opts.blocs.findIndex((_, j) => j > i && j <= dernier && activable(j));
     const moi = jeton;
     setTimeout(() => {
       if (detruite || (moi !== jeton && opts.blocs[i].type === 'exercice-coup')) return;
@@ -753,11 +757,13 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
   const fin = el('section', 'lecon-fin');
   const rendreFinInitiale = () => {
     fin.replaceChildren();
-    const terminer = el('button', 'bouton bouton-principal', exercices.length ? 'Terminer' : 'J’ai terminé');
+    // Le test n'affiche pas de note : la page suivante dit ce qu'il a trouvé.
+    const test = opts.mode === 'positionnement';
+    const terminer = el('button', 'bouton bouton-principal', test ? 'Continuer →' : exercices.length ? 'Terminer' : 'J’ai terminé');
     terminer.type = 'button';
-    terminer.addEventListener('click', terminerSequence);
+    terminer.addEventListener('click', test ? () => opts.surSuivante?.() : terminerSequence);
     fin.append(
-      el('p', '', exercices.length ? 'Tous les exercices sont faits.' : 'Fin de la leçon.'),
+      el('p', '', test ? 'C’est noté.' : exercices.length ? 'Tous les exercices sont faits.' : 'Fin de la leçon.'),
       terminer,
     );
   };
@@ -786,9 +792,6 @@ function monterSequence(racine: HTMLElement, opts: OptionsSequence, recommencer:
     } else if (opts.mode === 'plans') {
       fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
       if (opts.surSuivante) bouton('Nouvelle série', opts.surSuivante, true);
-    } else if (opts.mode === 'positionnement') {
-      fin.append(el('h2', '', 'Série terminée'), el('p', 'score', `${Math.round(score * 100)} %`));
-      if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);
     } else if (opts.mode === 'rappel') {
       fin.append(el('h2', '', 'Rappel terminé'), el('p', '', 'Place à la nouvelle leçon.'));
       if (opts.surSuivante) bouton('Continuer →', opts.surSuivante, true);

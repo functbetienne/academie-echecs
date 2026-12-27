@@ -1,6 +1,7 @@
 import type { Route } from '../app/routeur';
 import type { Catalogue } from '../contenu/types';
 import { aReprendre } from '../jeu/coups-partie';
+import { libelleTest } from '../positionnement/positionnement';
 import type { EtatSauvegarde } from '../progression/stockage';
 import { bilanTemps, derniersJours, serieDeJours, tempsDuJour } from '../progression/temps';
 import type { Progression } from '../progression/types';
@@ -15,7 +16,7 @@ export interface OptionsCarte {
   etatSauvegarde: EtatSauvegarde;
   message?: string;
   surOuvrir: (r: Route) => void;
-  /** Version en ligne seulement : bouton du test de positionnement tant qu'il n'est pas fait. */
+  /** Version en ligne seulement : bouton du test tant qu'il n'est pas fait. Un test commencé se reprend partout. */
   testPositionnement?: boolean;
 }
 
@@ -205,10 +206,11 @@ export function afficherCarte(racine: HTMLElement, o: OptionsCarte): void {
       ? boutonContinuer(commence ? 'Continuer' : 'Commencer', suite, o.surOuvrir)
       : boutonContinuer('Parcours disponible terminé', { titre: 'De nouveaux niveaux arrivent bientôt.' }, o.surOuvrir),
   );
-  if (o.testPositionnement && !p.positionnement) {
-    const test = el('button', 'bouton bouton-principal', '🎯 Test de positionnement');
+  const enCours = libelleTest(p);
+  if (enCours || (o.testPositionnement && !p.positionnement && p.depart?.porte !== 'decouvre')) {
+    const test = el('button', enCours ? 'bouton bouton-principal' : 'bouton', enCours ? `🎯 Reprendre le test · ${enCours}` : '🎯 Trouver mon niveau');
     test.type = 'button';
-    test.title = 'Une quinzaine de minutes, un peu plus si tu vas loin, pour commencer à ton niveau';
+    test.title = 'Un test court, 15 questions au plus, que tu peux reprendre plus tard';
     test.addEventListener('click', () => o.surOuvrir({ vue: 'positionnement' }));
     gauche.appendChild(test);
   }

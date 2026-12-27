@@ -35,7 +35,9 @@ export interface Progression {
   repertoireMajLe?: string;
   /** Résultat du test de positionnement ; facultatif (absent tant que le test n'est pas fini). */
   positionnement?: Positionnement;
-  /** ISO 8601 — date à laquelle la présentation d'accueil a été vue ou passée ; absente tant qu'elle ne l'a pas été. */
+  /** Porte choisie à l'arrivée, et test en cours ; facultatif. */
+  depart?: Depart;
+  /** ISO 8601 — présentation d'accueil vue ; n'est plus écrit depuis les trois portes, gardé pour les anciennes progressions. */
   presentationVue?: string;
   /** Parties jouées depuis la page « Jouer », la plus récente d'abord (limites : parties.ts) ; facultatif. */
   parties?: PartieJouee[];
@@ -124,8 +126,27 @@ export interface Positionnement {
   /** ISO 8601 — le plus récent l'emporte à la fusion. */
   date: string;
   niveauxValides: number[];
-  /** Niveau de Stockfish proposé par défaut (0 Débutant … 3 Fort). */
-  niveauStockfish: number;
+  /** Anciens tests seulement : Stockfish se règle maintenant depuis « Jouer ». */
+  niveauStockfish?: number;
+}
+
+/** « accueil » : il est passé sans choisir. */
+export type Porte = 'decouvre' | 'regles' | 'joue' | 'accueil';
+
+export interface Depart {
+  /** ISO 8601 — change à chaque réponse du test ; le plus récent l'emporte à la fusion. */
+  date: string;
+  porte: Porte;
+  /** Absent dès que le test est fini : le résultat est alors dans `positionnement`. */
+  test?: TestEnCours;
+}
+
+export interface TestEnCours {
+  niveau: number;
+  /** Identifiants des questions tirées pour ce niveau. */
+  questions: string[];
+  /** Une par question faite, dans l'ordre : juste du premier coup ? */
+  reponses: boolean[];
 }
 
 export type Etat = 'verrouille' | 'ouvert' | 'valide';

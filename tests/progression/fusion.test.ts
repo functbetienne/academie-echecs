@@ -31,6 +31,18 @@ describe('fusionner', () => {
     expect('positionnement' in fusionner(progressionVide(), progressionVide())).toBe(false);
   });
 
+  it('le départ le plus récent l’emporte, test en cours compris', () => {
+    const vieux = { date: '2026-12-27T10:00:00.000Z', porte: 'joue' as const, test: { niveau: 1, questions: ['a'], reponses: [] } };
+    const neuf = { date: '2026-12-27T10:05:00.000Z', porte: 'joue' as const };
+    const a = { ...progressionVide(), depart: neuf };
+    const b = { ...progressionVide(), depart: vieux };
+    expect(fusionner(a, b).depart).toEqual(neuf);
+    expect(fusionner(b, a).depart).toEqual(neuf);
+    expect(fusionner(progressionVide(), b).depart).toEqual(vieux);
+    expect(fusionner(b, progressionVide()).depart).toEqual(vieux);
+    expect('depart' in fusionner(progressionVide(), progressionVide())).toBe(false);
+  });
+
   it('fusionne aussi les examens', () => {
     const a = { ...progressionVide(), examens: { '0': r(true, 1, 1, 'x') } };
     expect(fusionner(a, progressionVide()).examens).toEqual({ '0': r(true, 1, 1, 'x') });

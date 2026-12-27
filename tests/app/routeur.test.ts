@@ -35,6 +35,12 @@ describe('analyserRoute', () => {
     expect(analyserRoute('#/entrainement')).toEqual({ vue: 'entrainement' });
     expect(versHash({ vue: 'entrainement' })).toBe('#/entrainement');
   });
+  it('portes du départ et réglage de Stockfish', () => {
+    for (const vue of ['bienvenue', 'reglage'] as const) {
+      expect(analyserRoute(`#/${vue}`)).toEqual({ vue });
+      expect(versHash({ vue })).toBe(`#/${vue}`);
+    }
+  });
   it('révision', () => {
     expect(analyserRoute('#/revision')).toEqual({ vue: 'revision' });
     expect(versHash({ vue: 'revision' })).toBe('#/revision');

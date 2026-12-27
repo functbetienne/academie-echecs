@@ -2,7 +2,7 @@
  * Le conseil d'une partie rapportée : un seul, le premier qui se vérifie sur l'échiquier.
  * Il dit un fait de la partie, jamais une cause supposée (spec 2026-12-26-vraies-parties-design.md).
  */
-import { Chess } from 'chess.js';
+import { Chess, type Move } from 'chess.js';
 import { cibleDe, clouages, detecterThemes, pieces, VALEUR, type Piece, type Theme } from '../contenu/themes';
 import type { Module } from '../contenu/types';
 import { deUci, rejouer, sanFrancais, texteCout } from '../jeu/analyse';
@@ -163,19 +163,30 @@ function lireReplique(m: Moment) {
   }
 }
 
+/**
+ * Points perdus après cette prise adverse, une fois jouée la meilleure réponse de l'élève : reprendre sur la case,
+ * ou prendre une pièce ailleurs. Un pion pris ailleurs ne rachète pas une pièce.
+ */
+function perteNette(prise: Move, apresPrise: Chess): number {
+  const reponses = apresPrise.moves({ verbose: true }).filter((x) => x.captured && (x.to === prise.to || VALEUR[x.captured] >= 3)).map((x) => gainEchange(apresPrise, x));
+  return VALEUR[prise.captured!] - Math.max(0, ...reponses);
+}
+
 /** Ce que l'erreur laissait gagner à l'adversaire : une pièce en prise, un sacrifice à perte, une pièce sans issue. */
 export function repliqueGagnante(m: Moment): Conseil | null {
   const r = lireReplique(m);
   if (!r) return null;
   const base = { regle: 'replique' as const, cible: { theme: 'gain' as const }, ...r.montrer };
   const pris = r.joue.captured;
-  if (r.coup.captured && VALEUR[r.coup.captured] >= 3 && gainEchange(r.avant, r.coup) - (pris ? VALEUR[pris] : 0) >= GAIN_MIN) {
+  const perdu = r.coup.captured ? perteNette(r.coup, r.c) - (pris ? VALEUR[pris] : 0) : 0;
+  if (r.coup.captured && VALEUR[r.coup.captured] >= 3 && perdu >= GAIN_MIN && m.valeur >= perdu * COUT_PAR_POINT) {
     const piece = TIENS[r.coup.captured];
     if (pris && r.coup.to === r.joue.to)
       return { ...base, texte: `Au coup ${numero(m.demiCoup)}, ${sanFrancais(m.fen, m.joue)} donnait ${piece} pour ${UN[pris]}, et la suite ne le compensait pas. Avant de donner une pièce, compte ce que tu récupères.` };
     return { ...base, texte: `${r.debut} prendre ${piece} ${r.coup.to} par ${r.san}, sans que tu récupères autant. Avant de jouer, regarde ce qu’il pourra prendre.` };
   }
-  if (r.coup.captured) return null;
+  // Un pion pris au passage ne cache pas l'essentiel : les pièces que la réplique attaque.
+  if (r.coup.captured && VALEUR[r.coup.captured] >= 3) return null;
   const condamnees = piecesCondamnees(r.c, r.coup.to);
   const tienne = (p: Piece) => `${TIENS[p.type]} ${p.case}`;
   if (condamnees.length === 1) {

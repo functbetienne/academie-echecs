@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import type { Module } from '../../src/contenu/types';
 import { rejouer } from '../../src/jeu/analyse';
-import { comparerBascule, conseiller, plusCouteux } from '../../src/parties/conseil';
+import { comparerBascule, conseiller, plusCouteux, repliqueGagnante } from '../../src/parties/conseil';
 import type { Moment } from '../../src/progression/types';
 
 const uci = (san: string) => {
@@ -150,6 +150,22 @@ describe('conseiller', () => {
       const c = apres('5b2/8/1p1p4/p2P2P1/2k1K2P/8/P7/8 b - - 0 42', 'f8g7', 'b6b5', 'h4h5', 'b', 83);
       expect(c).toMatchObject({ regle: 'finale', cible: { theme: 'finale' }, fleche: 'b6b5' });
       expect(c.texte).toContain('Au coup 42, en finale, tu as joué Fg7');
+    });
+    it('une pièce reprise sur une autre case n’est pas une pièce perdue', () => {
+      // 16…e6 attaquait la dame d5 : après Fxd8, les Noirs reprenaient par exd5.
+      const c = apres('1r1q1rk1/4ppbp/p2p2p1/1p1QP1Bn/3P4/5N2/PP3PPP/4RRK1 b - - 0 16', 'e7e6', 'd6e5', 'g5d8', 'b', 31);
+      expect(c.regle).not.toBe('replique');
+      expect(c.texte).not.toContain('ta dame');
+    });
+    it('une perte annoncée bien plus grande que le coût du coup ne s’affiche pas', () => {
+      const m: Moment = { fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', demiCoup: 4, joue: 'f3g5', acceptes: ['f1b5'], sorte: 'perte', valeur: 149, replique: 'd8g5' };
+      expect(repliqueGagnante(m)).toBeNull();
+      expect(repliqueGagnante({ ...m, valeur: 150 })).not.toBeNull();
+    });
+    it('une réplique qui prend un pion et attaque deux pièces : la double attaque est nommée', () => {
+      const c = apres('r2q1rk1/pp3ppp/2pp1b2/8/8/2P2B1P/P1P2PP1/R2QR1K1 w - - 1 16', 'f3e2', 'a1b1', 'f6c3', 'w', 30);
+      expect(c).toMatchObject({ regle: 'replique', cible: { theme: 'fourchette' }, fleche: 'f6c3' });
+      expect(c.texte).toContain('Après 16.Fe2, ton adversaire pouvait jouer Fxc3, qui attaquait à la fois ta tour a1 et ta tour e1');
     });
     it('réplique illisible : le conseil s’en passe', () => {
       expect(apres('r4rk1/ppqn1ppp/4pn2/1Q1pN1B1/3P4/2P5/P1P2PPP/R4RK1 w - - 3 13', 'a1b1', 'g5f4', 'a8a1', 'w').regle).toBe('menace');

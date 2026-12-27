@@ -33,7 +33,7 @@ Comment appelle-t-on souvent la case d5 dans les siciliennes où les Noirs ont p
 :::
 
 ::: position fen="3r2k1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/3R2K1 b - - 0 25" cases="d5" eval="+="
-**Pourquoi il est faible (2) : la case devant lui.** La case d5 est devenue un [[avant-poste]] pour le cavalier blanc : aucun pion noir ne peut plus l'en chasser. Le cavalier y bloque le pion arriéré, qui ne bougera plus, et il rayonne vers b6, c7, e7 et f6. En face, le fou e7 n'a que ses propres pions comme horizon. Le matériel est égal ; Stockfish préfère les Blancs.
+**Pourquoi il est faible (2) : la case devant lui.** La case d5 est devenue un [[avant-poste]] pour le cavalier blanc : aucun pion noir ne peut plus l'en chasser. Le cavalier y bloque le pion arriéré, qui ne bougera plus, et il rayonne vers b6, c7, e7 et f6. En face, le fou e7 garde le pion d6, mais personne ne garde le fou. Le matériel est égal ; Stockfish préfère les Blancs.
 :::
 
 ::: position fen="r2q1rk1/pp2bppp/2npbn2/4p3/4P3/1NN1B3/PPPQBPPP/R4RK1 b - - 7 10" cases="c5,e5,d5" fleches="d6d5"
@@ -123,8 +123,8 @@ Les Noirs ont un pion arriéré en d6. Quelle case les Blancs cherchent-ils à o
 
 # Pièges
 
-::: position fen="3r2k1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/3R2K1 b - - 0 25" cases="d6,e7" fleches="d8b8,d5e7"
-**Lâcher la garde.** Tu as les Noirs. Le pion d6 a deux défenseurs, la tour d8 et le fou e7, contre la tour d1, qui attend derrière le cavalier. Si la tour d8 part, le cavalier prend le fou e7 avec échec : le dernier défenseur disparaît, et la tour d1 prend en d6. Remercie ta tour pour sa promenade : elle a laissé le pion seul.
+::: position fen="3r2k1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/3R2K1 b - - 0 25" cases="d6,e7" fleches="d5e7,g8f8"
+**Oublier de garder le gardien.** Tu as les Noirs. Le pion d6 a deux défenseurs, la tour d8 et le fou e7, contre la tour d1, qui attend derrière le cavalier : il semble en sécurité. Mais qui garde le fou ? Personne, et le cavalier d5 l'attaque. Si tu l'oublies, Cxe7+ gagne un fou entier, avec échec. Joue d'abord …Rf8 : ton roi garde le fou, qui garde le pion. Remercie ce roi : il fait enfin un travail honnête.
 :::
 
 ::: position fen="r2q1rk1/pp2bppp/2npbn2/4p3/4P3/1NN1BB2/PPP2PPP/R2Q1RK1 b - - 7 10" suite="d6d5 e4d5" cases="d5" fleches="d6d5,f3d5" eval="="
@@ -132,8 +132,8 @@ Les Noirs ont un pion arriéré en d6. Quelle case les Blancs cherchent-ils à o
 :::
 
 ::: coup fen="1r4k1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/3R2K1 w - - 1 26" solution="d5e7"
-La tour noire a quitté d8. Gagne le pion arriéré.
-> Indice : supprime d'abord son dernier défenseur, avec échec.
+La tour noire est partie se promener en b8. Personne ne garde le gardien du pion d6 : profites-en.
+> Indice : ton cavalier peut prendre ce gardien, avec échec.
 :::
 
 # Limites

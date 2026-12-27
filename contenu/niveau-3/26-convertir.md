@@ -119,8 +119,8 @@ Qu'est-ce que le principe des deux faiblesses ?
 **Attaquer le pion passé… de côté.** Les Blancs veulent se débarrasser du pion d3. La tour c1 peut l'attaquer de côté, en c3. C'est tentant : le pion semble perdu. Mais une tour qui attaque un pion de côté ne l'empêche pas d'avancer.
 :::
 
-::: position fen="3r2k1/5pp1/7p/8/1P6/P1Rp2PP/5P2/6K1 b - - 1 1" depart="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" avant="c1c3" suite="d3d2 c3c1 d2d1q c1d1 d8d1" eval="-+"
-**Ce qui se passe.** Les Blancs ont joué Tc3. Le pion avance en d2 et menace d'aller à dame. La case devant lui est d1, et la tour c3 ne peut plus l'atteindre en un coup. Td3 la placerait derrière le pion, où la tour d8 la prendrait. Et après Tc1, …d1=D+ Txd1 Txd1+ coûte la tour. Stockfish juge les Noirs gagnants. Félicite la tour c3 : elle a attaqué le pion avec beaucoup d'énergie, juste du mauvais côté.
+::: position fen="3r2k1/5pp1/7p/8/1P6/P1Rp2PP/5P2/6K1 b - - 1 1" depart="3r2k1/5pp1/7p/8/1P6/P2p2PP/5P2/2R3K1 w - - 0 1" avant="c1c3" suite="d3d2 c3c1 d2c1q" eval="-+"
+**Ce qui se passe.** Les Blancs ont joué Tc3. Le pion avance en d2 et menace d'aller à dame. La case devant lui est d1, et la tour c3 ne peut plus l'atteindre en un coup. Td3 la placerait derrière le pion, où la tour d8 la prendrait. Et après Tc1, le pion prend la tour et devient dame d'un seul coup : …dxc1=D+. Stockfish juge les Noirs gagnants. Félicite la tour c3 : elle a attaqué le pion avec beaucoup d'énergie, juste du mauvais côté.
 :::
 
 ::: coup fen="3r2k1/5pp1/7p/8/1P6/P1Rp2PP/5P2/6K1 b - - 1 1" solution="d3d2"

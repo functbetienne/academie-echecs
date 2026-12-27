@@ -145,7 +145,7 @@ Dans la Berlinoise, pourquoi les Noirs acceptent-ils de perdre le roque ?
 # Évaluation
 
 ::: coup fen="r1b1kbnr/pppp1ppp/2n5/4P3/8/2B2N2/PqP1PPPP/RN1QKB1R b KQkq - 1 6" solution="f8b4 d1d2 b4c3 d2c3 b2c1"
-Tu as les Noirs, dans le [[gambit]] Englund (1.d4 e5). Ta dame a pris b2, et les Blancs croient l'enfermer avec Fc3. Mat en 3.
+Tu as les Noirs, dans le [[gambit]] Englund (1.d4 e5). Ta dame a pris b2, et les Blancs croient l'enfermer avec Fc3. Trouve le coup qui gagne ; si les Blancs s'interposent avec la dame, va jusqu'au mat.
 > Indice : cloue le fou c3, prends-le, puis la dame entre en c1.
 :::
 

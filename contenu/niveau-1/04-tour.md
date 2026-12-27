@@ -130,15 +130,15 @@ Belle excursion de la tour noire jusqu'en b2. Montre-lui ce qu'elle a laissé de
 
 # Limites
 
-::: position fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1" eval="="
-Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin, celui de la couleur opposée à celle du fou. Là, le fou peut le plus souvent s'interposer contre les échecs, et les tentatives de mat finissent en [[pat]]. Dans le coin de la couleur du fou, au contraire, il existe des mats : c'est le mauvais coin. Avoir « la [[qualite|qualité]] » de plus ne suffit pas toujours.
+::: position fen="7k/8/5K2/8/4b3/8/8/R7 w - - 0 1" eval="="
+Une tour vaut plus qu'un fou, mais **tour contre fou seul**, c'est généralement nulle : le roi défenseur se réfugie dans le bon coin, celui de la couleur opposée à celle du fou. Ici, h8 est noir et le fou va sur les cases blanches : c'est le bon coin. Le fou peut le plus souvent s'interposer contre les échecs, et les tentatives de mat finissent en [[pat]]. Dans le coin de la couleur du fou, au contraire, il existe des mats : c'est le mauvais coin. Avoir « la [[qualite|qualité]] » de plus ne suffit pas toujours.
 :::
 
 ::: position fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" cases="a1,h1"
 Et au début de la partie, la tour ne sert à rien : elle est enfermée dans son coin. Il faut d'abord sortir les [[piece-mineure|pièces mineures]] et roquer pour qu'elle entre en jeu.
 :::
 
-::: qcm reponse="b" fen="8/8/4k3/8/8/2b5/8/R3K3 w - - 0 1"
+::: qcm reponse="b" fen="7k/8/5K2/8/4b3/8/8/R7 w - - 0 1"
 Que vaut cette finale tour contre fou ?
 - [a] Gagnante pour les Blancs, qui ont une tour
 - [b] Généralement nulle

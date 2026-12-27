@@ -22,6 +22,8 @@ const GLISSADE_MIN = 200;
 const GLISSADE_ESSAIS = 2;
 const MAT_COURT = 3;
 const TOLERANCE = 50;
+/** Coups comparés d'abord pour vérifier un moment ; on double tant qu'ils sont tous bons. */
+const COMPARES = 5;
 const THEMES_SURS: Theme[] = ['mat', 'fourchette', 'clouage', 'decouverte', 'promotion'];
 
 /** Ce que l'analyse demande à une partie : contre Stockfish, ou jouée ailleurs. */
@@ -124,7 +126,7 @@ function coupsDeLEleve(p: PartieRevue): Candidat[] {
 export async function analyserPartie(
   p: PartieRevue,
   o: {
-    analyser: (fen: string, profondeur: number, nombre?: number) => Promise<LigneMoteur[]>;
+    analyser: (fen: string, profondeur: number, nombre?: number, parmi?: string[]) => Promise<LigneMoteur[]>;
     continuer: () => boolean;
     /** Première passe, coup par coup. */
     surAvancement?: (fait: number, total: number) => void;
@@ -139,9 +141,9 @@ export async function analyserPartie(
   let fait = 0;
   const avancer = () => o.surAvancement?.(++fait, total);
   /** Lignes du moteur, ou null si l'analyse a été interrompue pendant la recherche. */
-  const demander = async (fen: string, nombre: number) => {
+  const demander = async (fen: string, nombre: number, parmi?: string[]) => {
     if (!o.continuer()) return null;
-    const lignes = await o.analyser(fen, PROFONDEUR_ANALYSE, nombre);
+    const lignes = await o.analyser(fen, PROFONDEUR_ANALYSE, nombre, parmi);
     if (!o.continuer()) return null;
     if (!lignes.length) throw new Error('Le moteur n’a pas répondu.');
     return lignes;
@@ -174,14 +176,29 @@ export async function analyserPartie(
   }
 
   if (suspects.size) o.surVerification?.();
-  /** Le coup et tous ses rivaux, évalués ensemble ; null si l'analyse est interrompue. */
+  /**
+   * Le coup et ses rivaux ; null si l'analyse est interrompue. Comparer tous les coups légaux prendrait des secondes :
+   * dès qu'un coup de la liste n'est plus bon, ceux d'après ne le sont pas non plus.
+   */
   const verifier = async (c: Candidat) => {
-    const lignes = await demander(c.fen, new Chess(c.fen).moves().length);
+    const legaux = new Chess(c.fen).moves().length;
+    let nombre = Math.min(COMPARES, legaux);
+    let lignes = await demander(c.fen, nombre);
+    while (lignes && nombre < legaux && coupsAcceptes(lignes).length === lignes.length) {
+      nombre = Math.min(2 * nombre, legaux);
+      lignes = await demander(c.fen, nombre);
+    }
     if (!lignes) return null;
+    let joue = c.finale ?? lignes.find((l) => l.coup === c.joue)?.valeur;
+    if (joue === undefined) {
+      const seul = await demander(c.fen, 1, [c.joue]);
+      if (!seul) return null;
+      joue = seul[0].valeur;
+    }
     const replique = c.finale === undefined ? repliques.get(c.fenApres) : undefined;
     return {
       meilleur: Math.max(...lignes.map((l) => l.valeur)),
-      joue: c.finale ?? lignes.find((l) => l.coup === c.joue)?.valeur,
+      joue,
       acceptes: coupsAcceptes(lignes).filter((u) => u !== c.joue),
       replique: replique && { replique },
     };
@@ -191,7 +208,7 @@ export async function analyserPartie(
     if (moments.length === MOMENTS_MAX) break;
     const v = await verifier(c);
     if (!v) return null;
-    const k = v.joue === undefined ? null : classer(v.meilleur, v.joue);
+    const k = classer(v.meilleur, v.joue);
     if (!k || !v.acceptes.length) continue;
     moments.push({ fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes: v.acceptes, sorte: k.sorte, valeur: k.valeur, ...v.replique, ...(k.sorte !== 'perte' && { rang: k.rang }), ...(c.repris && { repris: true }) });
   }
@@ -204,7 +221,7 @@ export async function analyserPartie(
     for (const { c } of [...periode].sort((x, y) => y.avant - y.apres - (x.avant - x.apres)).slice(0, GLISSADE_ESSAIS)) {
       const v = await verifier(c);
       if (!v) return null;
-      const perte = v.joue === undefined ? 0 : plafonner(v.meilleur) - plafonner(v.joue);
+      const perte = plafonner(v.meilleur) - plafonner(v.joue);
       if (perte <= TOLERANCE || !v.acceptes.length) continue;
       g.pire = { fen: c.fen, demiCoup: c.demiCoup, joue: c.joue, acceptes: v.acceptes, sorte: 'perte', valeur: perte, ...v.replique };
       break;

@@ -552,7 +552,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
       try {
         let glissade: Glissade | undefined;
         const trouves: Moment[] | null = await analyserPartie(p, {
-          analyser: (fen, profondeur, nombre) => adversaire().analyser(fen, profondeur, nombre),
+          analyser: (...demande) => adversaire().analyser(...demande),
           continuer: () => moi === generation,
           surAvancement: (fait, total) => (barre.value = fait / total),
           surVerification: () => {

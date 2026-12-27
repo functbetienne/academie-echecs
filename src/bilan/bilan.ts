@@ -4,9 +4,10 @@
  */
 import { NOMS_THEMES, type Theme } from '../contenu/themes';
 import { estExercice, type BlocExercice, type Catalogue, type Module } from '../contenu/types';
+import { niveauDeDepart } from '../depart/depart';
 import { echeance, PALIER_ACQUIS, palierDe } from '../progression/paliers';
 import type { Progression } from '../progression/types';
-import { etatModule } from '../progression/verrou';
+import { cleEtape, etatModule } from '../progression/verrou';
 import { revisables } from '../revision/revision';
 
 export interface Stat {
@@ -98,22 +99,58 @@ function idsDuModule(m: Module): string[] {
 
 export type CibleRetravail = { module: string } | { theme: Theme };
 
+/** En dessous, la série d'un thème va chercher un peu plus loin que les exercices déjà ouverts. */
+const SERIE_MIN = 3;
+
+/** Le niveau où en est l'élève : son départ (porte ou test), ou plus haut s'il y a déjà validé une étape. */
+function niveauDeLEleve(c: Catalogue, p: Progression): number {
+  const atteints = c.niveaux.flatMap(({ numero, modules }) => [
+    ...(p.examens[String(numero)]?.validee ? [numero + 1] : []),
+    ...(modules.some((m) => m.etapes.some((e) => p.etapes[cleEtape(m.id, e.id)]?.validee)) ? [numero] : []),
+  ]);
+  return Math.min(Math.max(niveauDeDepart(p), ...atteints), Math.max(...c.niveaux.map((n) => n.numero)));
+}
+
+/**
+ * Les exercices d'un thème, du plus proche au plus lointain. Toujours : ceux déjà faits, les modules ouverts du niveau
+ * de l'élève et les niveaux d'en dessous. S'il y en a trop peu : le reste de son niveau, puis les niveaux suivants, un par un.
+ */
+function exercicesDuTheme(c: Catalogue, p: Progression, theme: Theme, blocs: Map<string, BlocExercice>): BlocExercice[] {
+  const eleve = niveauDeLEleve(c, p);
+  const groupes = new Map<number, BlocExercice[]>();
+  const base: BlocExercice[] = [];
+  for (const { numero, modules } of [...c.niveaux].sort((a, b) => Math.abs(a.numero - eleve) - Math.abs(b.numero - eleve)))
+    for (const m of modules) {
+      const proche = numero < eleve || (numero === eleve && etatModule(c, p, m.id) !== 'verrouille');
+      for (const id of idsDuModule(m)) {
+        const b = blocs.get(id);
+        if (!b || !themesDe(b).includes(theme)) continue;
+        if (proche || p.exercices?.[id]) base.push(b);
+        else groupes.set(numero, [...(groupes.get(numero) ?? []), b]);
+      }
+    }
+  for (const numero of [...groupes.keys()].sort((a, b) => a - b)) {
+    if (base.length >= SERIE_MIN) break;
+    base.push(...groupes.get(numero)!);
+  }
+  return base;
+}
+
 /**
  * Série ciblée : les ratés, puis les réussites encore fragiles (palier 1 ou 2), puis les exercices
- * jamais faits, puis les autres (les plus proches de leur échéance d'abord).
+ * jamais faits, puis les autres (les plus proches de leur échéance d'abord). Pour un thème, au niveau de l'élève.
  */
 export function serieRetravail(c: Catalogue, p: Progression, cible: CibleRetravail, maintenant: Date, n = 10): BlocExercice[] {
   const blocs = revisables(c);
-  const modules = c.niveaux.flatMap((niv) => niv.modules);
-  const choisis =
-    'module' in cible
-      ? modules.filter((m) => m.id === cible.module)
-      : modules.filter((m) => etatModule(c, p, m.id) !== 'verrouille');
-  const candidats = choisis
-    .flatMap(idsDuModule)
-    .map((id) => blocs.get(id))
-    .filter((b): b is BlocExercice => b !== undefined)
-    .filter((b) => 'module' in cible || themesDe(b).includes(cible.theme));
+  const candidats =
+    'theme' in cible
+      ? exercicesDuTheme(c, p, cible.theme, blocs)
+      : c.niveaux
+          .flatMap((niv) => niv.modules)
+          .filter((m) => m.id === cible.module)
+          .flatMap(idsDuModule)
+          .map((id) => blocs.get(id))
+          .filter((b): b is BlocExercice => b !== undefined);
 
   const rang = (b: BlocExercice): number => {
     const r = p.exercices?.[b.id];

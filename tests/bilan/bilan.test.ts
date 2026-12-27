@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BlocExercice, Catalogue, Module } from '../../src/contenu/types';
 import { calculerBilan, serieRetravail } from '../../src/bilan/bilan';
+import type { Progression } from '../../src/progression/types';
 import { progressionVide } from '../../src/progression/verrou';
 
 const qcm = (id: string): BlocExercice => ({ type: 'qcm', id, questionHtml: 'Q', choix: [{ id: 'a', html: 'A' }, { id: 'b', html: 'B' }], reponse: 'a' });
@@ -86,8 +87,46 @@ describe('serieRetravail', () => {
     ]);
   });
 
-  it('thème : seulement les modules ouverts ; les ratés, puis les jamais faits', () => {
+  it('thème : assez d’exercices ouverts, les modules verrouillés le restent', () => {
     // Seul le module a est ouvert (b et c sont verrouillés tant que a n'est pas validé).
-    expect(serieRetravail(catalogue, p, { theme: 'clouage' }, MAINTENANT).map((b) => b.id)).toEqual(['a/evaluation/2', 'a/bonus/0']);
+    const riche = structuredClone(catalogue);
+    riche.niveaux[0].modules[0].bonus.push(coup('a/bonus/1', ['clouage']));
+    expect(serieRetravail(riche, p, { theme: 'clouage' }, MAINTENANT).map((b) => b.id)).toEqual(['a/evaluation/2', 'a/bonus/0', 'a/bonus/1']);
+  });
+
+  describe('thème : au niveau de l’élève', () => {
+    const n = 'fourchette';
+    const serie = (numero: number, combien: number, themes = [n]) => module(`n${numero}`, 1, Array.from({ length: combien }, (_, k) => coup(`n${numero}/evaluation/${k}`, themes)));
+    /** Niveau 0 : un module ouvert sans le thème, un module verrouillé qui l'a. Les niveaux 2 et 3 sont en ordre libre. */
+    const cat = (tailles: number[]): Catalogue => ({
+      glossaire: {},
+      niveaux: tailles.map((t, k) => ({
+        numero: k, titre: `N${k}`, ...(k >= 2 && { ordreLibre: true }),
+        modules: k === 0 ? [module('debut', 1, [coup('debut/evaluation/0', ['mat'])]), { ...serie(0, t), ordre: 2 }] : [serie(k, t)],
+      })),
+    });
+    const niveaux = (c: Catalogue, p: Progression) => serieRetravail(c, p, { theme: n }, MAINTENANT).map((b) => Number(b.id[1]));
+    const auNiveau = (k: number): Progression => ({ ...progressionVide(), positionnement: { date: T, niveauxValides: Array.from({ length: k }, (_, i) => i) } });
+
+    it('un débutant reste à son niveau, même si le module n’est pas encore ouvert', () => {
+      expect(new Set(niveaux(cat([3, 5, 9, 9]), progressionVide()))).toEqual(new Set([0]));
+    });
+    it('trop peu d’exercices : le niveau suivant complète, et pas au-delà', () => {
+      expect(niveaux(cat([1, 5, 9, 9]), progressionVide())).toEqual([0, 1, 1, 1, 1, 1]);
+    });
+    it('aucun exercice proche : le premier niveau qui en a', () => {
+      expect(new Set(niveaux(cat([0, 0, 4, 9]), progressionVide()))).toEqual(new Set([2]));
+    });
+    it('un élève du niveau 2 : son niveau d’abord, puis les plus proches en dessous', () => {
+      expect(niveaux(cat([9, 4, 3, 9]), auNiveau(2))).toEqual([2, 2, 2, 1, 1, 1, 1, 0, 0, 0]);
+    });
+    it('le niveau où il travaille compte aussi : étape validée ou examen réussi', () => {
+      const r = { validee: true, meilleurScore: 1, tentatives: 1, derniere: T };
+      expect(niveaux(cat([9, 4, 3, 9]), { ...progressionVide(), etapes: { 'n2/evaluation': r } })[0]).toBe(2);
+      expect(niveaux(cat([9, 4, 3, 9]), { ...progressionVide(), examens: { 1: r } })[0]).toBe(2);
+    });
+    it('un raté revient en premier, quel que soit son niveau', () => {
+      expect(niveaux(cat([3, 5, 9, 9]), { ...progressionVide(), exercices: { 'n3/evaluation/0': rate } })).toEqual([3, 0, 0, 0]);
+    });
   });
 });

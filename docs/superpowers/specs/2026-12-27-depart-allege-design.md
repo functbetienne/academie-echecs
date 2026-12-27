@@ -1,6 +1,6 @@
 # Un départ plus léger : trois portes et un test court
 
-*Date : 2026-12-27 · Statut : validée par l'utilisateur ; construite sur la branche `depart-allege`*
+*Date : 2026-12-27 · Statut : validée ; construite sur la branche `depart-allege`*
 
 ## Pourquoi
 

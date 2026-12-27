@@ -1,6 +1,8 @@
 /*
  * Suivi des testeurs (npm run testeurs) : où en est chacun, quels exercices bloquent le plus.
  */
+import { niveauDeDepart } from '../depart/depart';
+import { libelleTest } from '../positionnement/positionnement';
 import type { Progression } from '../progression/types';
 
 export interface Testeur {
@@ -19,15 +21,21 @@ export interface LigneTesteur {
 
 const jour = (iso: string) => iso.slice(0, 10);
 
-/** Niveau où commence un testeur après le test ; « tout validé » s'il n'en reste aucun à commencer. */
+const PORTES = { decouvre: 'découvre', regles: 'connaît les règles', joue: 'test pas commencé', accueil: 'sans porte' };
+
+/** Niveau trouvé par le test (« tout validé » s'il n'en reste aucun), sinon la question atteinte, sinon la porte choisie. */
 function depart(p: Progression | null, nbNiveaux: number): string {
   if (!p) return '—';
-  if (!p.positionnement) return 'pas fait';
-  const valides = p.positionnement.niveauxValides.length;
-  return valides >= nbNiveaux ? 'tout validé' : `niveau ${valides}`;
+  if (p.positionnement) {
+    const niveau = niveauDeDepart(p);
+    return niveau >= nbNiveaux ? 'tout validé' : `niveau ${niveau}`;
+  }
+  const test = libelleTest(p);
+  if (test) return `test : ${test}`;
+  return p.depart ? PORTES[p.depart.porte] : 'pas fait';
 }
 
-/** Une ligne par testeur, les inscrits les plus récents d'abord. nbNiveaux : niveaux du test de positionnement. */
+/** Une ligne par testeur, les inscrits les plus récents d'abord. nbNiveaux : niveaux qui ont un examen. */
 export function lignesTesteurs(t: Testeur[], nbNiveaux: number): LigneTesteur[] {
   return [...t]
     .sort((a, b) => b.creeLe.localeCompare(a.creeLe))

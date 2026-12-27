@@ -23,6 +23,8 @@ export interface OptionsJouer {
   surPartie: (id: string | undefined) => void;
   surQuitter: () => void;
   surTheme: (t: Theme) => void;
+  /** Six positions pour régler Stockfish. */
+  surReglage: () => void;
   surEchiquier: (f: (() => string) | null) => void;
 }
 
@@ -109,6 +111,12 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
       );
     }
     contenu.push(actions);
+    // Une aide pour la toute première partie : elle disparaît dès qu'une force est choisie ou une partie jouée.
+    if (!parties.length && localStorage.getItem(CLE_NIVEAU) === null) {
+      const aide = el('div', 'jouer-reglage');
+      aide.append(el('p', 'doux', 'Tu ne sais pas quelle force choisir ? Six positions suffisent pour la régler.'), bouton('Régler Stockfish', o.surReglage));
+      contenu.push(aide);
+    }
 
     const finies = parties.filter((x) => x.issue);
     if (finies.length) {

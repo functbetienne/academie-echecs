@@ -5,7 +5,7 @@
 import type { Route } from '../app/routeur';
 import { estExercice, type BlocExercice, type Catalogue, type IdEtape, type Module } from '../contenu/types';
 import type { Progression } from '../progression/types';
-import { etatEtape, etatModule } from '../progression/verrou';
+import { cleEtape, etatEtape, etatModule } from '../progression/verrou';
 
 /** Étapes où l'on pioche les exercices du rappel (les étapes de leçon en sont exclues). */
 const ETAPES_PIOCHE: IdEtape[] = ['exercices', 'evaluation'];
@@ -17,10 +17,11 @@ export function modulePrecedent(c: Catalogue, moduleId: string): Module | null {
   return i > 0 ? modules[i - 1] : null;
 }
 
-/** Le rappel s'ouvre tout seul : précédent avec fiche, module pas encore validé, rappel jamais montré. */
+/** Le rappel s'ouvre tout seul : précédent avec fiche et déjà travaillé (au moins une étape validée), module pas encore validé, rappel jamais montré. */
 export function rappelAutomatique(c: Catalogue, p: Progression, moduleId: string): boolean {
   const precedent = modulePrecedent(c, moduleId);
   if (!precedent || !precedent.aRetenir.length) return false;
+  if (!precedent.etapes.some((e) => p.etapes[cleEtape(precedent.id, e.id)]?.validee)) return false;
   if (etatModule(c, p, moduleId) === 'valide') return false;
   return !(p.rappelsVus ?? []).includes(moduleId);
 }

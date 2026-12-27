@@ -45,6 +45,20 @@ describe('suivi des testeurs', () => {
     expect(lignesTesteurs([fort], 5)[0].depart).toBe('niveau 4');
   });
 
+  it('départ : la porte choisie, ou la question du test où il s’est arrêté', () => {
+    const avec = (depart: object) =>
+      lignesTesteurs([{ pseudo: 'X', creeLe: '2026-12-27', progression: { ...progressionVide(), depart: { date: 'd', ...depart } as never } }], 4)[0].depart;
+    expect(avec({ porte: 'decouvre' })).toBe('découvre');
+    expect(avec({ porte: 'regles' })).toBe('connaît les règles');
+    expect(avec({ porte: 'accueil' })).toBe('sans porte');
+    expect(avec({ porte: 'joue', test: { niveau: 2, questions: ['a', 'b'], reponses: [true] } })).toBe('test : niveau 2, question 2');
+  });
+
+  it('test raté dès le niveau 1 : il commence au niveau 1', () => {
+    const p = { ...progressionVide(), depart: { date: 'd', porte: 'joue' as const }, positionnement: { date: 'd', niveauxValides: [] } };
+    expect(lignesTesteurs([{ pseudo: 'X', creeLe: '2026-12-27', progression: p }], 4)[0].depart).toBe('niveau 1');
+  });
+
   it('les exercices les plus ratés, tous testeurs confondus', () => {
     expect(plusRates(testeurs, 5)).toEqual([
       { id: 'x', rates: 2, faits: 2 },

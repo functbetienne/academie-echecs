@@ -17,9 +17,9 @@ import { serieDePlans } from './plans/plans';
 import { afficherAveugle } from './aveugle/vue-aveugle';
 import { afficherRepertoire } from './repertoire/vue-repertoire';
 import { afficherApparence, appliquerApparence } from './apparence/vue-apparence';
-import { appliquerPositionnement } from './positionnement/positionnement';
-import { afficherPositionnement } from './positionnement/vue-positionnement';
-import { doitAfficherPresentation, marquerPresentationVue } from './presentation/presentation';
+import { aCommence, choisirPorte } from './depart/depart';
+import { afficherDepart } from './depart/vue-depart';
+import { afficherPositionnement, afficherReglage } from './positionnement/vue-positionnement';
 import { libelleFin, slides } from './presentation/slides';
 import { afficherPresentation } from './presentation/vue-presentation';
 import { afficherLicences } from './licences/vue-licences';
@@ -273,25 +273,51 @@ async function demarrer(identite: Identite | null) {
     }
 
     if (route.vue === 'positionnement') {
+      if (!progression.depart?.test) {
+        // Un test fini ne se refait pas ; sinon, venir ici, c'est choisir la porte « Je joue déjà ».
+        if (progression.positionnement) return rediriger({ vue: 'carte' });
+        enregistrer(choisirPorte(progression, 'joue', new Date()));
+      }
       nettoyer = afficherPositionnement(racine, catalogue, {
-        surQuitter: () => aller({ vue: 'carte' }),
-        surFin: (r) => {
-          enregistrer(appliquerPositionnement(progression, r, new Date()));
-          localStorage.setItem(CLE_NIVEAU, String(r.niveauStockfish));
-          aller({ vue: 'carte' });
+        progression: () => progression,
+        enregistrer,
+        surOuvrir: aller,
+      });
+      return;
+    }
+
+    if (route.vue === 'reglage') {
+      const jouer = () => aller({ vue: 'jouer' });
+      nettoyer = afficherReglage(racine, catalogue, {
+        surQuitter: jouer,
+        surFin: (niveau) => {
+          localStorage.setItem(CLE_NIVEAU, String(niveau));
+          jouer();
+        },
+      });
+      return;
+    }
+
+    if (route.vue === 'bienvenue') {
+      afficherDepart(racine, {
+        pseudo: identite?.pseudo,
+        surPresentation: () => aller({ vue: 'presentation' }),
+        surPorte: (porte) => {
+          enregistrer(choisirPorte(progression, porte, new Date()));
+          const lecon = porte === 'accueil' ? null : libelleProchaine(catalogue, progression);
+          aller(porte === 'joue' ? { vue: 'positionnement' } : (lecon?.route ?? { vue: 'carte' }));
         },
       });
       return;
     }
 
     if (route.vue === 'presentation') {
-      const o = { enLigne: EN_LIGNE, pseudo: identite?.pseudo, testAFaire: EN_LIGNE && !progression.positionnement };
+      const o = { enLigne: EN_LIGNE, pseudo: identite?.pseudo, departAFaire: !aCommence(progression) };
       nettoyer = afficherPresentation(racine, {
         slides: slides(o),
         libelleFin: libelleFin(o),
         surFin: () => {
-          enregistrer(marquerPresentationVue(progression, new Date()));
-          aller(o.testAFaire ? { vue: 'positionnement' } : { vue: 'carte' });
+          aller({ vue: o.departAFaire ? 'bienvenue' : 'carte' });
         },
       });
       return;
@@ -326,6 +352,7 @@ async function demarrer(identite: Identite | null) {
         surPartie: (partie) => history.replaceState(null, '', versHash({ vue: 'jouer', partie })),
         surQuitter: () => aller({ vue: 'carte' }),
         surTheme: (theme) => aller({ vue: 'retravail', cible: { theme } }),
+        surReglage: () => aller({ vue: 'reglage' }),
         surEchiquier,
       });
       return;
@@ -457,13 +484,10 @@ async function demarrer(identite: Identite | null) {
   }
 
   window.addEventListener('hashchange', afficher);
-  // Première visite : la présentation d'abord ; puis, pour un nouveau testeur, le test de positionnement.
-  if (doitAfficherPresentation(progression)) aller({ vue: 'presentation' });
-  else if (pseudoNouveau && !progression.positionnement) aller({ vue: 'positionnement' });
+  // Tant qu'il n'a rien commencé : les trois portes.
+  if (!aCommence(progression)) aller({ vue: 'bienvenue' });
   else afficher();
 }
-
-let pseudoNouveau = false;
 
 /** En ligne : un pseudo reconnu par le serveur avant tout ; en local, rien ne change. */
 async function identifier(): Promise<Identite | null> {
@@ -501,7 +525,6 @@ async function identifier(): Promise<Identite | null> {
         surIdentite: (i) => {
           window.removeEventListener('hashchange', surHash);
           fermer();
-          pseudoNouveau = true;
           // Un autre pseudo sur ce navigateur : sa progression ne doit pas hériter de la précédente.
           if (connue && cleDePseudo(connue.pseudo) !== cleDePseudo(i.pseudo)) window.localStorage.removeItem('academie.progression');
           resoudre(i);

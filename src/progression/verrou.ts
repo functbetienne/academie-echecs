@@ -1,7 +1,7 @@
 /*
  * Règles du verrou strict (spec §5.3) :
  * 1. Tous les niveaux sont ouverts dès le départ : l'élève choisit où commencer. Niveau validé ssi son examen l'est.
- *    Le parcours conseillé (prochaineEtape) suit toujours les niveaux dans l'ordre.
+ *    Le parcours conseillé (prochaineEtape) suit les niveaux dans l'ordre, à partir du niveau de départ.
  * 2. Module validé ssi son étape « evaluation » est validée, ou l'examen de son niveau l'est.
  * 3. Dans un niveau ouvert, le premier module est ouvert ; le suivant s'ouvre quand le précédent est validé.
  *    Exception (ordre libre, niveau.yaml) : tous les modules d'un niveau ouvert sont ouverts.
@@ -12,6 +12,7 @@
  *    Les clés inconnues du catalogue sont ignorées.
  * 7. Une tentative garde le meilleur score ; « validee » ne redevient jamais faux.
  */
+import { niveauDeDepart } from '../depart/depart';
 import type { Catalogue, IdEtape, Module, Niveau } from '../contenu/types';
 import { apresEssai } from './paliers';
 import { estReussi } from './score';
@@ -23,7 +24,7 @@ export function progressionVide(): Progression {
   return { version: 1, majLe: new Date(0).toISOString(), etapes: {}, examens: {}, tempsParJour: {}, exercices: {}, rappelsVus: [] };
 }
 
-const cleEtape = (moduleId: string, etape: IdEtape) => `${moduleId}/${etape}`;
+export const cleEtape = (moduleId: string, etape: IdEtape) => `${moduleId}/${etape}`;
 
 function trouverModule(c: Catalogue, moduleId: string): { niveau: Niveau; module: Module; index: number } | null {
   for (const niveau of c.niveaux) {
@@ -95,11 +96,14 @@ export function enregistrerTentative(
   return { ...p, majLe: quand, etapes: { ...p.etapes, [k]: maj(p.etapes[k]) } };
 }
 
+/** Le parcours conseillé : à partir du niveau de départ, puis les niveaux d'avant qui ne sont pas validés. */
 export function prochaineEtape(
   c: Catalogue,
   p: Progression,
 ): { moduleId: string; etape: IdEtape } | { examen: number } | null {
-  for (const niveau of c.niveaux) {
+  const depart = niveauDeDepart(p);
+  const niveaux = [...c.niveaux.filter((n) => n.numero >= depart), ...c.niveaux.filter((n) => n.numero < depart)];
+  for (const niveau of niveaux) {
     const en = etatNiveau(c, p, niveau.numero);
     if (en === 'valide') continue;
     if (en === 'verrouille') return null;

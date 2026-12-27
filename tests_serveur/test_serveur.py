@@ -287,6 +287,15 @@ class TestServeur(unittest.TestCase):
         self.assertEqual(serveur.fusionner(dict(base, positionnement=neuf), dict(base))["positionnement"], neuf)
         self.assertNotIn("positionnement", serveur.fusionner(dict(base), dict(base)))
 
+    def test_le_depart_le_plus_recent_l_emporte(self):
+        vieux = {"date": "2026-12-27T10:00:00.000Z", "porte": "joue", "test": {"niveau": 1, "questions": ["a"], "reponses": []}}
+        neuf = {"date": "2026-12-27T10:05:00.000Z", "porte": "joue"}
+        base = {"version": 1, "majLe": "2026-12-27T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}
+        self.assertEqual(serveur.fusionner(dict(base, depart=neuf), dict(base, depart=vieux))["depart"], neuf)
+        self.assertEqual(serveur.fusionner(dict(base, depart=vieux), dict(base, depart=neuf))["depart"], neuf)
+        self.assertEqual(serveur.fusionner(dict(base, depart=vieux), dict(base))["depart"], vieux)
+        self.assertNotIn("depart", serveur.fusionner(dict(base), dict(base, depart="x")))
+
     def test_la_presentation_vue_n_est_jamais_perdue(self):
         base = {"version": 1, "majLe": "2026-12-06T10:00:00Z", "etapes": {}, "examens": {}, "tempsParJour": {}}
         tot, tard = "2026-12-20T10:00:00.000Z", "2026-12-21T10:00:00.000Z"

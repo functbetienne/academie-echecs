@@ -15,6 +15,16 @@ function bouton(texte: string, classe: string, action: () => void): HTMLButtonEl
   return b;
 }
 
+/** Platon en gravure, à droite de la carte. */
+export function installerPlaton(carte: HTMLElement): void {
+  const platon = el('div', 'presentation-platon');
+  platon.setAttribute('aria-hidden', 'true');
+  // Adresse absolue : une url() relative dans une variable CSS se résoudrait depuis la feuille de style (assets/).
+  const image = new URL(`${import.meta.env.BASE_URL}images/platon.webp`, document.baseURI).href;
+  platon.style.setProperty('--masque', `url("${image}")`);
+  carte.append(platon);
+}
+
 /** Présentation d'accueil : une slide à la fois, flèches du clavier, Échap pour passer. */
 export function afficherPresentation(
   racine: HTMLElement,
@@ -46,14 +56,7 @@ export function afficherPresentation(
     carte.replaceChildren();
     carte.classList.toggle('avec-image', s.image);
 
-    if (s.image) {
-      const platon = el('div', 'presentation-platon');
-      platon.setAttribute('aria-hidden', 'true');
-      // Adresse absolue : une url() relative dans une variable CSS se résoudrait depuis la feuille de style (assets/).
-      const image = new URL(`${import.meta.env.BASE_URL}images/platon.webp`, document.baseURI).href;
-      platon.style.setProperty('--masque', `url("${image}")`);
-      carte.append(platon);
-    }
+    if (s.image) installerPlaton(carte);
 
     const contenu = el('div', 'presentation-contenu');
     const entete = el('div', 'presentation-entete');

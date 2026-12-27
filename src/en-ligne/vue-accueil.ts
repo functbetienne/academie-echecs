@@ -26,7 +26,7 @@ export function afficherAccueil(
   page.append(
     el('h1', '', 'Bienvenue à l’Académie d’échecs'),
     el('p', 'accueil-texte', 'Des leçons courtes, des exercices vérifiés par Stockfish et des parties contre l’ordinateur, du premier coup jusqu’aux ouvertures.'),
-    el('p', 'accueil-texte', 'Un petit test te fait commencer à ton niveau. Tu peux signaler à tout moment ce qui te gêne ou te plaît : chaque retour est lu.'),
+    el('p', 'accueil-texte', 'Tu commences à ton niveau, que tu découvres les échecs ou que tu joues déjà. Tu peux signaler à tout moment ce qui te gêne ou te plaît : chaque retour est lu.'),
   );
   if (o.avertissement) page.append(el('p', 'accueil-message', o.avertissement));
 

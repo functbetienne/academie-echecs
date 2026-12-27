@@ -4,7 +4,7 @@ import { fusionner } from '../../src/progression/fusion';
 import { enregistrerPartie } from '../../src/progression/parties';
 import type { Moment, Progression, VraiePartie } from '../../src/progression/types';
 import { progressionVide } from '../../src/progression/verrou';
-import { enregistrerVraie, idVraie, rangerVraies, repondreVraie, retirerVraie, visibles, VRAIES_MAX } from '../../src/progression/vraies-parties';
+import { enregistrerVraie, idVraie, partiront, rangerVraies, repondreVraie, retirerVraie, visibles, VRAIES_MAX } from '../../src/progression/vraies-parties';
 
 const DEPART = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const T = (n: number) => new Date(Date.UTC(2026, 11, 26, 10, n));
@@ -34,6 +34,23 @@ describe('ranger', () => {
     expect(r).toHaveLength(VRAIES_MAX);
     expect(r.at(-1)!.id).toBe('vieille');
     expect(r.some((p) => p.id === 'p05')).toBe(false);
+  });
+});
+
+describe('carnet plein', () => {
+  const pleines = Array.from({ length: VRAIES_MAX }, (_, k) => partie(`p${String(k).padStart(2, '0')}`, { cree: T(k).toISOString() }));
+  const ids = (n: number, l = pleines) => partiront(avec(...l), n).map((p) => p.id);
+  it('annonce exactement les parties qui sortiront', () => {
+    expect(ids(1)).toEqual(['p00']);
+    expect(ids(3).sort()).toEqual(['p00', 'p01', 'p02']);
+    const neuves = [1, 2, 3].map((k) => partie(`n${k}`, { cree: T(59).toISOString() }));
+    const apres = rangerVraies([...pleines, ...neuves]).map((p) => p.id);
+    expect(pleines.map((p) => p.id).filter((id) => !apres.includes(id))).toEqual(ids(3).sort());
+  });
+  it('rien tant qu’il reste de la place ; une partie retirée n’en prend pas', () => {
+    expect(ids(0)).toEqual([]);
+    expect(ids(2, pleines.slice(2))).toEqual([]);
+    expect(ids(1, [...pleines.slice(1), partie('r', { retiree: true, coups: '' })])).toEqual([]);
   });
 });
 

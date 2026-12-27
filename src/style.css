@@ -2812,6 +2812,20 @@ kbd {
   font-weight: 400;
 }
 
+.parties-depart {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--or);
+  background: var(--accent-doux);
+}
+
+/* Vide, il reste dans la page : un lecteur d'écran n'annonce que les zones déjà présentes. */
+.parties-depart:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .parties-lot {
   position: sticky;
   bottom: 0;

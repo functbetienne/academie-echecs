@@ -79,6 +79,30 @@ class TestServeur(unittest.TestCase):
         self.assertEqual(self.poster(doc, {"Origin": "http://127.0.0.1:%d" % self.port}), 204)
         self.assertEqual(self.poster(dict(doc, id="R-20261206-153012-ab13"), {"Origin": "http://localhost:%d" % self.port}), 204)
 
+    def test_refuse_un_autre_nom_ou_une_autre_origine(self):
+        # Un site visité peut faire pointer son propre nom vers 127.0.0.1 : le nom demandé le trahit.
+        doc = json.dumps({"version": 1, "majLe": "2026-12-27"})
+        ici = "127.0.0.1:%d" % self.port
+        self.assertEqual(self.requete("PUT", "/api/progression", doc)[0], 204)
+        for entetes in ({"Host": "evil.example:%d" % self.port}, {"Host": "evil.example"}, {"Host": "127.0.0.1:1"},
+                        {"Host": ici + ".evil.example"}, {"Origin": "https://evil.example"}, {"Origin": "null"}):
+            self.assertEqual(self.requete("GET", "/api/progression", None, entetes)[0], 403, entetes)
+            self.assertEqual(self.requete("PUT", "/api/progression", json.dumps({"version": 1, "majLe": "2099"}), entetes)[0], 403, entetes)
+            self.assertEqual(self.poster({"id": "R-20261206-153012-ab12", "texte": "x"}, entetes), 403, entetes)
+        self.assertEqual(self.requete("GET", "/", None, {"Host": "evil.example"})[0], 403)
+        self.assertEqual(self.requete("HEAD", "/", None, {"Host": "evil.example"})[0], 403)
+        self.assertIsNone(self.retours())
+        with open(self.fichier(), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["majLe"], "2026-12-27")
+
+    def test_accepte_l_app_sous_ses_deux_noms(self):
+        for nom in ("127.0.0.1", "localhost", "LocalHost"):
+            hote = "%s:%d" % (nom, self.port)
+            entetes = {"Host": hote, "Origin": "http://" + hote.lower()}
+            self.assertEqual(self.requete("GET", "/", None, {"Host": hote})[0], 200)
+            self.assertEqual(self.requete("PUT", "/api/progression", json.dumps({"version": 1}), entetes)[0], 204)
+            self.assertEqual(self.requete("GET", "/api/progression", None, entetes)[0], 200)
+
     def test_post_retour_ecrit_une_section(self):
         doc = {"id": "R-20261206-153012-ab12", "texte": "Trop rapide",
                "ou": "Niveau 1 › Le cavalier › Théorie", "route": "#/module/n1-cavalier/theorie",

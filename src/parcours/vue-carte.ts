@@ -1,3 +1,4 @@
+import { dateFr } from '../app/dates';
 import type { Route } from '../app/routeur';
 import type { Catalogue } from '../contenu/types';
 import { aReprendre } from '../jeu/coups-partie';
@@ -52,7 +53,7 @@ function evolutionDuTemps(p: Progression, maintenant: Date): HTMLElement {
   barres.style.setProperty('--objectif', `${(OBJECTIF_JOUR_S / haut) * 100}%`);
   jours.forEach((j, i) => {
     const colonne = el('div', i === jours.length - 1 ? 'colonne-temps aujourdhui' : 'colonne-temps');
-    const date = new Date(`${j.jour}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+    const date = dateFr(new Date(`${j.jour}T12:00:00`), { weekday: 'short', day: 'numeric', month: 'short' });
     colonne.title = `${date} : ${formaterDuree(j.secondes)}`;
     const barre = el('div', 'barre-temps');
     barre.style.height = `${(j.secondes / haut) * 100}%`;

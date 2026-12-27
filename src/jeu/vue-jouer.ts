@@ -1,4 +1,5 @@
 /* Page « Jouer » : choisir une partie, la jouer contre Stockfish, puis la revoir (vue-moments.ts). */
+import { dateFr } from '../app/dates';
 import type { Theme } from '../contenu/themes';
 import { creerEchiquier } from '../echiquier/echiquier';
 import { dansLaRevision, enregistrerPartie, repondreMoment } from '../progression/parties';
@@ -123,7 +124,7 @@ export function afficherJouer(racine: HTMLElement, o: OptionsJouer): () => void 
       const liste = el('ul', 'jouer-parties');
       for (const x of finies) {
         const li = el('li');
-        const jour = new Date(x.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+        const jour = dateFr(new Date(x.debut), { day: 'numeric', month: 'long' });
         const nom = `${jour} · ${NOMS_CAMPS[x.camp]} · ${NIVEAUX[x.niveau]?.nom ?? ''}`;
         const texte = el('div');
         texte.append(el('div', '', nom), el('div', 'doux', resumePartie(x)));

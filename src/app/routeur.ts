@@ -2,6 +2,7 @@ import type { CibleRetravail } from '../bilan/bilan';
 import { NOMS_THEMES, type Theme } from '../contenu/themes';
 import { ORDRE_ETAPES, type IdEtape } from '../contenu/types';
 
+/** `partie` d'une série : la vraie partie d'où vient l'élève, ou « carnet » ; il y revient en sortant. */
 export type Route =
   | { vue: 'carte' }
   | { vue: 'niveau'; niveau: number }
@@ -24,7 +25,7 @@ export type Route =
   | { vue: 'licences' }
   | { vue: 'confidentialite' }
   | { vue: 'presentation' }
-  | { vue: 'retravail'; cible: CibleRetravail };
+  | { vue: 'retravail'; cible: CibleRetravail; partie?: string };
 
 export function analyserRoute(hash: string): Route {
   let parts: string[];
@@ -56,6 +57,8 @@ export function analyserRoute(hash: string): Route {
     if (parts[1] === 'module') return { vue: 'retravail', cible: { module: parts[2] } };
     if (parts[1] === 'theme' && parts[2] in NOMS_THEMES) return { vue: 'retravail', cible: { theme: parts[2] as Theme } };
   }
+  if (parts[0] === 'retravail' && parts.length === 4 && parts[1] === 'theme' && parts[2] in NOMS_THEMES && /^[a-z0-9]+$/.test(parts[3]))
+    return { vue: 'retravail', cible: { theme: parts[2] as Theme }, partie: parts[3] };
   if (parts[0] === 'niveau' && parts.length === 2 && /^\d+$/.test(parts[1])) return { vue: 'niveau', niveau: Number(parts[1]) };
   if (parts[0] === 'examen' && parts.length === 2 && /^\d+$/.test(parts[1])) return { vue: 'examen', niveau: Number(parts[1]) };
   if (parts[0] === 'bonus' && parts.length === 2 && parts[1]) return { vue: 'bonus', moduleId: parts[1] };
@@ -111,7 +114,7 @@ export function versHash(r: Route): string {
     case 'presentation':
       return '#/presentation';
     case 'retravail':
-      return 'module' in r.cible ? `#/retravail/module/${encodeURIComponent(r.cible.module)}` : `#/retravail/theme/${r.cible.theme}`;
+      return 'module' in r.cible ? `#/retravail/module/${encodeURIComponent(r.cible.module)}` : `#/retravail/theme/${r.cible.theme}${r.partie ? `/${r.partie}` : ''}`;
     case 'rappel':
       return `#/rappel/${encodeURIComponent(r.moduleId)}${r.etape ? `/${r.etape}` : ''}`;
   }

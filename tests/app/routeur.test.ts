@@ -12,6 +12,15 @@ describe('analyserRoute', () => {
     expect(analyserRoute('#/')).toEqual({ vue: 'carte' });
     expect(analyserRoute('#/n importe')).toEqual({ vue: 'carte' });
   });
+  it('série ouverte depuis une partie, ou depuis le carnet', () => {
+    for (const partie of ['1jin4p4rrtp', 'carnet']) {
+      const r = { vue: 'retravail' as const, cible: { theme: 'gain' as const }, partie };
+      expect(versHash(r)).toBe(`#/retravail/theme/gain/${partie}`);
+      expect(analyserRoute(versHash(r))).toEqual(r);
+    }
+    expect(analyserRoute('#/retravail/theme/gain')).toEqual({ vue: 'retravail', cible: { theme: 'gain' } });
+    expect(analyserRoute('#/retravail/theme/gain/A!')).toEqual({ vue: 'carte' });
+  });
   it('adresse mal formée → carte', () => {
     for (const h of ['#/module/%E0%A4%A/theorie', '#/%', '#/parties/%zz']) expect(analyserRoute(h)).toEqual({ vue: 'carte' });
   });

@@ -15,6 +15,8 @@ export type Cible = { theme: Theme } | { modules: string[] } | { revision: true 
 export interface Conseil {
   regle: 'mat' | 'piece' | 'theme' | 'reprise' | 'replique' | 'roi' | 'ouverture' | 'pion' | 'echec' | 'attaque' | 'finale' | 'menace' | 'glissade' | 'aucune';
   texte: string;
+  /** Le fait seul, sans la leçon de méthode qui le suit. */
+  fait?: string;
   cible: Cible;
   /** Position montrée à côté du conseil, et le coup dont il parle. */
   fen?: string;
@@ -27,6 +29,7 @@ const NOMS = { p: 'le pion', n: 'le cavalier', b: 'le fou', r: 'la tour', q: 'la
 const UN = { p: 'un pion', n: 'un cavalier', b: 'un fou', r: 'une tour', q: 'une dame', k: 'un roi' };
 const TIENS = { p: 'ton pion', n: 'ton cavalier', b: 'ton fou', r: 'ta tour', q: 'ta dame', k: 'ton roi' };
 
+const dire = (fait: string, methode: string) => ({ fait, texte: `${fait} ${methode}` });
 const numero = (demiCoup: number) => Math.floor(demiCoup / 2) + 1;
 const cout = (m: Moment) => m.rang ?? (m.sorte === 'perte' ? m.valeur : 1000);
 const parCout = (moments: Moment[]) => [...moments].sort((a, b) => cout(b) - cout(a));
@@ -68,6 +71,8 @@ function comparerPeriode(bascule: number | undefined, g: Glissade): string {
 export const matCourt = (moments: Moment[]): Moment | undefined =>
   moments.find((x) => x.sorte === 'mat-rate' || (x.sorte === 'mat-permis' && cout(x) >= COUT_MAT_PERMIS));
 
+const menaitAuMat = (m: Moment) => (m.valeur === 1 ? 'donnait mat' : `menait au mat en ${m.valeur} coups`);
+
 function mat(moments: Moment[]): Conseil | null {
   const m = matCourt(moments);
   if (!m) return null;
@@ -79,9 +84,8 @@ function mat(moments: Moment[]): Conseil | null {
       texte: `Au coup ${numero(m.demiCoup)}, ${sanFrancais(m.fen, m.joue)} permettait un mat en ${m.valeur}. Avant de jouer, cherche les échecs que ton adversaire pourra donner.`,
     };
   const san = sanFrancais(m.fen, m.acceptes[0]);
-  const suite = m.valeur === 1 ? 'donnait mat' : `menait au mat en ${m.valeur} coups`;
   const methode = /[+#]$/.test(san) ? 'Commence par regarder tous tes échecs.' : 'Il ne commence pas par un échec : cherche aussi les coups qui enferment le roi.';
-  return { ...base, fleche: m.acceptes[0], texte: `Au coup ${numero(m.demiCoup)}, ${san} ${suite}. ${methode}` };
+  return { ...base, fleche: m.acceptes[0], texte: `Au coup ${numero(m.demiCoup)}, ${san} ${menaitAuMat(m)}. ${methode}` };
 }
 
 /** Après une erreur, l'adversaire a pris une pièce et au moins deux points de plus que l’élève dans les deux échanges suivants. */
@@ -110,7 +114,7 @@ export function piecePerdue(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Mom
 }
 
 /** Ce que le meilleur coup manqué faisait de sûr, en clair ; null si rien ne se vérifie. */
-export function idee(m: Moment): { theme: Theme; texte: string } | null {
+export function idee(m: Moment): { theme: Theme; fait: string; texte: string } | null {
   const uci = m.acceptes[0];
   const san = sanFrancais(m.fen, uci);
   const { coup, c } = apres(m.fen, uci);
@@ -119,11 +123,11 @@ export function idee(m: Moment): { theme: Theme; texte: string } | null {
   // D'abord la prise : si le coup gagne une pièce, le reste n'est qu'un détail.
   if (coup.captured && VALEUR[coup.captured] >= 3) {
     const defendue = c.attackers(coup.to, c.turn()).length > 0;
-    if (!defendue) return { theme: 'gain', texte: `${debut} prenait ${NOMS[coup.captured]}, que rien ne défendait. Avant de jouer, regarde toutes les prises possibles.` };
+    if (!defendue) return { theme: 'gain', ...dire(`${debut} prenait ${NOMS[coup.captured]}, que rien ne défendait.`, 'Avant de jouer, regarde toutes les prises possibles.') };
     if (VALEUR[coup.captured] - VALEUR[coup.piece] >= 2)
-      return { theme: 'gain', texte: `${debut} prenait ${NOMS[coup.captured]} avec ${coup.piece === 'p' ? 'un simple pion' : 'une pièce moins forte'}. Avant de jouer, regarde toutes les prises possibles.` };
+      return { theme: 'gain', ...dire(`${debut} prenait ${NOMS[coup.captured]} avec ${coup.piece === 'p' ? 'un simple pion' : 'une pièce moins forte'}.`, 'Avant de jouer, regarde toutes les prises possibles.') };
     if (gainEchange(new Chess(m.fen), coup) >= GAIN_MIN)
-      return { theme: 'gain', texte: `${debut} prenait ${NOMS[coup.captured]} et, toutes les reprises comptées, tu y gagnais. Avant de jouer, compte les pièces qui attaquent et celles qui défendent.` };
+      return { theme: 'gain', ...dire(`${debut} prenait ${NOMS[coup.captured]} et, toutes les reprises comptées, tu y gagnais.`, 'Avant de jouer, compte les pièces qui attaquent et celles qui défendent.') };
     return null;
   }
   // Une pièce que l'adversaire peut prendre sans y perdre : fourchette ou clouage ne suffisent plus à expliquer le coup.
@@ -131,7 +135,7 @@ export function idee(m: Moment): { theme: Theme; texte: string } | null {
   const forte = VALEUR[coup.promotion ?? coup.piece];
   const prenable = c.moves({ verbose: true }).some((x) => x.to === coup.to && !(soutenue && VALEUR[x.piece] - forte >= 2));
   const themes = detecterThemes(m.fen, [uci]);
-  if (themes.includes('promotion')) return { theme: 'promotion', texte: `${debut} transformait ton pion. Un pion si près du but passe avant le reste.` };
+  if (themes.includes('promotion')) return { theme: 'promotion', ...dire(`${debut} transformait ton pion.`, 'Un pion si près du but passe avant le reste.') };
   if (prenable) return null;
   const mobile = c.get(coup.to)!;
   const adverses = pieces(c).filter((x) => x.couleur !== nous);
@@ -140,7 +144,7 @@ export function idee(m: Moment): { theme: Theme; texte: string } | null {
       .filter((x) => c.attackers(x.case, nous).includes(coup.to) && cibleDe(c, mobile.type, x))
       .sort((a, b) => VALEUR[b.type] - VALEUR[a.type]);
     const methode = c.inCheck() ? 'Avant de jouer, regarde d’abord tous tes échecs.' : 'Cherche les coups qui attaquent deux pièces d’un coup.';
-    return { theme: 'fourchette', texte: `${debut} attaquait à la fois ${nommer(cibles[0])} et ${nommer(cibles[1])} : une fourchette. ${methode}` };
+    return { theme: 'fourchette', ...dire(`${debut} attaquait à la fois ${nommer(cibles[0])} et ${nommer(cibles[1])} : une fourchette.`, methode) };
   }
   if (themes.includes('clouage')) {
     const avant = new Set(clouages(new Chess(m.fen), nous).map(([cloue]) => cloue));
@@ -152,23 +156,24 @@ export function idee(m: Moment): { theme: Theme; texte: string } | null {
       const derriere = adverses.find((x) => x !== cloue && sans.attackers(x.case, nous).includes(coup.to) && !c.attackers(x.case, nous).includes(coup.to));
       // Devant une pièce qui ne vaut pas plus que le cloueur, rien ne retient vraiment la pièce clouée.
       if (derriere && VALEUR[derriere.type] > forte)
-        return { theme: 'clouage', texte: `${debut} clouait ${nommer(cloue)} devant ${nommer(derriere)}. Cherche les pièces adverses alignées.` };
+        return { theme: 'clouage', ...dire(`${debut} clouait ${nommer(cloue)} devant ${nommer(derriere)}.`, 'Cherche les pièces adverses alignées.') };
     }
   }
   const condamnees = piecesCondamnees(c, coup.to);
   if (condamnees.length === 1)
-    return { theme: 'gain', texte: `${debut} attaquait ${nommer(condamnees[0])}, et rien ne pouvait plus ${pronom(condamnees[0])} sauver. Cherche les pièces adverses qui n’ont plus de bonne case.` };
+    return { theme: 'gain', ...dire(`${debut} attaquait ${nommer(condamnees[0])}, et rien ne pouvait plus ${pronom(condamnees[0])} sauver.`, 'Cherche les pièces adverses qui n’ont plus de bonne case.') };
   return null;
 }
 
 /** La réplique adverse, si le moment la connaît et qu'elle se joue bien. */
 function lireReplique(m: Moment) {
-  if (m.sorte !== 'perte' || !m.replique) return null;
+  if (m.sorte === 'mat-rate' || !m.replique) return null;
   try {
     const { coup: joue, c: avant } = apres(m.fen, m.joue);
     const { coup, c } = apres(avant.fen(), m.replique);
-    const debut = `Après ${numero(m.demiCoup)}${joue.color === 'w' ? '.' : '…'}${sanFrancais(m.fen, m.joue)}, ton adversaire pouvait`;
-    return { joue, avant, coup, c, debut, san: sanFrancais(avant.fen(), m.replique), montrer: { fen: avant.fen(), fleche: m.replique } };
+    const coupJoue = `${numero(m.demiCoup)}${joue.color === 'w' ? '.' : '…'}${sanFrancais(m.fen, m.joue)}`;
+    const debut = `Après ${coupJoue}, ton adversaire pouvait`;
+    return { coupJoue, joue, avant, coup, c, debut, san: sanFrancais(avant.fen(), m.replique), montrer: { fen: avant.fen(), fleche: m.replique } };
   } catch {
     return null;
   }
@@ -185,7 +190,7 @@ function perteNette(prise: Move, apresPrise: Chess): number {
 
 /** Ce que l'erreur laissait gagner à l'adversaire : une pièce en prise, un sacrifice à perte, une pièce sans issue. */
 export function repliqueGagnante(m: Moment): Conseil | null {
-  const r = lireReplique(m);
+  const r = m.sorte === 'perte' ? lireReplique(m) : null;
   if (!r) return null;
   const base = { regle: 'replique' as const, cible: { theme: 'gain' as const }, ...r.montrer };
   const pris = r.joue.captured;
@@ -193,8 +198,8 @@ export function repliqueGagnante(m: Moment): Conseil | null {
   if (r.coup.captured && VALEUR[r.coup.captured] >= 3 && perdu >= GAIN_MIN && m.valeur >= perdu * COUT_PAR_POINT) {
     const piece = TIENS[r.coup.captured];
     if (pris && r.coup.to === r.joue.to)
-      return { ...base, texte: `Au coup ${numero(m.demiCoup)}, ${sanFrancais(m.fen, m.joue)} donnait ${piece} pour ${UN[pris]}, et la suite ne le compensait pas. Avant de donner une pièce, compte ce que tu récupères.` };
-    return { ...base, texte: `${r.debut} prendre ${piece} ${r.coup.to} par ${r.san}, sans que tu récupères autant. Avant de jouer, regarde ce qu’il pourra prendre.` };
+      return { ...base, ...dire(`Au coup ${numero(m.demiCoup)}, ${sanFrancais(m.fen, m.joue)} donnait ${piece} pour ${UN[pris]}, et la suite ne le compensait pas.`, 'Avant de donner une pièce, compte ce que tu récupères.') };
+    return { ...base, ...dire(`${r.debut} prendre ${piece} ${r.coup.to} par ${r.san}, sans que tu récupères autant.`, 'Avant de jouer, regarde ce qu’il pourra prendre.') };
   }
   // Un pion pris au passage ne cache pas l'essentiel : les pièces que la réplique attaque.
   if (r.coup.captured && VALEUR[r.coup.captured] >= 3) return null;
@@ -203,10 +208,10 @@ export function repliqueGagnante(m: Moment): Conseil | null {
   if (condamnees.length === 1) {
     const [p] = condamnees;
     const accord = pronom(p) === 'la' ? 'attaquée' : 'attaqué';
-    return { ...base, texte: `${r.debut} jouer ${r.san} : ${tienne(p)} était ${accord}, et rien ne pouvait plus ${pronom(p)} sauver. Avant de jouer, demande-toi quelle pièce il pourra attaquer.` };
+    return { ...base, ...dire(`${r.debut} jouer ${r.san} : ${tienne(p)} était ${accord}, et rien ne pouvait plus ${pronom(p)} sauver.`, 'Avant de jouer, demande-toi quelle pièce il pourra attaquer.') };
   }
   if (condamnees.length > 1)
-    return { ...base, cible: { theme: 'fourchette' }, texte: `${r.debut} jouer ${r.san}, qui attaquait à la fois ${tienne(condamnees[0])} et ${tienne(condamnees[1])}. Avant de jouer, cherche les coups qui attaquent deux de tes pièces.` };
+    return { ...base, cible: { theme: 'fourchette' }, ...dire(`${r.debut} jouer ${r.san}, qui attaquait à la fois ${tienne(condamnees[0])} et ${tienne(condamnees[1])}.`, 'Avant de jouer, cherche les coups qui attaquent deux de tes pièces.') };
   return null;
 }
 
@@ -217,7 +222,7 @@ function mauvaiseReprise(m: Moment): Conseil | null {
   const nom = (x: typeof a, y: typeof a) => `${TIENS[x.piece]}${x.piece === y.piece ? ` ${x.from}` : ''}`;
   return {
     regle: 'reprise', cible: { revision: true }, fen: m.fen, fleche: m.acceptes[0],
-    texte: `Au coup ${numero(m.demiCoup)}, mieux valait prendre en ${b.to} avec ${nom(b, a)} qu’avec ${nom(a, b)}. Quand plusieurs pièces peuvent prendre, compare-les avant de choisir.`,
+    ...dire(`Au coup ${numero(m.demiCoup)}, mieux valait prendre en ${b.to} avec ${nom(b, a)} qu’avec ${nom(a, b)}.`, 'Quand plusieurs pièces peuvent prendre, compare-les avant de choisir.'),
   };
 }
 
@@ -237,12 +242,12 @@ function themeOuReplique(moments: Moment[]): Conseil | null {
 
 /** Faute de pièce : un pion laissé en prise, ou un échec que l'erreur permettait. */
 function petitFait(m: Moment): Conseil | null {
-  const r = lireReplique(m);
+  const r = m.sorte === 'perte' ? lireReplique(m) : null;
   if (!r) return null;
   if (r.coup.captured === 'p' && !r.joue.captured && gainEchange(r.avant, r.coup) >= 1)
-    return { regle: 'pion', cible: { theme: 'gain' }, ...r.montrer, texte: `${r.debut} prendre ton pion ${r.coup.to} par ${r.san}, sans y perdre. Avant de jouer, regarde ce qu’il pourra prendre, même un pion.` };
+    return { regle: 'pion', cible: { theme: 'gain' }, ...r.montrer, ...dire(`${r.debut} prendre ton pion ${r.coup.to} par ${r.san}, sans y perdre.`, 'Avant de jouer, regarde ce qu’il pourra prendre, même un pion.') };
   if (r.c.inCheck())
-    return { regle: 'echec', cible: { revision: true }, ...r.montrer, texte: `${r.debut} donner échec par ${r.san}, et c’était sa meilleure réponse. Avant de jouer, cherche les échecs qu’il pourra donner.` };
+    return { regle: 'echec', cible: { revision: true }, ...r.montrer, ...dire(`${r.debut} donner échec par ${r.san}, et c’était sa meilleure réponse.`, 'Avant de jouer, cherche les échecs qu’il pourra donner.') };
   const { to, color, piece } = r.coup;
   const forte = pieces(r.c)
     .filter((x) => x.couleur !== color && VALEUR[x.type] > VALEUR[piece] && r.c.attackers(x.case, color).includes(to))
@@ -250,8 +255,20 @@ function petitFait(m: Moment): Conseil | null {
   // La pièce qui attaque doit tenir : si l'élève pouvait la prendre avec profit, ce n'était pas une menace.
   const tient = !r.c.moves({ verbose: true }).some((x) => x.to === to && gainEchange(r.c, x) > 0);
   if (!r.coup.captured && forte && tient)
-    return { regle: 'attaque', cible: { theme: 'menace' }, ...r.montrer, texte: `${r.debut} jouer ${r.san}, qui attaquait ${TIENS[forte.type]} ${forte.case}, et c’était sa meilleure réponse. Avant de jouer, demande-toi quelle pièce il pourra attaquer.` };
+    return { regle: 'attaque', cible: { theme: 'menace' }, ...r.montrer, ...dire(`${r.debut} jouer ${r.san}, qui attaquait ${TIENS[forte.type]} ${forte.case}, et c’était sa meilleure réponse.`, 'Avant de jouer, demande-toi quelle pièce il pourra attaquer.') };
   return null;
+}
+
+/**
+ * Pourquoi ce moment compte, en une phrase : ce que le meilleur coup faisait, sinon ce que l'erreur permettait,
+ * sinon la meilleure réponse adverse. Seulement ce qui se vérifie ; null si rien n'est sûr.
+ */
+export function expliquer(m: Moment): string | null {
+  const debut = lireReplique(m);
+  if (m.sorte === 'mat-rate') return `${sanFrancais(m.fen, m.acceptes[0])} ${menaitAuMat(m)}.`;
+  if (m.sorte === 'mat-permis') return debut && `${debut.debut} jouer ${debut.san}.`;
+  const fait = mauvaiseReprise(m)?.fait ?? idee(m)?.fait ?? repliqueGagnante(m)?.fait ?? petitFait(m)?.fait;
+  return fait ?? (debut && `Après ${debut.coupJoue}, la meilleure réponse de ton adversaire était ${debut.san}.`);
 }
 
 /** Finale : plus de dame, et 13 points de pièces au plus par camp, sans compter les pions. */

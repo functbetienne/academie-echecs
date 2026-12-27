@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import type { Module } from '../../src/contenu/types';
 import { rejouer } from '../../src/jeu/analyse';
-import { comparerBascule, conseiller, plusCouteux, repliqueGagnante } from '../../src/parties/conseil';
+import { comparerBascule, conseiller, expliquer, plusCouteux, repliqueGagnante } from '../../src/parties/conseil';
 import type { Glissade, Moment } from '../../src/progression/types';
 
 const uci = (san: string) => {
@@ -262,5 +262,33 @@ describe('la bascule', () => {
     expect(comparerBascule(-1, m)).toMatch(/^Ton erreur la plus coûteuse est au coup 6/);
     expect(comparerBascule(undefined, m)).toMatch(/^Ton erreur/);
     expect(comparerBascule(4, [])).toMatch(/aucune erreur nette/);
+  });
+});
+
+describe('expliquer un moment clé', () => {
+  const m = (fen: string, joue: string, meilleur: string, o: Partial<Moment> = {}): Moment => ({ fen, demiCoup: 30, joue, acceptes: [meilleur], sorte: 'perte', valeur: 300, ...o });
+  it('ce que le meilleur coup faisait, sans la leçon de méthode', () => {
+    const t = expliquer(m('2kr1r2/ppp3pp/2nb4/8/3P2n1/1B2B3/PPP3PP/2KR2NR w - - 7 16', 'e3g5', 'b3e6'));
+    expect(t).toMatch(/^Au coup 16, Fe6\+ attaquait à la fois .* : une fourchette\.$/);
+  });
+  it('sinon, ce que l’erreur permettait', () => {
+    const t = expliquer(m('r2q1rk1/pp3ppp/2pp1b2/8/8/2P2B1P/P1P2PP1/R2QR1K1 w - - 1 16', 'f3e2', 'a1b1', { replique: 'f6c3' }));
+    expect(t).toBe('Après 16.Fe2, ton adversaire pouvait jouer Fxc3, qui attaquait à la fois ta tour a1 et ta tour e1.');
+  });
+  it('sinon, la meilleure réponse adverse, seul fait sûr', () => {
+    const t = expliquer(m('1r1q1rk1/4ppbp/p2p2p1/1p1QP1Bn/3P4/5N2/PP3PPP/4RRK1 b - - 0 16', 'e7e6', 'd6e5', { replique: 'g5d8' }));
+    expect(t).toBe('Après 16…e6, la meilleure réponse de ton adversaire était Fxd8.');
+  });
+  it('mat manqué : jusqu’où il menait ; mat permis : le coup qui le commençait', () => {
+    const fen = 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4';
+    expect(expliquer(m(fen, 'g1f3', 'h5f7', { sorte: 'mat-rate', valeur: 1, demiCoup: 6 }))).toBe('Dxf7# donnait mat.');
+    expect(expliquer(m(fen, 'g1f3', 'h5f7', { sorte: 'mat-rate', valeur: 3, demiCoup: 6 }))).toBe('Dxf7# menait au mat en 3 coups.');
+    const permis = m('rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2', 'g2g4', 'd2d4', { sorte: 'mat-permis', valeur: 1, demiCoup: 2, replique: 'd8h4' });
+    expect(expliquer(permis)).toBe('Après 2.g4, ton adversaire pouvait jouer Dh4#.');
+  });
+  it('rien de sûr : silence', () => {
+    const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
+    expect(expliquer(m(fen, 'h2h3', 'f1b5', { demiCoup: 4 }))).toBeNull();
+    expect(expliquer(m(fen, 'h2h3', 'f1b5', { demiCoup: 4, replique: 'a1a8' }))).toBeNull();
   });
 });

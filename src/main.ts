@@ -124,13 +124,13 @@ async function demarrer(identite: Identite | null) {
   };
 
   /** Le travail où mène le conseil d'une vraie partie ; null s'il n'est pas encore ouvert. */
-  const travailDuConseil = (cible: Cible) => {
+  const travailDuConseil = (cible: Cible, depuis = 'carnet') => {
     if (!cible) return null;
     if ('revision' in cible)
       return exercicesARevoir(catalogue, progression, new Date()).length ? { libelle: 'Ouvrir ma Révision →', ouvrir: () => aller({ vue: 'revision' }) } : null;
     if ('theme' in cible)
       return serieRetravail(catalogue, progression, cible, new Date()).length
-        ? { libelle: libelleTheme(cible.theme), ouvrir: () => aller({ vue: 'retravail', cible }) }
+        ? { libelle: libelleTheme(cible.theme), ouvrir: () => aller({ vue: 'retravail', cible, partie: depuis }) }
         : null;
     const lecon = cible.modules.map(leconDuPlan).find((l) => l !== null);
     return lecon ? { libelle: `Relire : ${lecon.titre.replace(/'/g, '’')} →`, ouvrir: () => aller(analyserRoute(lecon.hash)) } : null;
@@ -246,7 +246,9 @@ async function demarrer(identite: Identite | null) {
     }
 
     if (route.vue === 'retravail') {
-      const cible = route.cible;
+      const { cible, partie } = route;
+      const origine: Route = !partie ? { vue: 'bilan' } : partie === 'carnet' ? { vue: 'parties' } : { vue: 'parties', partie };
+      const nomOrigine = !partie ? 'Bilan' : partie === 'carnet' ? 'Mon carnet' : 'Ma partie';
       const blocs = serieRetravail(catalogue, progression, cible, new Date());
       const titre =
         'module' in cible
@@ -254,17 +256,17 @@ async function demarrer(identite: Identite | null) {
           : `S’entraîner : ${NOMS_THEMES[cible.theme].toLowerCase()}`;
       if (!blocs.length) {
         message = 'Aucun exercice disponible pour cet entraînement.';
-        return rediriger({ vue: 'bilan' });
+        return rediriger(origine);
       }
       document.title = titre;
       nettoyer = afficherSequence(racine, {
         titre,
-        filAriane: 'Bilan',
+        filAriane: partie ? 'Mes vraies parties' : 'Bilan',
         blocs,
         mode: 'revision',
         surTermine: () => {},
-        surQuitter: () => aller({ vue: 'bilan' }),
-        retour: 'Bilan',
+        surQuitter: () => aller(origine),
+        retour: nomOrigine,
         surSuivante: () => afficher(),
         surExercice,
         surSignaler: retours.ouvrir,

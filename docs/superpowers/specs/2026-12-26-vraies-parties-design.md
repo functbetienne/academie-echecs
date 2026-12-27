@@ -40,7 +40,7 @@ Maquettes cliquables : `.superpowers/maquettes/vraies-parties/` (dossier non ver
 1. **Le carnet.** L'invitation, « Rapporter une partie », les habitudes, et la liste des parties, chacune avec un petit échiquier de son moment le plus coûteux : date, couleur, résultat, moments à revoir, « Revoir ». « Retirer cette partie » (avec confirmation) est sur l'écran du retour. « Voir les parties » surligne celles qui prouvent une habitude.
 2. **Rapporter.** Deux entrées : « Coller le texte » ou « Rejouer les coups ». Ensuite, l'élève confirme sa couleur, le résultat et la date, préremplis si le texte les donne. Les noms du texte s'affichent pour l'aider à choisir sa couleur, puis sont oubliés.
 3. **La question.** « Où penses-tu que la partie a basculé ? » Il clique sur un coup, ou passe. Stockfish analyse pendant ce temps.
-4. **Les moments clés.** L'écran actuel : trois au plus, à retrouver soi-même.
+4. **Les moments clés.** L'écran actuel : trois au plus, à retrouver soi-même. Après la réponse, une phrase dit pourquoi : ce que le meilleur coup faisait, sinon ce que l'erreur permettait, sinon la meilleure réponse adverse. Rien si aucun fait n'est sûr. Valable aussi dans « Jouer ».
 5. **Le retour.** Sa réponse comparée au moment le plus coûteux, le conseil, le lien vers la leçon ou les exercices, la partie entière cliquable.
 
 ## Les règles
@@ -73,6 +73,8 @@ Comparée au moment le plus coûteux, à un coup près : « C'est bien là » ou
 5. **Ouverture** : au moins trois coups d'une ligne enseignée ont été suivis, l'élève en sort le premier, et un moment clé tombe dans les dix premiers coups → leçon de cette ouverture.
 6. **Petit fait**, au moment le plus coûteux, si le meilleur coup n'était ni un échec ni une prise : la réplique prenait un pion sans y perdre, donnait échec, ou attaquait une pièce plus forte.
 7. **Sinon**, avec des moments : en finale (plus de dame, 13 points de pièces au plus par camp), exercices de finales ; ailleurs, « les échecs et les prises » si le meilleur coup en était un, sinon « ce que ton adversaire menace », et la Révision. Sans moment : « Aucune erreur nette », sans félicitation inventée.
+
+**Les exercices du conseil.** Série par thème : les exercices déjà faits, les modules ouverts du niveau de l'élève et les niveaux d'en dessous, les plus proches d'abord. S'il y en a moins de trois : le reste de son niveau, même verrouillé, puis les niveaux suivants un par un. En sortant, l'élève revient à sa partie, ou au carnet s'il venait d'une habitude.
 
 **Perte annoncée.** Une réplique ne « prend une pièce » que si l'élève ne récupère rien ailleurs, et si le moment a coûté au moins un demi-pion par point annoncé. Une réplique qui prend un pion et attaque deux pièces est dite pour ce qu'elle est : une double attaque.
 

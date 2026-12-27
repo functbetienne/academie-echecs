@@ -50,14 +50,14 @@ Maquettes cliquables : `.superpowers/maquettes/vraies-parties/` (dossier non ver
 - Liens neutres vers Chess.com et Lichess, dans un nouvel onglet. Aucun partenariat, aucune obligation.
 
 ### Lire une partie
-- Format PGN, avec ou sans en-têtes, commentaires, pendule et variantes (ignorés). Notation anglaise ou française (R, D, T, F, C).
+- Format PGN, avec ou sans en-têtes, commentaires et variantes (ignorés), pendule (gardée si aucun temps ne manque). Notation anglaise ou française (R, D, T, F, C).
 - Refus clairs : plusieurs parties à la fois, variante ou position de départ différente (à vérifier dans les en-têtes : la bibliothèque accepte le Chess960 sans prévenir), coup illégal (« Je ne comprends pas le coup 14 : … »), moins de cinq coups de l'élève.
 - La même partie rapportée deux fois n'est gardée qu'une fois ; la page ouvre l'existante.
 - « Rejouer les coups » : l'élève joue les deux camps, peut annuler un coup, et retrouve son brouillon dans ce navigateur s'il quitte la page.
 - Résultat : celui de l'échiquier s'il est certain (mat, pat), sinon celui du texte, sinon l'élève le donne.
 
 ### L'analyse
-Règles de « Jouer » inchangées : profondeur 14, perte d'au moins 1,5 pion, mats courts, trois moments au plus, chacun confirmé. Dix secondes au plus par position (une position essayée en demandait 67), aussi dans « Jouer ». Les textes ne disent plus « Stockfish a gagné » mais « ton adversaire ».
+Règles de « Jouer » inchangées : profondeur 14, perte d'au moins 1,5 pion, mats courts, trois moments au plus, chacun confirmé. Dix secondes au plus par position (une position essayée en demandait 67), aussi dans « Jouer ». Pour confirmer un moment, les cinq meilleurs coups sont comparés, puis dix, puis vingt tant qu'ils sont tous bons ; le coup joué est évalué à part s'il n'en fait pas partie. Les textes ne disent plus « Stockfish a gagné » mais « ton adversaire ».
 
 ### La bascule
 Comparée au moment le plus coûteux, à un coup près : « C'est bien là » ou « Le plus coûteux était plutôt au coup 17 ». Sans moment clé : « Je ne vois aucune erreur nette de ta part. » Elle n'entre pas en Révision.
@@ -97,6 +97,7 @@ Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne 
 ### Le pseudo (troisième étape, branche `pseudo`)
 - L'élève tape son pseudo Chess.com ou Lichess et choisit parmi ses 20 dernières parties standard terminées. Aucun mot de passe.
 - C'est la première des trois entrées. La couleur, le résultat et la date sont connus : la partie choisie s'ouvre aussitôt, sans page de vérification.
+- Jusqu'à cinq parties se cochent d'un coup : elles entrent dans le carnet, où Stockfish les prépare une à une. Quitter le carnet le met en pause. Une partie prête ne montre ni sa position clé ni ses moments tant que l'élève n'a pas cherché la bascule, et ne compte pas encore dans ses habitudes.
 - Chess.com range les parties par mois : on remonte six mois joués au plus. Survoler une partie montre sa position finale.
 - Vérifié le 2026-12-26 et le 2026-12-27 : les deux services répondent sans compte et autorisent la lecture depuis une autre page web.
 - Le navigateur contacte le site directement, seulement au clic. Le pseudo reste dans ce navigateur.
@@ -105,8 +106,8 @@ Le conseil dit un fait (« au coup 17… »), jamais une cause supposée. Il ne 
 
 ## Ce qui est gardé
 
-- Nouveau champ facultatif `vraiesParties` : identifiant tiré des coups et de la couleur, date, couleur, coups, résultat, réponse à la bascule, moments, glissade (facultative : début, fin, évaluations et coup le plus coûteux). Ni noms, ni pseudo, ni texte d'origine. Les parties contre Stockfish ne changent pas.
-- 50 parties au plus, les plus récentes. Environ 1,5 Ko chacune.
+- Nouveau champ facultatif `vraiesParties` : identifiant tiré des coups et de la couleur, date, couleur, coups, résultat, réponse à la bascule, moments, glissade (facultative : début, fin, évaluations et coup le plus coûteux), évaluation après chaque coup, cadence du site et temps restant à la pendule de l'élève (facultatifs, pour le futur portrait de style). Ni noms, ni pseudo, ni texte d'origine. Les parties contre Stockfish ne changent pas.
+- 50 parties au plus, les plus récentes. Environ 2 Ko chacune.
 - Une partie retirée laisse une marque sans ses coups, pour qu'une autre copie de la progression ne la fasse pas revenir. La rapporter de nouveau l'annule. Ses erreurs quittent aussi la Révision, sauf si la même position vient d'une autre partie. Cette règle s'applique aussi à la fusion : sinon, l'autre copie ramènerait les erreurs.
 - Révision : 60 erreurs au lieu de 30, communes aux deux sortes de parties.
 - Mêmes règles de fusion et de nettoyage dans `parties.ts` et `serveur.py`. Les anciennes progressions s'ouvrent sans changement.

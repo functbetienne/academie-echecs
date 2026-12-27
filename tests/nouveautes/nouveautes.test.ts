@@ -19,7 +19,7 @@ describe('nonVues', () => {
   it('avoir lu une annonce retirée, c’est avoir lu celle qui la remplace', () => {
     const l = [n('d', '2026-12-28'), { ...n('b', '2026-12-27'), remplace: ['c'] }, n('a', '2026-12-20')];
     expect(ids(nonVues(l, 'c', undefined))).toEqual(['d']);
-    for (const lu of ['glissade', 'moments-expliques', 'pseudo']) expect(nonVues(NOUVEAUTES, lu, undefined)).toEqual([]);
+    for (const lu of ['glissade', 'moments-expliques', 'pseudo']) expect(ids(nonVues(NOUVEAUTES, lu, undefined))).toEqual(['clavier']);
   });
   it('une dernière lecture qui n’est plus dans la liste ne compte pas', () => expect(ids(nonVues(liste, 'zz', '2026-12-22'))).toEqual(['c', 'b']));
 });

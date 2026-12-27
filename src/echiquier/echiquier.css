@@ -141,3 +141,35 @@
 .echiquier coords coord {
   text-transform: lowercase; /* la notation s'écrit en minuscules : e4, pas E4 */
 }
+
+.echiquier-saisie {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  margin: 10px 0 0;
+}
+
+.echiquier-saisie-cachee {
+  visibility: hidden;
+}
+
+.echiquier-saisie input {
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+}
+
+.echiquier-refus {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--erreur);
+  font-size: 0.9rem;
+}
+
+.echiquier-refus:empty {
+  display: none;
+}

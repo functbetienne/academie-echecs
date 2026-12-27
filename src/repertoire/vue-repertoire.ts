@@ -65,7 +65,7 @@ export function afficherRepertoire(
   plateau.appendChild(collant);
   corps.append(texte, plateau);
   racine.append(entete, corps);
-  const echiquier = creerEchiquier(zoneEchiquier);
+  const echiquier = creerEchiquier(zoneEchiquier, { clavier: true });
   texte.append(el('h1', '', 'Mon répertoire'), el('p', 'lecon-sous-titre', 'Tes ouvertures, jouées de mémoire'));
   const zone = el('div');
   // Annonces pour les lecteurs d'écran (nombre d'ouvertures filtrées, ligne de la série), créée une seule fois.

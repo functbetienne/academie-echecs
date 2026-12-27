@@ -25,6 +25,17 @@ describe('lireSaisie', () => {
     expect(san(undefined, 'Pion e4')).toBe('e4');
   });
 
+  it('promotion : la dame par défaut, sauf si l’on exige la pièce', () => {
+    const fen = '8/2q1P3/5k2/8/7P/7K/8/8 w - - 0 1';
+    expect(san(fen, 'e8')).toBe('e8=Q');
+    const stricte = (t: string) => lireSaisie(new Chess(fen), t, { pieceExigee: true });
+    expect(stricte('e8')).toEqual({ ok: false, raison: 'Quelle pièce veux-tu ? Écris e8=D, e8=T, e8=F ou e8=C.' });
+    expect(stricte('e7e8')).toMatchObject({ ok: false });
+    expect(stricte('e8=C')).toMatchObject({ ok: true, coup: { promotion: 'n' } });
+    expect(stricte('e8D+')).toMatchObject({ ok: true, coup: { promotion: 'q' } });
+    expect(stricte('Rg4')).toMatchObject({ ok: true });
+  });
+
   it('roques', () => {
     const fen = 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1';
     expect(san(fen, 'O-O')).toBe('O-O');

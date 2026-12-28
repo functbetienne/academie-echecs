@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import type { Module } from '../../src/contenu/types';
 import { rejouer } from '../../src/jeu/analyse';
-import { comparerBascule, conseiller, expliquer, plusCouteux, repliqueGagnante } from '../../src/parties/conseil';
+import { bilanBascule, comparerBascule, conseiller, expliquer, plusCouteux, relier, repliqueGagnante, tournants, type Tournant } from '../../src/parties/conseil';
 import type { Glissade, Moment } from '../../src/progression/types';
 
 const uci = (san: string) => {
@@ -262,6 +262,108 @@ describe('la bascule', () => {
     expect(comparerBascule(-1, m)).toMatch(/^Ton erreur la plus coûteuse est au coup 6/);
     expect(comparerBascule(undefined, m)).toMatch(/^Ton erreur/);
     expect(comparerBascule(4, [])).toMatch(/aucune erreur nette/);
+  });
+});
+
+describe('pièce perdue : le coup qui l’a vraiment coûtée', () => {
+  // 3.a3 est une erreur, mais c'est 4.h3 qui laisse le fou en prise.
+  const coups = uci('e4 e5 Bc4 a6 a3 b5 h3 bxc4 Nf3 Nf6');
+  const m = [moment(coups, 4, 'g1f3', { valeur: 400 }), moment(coups, 6, 'c4b3', { valeur: 320 })];
+  const lire = (moments: Moment[], evaluations?: number[]) => conseiller({ coups, camp: 'w', moments, evaluations }, []);
+
+  it('la réplique adverse avait tout remis à égalité : l’erreur est plus loin', () => {
+    const c = lire(m, [30, 20, 30, 30, -370, 20, -300, -310, -310, -300]);
+    expect(c).toMatchObject({ regle: 'piece', demiCoup: 6 });
+    expect(c.texte).toMatch(/^Après 4\.h3, ton adversaire a pris ton fou en c4/);
+  });
+  it('la position était restée perdue : la première erreur est la bonne', () => {
+    expect(lire(m, [30, 20, 30, 30, -370, -360, -380, -380, -380, -380]).texte).toMatch(/^Après 3\.a3/);
+  });
+  it('une nouvelle erreur, juste avant la prise, efface la première', () => {
+    expect(lire(m, [30, 20, 30, 30, -250, -240, -560, -560, -560, -560]).texte).toMatch(/^Après 4\.h3/);
+  });
+  it('sans évaluations : la première erreur ne compte que si l’adversaire a joué la meilleure réplique', () => {
+    expect(lire([{ ...m[0], replique: 'd7d5' }, m[1]]).texte).toMatch(/^Après 4\.h3/);
+    expect(lire([{ ...m[0], replique: 'b7b5' }, m[1]]).texte).toMatch(/^Après 3\.a3/);
+  });
+  it('aucune erreur ne l’explique : la règle se tait', () => {
+    expect(lire([m[0]], [30, 20, 30, 30, -370, 20, -40, -310, -310, -300]).regle).not.toBe('piece');
+  });
+});
+
+describe('les tournants de la partie', () => {
+  const t = (evaluations: number[] | undefined, issue: 'victoire' | 'defaite' | 'nulle' = 'defaite') => tournants({ evaluations, issue });
+  it('sans évaluations, ou sans avantage net : aucun', () => {
+    expect(t(undefined)).toEqual([]);
+    expect(t([20, 40, -100, -250, -120, 10])).toEqual([]);
+  });
+  it('l’avantage change de camp et y reste', () => {
+    expect(t([20, 30, 10, 20, -400, -420, -410])).toEqual([{ de: 4, a: 4, pour: 'lui' }]);
+  });
+  it('une erreur que l’adversaire n’a pas punie n’est pas un tournant', () => {
+    expect(t([20, 30, -400, 10, 0, 20])).toEqual([]);
+  });
+  it('… sauf si la suivante est punie aussitôt : les deux font le même tournant', () => {
+    expect(t([20, 30, -400, 10, -410, -420, -430])).toEqual([{ de: 2, a: 4, pour: 'lui' }]);
+  });
+  it('une baisse progressive : du dernier équilibre à l’avantage net', () => {
+    expect(t([20, 10, -80, -90, -180, -190, -320, -330])).toEqual([{ de: 2, a: 6, pour: 'lui' }]);
+  });
+  it('un avantage repris par l’élève', () => {
+    expect(t([20, -400, -410, -390, 350, 360, 900], 'victoire')).toEqual([
+      { de: 1, a: 1, pour: 'lui' },
+      { de: 4, a: 4, pour: 'toi' },
+    ]);
+  });
+  it('un avantage net rendu : retour à l’égalité, seulement si la partie n’est pas gagnée', () => {
+    expect(t([20, 400, 420, 30, 20, 0], 'nulle')).toEqual([{ de: 1, a: 1, pour: 'toi' }, { de: 3, a: 3, pour: 'personne' }]);
+    expect(t([20, 400, 420, 30, 20, 0], 'victoire')).toEqual([{ de: 1, a: 1, pour: 'toi' }]);
+    expect(t([20, 400, 420, 280, 260, 250], 'nulle')).toEqual([{ de: 1, a: 1, pour: 'toi' }]);
+  });
+  it('le dernier coup de la partie peut être le tournant', () => {
+    expect(t([20, 30, -9999])).toEqual([{ de: 2, a: 2, pour: 'lui' }]);
+  });
+});
+
+describe('la bascule, avec les évaluations', () => {
+  const cher = [moment(CALME, 10, 'a2a4', { valeur: 900 })];
+  const deux = [{ de: 2, a: 4, pour: 'lui' as const }, { de: 9, a: 9, pour: 'toi' as const }];
+  const dire = (bascule: number | undefined, l: Tournant[] = deux) => comparerBascule(bascule, cher, undefined, l);
+  it('l’élève avait vu juste, même si une autre erreur coûte plus cher', () => {
+    expect(dire(3)).toBe('Tu pensais au coup 2 : c’est bien là, entre les coups 2 et 3, que la partie a basculé en faveur de ton adversaire.');
+    expect(dire(8)).toBe('Tu pensais au coup 5 : c’est bien là que la partie a basculé en ta faveur.');
+  });
+  it('il pensait à un autre coup', () => {
+    expect(dire(20)).toBe('Tu pensais au coup 11. La partie a plutôt basculé entre les coups 2 et 3 en faveur de ton adversaire, puis au coup 5 en ta faveur.');
+  });
+  it('il n’a pas répondu', () => {
+    expect(dire(-1, [{ de: 6, a: 6, pour: 'personne' as const }])).toBe('La partie a basculé au coup 4 : l’avantage a disparu.');
+  });
+  it('plus de deux tournants : seulement le dernier', () => {
+    const trois = [...deux, { de: 40, a: 40, pour: 'lui' as const }];
+    expect(dire(-1, trois)).toBe('La partie a basculé 3 fois, la dernière au coup 21 en faveur de ton adversaire.');
+    expect(dire(30, trois)).toBe('Tu pensais au coup 16. La partie a basculé 3 fois, la dernière au coup 21 en faveur de ton adversaire.');
+  });
+});
+
+describe('un seul message', () => {
+  const coups = uci('e4 e5 Nf3 Nc6 Nxe5 Nxe5 d4 Nc6');
+  it('le conseil part d’abord du tournant, pas de l’erreur la plus chère', () => {
+    const m = [moment(CALME, 4, 'd2d4', { valeur: 350 }), moment(CALME, 10, 'a2a4', { valeur: 900, rang: 900 })];
+    const evaluations = [20, 20, 20, 20, -350, -350, -340, -340, -340, -340, -900, -340];
+    expect(conseiller({ coups: CALME, camp: 'w', moments: m, evaluations, issue: 'defaite' }, []).demiCoup).toBe(4);
+    expect(conseiller({ coups: CALME, camp: 'w', moments: m }, []).demiCoup).toBe(10);
+  });
+  it('même coup : rien à relier', () => {
+    const m = [moment(coups, 4, 'f1b5')];
+    expect(relier(conseil(coups, m), bilanBascule(-1, m))).toBe('');
+  });
+  it('un autre coup : la phrase le dit', () => {
+    const m = [moment(coups, 4, 'f1b5'), moment(coups, 6, 'd2d3', { valeur: 700, rang: 700 })];
+    expect(relier(conseil(coups, m), bilanBascule(-1, m))).toBe('Ton conseil, lui, revient sur un autre moment, le coup 3.');
+  });
+  it('un conseil qui ne vise aucun coup : rien à relier', () => {
+    expect(relier(conseil(CALME, []), bilanBascule(-1, []))).toBe('');
   });
 });
 

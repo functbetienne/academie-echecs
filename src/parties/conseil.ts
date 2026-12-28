@@ -21,6 +21,21 @@ export interface Conseil {
   /** Position montrée à côté du conseil, et le coup dont il parle. */
   fen?: string;
   fleche?: string;
+  /** Le demi-coup dont il part ; absent s'il n'en vise aucun. */
+  demiCoup?: number;
+}
+
+/** Moment où l'avantage net a changé de camp, du premier au dernier demi-coup du changement. */
+export interface Tournant {
+  de: number;
+  a: number;
+  pour: 'toi' | 'lui' | 'personne';
+}
+
+/** La phrase sur la bascule, et les passages de la partie qu'elle cite. */
+export interface Bilan {
+  texte: string;
+  cites: Pick<Tournant, 'de' | 'a'>[];
 }
 
 /** Un mat permis ne compte d'abord que si la partie n'était pas déjà perdue : il coûte alors sept pions ou plus. */
@@ -45,17 +60,87 @@ const apres = (fen: string, uci: string) => {
 
 export const plusCouteux = (moments: Moment[]): Moment | undefined => parCout(moments)[0];
 
-/** La réponse de l'élève à « Où la partie a-t-elle basculé ? », face au moment le plus coûteux. */
-export function comparerBascule(bascule: number | undefined, moments: Moment[], glissade?: Glissade): string {
-  if (!moments.length && glissade) return comparerPeriode(bascule, glissade);
+/** Avantage net : trois pions ; en dessous d'un pion et demi, il a disparu ; en dessous d'un demi-pion, il n'a pas commencé. */
+const NET = 300;
+const PERDU = 150;
+const EQUILIBRE = 50;
+
+/**
+ * Où la partie a vraiment basculé, d'après les évaluations gardées. Un avantage net ne compte que s'il tient encore
+ * après la réplique : une erreur que l'adversaire n'a pas punie n'a rien changé.
+ */
+export function tournants(p: Pick<VraiePartie, 'evaluations' | 'issue'>): Tournant[] {
+  const v = p.evaluations ?? [];
+  const net = (k: number, s: number) => s * v[k] >= NET;
+  const r: Tournant[] = [];
+  let camp = 0;
+  v.forEach((x, k) => {
+    const s = Math.sign(x);
+    if (s === camp || !net(k, s) || (k + 1 < v.length && !net(k + 1, s))) return;
+    let de = k;
+    // Depuis le dernier équilibre. Une erreur du même camp au coup d'avant, restée impunie, fait partie du même tournant.
+    for (let fin = k; fin >= 0 && net(fin, s); fin = de - 2) {
+      de = fin;
+      while (de > 0 && s * v[de - 1] >= EQUILIBRE) de--;
+    }
+    r.push({ de, a: k, pour: s > 0 ? 'toi' : 'lui' });
+    camp = s;
+  });
+  if (camp && p.issue !== (camp > 0 ? 'victoire' : 'defaite')) {
+    const de = v.map((_, k) => net(k, camp)).lastIndexOf(true) + 1;
+    const a = v.map((x) => camp * x >= PERDU).lastIndexOf(true) + 1;
+    if (a < v.length) r.push({ de, a, pour: 'personne' });
+  }
+  return r;
+}
+
+const lieu = (t: Pick<Tournant, 'de' | 'a'>) =>
+  numero(t.de) === numero(t.a) ? `au coup ${numero(t.a)}` : `entre les coups ${numero(t.de)} et ${numero(t.a)}`;
+const FAVEUR = { toi: ' en ta faveur', lui: ' en faveur de ton adversaire', personne: ' : l’avantage a disparu' };
+
+function direTournants(bascule: number | undefined, l: Tournant[]): Bilan {
+  const dit = bascule === undefined || bascule < 0 ? null : numero(bascule);
+  const pres = (marge: number) => l.find((t) => dit !== null && dit >= numero(t.de) - marge && dit <= numero(t.a) + marge);
+  const juste = pres(0) ?? pres(1);
+  if (juste) {
+    const precision = dit === numero(juste.de) && dit === numero(juste.a) ? '' : `, ${lieu(juste)},`;
+    const quoi = juste.pour === 'personne' ? 'l’avantage a disparu' : `la partie a basculé${FAVEUR[juste.pour]}`;
+    return { texte: `Tu pensais au coup ${dit} : c’est bien là${precision} que ${quoi}.`, cites: [juste] };
+  }
+  const debut = dit === null ? 'La partie a' : `Tu pensais au coup ${dit}. La partie a`;
+  const dernier = l.at(-1)!;
+  if (l.length > 2) return { texte: `${debut} basculé ${l.length} fois, la dernière ${lieu(dernier)}${FAVEUR[dernier.pour]}.`, cites: [dernier] };
+  return { texte: `${debut} ${dit === null ? '' : 'plutôt '}basculé ${l.map((t) => lieu(t) + FAVEUR[t.pour]).join(', puis ')}.`, cites: l };
+}
+
+/** La réponse de l'élève à « Où la partie a-t-elle basculé ? », face aux tournants, ou au moment le plus coûteux s'il n'y en a pas. */
+export function bilanBascule(bascule: number | undefined, moments: Moment[], glissade?: Glissade, l: Tournant[] = []): Bilan {
+  if (!moments.length && glissade) return { texte: comparerPeriode(bascule, glissade), cites: [glissade] };
   const m = plusCouteux(moments);
-  if (!m) return 'Je ne vois aucune erreur nette de ta part.';
+  if (!m) return { texte: 'Je ne vois aucune erreur nette de ta part.', cites: [] };
+  if (l.length) return direTournants(bascule, l);
+  const cites = [{ de: m.demiCoup, a: m.demiCoup }];
   const vrai = numero(m.demiCoup);
-  if (bascule === undefined || bascule < 0) return `Ton erreur la plus coûteuse est au coup ${vrai}.`;
+  if (bascule === undefined || bascule < 0) return { texte: `Ton erreur la plus coûteuse est au coup ${vrai}.`, cites };
   const dit = numero(bascule);
-  return Math.abs(dit - vrai) <= 1
-    ? `Tu pensais au coup ${dit} : c’est bien là${dit === vrai ? '' : `, au coup ${vrai},`} que ton erreur la plus coûteuse est arrivée.`
-    : `Tu pensais au coup ${dit}. Ton erreur la plus coûteuse est plutôt au coup ${vrai}.`;
+  return {
+    texte:
+      Math.abs(dit - vrai) <= 1
+        ? `Tu pensais au coup ${dit} : c’est bien là${dit === vrai ? '' : `, au coup ${vrai},`} que ton erreur la plus coûteuse est arrivée.`
+        : `Tu pensais au coup ${dit}. Ton erreur la plus coûteuse est plutôt au coup ${vrai}.`,
+    cites,
+  };
+}
+
+export const comparerBascule = (...a: Parameters<typeof bilanBascule>): string => bilanBascule(...a).texte;
+
+/** Quand le conseil part d'un autre coup que ceux du bilan, une phrase le dit ; sinon rien. */
+export function relier(c: Conseil, b: Bilan): string {
+  const { demiCoup } = c;
+  if (demiCoup === undefined || !b.cites.length) return '';
+  const n = numero(demiCoup);
+  if (b.cites.some((t) => n >= numero(t.de) && n <= numero(t.a))) return '';
+  return `Ton conseil, lui, revient sur un autre moment, le coup ${n}.`;
 }
 
 const periode = (g: Glissade) => `du coup ${numero(g.de)} au coup ${numero(g.a)}`;
@@ -76,7 +161,7 @@ const menaitAuMat = (m: Moment) => (m.valeur === 1 ? 'donnait mat' : `menait au 
 function mat(moments: Moment[]): Conseil | null {
   const m = matCourt(moments);
   if (!m) return null;
-  const base = { regle: 'mat' as const, cible: { theme: 'mat' as const }, fen: m.fen };
+  const base = { regle: 'mat' as const, demiCoup: m.demiCoup, cible: { theme: 'mat' as const }, fen: m.fen };
   if (m.sorte === 'mat-permis')
     return {
       ...base,
@@ -88,8 +173,21 @@ function mat(moments: Moment[]): Conseil | null {
   return { ...base, fleche: m.acceptes[0], texte: `Au coup ${numero(m.demiCoup)}, ${san} ${menaitAuMat(m)}. ${methode}` };
 }
 
+/**
+ * Rien ne prouve que cette erreur a coûté la pièce prise au demi-coup `prise` : la réplique adverse avait rendu
+ * l'essentiel, ou un coup suivant de l'élève a tout perdu.
+ */
+function causeDouteuse(p: Pick<VraiePartie, 'coups' | 'evaluations'>, m: Moment, prise: number): boolean {
+  const d = m.demiCoup;
+  const borne = (k: number) => Math.max(-1000, Math.min(1000, p.evaluations?.[k] ?? NaN));
+  // Une évaluation manquante ne prouve rien : on s'en tient alors à la réplique.
+  if (Number.isNaN(borne(d) + borne(d + 1))) return prise > d + 1 && !!m.replique && p.coups.split(' ')[d + 1] !== m.replique;
+  if (borne(d + 1) - borne(d) > m.valeur / 2) return true;
+  return prise > d + 1 && borne(d + 1) - borne(d + 2) >= PERDU;
+}
+
 /** Après une erreur, l'adversaire a pris une pièce et au moins deux points de plus que l’élève dans les deux échanges suivants. */
-export function piecePerdue(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[]): Conseil | null {
+export function piecePerdue(p: Pick<VraiePartie, 'coups' | 'camp' | 'evaluations'>, moments: Moment[]): Conseil | null {
   const h = rejouer(p).history({ verbose: true });
   const solde = (de: number, a: number) =>
     h.slice(Math.max(0, de), a).reduce((s, c) => s + (c.captured ? VALEUR[c.captured] * (c.color === p.camp ? -1 : 1) : 0), 0);
@@ -100,10 +198,11 @@ export function piecePerdue(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Mom
     if (m.valeur < solde(d, d + 5) * COUT_PAR_POINT) continue;
     const prises = h.slice(d + 1, d + 5).filter((c) => c.color !== p.camp && c.captured && VALEUR[c.captured] >= 3);
     const prise = prises.sort((a, b) => VALEUR[b.captured!] - VALEUR[a.captured!])[0];
-    if (!prise) continue;
+    if (!prise || causeDouteuse(p, m, h.indexOf(prise))) continue;
     const points = p.camp === 'w' ? '.' : '…';
     return {
       regle: 'piece',
+      demiCoup: d,
       cible: { theme: 'gain' },
       fen: prise.before,
       fleche: prise.from + prise.to,
@@ -192,7 +291,7 @@ function perteNette(prise: Move, apresPrise: Chess): number {
 export function repliqueGagnante(m: Moment): Conseil | null {
   const r = m.sorte === 'perte' ? lireReplique(m) : null;
   if (!r) return null;
-  const base = { regle: 'replique' as const, cible: { theme: 'gain' as const }, ...r.montrer };
+  const base = { regle: 'replique' as const, demiCoup: m.demiCoup, cible: { theme: 'gain' as const }, ...r.montrer };
   const pris = r.joue.captured;
   const perdu = r.coup.captured ? perteNette(r.coup, r.c) - (pris ? VALEUR[pris] : 0) : 0;
   if (r.coup.captured && VALEUR[r.coup.captured] >= 3 && perdu >= GAIN_MIN && m.valeur >= perdu * COUT_PAR_POINT) {
@@ -221,7 +320,7 @@ function mauvaiseReprise(m: Moment): Conseil | null {
   if (!a.captured || a.to !== b.to || a.from === b.from) return null;
   const nom = (x: typeof a, y: typeof a) => `${TIENS[x.piece]}${x.piece === y.piece ? ` ${x.from}` : ''}`;
   return {
-    regle: 'reprise', cible: { revision: true }, fen: m.fen, fleche: m.acceptes[0],
+    regle: 'reprise', demiCoup: m.demiCoup, cible: { revision: true }, fen: m.fen, fleche: m.acceptes[0],
     ...dire(`Au coup ${numero(m.demiCoup)}, mieux valait prendre en ${b.to} avec ${nom(b, a)} qu’avec ${nom(a, b)}.`, 'Quand plusieurs pièces peuvent prendre, compare-les avant de choisir.'),
   };
 }
@@ -233,7 +332,7 @@ function themeOuReplique(moments: Moment[]): Conseil | null {
     const reprise = mauvaiseReprise(m);
     if (reprise) return reprise;
     const i = idee(m);
-    if (i) return { regle: 'theme', cible: { theme: i.theme }, texte: i.texte, fen: m.fen, fleche: m.acceptes[0] };
+    if (i) return { regle: 'theme', demiCoup: m.demiCoup, cible: { theme: i.theme }, texte: i.texte, fen: m.fen, fleche: m.acceptes[0] };
     const r = repliqueGagnante(m);
     if (r) return r;
   }
@@ -245,9 +344,9 @@ function petitFait(m: Moment): Conseil | null {
   const r = m.sorte === 'perte' ? lireReplique(m) : null;
   if (!r) return null;
   if (r.coup.captured === 'p' && !r.joue.captured && gainEchange(r.avant, r.coup) >= 1)
-    return { regle: 'pion', cible: { theme: 'gain' }, ...r.montrer, ...dire(`${r.debut} prendre ton pion ${r.coup.to} par ${r.san}, sans y perdre.`, 'Avant de jouer, regarde ce qu’il pourra prendre, même un pion.') };
+    return { regle: 'pion', demiCoup: m.demiCoup, cible: { theme: 'gain' }, ...r.montrer, ...dire(`${r.debut} prendre ton pion ${r.coup.to} par ${r.san}, sans y perdre.`, 'Avant de jouer, regarde ce qu’il pourra prendre, même un pion.') };
   if (r.c.inCheck())
-    return { regle: 'echec', cible: { revision: true }, ...r.montrer, ...dire(`${r.debut} donner échec par ${r.san}, et c’était sa meilleure réponse.`, 'Avant de jouer, cherche les échecs qu’il pourra donner.') };
+    return { regle: 'echec', demiCoup: m.demiCoup, cible: { revision: true }, ...r.montrer, ...dire(`${r.debut} donner échec par ${r.san}, et c’était sa meilleure réponse.`, 'Avant de jouer, cherche les échecs qu’il pourra donner.') };
   const { to, color, piece } = r.coup;
   const forte = pieces(r.c)
     .filter((x) => x.couleur !== color && VALEUR[x.type] > VALEUR[piece] && r.c.attackers(x.case, color).includes(to))
@@ -255,7 +354,7 @@ function petitFait(m: Moment): Conseil | null {
   // La pièce qui attaque doit tenir : si l'élève pouvait la prendre avec profit, ce n'était pas une menace.
   const tient = !r.c.moves({ verbose: true }).some((x) => x.to === to && gainEchange(r.c, x) > 0);
   if (!r.coup.captured && forte && tient)
-    return { regle: 'attaque', cible: { theme: 'menace' }, ...r.montrer, ...dire(`${r.debut} jouer ${r.san}, qui attaquait ${TIENS[forte.type]} ${forte.case}, et c’était sa meilleure réponse.`, 'Avant de jouer, demande-toi quelle pièce il pourra attaquer.') };
+    return { regle: 'attaque', demiCoup: m.demiCoup, cible: { theme: 'menace' }, ...r.montrer, ...dire(`${r.debut} jouer ${r.san}, qui attaquait ${TIENS[forte.type]} ${forte.case}, et c’était sa meilleure réponse.`, 'Avant de jouer, demande-toi quelle pièce il pourra attaquer.') };
   return null;
 }
 
@@ -295,6 +394,7 @@ function roiAuCentre(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[]):
   if (!m) return null;
   return {
     regle: 'roi',
+    demiCoup: m.demiCoup,
     cible: { modules: ['n2-roi-f7', 'n1-roi'] },
     fen: m.fen,
     texte: `Au coup ${numero(m.demiCoup)}, ton roi était encore au centre, avec les dames sur l’échiquier. La prochaine fois, mets-le à l’abri plus tôt.`,
@@ -321,6 +421,7 @@ function ouverture(p: Pick<VraiePartie, 'coups' | 'camp'>, moments: Moment[], ou
   const fen = rejouer({ coups: coups.slice(0, k).join(' ') }).fen();
   return {
     regle: 'ouverture',
+    demiCoup: k,
     cible: { modules: [module.id] },
     fen,
     fleche: attendu,
@@ -343,7 +444,7 @@ function glisse(g: Glissade): Conseil {
   const fait = `Le plus coûteux de ces coups est ${sanFrancais(m.fen, m.joue)}, au coup ${numero(m.demiCoup)} : environ ${enPions(m.valeur)}.`;
   const raison = themeOuReplique([m]) ?? petitFait(m);
   // Ce coup n'est pas un moment clé : il n'entre pas dans la Révision, inutile d'y envoyer l'élève.
-  if (raison) return { ...raison, regle: 'glissade', cible: raison.cible && 'revision' in raison.cible ? null : raison.cible, texte: `${debut} ${fait} ${raison.texte}` };
+  if (raison) return { ...raison, regle: 'glissade', demiCoup: undefined, cible: raison.cible && 'revision' in raison.cible ? null : raison.cible, texte: `${debut} ${fait} ${raison.texte}` };
   return {
     regle: 'glissade',
     cible: enFinale(m.fen) ? { theme: 'finale' } : null,
@@ -354,15 +455,22 @@ function glisse(g: Glissade): Conseil {
 }
 
 /** `ouvertures` : les modules d'ouverture déjà ouverts à l'élève. */
-export function conseiller(p: Pick<VraiePartie, 'coups' | 'camp' | 'moments' | 'glissade'>, ouvertures: Module[]): Conseil {
-  const moments = parCout(p.moments ?? []);
+export function conseiller(
+  p: Pick<VraiePartie, 'coups' | 'camp' | 'moments' | 'glissade' | 'evaluations'> & Partial<Pick<VraiePartie, 'issue'>>,
+  ouvertures: Module[],
+): Conseil {
+  // Les erreurs qui ont fait basculer la partie passent avant les plus chères : l'écran ne raconte qu'une histoire.
+  const contre = p.issue ? tournants({ evaluations: p.evaluations, issue: p.issue }).filter((t) => t.pour !== 'toi') : [];
+  const decisif = (m: Moment) => contre.some((t) => m.demiCoup >= t.de && m.demiCoup <= t.a);
+  const tous = parCout(p.moments ?? []);
+  const moments = [...tous.filter(decisif), ...tous.filter((m) => !decisif(m))];
   if (!moments.length && p.glissade) return glisse(p.glissade);
   if (!moments.length) return { regle: 'aucune', cible: null, texte: 'Aucune erreur nette dans cette partie. Joues-en une autre, et rapporte-la.' };
   const pire = moments[0];
   const meilleur = sanFrancais(pire.fen, pire.acceptes[0]);
   const methode = /[x+]/.test(meilleur) ? 'Avant chaque coup, regarde d’abord les échecs et les prises.' : 'Avant chaque coup, regarde d’abord ce que ton adversaire menace.';
   const faits = `tu as joué ${sanFrancais(pire.fen, pire.joue)}. ${texteCout(pire)} Le meilleur était ${meilleur}.`;
-  const montrer = { fen: pire.fen, fleche: pire.acceptes[0] };
+  const montrer = { demiCoup: pire.demiCoup, fen: pire.fen, fleche: pire.acceptes[0] };
   const general: Conseil =
     !/[x+]/.test(meilleur) && enFinale(pire.fen)
       ? { regle: 'finale', cible: { theme: 'finale' }, ...montrer, texte: `Au coup ${numero(pire.demiCoup)}, en finale, ${faits} Avec si peu de pièces, chaque coup pèse lourd : prends le temps de calculer.` }

@@ -49,7 +49,7 @@ const TRAITS: Record<Trait, { fait: string; cible: Cible }> = {
   roi: { fait: 'ton roi était encore au centre au 12ᵉ coup, avec les dames sur l’échiquier', cible: { modules: ['n2-roi-f7', 'n1-roi'] } },
 };
 
-type PartieLue = Pick<VraiePartie, 'coups' | 'camp' | 'moments'>;
+type PartieLue = Pick<VraiePartie, 'coups' | 'camp' | 'moments' | 'evaluations'>;
 /** Une vingtaine de millisecondes par partie : on ne les cherche qu'une fois par visite. */
 const dejaVus = new WeakMap<PartieLue, Set<Trait>>();
 

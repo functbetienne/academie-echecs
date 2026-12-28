@@ -21,6 +21,13 @@ export interface Nouveaute {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
+    id: 'precision',
+    date: '2026-12-28',
+    titre: 'Mesure ta précision',
+    texte: 'Chaque vraie partie revue a maintenant sa note, en pourcentage : tu peux comparer tes parties et suivre tes progrès.',
+    lien: '#/parties',
+  },
+  {
     id: 'clavier',
     date: '2026-12-27',
     titre: 'Écris tes coups au clavier',

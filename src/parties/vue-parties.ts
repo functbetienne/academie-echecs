@@ -15,6 +15,7 @@ import { afficherMoments, bouton, el, listeCoups, titreEcran } from '../jeu/vue-
 import { dansLaRevision, ERREURS_MAX } from '../progression/parties';
 import type { Glissade, Progression, VraiePartie } from '../progression/types';
 import { enregistrerVraie, idVraie, partiront, repondreVraie, retirerVraie, visibles, VRAIES_MAX } from '../progression/vraies-parties';
+import { textePrecision } from './precision';
 import { bilanBascule, conseiller, plusCouteux, relier, tournants, type Cible } from './conseil';
 import { habitudes } from './habitudes';
 import { invitation } from './invitation';
@@ -67,7 +68,12 @@ type Rapportee = Pick<VraiePartie, 'coups' | 'camp' | 'issue' | 'date' | 'contro
 
 /** L'élève a cherché la bascule, et Stockfish a fini. */
 const revue = (p: VraiePartie): boolean => !!p.moments && p.bascule !== undefined;
-const resume = (p: VraiePartie): string => (p.moments && !revue(p) ? 'prête à revoir' : resumeMoments(p));
+/** La précision attend, elle aussi, que l'élève ait cherché. */
+const resume = (p: VraiePartie): string => {
+  if (p.moments && !revue(p)) return 'prête à revoir';
+  const n = revue(p) ? textePrecision(p) : '';
+  return `${resumeMoments(p)}${n && ` · précision ${n}`}`;
+};
 
 /** Rangée de boutons dont un seul est choisi ; `null` : aucun pour l'instant. */
 function choix<T extends string>(titre: string, options: [T, string][], surChoix: (v: T) => void) {
@@ -755,6 +761,9 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     const suivant = c.fen ? historique.findIndex((x) => x.before === c.fen) : -1;
     aller(suivant < 0 ? Infinity : suivant - 1);
     if (c.fen) echiquier.afficher({ fen: c.fen, fleches: c.fleche ? [c.fleche] : [] }, orientation(p.camp));
+    const chiffre = textePrecision(p);
+    const precise = el('p');
+    precise.append(el('strong', '', `Précision : ${chiffre}`), el('span', 'doux', ' — à 100\u00a0%, tu joues comme Stockfish. Chaque site a sa formule : compare surtout tes parties d’ici entre elles.'));
     const n = trouves.length;
     const dedans = trouves.filter((m) => dansLaRevision(o.progression(), m.fen)).length;
     const nom = `${n} moment${n > 1 ? 's' : ''} clé${n > 1 ? 's' : ''}`;
@@ -780,7 +789,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     }, 'bouton bouton-discret');
     actions.append(retirer);
     // Sans moment clé ni glissade, la phrase de comparaison répéterait le conseil.
-    cote.replaceChildren(...(n || p.glissade ? [el('p', '', lien ? `${bilan.texte} ${lien}` : bilan.texte)] : []), carte, ...(n ? [revision] : []), liste, nav, actions);
+    cote.replaceChildren(...(chiffre ? [precise] : []), ...(n || p.glissade ? [el('p', '', lien ? `${bilan.texte} ${lien}` : bilan.texte)] : []), carte, ...(n ? [revision] : []), liste, nav, actions);
     titreEcran(cote, 'Partie revue');
   }
 

@@ -15,7 +15,7 @@ import { afficherMoments, bouton, el, listeCoups, titreEcran } from '../jeu/vue-
 import { dansLaRevision, ERREURS_MAX } from '../progression/parties';
 import type { Glissade, Progression, VraiePartie } from '../progression/types';
 import { enregistrerVraie, idVraie, partiront, repondreVraie, retirerVraie, visibles, VRAIES_MAX } from '../progression/vraies-parties';
-import { comparerBascule, conseiller, plusCouteux, type Cible } from './conseil';
+import { bilanBascule, conseiller, plusCouteux, relier, tournants, type Cible } from './conseil';
 import { habitudes } from './habitudes';
 import { invitation } from './invitation';
 import { DEMI_COUPS_MIN, issuePour, lirePartie, resultatCertain, type PartieLue, type Resultat } from './lecture';
@@ -742,6 +742,8 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     changerDEcran();
     const trouves = p.moments!;
     const c = conseiller(p, o.ouvertures());
+    const bilan = bilanBascule(p.bascule, trouves, p.glissade, tournants(p));
+    const lien = relier(c, bilan);
     const carte = el('section', 'parties-conseil');
     carte.append(el('h2', '', 'Ton conseil'), el('p', '', c.texte));
     const travail = o.travail(c.cible, p.id);
@@ -778,7 +780,7 @@ export function afficherParties(racine: HTMLElement, o: OptionsParties): () => v
     }, 'bouton bouton-discret');
     actions.append(retirer);
     // Sans moment clé ni glissade, la phrase de comparaison répéterait le conseil.
-    cote.replaceChildren(...(n || p.glissade ? [el('p', '', comparerBascule(p.bascule, trouves, p.glissade))] : []), carte, ...(n ? [revision] : []), liste, nav, actions);
+    cote.replaceChildren(...(n || p.glissade ? [el('p', '', lien ? `${bilan.texte} ${lien}` : bilan.texte)] : []), carte, ...(n ? [revision] : []), liste, nav, actions);
     titreEcran(cote, 'Partie revue');
   }
 
